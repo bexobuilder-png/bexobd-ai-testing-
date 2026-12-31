@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/ai-catalog.json",
+  "name": "BexoBD Dropshipping AI Catalog",
+  "description": "Catalog of services and endpoints for AI agents discovering BexoBD Dropshipping platform.",
+  "version": "1.0.0",
+  "provider": {
+    "name": "BexoBD",
+    "url": "https://www.bexobd.online"
+  },
+  "endpoints": [
+    {
+      "name": "Products Catalog",
+      "url": "https://www.bexobd.online/api/products",
+      "description": "Browse available dropshipping products in Bangladesh."
+    },
+    {
+      "name": "Categories",
+      "url": "https://www.bexobd.online/api/categories",
+      "description": "Product categories and hierarchical taxonomy."
+    }
+  ]
+}

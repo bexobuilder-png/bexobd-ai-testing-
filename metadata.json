@@ -1,0 +1,8 @@
+{
+  "name": "Remix DropShip BD - Dropshipping \u0026 Reselling Platform ai experiments ",
+  "description": "দেশের সর্ববৃহৎ ও বিশ্বস্ত ড্রপশিপিং প্ল্যাটফর্ম। জিরো ইনভেস্টমেন্টে শুরু করুন আপনার অনলাইন ব্যবসা।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

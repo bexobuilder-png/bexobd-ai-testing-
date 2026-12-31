@@ -1,0 +1,715 @@
+/* BexoBD Admin & Sub-Admin Dashboard + Reseller Flow Records — Corbel layer.
+ * Uses Corbel CSS custom properties (--cb-*) from admin-theme.css so every
+ * card, table, heatmap, donut, modal and drawer follows light/dark + all 4 palettes.
+ */
+
+.bexo-desk {
+  width: 100%;
+  color: var(--cb-text);
+  font-family: 'Urbanist', 'Avenir Next', 'Segoe UI', 'Hind Siliguri', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.bexo-spinning {
+  animation: bexo-desk-spin .8s linear infinite;
+}
+
+@keyframes bexo-desk-spin {
+  to { transform: rotate(360deg); }
+}
+
+.bexo-desk-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--cb-down-soft);
+  color: var(--cb-down);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bexo-desk-error button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bexo-desk-panel-kicker {
+  color: var(--cb-faint);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.bexo-desk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bexo-desk-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.bexo-desk-status.pending { color: var(--cb-warn); background: var(--cb-warn-soft); }
+.bexo-desk-status.processing { color: var(--cb-primary-ink); background: var(--cb-primary-soft); }
+.bexo-desk-status.shipped { color: var(--cb-sea); background: var(--cb-sea-soft); }
+.bexo-desk-status.delivered { color: var(--cb-up); background: var(--cb-up-soft); }
+.bexo-desk-status.cancelled { color: var(--cb-down); background: var(--cb-down-soft); }
+.bexo-desk-status.returned { color: #be185d; background: rgba(236, 72, 153, 0.14); }
+
+/* ── Search dialog (Corbel float) ──────────────────────────────────────── */
+.bexo-desk-search-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(14vh, 110px) 18px 20px;
+  background: rgba(12, 18, 22, .46);
+  backdrop-filter: blur(6px);
+}
+
+.bexo-desk-search-dialog {
+  width: min(100%, 560px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--cb-float);
+  box-shadow: var(--cb-shadow-pop), inset 0 0 0 1px var(--cb-line);
+  color: var(--cb-text);
+}
+
+.bexo-desk-search-field {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--cb-line);
+  color: var(--cb-faint);
+}
+
+.bexo-desk-search-field input {
+  min-width: 0;
+  flex: 1;
+  border: 0 !important;
+  outline: 0 !important;
+  color: var(--cb-text) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: inherit;
+  font-size: 14px !important;
+  padding-inline: 0 !important;
+}
+
+.bexo-desk-search-field kbd,
+.bexo-desk-search-hint kbd {
+  padding: 3px 6px;
+  border: 1px solid var(--cb-line-2);
+  border-radius: 7px;
+  color: var(--cb-muted);
+  background: var(--cb-well);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.bexo-desk-search-field button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  color: var(--cb-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.bexo-desk-search-field button:hover {
+  color: var(--cb-text);
+  background: var(--cb-well);
+}
+
+.bexo-desk-search-results {
+  padding: 12px 10px 10px;
+}
+
+.bexo-desk-search-label {
+  display: block;
+  padding: 0 10px 8px;
+  color: var(--cb-faint);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.bexo-desk-search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: var(--cb-text);
+  text-decoration: none;
+  transition: background-color .15s;
+}
+
+.bexo-desk-search-result:hover {
+  background: var(--cb-well);
+}
+
+.bexo-desk-search-result > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bexo-desk-search-result strong { font-size: 13px; font-weight: 600; }
+.bexo-desk-search-result small { color: var(--cb-faint); font-size: 11px; }
+.bexo-desk-search-result > svg { color: var(--cb-faint); }
+
+.bexo-desk-search-empty {
+  padding: 16px 10px;
+  color: var(--cb-muted);
+  font-size: 12.5px;
+}
+
+.bexo-desk-search-hint {
+  margin: 8px -10px 0;
+  padding: 10px 16px 2px;
+  border-top: 1px solid var(--cb-line);
+  color: var(--cb-faint);
+  font-size: 11px;
+}
+
+/* ── Reseller flow records (Corbel frosted pane) ───────────────────────── */
+.bexo-flow-section {
+  margin-top: 16px;
+  padding: 20px 22px 22px;
+  border-radius: 22px;
+  background: var(--cb-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
+}
+
+.bexo-flow-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.bexo-flow-heading-copy { max-width: 580px; }
+
+.bexo-flow-heading h2 {
+  margin: 4px 0 0;
+  color: var(--cb-text);
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.bexo-flow-heading p {
+  margin: 6px 0 0;
+  color: var(--cb-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.bexo-flow-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+}
+
+.bexo-flow-count {
+  color: var(--cb-faint);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bexo-flow-toggle {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--cb-text);
+  background: var(--cb-glass-2);
+  box-shadow: inset 0 0 0 1px var(--cb-line-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+
+.bexo-flow-toggle:hover {
+  background: var(--cb-glass-3);
+}
+
+.bexo-flow-grid,
+.bexo-flow-skeleton {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.bexo-flow-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 11px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bexo-flow-card-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / .86;
+}
+
+.bexo-flow-jacket {
+  position: absolute;
+  z-index: 2;
+  inset: 0 14% 0 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 14px 28px -12px rgba(20, 32, 42, .25);
+  transition: transform 440ms cubic-bezier(.16, 1, .3, 1), box-shadow 440ms ease;
+}
+
+.bexo-flow-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bexo-flow-vinyl {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 0;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--cb-primary-2) 0 12%, var(--cb-pill) 12.5% 15%, transparent 15.5%),
+    repeating-radial-gradient(circle at 50% 50%, #15181c 0 2px, #252a30 2px 4px);
+  box-shadow: 0 10px 22px rgba(10, 18, 24, .28);
+  transform: translate(0, -50%) rotate(0deg);
+  transition: transform 520ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.bexo-flow-card:hover .bexo-flow-jacket,
+.bexo-flow-card:focus-visible .bexo-flow-jacket {
+  transform: translate(-4%, -3%) rotate(-1.5deg);
+  box-shadow: 0 18px 34px -12px rgba(20, 32, 42, .32);
+}
+
+.bexo-flow-card:hover .bexo-flow-vinyl,
+.bexo-flow-card:focus-visible .bexo-flow-vinyl {
+  transform: translate(8%, -50%) rotate(38deg);
+}
+
+.bexo-flow-card-index {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 7px;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--cb-text);
+  background: var(--cb-glass-3);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.bexo-flow-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 2px;
+}
+
+.bexo-flow-card-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bexo-flow-card-title strong {
+  overflow: hidden;
+  color: var(--cb-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bexo-flow-card-title span {
+  flex-shrink: 0;
+  color: var(--cb-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.bexo-flow-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  color: var(--cb-muted);
+  font-size: 11.5px;
+}
+
+.bexo-flow-card-stats b {
+  color: var(--cb-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bexo-flow-skeleton-card {
+  display: block;
+  aspect-ratio: 1 / 1.06;
+  border-radius: 18px;
+  background: linear-gradient(100deg, var(--cb-well) 30%, var(--cb-glass-2) 50%, var(--cb-well) 70%);
+  background-size: 200% 100%;
+  animation: bexo-flow-shimmer 1.4s linear infinite;
+}
+
+@keyframes bexo-flow-shimmer {
+  to { background-position: -200% 0; }
+}
+
+.bexo-flow-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px dashed var(--cb-line-2);
+  border-radius: 18px;
+  background: var(--cb-surface-2);
+}
+
+.bexo-flow-empty-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  color: var(--cb-primary-ink);
+}
+
+.bexo-flow-empty > div { flex: 1; min-width: 0; }
+.bexo-flow-empty strong { display: block; color: var(--cb-text); font-size: 13px; }
+.bexo-flow-empty p { margin: 3px 0 0; color: var(--cb-muted); font-size: 12px; }
+
+/* ── Flow record detail drawer (portaled to body) ──────────────────────── */
+.bexo-flow-drawer-backdrop {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(12, 18, 22, .48);
+  backdrop-filter: blur(6px);
+}
+
+.bexo-flow-drawer {
+  display: flex;
+  width: min(100%, 520px);
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid rgba(20, 32, 42, .1);
+  color: #14202a;
+  background: #fbfcfd;
+  box-shadow: -24px 0 70px rgba(0, 0, 0, .24);
+  outline: none;
+  font-family: 'Urbanist', 'Avenir Next', 'Segoe UI', 'Hind Siliguri', sans-serif;
+  animation: bexo-flow-drawer-in .32s cubic-bezier(.16, 1, .3, 1);
+}
+
+html.dark .bexo-flow-drawer {
+  color: #e8eef1;
+  background: #1a242b;
+  border-color: rgba(255, 255, 255, .1);
+}
+
+@keyframes bexo-flow-drawer-in {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.bexo-flow-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid rgba(20, 32, 42, .09);
+}
+
+html.dark .bexo-flow-drawer-head { border-color: rgba(255, 255, 255, .09); }
+
+.bexo-flow-drawer-head h2 {
+  margin: 5px 0 0;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  font-weight: 600;
+}
+
+.bexo-flow-drawer-head p {
+  margin: 6px 0 0;
+  opacity: .72;
+  font-size: 12px;
+}
+
+.bexo-flow-drawer-close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid rgba(20, 32, 42, .14);
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+html.dark .bexo-flow-drawer-close { border-color: rgba(255, 255, 255, .16); }
+.bexo-flow-drawer-close:hover { background: rgba(20, 32, 42, .06); }
+html.dark .bexo-flow-drawer-close:hover { background: rgba(255, 255, 255, .08); }
+
+.bexo-flow-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 26px;
+  scrollbar-width: thin;
+}
+
+.bexo-flow-drawer-visual {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 0 auto;
+  aspect-ratio: 1 / .84;
+}
+
+.bexo-flow-drawer-visual .bexo-flow-jacket { inset: 0 16% 0 0; border-radius: 18px; }
+.bexo-flow-drawer-visual .bexo-flow-vinyl { width: 66%; }
+
+.bexo-flow-drawer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bexo-flow-drawer-nav button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+  border: 1px solid rgba(20, 32, 42, .14);
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html.dark .bexo-flow-drawer-nav button { border-color: rgba(255, 255, 255, .16); }
+.bexo-flow-drawer-nav button:hover { background: rgba(20, 32, 42, .06); }
+html.dark .bexo-flow-drawer-nav button:hover { background: rgba(255, 255, 255, .08); }
+
+.bexo-flow-drawer-nav span { opacity: .68; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bexo-flow-record-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  opacity: .78;
+  font-size: 12px;
+}
+
+.bexo-flow-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 16px 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(20, 32, 42, .09);
+  border-radius: 16px;
+  background: rgba(20, 32, 42, .09);
+}
+
+html.dark .bexo-flow-stats {
+  border-color: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .1);
+}
+
+.bexo-flow-stats > div { padding: 12px 13px; background: #fbfcfd; }
+html.dark .bexo-flow-stats > div { background: #1a242b; }
+.bexo-flow-stats dt { opacity: .68; font-size: 11px; font-weight: 600; }
+.bexo-flow-stats dd { margin: 4px 0 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bexo-flow-stats dd small { opacity: .65; font-size: 11px; font-weight: 600; }
+
+.bexo-flow-rhythm, .bexo-flow-orders { margin-top: 18px; }
+
+.bexo-flow-subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bexo-flow-subhead h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.bexo-flow-subhead span { opacity: .68; font-size: 11px; }
+
+.bexo-flow-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  align-items: end;
+  padding: 12px 10px 9px;
+  border-radius: 16px;
+  background: rgba(20, 32, 42, .05);
+}
+
+html.dark .bexo-flow-bars { background: rgba(255, 255, 255, .05); }
+
+.bexo-flow-bar { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 4px; }
+.bexo-flow-bar-track { display: flex; width: 100%; height: 78px; align-items: flex-end; justify-content: center; }
+.bexo-flow-bar-track i { display: block; width: 100%; max-width: 14px; height: 100%; border-radius: 999px; background: rgba(42, 111, 154, .35); transform-origin: bottom; }
+.bexo-flow-bar-track i.is-peak { background: #14202a; }
+html.dark .bexo-flow-bar-track i { background: rgba(121, 182, 227, .35); }
+html.dark .bexo-flow-bar-track i.is-peak { background: #e8eef1; }
+.bexo-flow-bar b { font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bexo-flow-bar small { overflow: hidden; max-width: 100%; opacity: .66; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+
+.bexo-flow-order-list { margin: 0; padding: 0; border-top: 1px solid rgba(20, 32, 42, .09); list-style: none; }
+html.dark .bexo-flow-order-list { border-color: rgba(255, 255, 255, .09); }
+.bexo-flow-order-row { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid rgba(20, 32, 42, .08); }
+html.dark .bexo-flow-order-row { border-color: rgba(255, 255, 255, .08); }
+.bexo-flow-order-main { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.bexo-flow-order-main a { color: inherit; font-size: 12.5px; font-weight: 600; text-decoration: none; }
+.bexo-flow-order-main a:hover { text-decoration: underline; }
+.bexo-flow-order-main small { opacity: .68; font-size: 11px; }
+.bexo-flow-order-amount { flex-shrink: 0; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bexo-flow-order-empty { margin: 0; padding: 14px; border: 1px dashed rgba(20, 32, 42, .16); border-radius: 14px; opacity: .72; font-size: 12px; text-align: center; }
+
+.bexo-flow-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.bexo-flow-drawer-actions .bexo-desk-button {
+  flex: 1;
+  min-width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #14202a;
+  color: #f3f7f8;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bexo-flow-drawer-actions .bexo-desk-button-quiet {
+  background: rgba(20, 32, 42, .06);
+  color: #14202a;
+}
+
+html.dark .bexo-flow-drawer-actions .bexo-desk-button {
+  background: #e8eef1;
+  color: #0f171c;
+}
+
+html.dark .bexo-flow-drawer-actions .bexo-desk-button-quiet {
+  background: rgba(255, 255, 255, .08);
+  color: #e8eef1;
+}
+
+.bexo-flow-drawer-foot { margin: 14px 0 0; opacity: .65; font-size: 11px; line-height: 1.5; }
+
+@media (max-width: 1120px) {
+  .bexo-flow-grid, .bexo-flow-skeleton { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 850px) {
+  .bexo-flow-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .bexo-flow-heading-actions { justify-content: flex-start; }
+  .bexo-flow-grid, .bexo-flow-skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .bexo-flow-section { padding: 16px 14px 18px; border-radius: 18px; }
+  .bexo-flow-grid, .bexo-flow-skeleton { gap: 14px 10px; }
+  .bexo-flow-card-title { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .bexo-flow-drawer { width: 100%; border-left: 0; }
+  .bexo-flow-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bexo-desk *, .bexo-flow-drawer * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

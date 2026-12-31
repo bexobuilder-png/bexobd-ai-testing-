@@ -1,0 +1,45 @@
+# BexoBD Dropshipping
+
+> BexoBD Dropshipping is a Bangladesh-based dropshipping and wholesale reselling platform. Resellers can list catalog products on their Facebook page, Instagram, or online shop without holding inventory; BexoBD handles quality checking, packaging, branded invoices, and 64-district Cash on Delivery (COD) fulfillment from its central warehouse in Jhikargachha, Jashore.
+
+## Platform Facts
+- Brand Name: BexoBD Dropshipping (also known as BexoBD, Bexo BD)
+- Country & Service Area: Bangladesh (all 64 districts)
+- Canonical Domain: https://www.bexobd.online
+- Primary Language: Bengali (bn-BD), with English support for select UI labels
+- Central Warehouse / Office: Jhikargachha, Jashore, Bangladesh
+- Helpline / Phone: 01804462724
+- WhatsApp: https://wa.me/8801804462724
+- Email: bexobd@gmail.com
+- Support Hours: 9:00 AM - 11:00 PM (Daily)
+
+## Key Public Pages
+- [Home](https://www.bexobd.online/): Platform overview, how dropshipping works in Bangladesh, delivery charges, and category summary
+- [Products Catalog](https://www.bexobd.online/products): Browse public wholesale and dropshipping product categories and items
+- [Services](https://www.bexobd.online/services): Dropshipping/reselling, wholesale supply, custom print, supplier/vendor onboarding, leadership income, freelancing marketplace, mobile recharge, boosting, e-commerce website, and dropshipping website services
+- [About](https://www.bexobd.online/about): Central warehouse operations in Jhikargachha, Jashore, quality control, COD fulfillment, and reseller profit wallet overview
+- [FAQ](https://www.bexobd.online/faq): Frequently asked questions on delivery charges, order cutoff time, advance delivery charge rule, zero return charge policy, and payouts
+- [Contact](https://www.bexobd.online/contact): Official helpline, WhatsApp, email, office address, and reseller/vendor support instructions
+- [Privacy Policy](https://www.bexobd.online/privacy-policy): Data collection, storage, courier sharing, and security practices
+- [Terms & Conditions](https://www.bexobd.online/terms): Order processing, COD rules, first 2 orders policy, zero return charge, checking before acceptance, and profit payout terms
+
+## Verified Fulfillment & Policy Summary
+- Daily Courier Booking Cutoff: 3:00 PM (orders confirmed by 3:00 PM are booked the same day)
+- Delivery Charges (Default): Dhaka City 70 BDT (24-48 hours), Sub-Dhaka 100 BDT, Outside Dhaka 130 BDT (48-72 hours)
+- Multiple items shipped to the same address share one delivery charge
+- New Reseller Trust Verification: First 2 orders require advance payment of the delivery charge; subsequent orders can be placed with full COD
+- Return Policy: Zero return charge to resellers when a customer declines receipt after inspecting the parcel in front of the delivery person
+- Parcel Inspection Rule: Customers must check the product in front of the delivery person before acceptance
+- Profit Payouts: Credited to reseller wallet after completed delivery; withdrawable via bKash, Nagad, Rocket, or bank account (default minimum 50 BDT, fee 5 BDT, processing within 24 hours)
+- Note: Wholesale reseller prices require a logged-in reseller account
+
+## Main Product Categories
+- ছেলেদের পোশাক (Men's Apparel)
+- জেন্টস উইন্টার (Gents Winter)
+- মেয়েদের পোশাক (Women's Apparel)
+- লেডিস উইন্টার (Ladies Winter)
+- বেবি কালেকশন (Baby Collection)
+
+## Machine-Readable Discovery
+- XML Sitemap: https://www.bexobd.online/sitemap.xml
+- Robots Policy: https://www.bexobd.online/robots.txt

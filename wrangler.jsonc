@@ -1,0 +1,38 @@
+{
+  "name": "dropshipping",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "keep_vars": true,
+  "vars": {
+    "CATALOG_EVENT_SYNC_ENABLED": "true",
+    "CATALOG_AUTO_SYNC_ENABLED": "false",
+    "CATALOG_MANUAL_SYNC_ENABLED": "true"
+  },
+  "triggers": {
+    "crons": []
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/cdn/images/*",
+      "/sitemap.xml",
+      "/robots.txt"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "CATALOG_DB",
+      "database_name": "bexobd-catalog",
+      "database_id": "f3d261e8-2fa9-494d-b2e7-4f75da6c7c21"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CATALOG_SNAPSHOT_KV",
+      "id": "596f9c7b1de64e4ebc07cd3d4840055a"
+    }
+  ]
+}

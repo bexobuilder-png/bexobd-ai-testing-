@@ -1,0 +1,1837 @@
+@import "tailwindcss";
+@import "./styles/admin-theme.css";
+@import "./styles/admin-dashboard.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body, #root {
+  overflow-x: clip;
+}
+
+/* Reduce desktop zoom scale cleanly without breaking fixed positioning or viewport units */
+@media (min-width: 1024px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: 14.5px;
+  }
+}
+
+body {
+  font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #fafaf9;
+  color: #18181b;
+}
+
+html.dark body {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+/* Custom Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+html.dark .custom-scrollbar {
+  scrollbar-color: #3f3f46 transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee-seamless {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-seamless {
+  display: flex;
+  width: max-content;
+  animation: marquee-seamless var(--marquee-duration, 38s) linear infinite;
+}
+
+.animate-marquee-seamless:hover {
+  animation-play-state: paused;
+}
+
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 1.8s infinite;
+  content: '';
+}
+
+html.dark .animate-shimmer::after {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.08) 60%,
+    rgba(255, 255, 255, 0)
+  );
+}
+
+/* Match native dropdowns and inputs to active theme */
+html.dark select,
+html.dark input,
+html.dark textarea {
+  color-scheme: dark;
+}
+
+html:not(.dark) select,
+html:not(.dark) input,
+html:not(.dark) textarea {
+  color-scheme: light;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.22s ease-out forwards;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.22s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.22s ease-out forwards;
+}
+
+#bexo-print-only-portal {
+  display: none;
+}
+
+/* Print Styles for Professional Public Customer Invoice */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  /* Hide all dashboard layout chrome & non-public elements */
+  header, nav, aside, footer, button, .no-print, .no-print * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  /* When printing via the isolated invoice portal, completely hide #root so only the invoice prints */
+  body.bexo-printing-invoice > #root {
+    display: none !important;
+  }
+  body.bexo-printing-invoice > #bexo-print-only-portal {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  #bexo-print-only-invoice,
+  #printable-invoice {
+    display: block !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+/* ========================================================================= */
+/* BEXO BD HEADER - CLEAN HAIRLINE LEDGER HEADER                             */
+/* ========================================================================= */
+:root {
+  --bexo-header-h: 74px;
+  --bexo-bottom-nav-h: 67px;
+}
+
+.header-stage {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  background: transparent;
+  flex-shrink: 0;
+  z-index: 65;
+}
+
+.bexo-header {
+  width: 100%;
+  height: 58px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+@media (min-width: 1024px) {
+  .header-stage {
+    padding: 8px 20px 6px;
+  }
+  .bexo-header {
+    height: 54px;
+    padding: 0 16px;
+    border-radius: 12px;
+  }
+  .bexo-header .brand-name {
+    font-size: 20px;
+  }
+  .bexo-header .tagline {
+    font-size: 9.5px;
+  }
+  .bexo-header .balance {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .bexo-header .balance svg {
+    width: 15px;
+    height: 15px;
+  }
+  .bexo-header .notif-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .bexo-header .notif-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+  .bexo-header .profile {
+    width: 36px;
+    height: 36px;
+  }
+  .bexo-header .dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+html.dark .bexo-header {
+  background: #111113;
+  border: 1px solid #27272a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.bexo-header .menu {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.bexo-header .menu:hover {
+  background: #f4f4f5;
+}
+
+html.dark .bexo-header .menu:hover {
+  background: #27272a;
+}
+
+.bexo-header .menu span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #3f3f46;
+  transition: transform 0.15s ease;
+}
+
+html.dark .bexo-header .menu span {
+  background: #e4e4e7;
+}
+
+.bexo-header .brand {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  user-select: none;
+}
+
+.bexo-header .brand-name {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.bexo-header .brand-name .red {
+  color: #e51b23;
+}
+
+.bexo-header .brand-name .blue {
+  color: #104b98;
+}
+
+html.dark .bexo-header .brand-name .blue {
+  color: #60a5fa;
+}
+
+.bexo-header .tagline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: 2px;
+  color: #71717a;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.015em;
+  line-height: 1;
+}
+
+html.dark .bexo-header .tagline {
+  color: #a1a1aa;
+}
+
+.bexo-header .tagline:before,
+.bexo-header .tagline:after {
+  display: none;
+  content: none;
+}
+
+.bexo-header .tagline-text {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: inherit;
+}
+
+.bexo-header .tagline-text::after {
+  content: "Dropshipping & Reselling";
+}
+
+.bexo-header .balance {
+  width: auto;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #c2410c;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #c2410c;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.bexo-header .balance:hover {
+  background: #9a3412;
+  border-color: #9a3412;
+}
+
+.bexo-header .balance svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.bexo-header .notif-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #3f3f46;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bexo-header .notif-btn.has-unread {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #c2410c;
+}
+
+.bexo-header .notif-btn:hover {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+}
+
+.bexo-header .notif-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.bexo-header .notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: #c2410c;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+html.dark .bexo-header .notif-btn {
+  background: #18181b;
+  border-color: #27272a;
+  color: #e4e4e7;
+}
+
+html.dark .bexo-header .notif-btn.has-unread {
+  background: rgba(194, 65, 12, 0.2);
+  border-color: rgba(251, 146, 60, 0.45);
+  color: #fb923c;
+}
+
+html.dark .bexo-header .notif-badge {
+  border-color: #111113;
+}
+
+.bexo-header .profile {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: visible;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease;
+}
+
+.bexo-header .profile:hover {
+  border-color: #c2410c;
+}
+
+html.dark .bexo-header .profile {
+  border-color: #27272a;
+  background: #18181b;
+}
+
+.bexo-header .profile .profile-img-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bexo-header .profile img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.bexo-header .profile svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+}
+
+.bexo-header .dot {
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c2410c;
+  border: 2px solid #ffffff;
+  z-index: 5;
+}
+
+html.dark .bexo-header .dot {
+  border-color: #111113;
+}
+
+@media(max-width: 600px) {
+  :root {
+    --bexo-header-h: 66px;
+  }
+  .header-stage {
+    padding: 6px 10px;
+  }
+  .bexo-header {
+    height: 54px;
+    padding: 0 10px;
+    border-radius: 12px;
+  }
+  .bexo-header .menu {
+    width: 30px;
+    height: 30px;
+    gap: 3.5px;
+  }
+  .bexo-header .menu span {
+    width: 18px;
+    height: 2px;
+  }
+  .bexo-header .brand-name {
+    font-size: 19px;
+  }
+  .bexo-header .tagline {
+    font-size: 8.5px;
+    letter-spacing: 0.005em;
+    margin-top: 1.5px;
+  }
+  .bexo-header .balance {
+    height: 34px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+  .bexo-header .balance svg {
+    width: 15px;
+    height: 15px;
+  }
+  .bexo-header .notif-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .bexo-header .notif-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .bexo-header .profile {
+    width: 34px;
+    height: 34px;
+  }
+  .bexo-header .dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+@media(max-width: 480px) {
+  :root {
+    --bexo-header-h: 60px;
+  }
+  .header-stage {
+    padding: 5px 8px;
+  }
+  .bexo-header {
+    height: 50px;
+    padding: 0 8px;
+  }
+  .bexo-header .brand-name {
+    font-size: 18px;
+  }
+  .bexo-header .tagline {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  .bexo-header .balance {
+    height: 32px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .bexo-header .balance svg {
+    width: 14px;
+    height: 14px;
+  }
+  .bexo-header .notif-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .bexo-header .notif-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+  .bexo-header .notif-badge {
+    min-width: 16px;
+    height: 16px;
+    font-size: 9px;
+    top: -4px;
+    right: -4px;
+  }
+  .bexo-header .profile {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media(max-width: 390px) {
+  .bexo-header .tagline-text::after {
+    content: "Dropshipping";
+  }
+}
+
+@media(max-width: 360px) {
+  :root {
+    --bexo-header-h: 54px;
+  }
+  .header-stage {
+    padding: 4px 6px;
+  }
+  .bexo-header {
+    height: 46px;
+    padding: 0 6px;
+  }
+  .bexo-header .brand-name {
+    font-size: 16px;
+  }
+  .bexo-header .tagline {
+    display: flex;
+    font-size: 7.5px;
+    margin-top: 1px;
+  }
+  .bexo-header .balance {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+  .bexo-header .notif-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .bexo-header .profile {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ========================================================================= */
+/* INVOICE HD IMAGE EXPORT MODE (820px Reference Layout Lock)                */
+/* ========================================================================= */
+.invoice-export-mode .inv-header-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 26px 28px 16px !important;
+}
+.invoice-export-mode .inv-header-divider {
+  display: block !important;
+}
+.invoice-export-mode .inv-header-contacts {
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+.invoice-export-mode .inv-info-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+.invoice-export-mode .inv-desktop-table {
+  display: block !important;
+}
+.invoice-export-mode .inv-mobile-table {
+  display: none !important;
+}
+.invoice-export-mode .inv-payment-grid {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+.invoice-export-mode .inv-payment-left {
+  grid-column: span 7 / span 7 !important;
+}
+.invoice-export-mode .inv-payment-right {
+  grid-column: span 5 / span 5 !important;
+}
+.invoice-export-mode .inv-bottom-grid {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  align-items: center !important;
+}
+.invoice-export-mode .inv-bottom-note {
+  grid-column: span 7 / span 7 !important;
+}
+.invoice-export-mode .inv-bottom-thanks {
+  grid-column: span 5 / span 5 !important;
+}
+.invoice-export-mode .inv-body-pad {
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+}
+
+/* ========================================================================= */
+/* RETRO TV 404 & OFFLINE COMPONENT (CUSTOMIZABLE TO BEXOBD ENVIRONMENT)     */
+/* ========================================================================= */
+.bexo-tv-wrapper {
+  --tv-body: #d36604;
+  --tv-highlight: #e69635;
+  --tv-antenna: #f27405;
+  --tv-antenna-shadow: #a85103;
+  --tv-antenna-glint: #f69e50;
+  --tv-dial: #7f5934;
+  --tv-dial-bevel: #b49577;
+  --tv-dial-shadow: #513721;
+  --tv-border: #1d0e01;
+  --tv-backdrop-color: #0f172a;
+  --tv-backdrop-opacity: 0.22;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(9.5px, 2.7vw, 15px);
+  width: 30em;
+  height: 26em;
+  max-width: 100%;
+  user-select: none;
+}
+
+html.dark .bexo-tv-wrapper {
+  --tv-backdrop-color: #94a3b8;
+  --tv-backdrop-opacity: 0.2;
+}
+
+.bexo-tv-wrapper[data-tv-theme="orange"] {
+  --tv-body: #e25305;
+  --tv-highlight: #f58a2e;
+  --tv-antenna: #f36b16;
+  --tv-antenna-shadow: #9a3412;
+  --tv-antenna-glint: #fdba74;
+  --tv-dial: #7c2d12;
+  --tv-dial-bevel: #c2825b;
+  --tv-dial-shadow: #431407;
+}
+
+.bexo-tv-wrapper[data-tv-theme="navy"] {
+  --tv-body: #104b98;
+  --tv-highlight: #3b82f6;
+  --tv-antenna: #1d4ed8;
+  --tv-antenna-shadow: #0b2d5c;
+  --tv-antenna-glint: #93c5fd;
+  --tv-dial: #1e3a5f;
+  --tv-dial-bevel: #6488b4;
+  --tv-dial-shadow: #0f172a;
+  --tv-border: #0a192f;
+}
+
+.bexo-tv-wrapper[data-tv-theme="crimson"] {
+  --tv-body: #c8161d;
+  --tv-highlight: #f05252;
+  --tv-antenna: #e51b23;
+  --tv-antenna-shadow: #881337;
+  --tv-antenna-glint: #fda4af;
+  --tv-dial: #6b2128;
+  --tv-dial-bevel: #b9757b;
+  --tv-dial-shadow: #3b0a0e;
+  --tv-border: #250508;
+}
+
+.bexo-tv-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4.5em;
+}
+
+.bexo-tv-antenna {
+  position: relative;
+  width: 5em;
+  height: 5em;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  background-color: var(--tv-antenna);
+  margin-bottom: -6em;
+  margin-left: 0;
+  z-index: -1;
+}
+
+.bexo-tv-antenna-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  width: 50px;
+  height: 56px;
+  margin-left: 1.68em;
+  border-radius: 45%;
+  transform: rotate(140deg);
+  border: 4px solid transparent;
+  box-shadow: inset 0px 16px var(--tv-antenna-shadow), inset 0px 16px 1px 1px var(--tv-antenna-shadow);
+}
+
+.bexo-tv-antenna::after {
+  content: "";
+  position: absolute;
+  margin-top: -9.4em;
+  margin-left: 0.4em;
+  transform: rotate(-25deg);
+  width: 1em;
+  height: 0.5em;
+  border-radius: 50%;
+  background-color: var(--tv-antenna-glint);
+}
+
+.bexo-tv-antenna::before {
+  content: "";
+  position: absolute;
+  margin-top: 0.2em;
+  margin-left: 1.25em;
+  transform: rotate(-20deg);
+  width: 1.5em;
+  height: 0.8em;
+  border-radius: 50%;
+  background-color: var(--tv-antenna-glint);
+}
+
+.bexo-tv-a1 {
+  position: relative;
+  top: -102%;
+  left: -130%;
+  width: 12em;
+  height: 5.5em;
+  border-radius: 50px;
+  background-image: linear-gradient(#171717, #171717, #353535, #353535, #171717);
+  transform: rotate(-29deg);
+  clip-path: polygon(50% 0%, 49% 100%, 52% 100%);
+}
+
+.bexo-tv-a1d {
+  position: relative;
+  top: -211%;
+  left: -35%;
+  transform: rotate(45deg);
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  background-color: #979797;
+  z-index: 99;
+}
+
+.bexo-tv-a2 {
+  position: relative;
+  top: -210%;
+  left: -10%;
+  width: 12em;
+  height: 4em;
+  border-radius: 50px;
+  background-color: #171717;
+  background-image: linear-gradient(#171717, #171717, #353535, #353535, #171717);
+  margin-right: 5em;
+  clip-path: polygon(47% 0, 47% 0, 34% 34%, 54% 25%, 32% 100%, 29% 96%, 49% 32%, 30% 38%);
+  transform: rotate(-8deg);
+}
+
+.bexo-tv-a2d {
+  position: relative;
+  top: -294%;
+  left: 94%;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  background-color: #979797;
+  z-index: 99;
+}
+
+.bexo-tv-cabinet {
+  position: relative;
+  width: 17em;
+  height: 9em;
+  margin-top: 3em;
+  border-radius: 15px;
+  background-color: var(--tv-body);
+  display: flex;
+  justify-content: center;
+  border: 2px solid var(--tv-border);
+  box-shadow: inset 0.2em 0.2em var(--tv-highlight), 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+html.dark .bexo-tv-cabinet {
+  box-shadow: inset 0.2em 0.2em var(--tv-highlight), 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.bexo-tv-cabinet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  pointer-events: none;
+  background: repeating-radial-gradient(var(--tv-body) 0 0.0001%, #00000070 0 0.0002%) 50% 0/2500px 2500px,
+    repeating-conic-gradient(var(--tv-body) 0 0.0001%, #00000070 0 0.0002%) 60% 60%/2500px 2500px;
+  background-blend-mode: difference;
+  opacity: 0.09;
+}
+
+.bexo-tv-curve-svg {
+  position: absolute;
+  margin-top: 0.25em;
+  margin-left: -0.25em;
+  height: 12px;
+  width: 12px;
+  fill: #000000;
+  pointer-events: none;
+}
+
+.bexo-tv-display-div {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  border-radius: 15px;
+  box-shadow: 3.5px 3.5px 0px var(--tv-highlight);
+}
+
+.bexo-tv-screen-out {
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+}
+
+.bexo-tv-screen-out1 {
+  width: 11em;
+  height: 7.75em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.bexo-tv-screen {
+  width: 13em;
+  height: 7.85em;
+  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+  border: 2px solid var(--tv-border);
+  background: repeating-radial-gradient(#000000 0 0.0001%, #ffffff 0 0.0002%) 50% 0/2500px 2500px,
+    repeating-conic-gradient(#000000 0 0.0001%, #ffffff 0 0.0002%) 60% 60%/2500px 2500px;
+  background-blend-mode: difference;
+  animation: bexo-tv-static 0.2s infinite alternate;
+  border-radius: 10px;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #252525;
+  letter-spacing: 0.15em;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.bexo-tv-screen--smpte {
+  animation: none;
+  background: linear-gradient(
+    to right,
+    #002fc6 0%, #002bb2 14.2857%,
+    #3a3a3a 14.2857%, #303030 28.5714%,
+    #ff0afe 28.5714%, #f500f4 42.8571%,
+    #6c6c6c 42.8571%, #626262 57.1429%,
+    #0affd9 57.1429%, #00f5ce 71.4286%,
+    #3a3a3a 71.4286%, #303030 85.7143%,
+    #ffffff 85.7143%, #fafafa 100%
+  );
+}
+
+.bexo-tv-screen--smpte::before,
+.bexo-tv-screen--smpte::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  pointer-events: none;
+}
+
+.bexo-tv-screen--smpte::before {
+  top: 0;
+  height: 68.478%;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%, #fafafa 14.2857%,
+    #ffe60a 14.2857%, #f5dc00 28.5714%,
+    #0affd9 28.5714%, #00f5ce 42.8571%,
+    #10ea00 42.8571%, #0ed600 57.1429%,
+    #ff0afe 57.1429%, #f500f4 71.4286%,
+    #ed0014 71.4286%, #d90012 85.7143%,
+    #002fc6 85.7143%, #002bb2 100%
+  );
+}
+
+.bexo-tv-screen--smpte::after {
+  bottom: 0;
+  height: 21.739%;
+  background: linear-gradient(
+    to right,
+    #006c6b 0%, #005857 16.6667%,
+    #ffffff 16.6667%, #fafafa 33.3333%,
+    #001b75 33.3333%, #001761 50%,
+    #6c6c6c 50%, #626262 66.6667%,
+    #929292 66.6667%, #888888 83.3333%,
+    #3a3a3a 83.3333%, #303030 100%
+  );
+}
+
+@keyframes bexo-tv-static {
+  100% {
+    background-position: 50% 0, 60% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bexo-tv-screen {
+    animation: none;
+  }
+}
+
+.bexo-tv-screen-label {
+  background-color: #000000;
+  padding: 0.12em 0.45em;
+  font-size: 0.72em;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  border-radius: 5px;
+  z-index: 10;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.bexo-tv-lines {
+  display: flex;
+  column-gap: 0.1em;
+  align-self: flex-end;
+}
+
+.bexo-tv-line1,
+.bexo-tv-line3 {
+  width: 2px;
+  height: 0.5em;
+  background-color: #000000;
+  border-radius: 25px 25px 0 0;
+  margin-top: 0.5em;
+}
+
+.bexo-tv-line2 {
+  flex-grow: 1;
+  width: 2px;
+  height: 1em;
+  background-color: #000000;
+  border-radius: 25px 25px 0 0;
+}
+
+.bexo-tv-buttons-div {
+  width: 4.25em;
+  align-self: center;
+  height: 8em;
+  background-color: var(--tv-highlight);
+  border: 2px solid var(--tv-border);
+  padding: 0.6em;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  row-gap: 0.75em;
+  box-shadow: 3px 3px 0px var(--tv-highlight);
+  z-index: 2;
+}
+
+.bexo-tv-dial-1,
+.bexo-tv-dial-2 {
+  position: relative;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 50%;
+  background-color: var(--tv-dial);
+  border: 2px solid #000000;
+  box-shadow: inset 2px 2px 1px var(--tv-dial-bevel), -2px 0px var(--tv-dial-shadow), -2px 0px 0px 1px #000000;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.bexo-tv-dial-1:hover,
+.bexo-tv-dial-2:hover {
+  transform: scale(1.08);
+}
+
+.bexo-tv-dial-1:active,
+.bexo-tv-dial-2:active {
+  transform: scale(0.95) rotate(18deg);
+}
+
+.bexo-tv-dial-1:focus-visible,
+.bexo-tv-dial-2:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.bexo-tv-dial-1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin-top: 1em;
+  margin-left: 0.5em;
+  transform: rotate(47deg);
+  border-radius: 5px;
+  width: 0.1em;
+  height: 0.4em;
+  background-color: #000000;
+}
+
+.bexo-tv-dial-1::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin-top: 0.9em;
+  margin-left: 0.8em;
+  transform: rotate(47deg);
+  border-radius: 5px;
+  width: 0.1em;
+  height: 0.55em;
+  background-color: #000000;
+}
+
+.bexo-tv-dial-1 > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin-top: -0.1em;
+  margin-left: 0.65em;
+  transform: rotate(45deg);
+  width: 0.15em;
+  height: 1.5em;
+  background-color: #000000;
+}
+
+.bexo-tv-dial-2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin-top: 1.05em;
+  margin-left: 0.8em;
+  transform: rotate(-45deg);
+  border-radius: 5px;
+  width: 0.15em;
+  height: 0.4em;
+  background-color: #000000;
+}
+
+.bexo-tv-dial-2::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin-top: -0.1em;
+  margin-left: 0.65em;
+  transform: rotate(-45deg);
+  width: 0.15em;
+  height: 1.5em;
+  background-color: #000000;
+}
+
+.bexo-tv-speakers {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5em;
+}
+
+.bexo-tv-speakers-dots {
+  display: flex;
+  column-gap: 0.25em;
+}
+
+.bexo-tv-speaker-dot {
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  background-color: var(--tv-dial);
+  border: 2px solid #000000;
+  box-shadow: inset 1.25px 1.25px 1px var(--tv-dial-bevel);
+}
+
+.bexo-tv-speaker-slot {
+  width: auto;
+  height: 2px;
+  background-color: #171717;
+}
+
+.bexo-tv-bottom {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 8.7em;
+}
+
+.bexo-tv-base1,
+.bexo-tv-base2 {
+  height: 1em;
+  width: 2em;
+  border: 2px solid #171717;
+  background-color: #4d4d4d;
+  margin-top: -0.15em;
+  z-index: -1;
+}
+
+.bexo-tv-base3 {
+  position: absolute;
+  height: 0.15em;
+  width: 17.5em;
+  background-color: #171717;
+  margin-top: 0.8em;
+}
+
+html.dark .bexo-tv-base3 {
+  background-color: #475569;
+}
+
+.bexo-tv-backdrop {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  column-gap: 6em;
+  z-index: -5;
+  margin-bottom: 2em;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--tv-backdrop-opacity);
+  color: var(--tv-backdrop-color);
+  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.bexo-tv-backdrop-char {
+  transform: scaleY(24.5) scaleX(9);
+  line-height: 1;
+}
+
+/* ===================================================================== */
+/* HERO FLOW VISUAL (Moved to global CSS so re-renders never restart SVG) */
+/* ===================================================================== */
+.hero-flow-root {
+  --dur: 16s;
+  --bg-tint: #fff7ed;
+  --ink: #0b1b3a;
+  --body: #334155;
+  --muted: #64748b;
+  --accent: #c2410c;
+  --accent-bright: #ea580c;
+  --navy: #104b98;
+}
+
+.dark .hero-flow-root {
+  --bg-tint: rgba(234, 88, 12, 0.14);
+  --ink: #f8fafc;
+  --body: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #fb923c;
+  --accent-bright: #f97316;
+  --navy: #3b82f6;
+}
+
+.hero-flow-root .route { fill: none; stroke: #0b1b3a; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 7 6; }
+.dark .hero-flow-root .route { stroke: #94a3b8; }
+.hero-flow-root .route-g { stroke: #c2410c; }
+.dark .hero-flow-root .route-g { stroke: #fb923c; }
+.hero-flow-root .arr-ink { fill: #0b1b3a; }
+.dark .hero-flow-root .arr-ink { fill: #94a3b8; }
+.hero-flow-root .arr-green { fill: #c2410c; }
+.dark .hero-flow-root .arr-green { fill: #fb923c; }
+.hero-flow-root .halo { fill: #ea580c; fill-opacity: 0.14; opacity: 0; }
+.hero-flow-root .pill { fill: #0b1b3a; }
+.dark .hero-flow-root .pill { fill: #1e293b; }
+.hero-flow-root .pill-t { font: 700 17px 'Hind Siliguri', system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.hero-flow-root .pill-en { font: 800 16px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.02em; }
+.hero-flow-root .chip-d { fill: #0b1b3a; }
+.dark .hero-flow-root .chip-d { fill: #1e293b; }
+.hero-flow-root .chip-gr { fill: #c2410c; }
+.hero-flow-root .chip-t { font: 700 15px 'Hind Siliguri', system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.hero-flow-root .coin-t { font: 800 17px 'Hind Siliguri', system-ui, sans-serif; fill: #0b1b3a; text-anchor: middle; }
+.hero-flow-root .sign-t { font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.06em; }
+.hero-flow-root .logo-t { font: 800 17px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #fff; text-anchor: middle; opacity: 0.95; }
+.hero-flow-root .buy-t { font: 800 18px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #0b1b3a; text-anchor: middle; letter-spacing: 0.04em; }
+.hero-flow-root .fine { font: 400 12px 'Hind Siliguri', system-ui, sans-serif; fill: #475569; text-anchor: end; }
+.hero-flow-root .tick { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero-flow-root .coin1,
+.hero-flow-root .coin2,
+.hero-flow-root .coin3,
+.hero-flow-root .coin-ride,
+.hero-flow-root .coin-up,
+.hero-flow-root .coin5,
+.hero-flow-root .parcel { opacity: 0; }
+.hero-flow-root .buy-bubble,
+.hero-flow-root .hand-buy,
+.hero-flow-root .hand-store,
+.hero-flow-root .pick,
+.hero-flow-root .profit-chip,
+.hero-flow-root .deliv { opacity: 1; }
+.hero-flow-root .burst { opacity: 0; }
+
+.hero-flow-root .a {
+  animation-duration: var(--dur);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-play-state: running;
+}
+.paused .hero-flow-root .a { animation-play-state: paused !important; }
+
+.hero-flow-root .truck.a,
+.hero-flow-root .wheel.a { animation-timing-function: ease-in-out; }
+
+.hero-flow-root .halo-c { animation-name: heroHaloC; }
+.hero-flow-root .halo-s { animation-name: heroHaloS; }
+.hero-flow-root .halo-w { animation-name: heroHaloW; }
+.hero-flow-root .buy-bubble { animation-name: heroBuyBubble; }
+.hero-flow-root .buy-pill { animation-name: heroBuyPress; }
+.hero-flow-root .burst { animation-name: heroBurst; }
+.hero-flow-root .hand-buy { animation-name: heroHandBuy; }
+.hero-flow-root .hand-store { animation-name: heroHandClick; }
+.hero-flow-root .pick { animation-name: heroPickPop; }
+.hero-flow-root .coin1 { animation-name: heroCoin1; }
+.hero-flow-root .coin2 { animation-name: heroCoin2; }
+.hero-flow-root .coin3 { animation-name: heroCoin3; }
+.hero-flow-root .coin-ride { animation-name: heroCoinRide; }
+.hero-flow-root .coin-up { animation-name: heroCoinUp; }
+.hero-flow-root .coin5 { animation-name: heroCoin5; }
+.hero-flow-root .profit-chip { animation-name: heroProfitChip; }
+.hero-flow-root .parcel { animation-name: heroParcelMove; }
+.hero-flow-root .truck { animation-name: heroTruckMove; }
+.hero-flow-root .wheel { animation-name: heroWheelSpin; }
+.hero-flow-root .deliv { animation-name: heroBoxPop; }
+.hero-flow-root .cap-1 { animation-name: heroC1; }
+.hero-flow-root .cap-2 { animation-name: heroC2; }
+.hero-flow-root .cap-3 { animation-name: heroC3; }
+.hero-flow-root .cap-4 { animation-name: heroC4; }
+.hero-flow-root .cap-5 { animation-name: heroC5; }
+.hero-flow-root .seg-1 i { animation-name: heroS1; }
+.hero-flow-root .seg-2 i { animation-name: heroS2; }
+.hero-flow-root .seg-3 i { animation-name: heroS3; }
+.hero-flow-root .seg-4 i { animation-name: heroS4; }
+.hero-flow-root .seg-5 i { animation-name: heroS5; }
+
+@keyframes heroHaloC { 0% { opacity: 0 } 1%, 13.5% { opacity: 1 } 14.5%, 52.5% { opacity: 0 } 53.5%, 62% { opacity: 1 } 63%, 100% { opacity: 0 } }
+@keyframes heroHaloS { 0%, 13.8% { opacity: 0 } 14.8%, 30% { opacity: 1 } 31%, 89% { opacity: 0 } 90%, 97.5% { opacity: 1 } 98.7%, 100% { opacity: 0 } }
+@keyframes heroHaloW { 0%, 28% { opacity: 0 } 29%, 43% { opacity: 1 } 44%, 80% { opacity: 0 } 81%, 89.5% { opacity: 1 } 90.5%, 100% { opacity: 0 } }
+
+@keyframes heroBuyBubble { 0% { opacity: 0; transform: scale(0.6) } 2% { opacity: 1; transform: scale(1.06) } 3%, 14% { opacity: 1; transform: scale(1) } 15%, 100% { opacity: 0; transform: scale(0.9) } }
+@keyframes heroBuyPress { 0%, 4.8% { transform: scale(1) } 5.4% { transform: scale(0.9) } 6.6%, 100% { transform: scale(1) } }
+@keyframes heroBurst { 0%, 5% { opacity: 0; transform: scale(0.8) } 5.6% { opacity: 1; transform: scale(1.05) } 7.5%, 100% { opacity: 0; transform: scale(1.3) } }
+@keyframes heroHandBuy {
+  0%, 1% { opacity: 0; transform: translate(0, 26px) }
+  3%, 4.8% { opacity: 1; transform: translate(0, 12px) }
+  5.4% { opacity: 1; transform: translate(0, 2px) }
+  6.6%, 14% { opacity: 1; transform: translate(0, 12px) }
+  15%, 100% { opacity: 0; transform: translate(0, 26px) }
+}
+@keyframes heroHandClick { 0%, 15.5% { transform: translate(0, 12px) } 16.9% { transform: translate(0, 0) } 18.5%, 100% { transform: translate(0, 12px) } }
+@keyframes heroPickPop { 0%, 17% { opacity: 0; transform: scale(0.8) } 18% { opacity: 1; transform: scale(1.08) } 19%, 97% { opacity: 1; transform: scale(1) } 99%, 100% { opacity: 0; transform: scale(0.8) } }
+
+@keyframes heroCoin1 {
+  0%, 5.8% { opacity: 0; transform: translate(0, 0) scale(0.5) }
+  6.9% { opacity: 1; transform: translate(0, 0) scale(1) }
+  12.5% { opacity: 1; transform: translate(96px, 0) scale(1) }
+  13.75%, 100% { opacity: 0; transform: translate(104px, 0) scale(0.5) }
+}
+@keyframes heroCoin2 {
+  0%, 20.6% { opacity: 0; transform: translate(0, 0) scale(0.5) }
+  21.7% { opacity: 1; transform: translate(0, 0) scale(1) }
+  26.9% { opacity: 1; transform: translate(56px, 0) scale(1) }
+  28.1%, 100% { opacity: 0; transform: translate(62px, 0) scale(0.5) }
+}
+@keyframes heroCoin3 {
+  0%, 55.6% { opacity: 0; transform: translate(0, 0) scale(0.5) }
+  56.6% { opacity: 1; transform: translate(0, 0) scale(1) }
+  61.25% { opacity: 1; transform: translate(284px, 195px) scale(1) }
+  61.9%, 100% { opacity: 0; transform: translate(290px, 198px) scale(0.5) }
+}
+@keyframes heroCoinRide { 0%, 61.5% { opacity: 0; transform: scale(0.5) } 62.3%, 71.5% { opacity: 1; transform: scale(1) } 72.2%, 100% { opacity: 0; transform: scale(0.5) } }
+@keyframes heroCoinUp {
+  0%, 72% { opacity: 0; transform: translate(0, 0) scale(0.5) }
+  72.8% { opacity: 1; transform: translate(0, 0) scale(1) }
+  74.6% { opacity: 1; transform: translate(68px, 0) scale(1) }
+  79.2% { opacity: 1; transform: translate(68px, -169px) scale(1) }
+  80% { opacity: 1; transform: translate(42px, -169px) scale(1) }
+  80.8%, 100% { opacity: 0; transform: translate(36px, -169px) scale(0.5) }
+}
+@keyframes heroCoin5 {
+  0%, 81.2% { opacity: 0; transform: translate(0, 0) scale(0.5) }
+  82% { opacity: 1; transform: translate(0, 0) scale(1) }
+  88.1% { opacity: 1; transform: translate(-90px, 0) scale(1) }
+  89.4%, 100% { opacity: 0; transform: translate(-98px, 0) scale(0.5) }
+}
+@keyframes heroProfitChip { 0%, 88.9% { opacity: 0; transform: translateY(8px) } 90.5%, 97.5% { opacity: 1; transform: translateY(0) } 99%, 100% { opacity: 0; transform: translateY(-4px) } }
+
+@keyframes heroParcelMove {
+  0%, 31.2% { opacity: 0; transform: translate(0, 0) scale(0.5) }
+  33.1% { opacity: 1; transform: translate(0, 0) scale(1) }
+  34.1% { opacity: 1; transform: translate(26px, 0) scale(1) }
+  39.7% { opacity: 1; transform: translate(26px, 169px) scale(1) }
+  42.2% { opacity: 1; transform: translate(-38px, 169px) scale(1) }
+  43.75%, 100% { opacity: 0; transform: translate(-44px, 169px) scale(0.5) }
+}
+@keyframes heroTruckMove { 0%, 43.1% { transform: translateX(0) } 53.1%, 61.9% { transform: translateX(-120px) } 71.9%, 100% { transform: translateX(0) } }
+@keyframes heroWheelSpin { 0%, 43.1% { transform: rotate(0deg) } 53.1%, 61.9% { transform: rotate(-432deg) } 71.9%, 100% { transform: rotate(0deg) } }
+@keyframes heroBoxPop { 0%, 53% { opacity: 0; transform: scale(0.4) } 55% { opacity: 1; transform: scale(1.1) } 56.5%, 97% { opacity: 1; transform: scale(1) } 99%, 100% { opacity: 0; transform: scale(0.4) } }
+
+@keyframes heroC1 { 0%, 13.6% { opacity: 1; transform: none } 14.4%, 97% { opacity: 0; transform: translateY(-6px) } 98.5% { opacity: 0; transform: translateY(6px) } 100% { opacity: 1; transform: none } }
+@keyframes heroC2 { 0%, 13.6% { opacity: 0; transform: translateY(6px) } 14.4%, 30.5% { opacity: 1; transform: none } 31.25%, 100% { opacity: 0; transform: translateY(-6px) } }
+@keyframes heroC3 { 0%, 30.5% { opacity: 0; transform: translateY(6px) } 31.25%, 54.8% { opacity: 1; transform: none } 55.6%, 100% { opacity: 0; transform: translateY(-6px) } }
+@keyframes heroC4 { 0%, 54.8% { opacity: 0; transform: translateY(6px) } 55.6%, 80.2% { opacity: 1; transform: none } 81%, 100% { opacity: 0; transform: translateY(-6px) } }
+@keyframes heroC5 { 0%, 80.2% { opacity: 0; transform: translateY(6px) } 81%, 97.2% { opacity: 1; transform: none } 98.2%, 100% { opacity: 0; transform: translateY(-6px) } }
+
+@keyframes heroS1 { 0% { transform: scaleX(0) } 14.4%, 97% { transform: scaleX(1) } 99%, 100% { transform: scaleX(0) } }
+@keyframes heroS2 { 0%, 14.4% { transform: scaleX(0) } 31.25%, 97% { transform: scaleX(1) } 99%, 100% { transform: scaleX(0) } }
+@keyframes heroS3 { 0%, 31.25% { transform: scaleX(0) } 55.6%, 97% { transform: scaleX(1) } 99%, 100% { transform: scaleX(0) } }
+@keyframes heroS4 { 0%, 55.6% { transform: scaleX(0) } 81%, 97% { transform: scaleX(1) } 99%, 100% { transform: scaleX(0) } }
+@keyframes heroS5 { 0%, 81% { transform: scaleX(0) } 97% { transform: scaleX(1) } 99%, 100% { transform: scaleX(0) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flow-root .a { animation: none !important; }
+}
+
+/* ============================================================================
+ * 1. Plastic Moth 91 — Heart Checkbox (Favorites)
+ * ============================================================================ */
+.heart-container {
+  --heart-color: rgb(255, 91, 137);
+  position: relative;
+  width: 50px;
+  height: 50px;
+  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.heart-container--sm {
+  width: 34px;
+  height: 34px;
+}
+
+.heart-container--xs {
+  width: 20px;
+  height: 20px;
+}
+
+.heart-container .checkbox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  z-index: 20;
+  cursor: pointer;
+}
+
+.heart-container .svg-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  pointer-events: none;
+}
+
+.heart-container .svg-outline,
+.heart-container .svg-filled {
+  fill: var(--heart-color);
+  position: absolute;
+  width: 62%;
+  height: 62%;
+}
+
+.heart-container--xs .svg-outline,
+.heart-container--xs .svg-filled {
+  width: 82%;
+  height: 82%;
+}
+
+.heart-container .svg-filled {
+  animation: keyframes-svg-filled 1s;
+  display: none;
+}
+
+.heart-container .svg-celebrate {
+  position: absolute;
+  width: 160%;
+  height: 160%;
+  animation: keyframes-svg-celebrate 0.5s;
+  animation-fill-mode: forwards;
+  display: none;
+  stroke: var(--heart-color);
+  fill: var(--heart-color);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
+.heart-container .checkbox:checked ~ .svg-container .svg-filled {
+  display: block;
+}
+
+.heart-container .checkbox:checked ~ .svg-container .svg-celebrate {
+  display: block;
+}
+
+@keyframes keyframes-svg-filled {
+  0% {
+    transform: scale(0);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(1);
+    filter: brightness(1.5);
+  }
+}
+
+@keyframes keyframes-svg-celebrate {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+    display: none;
+  }
+}
+
+/* ============================================================================
+ * 2. Clean Search Bar (Hairline Ledger Surface)
+ * ============================================================================ */
+.search-bar-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.search-container {
+  border-radius: 10px;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 3px 4px 3px 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+html.dark .search-container {
+  background: #111113;
+  border-color: #27272a;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: #18181b;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+html.dark .search-input {
+  color: #f4f4f5;
+}
+
+.search-input::placeholder {
+  color: #71717a;
+}
+
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-icon {
+  color: #71717a;
+  margin: 0 2px;
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.filter-icon {
+  color: #3f3f46;
+  background-color: #f4f4f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  margin-left: 2px;
+  box-sizing: border-box;
+  line-height: 1;
+  padding: 8px;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+html.dark .filter-icon {
+  color: #e4e4e7;
+  background-color: #18181b;
+  border-color: #27272a;
+}
+
+.filter-icon:hover {
+  border-color: #c2410c;
+  color: #c2410c;
+  background-color: #fff7ed;
+}
+
+html.dark .filter-icon:hover {
+  border-color: #fb923c;
+  color: #fb923c;
+  background-color: rgba(194, 65, 12, 0.18);
+}
+
+.search-container:focus-within {
+  border-color: #c2410c;
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
+}
+
+/* ============================================================================
+ * 3. Scroll-Reveal Animation (Calm 220ms Decelerate)
+ * ============================================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Strong buttons: all UI (44px touch target, bold, clear focus/active) */
+button,[role="button"],input[type="submit"],input[type="button"],a.btn,.btn{min-height:44px;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:not(:disabled),[role="button"]{cursor:pointer}
+button:focus-visible,[role="button"]:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+button:active:not(:disabled),[role="button"]:active{transform:translateY(1px)}
+button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}
+
+/* Android header fit: never overflow small screens */
+.bexo-header{max-width:100vw;box-sizing:border-box;overflow-x:clip}
+.bexo-header-inner{max-width:100%;min-width:0;box-sizing:border-box;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.bexo-header-inner>*{min-width:0}
+.bexo-logo{flex:0 1 auto;min-width:0;overflow:hidden}
+.bexo-logo img{max-width:100%;height:auto;object-fit:contain}
+@media (max-width:480px){.bexo-header-inner{gap:8px;padding-top:8px;padding-bottom:8px}.bexo-logo{max-width:42vw}}
+/* Normal header controls + small professional slider dots */
+.bexo-header .balance,.bexo-header .notif-btn,.bexo-header .profile{min-height:0!important}
+.bexo-header .balance{height:36px;padding:0 12px;font-size:13px;line-height:1;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.bexo-header .balance svg{width:16px;height:16px;flex:none}
+.bexo-header .notif-btn,.bexo-header .profile{height:36px;width:36px;flex:none}
+button[aria-label^="Go to slide"]{min-height:0!important;min-width:0!important;padding:0!important}
+@media (max-width:600px){.bexo-header .balance{height:34px;padding:0 10px;font-size:11.5px;gap:5px}.bexo-header .balance svg{width:15px;height:15px}.bexo-header .notif-btn,.bexo-header .profile{height:34px;width:34px}} @media (max-width:480px){.bexo-header .balance{height:32px;padding:0 8px;font-size:11px;gap:4px}.bexo-header .balance svg{width:14px;height:14px}.bexo-header .notif-btn,.bexo-header .profile{height:32px;width:32px}}
+
+@media (max-width:480px){.bexo-header .balance{height:32px;padding:0 8px;font-size:11px;gap:4px}.bexo-header .balance svg{width:14px;height:14px}.bexo-header .notif-btn,.bexo-header .profile{height:32px;width:32px}}@media (max-width:360px){.bexo-header .balance{height:30px;padding:0 7px;font-size:10.5px;gap:3px}.bexo-header .balance svg{width:14px;height:14px}.bexo-header .notif-btn,.bexo-header .profile{height:30px;width:30px}}

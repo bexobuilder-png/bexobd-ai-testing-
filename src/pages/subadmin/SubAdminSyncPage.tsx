@@ -1,0 +1,552 @@
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import {
+  RefreshCw,
+  CheckCircle2,
+  XCircle,
+  Search,
+  Database,
+  Layers,
+  Package,
+  FolderTree,
+  Clock,
+  AlertTriangle,
+  Filter,
+  Info,
+} from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
+import {
+  fetchSyncLogs,
+  fetchManualSyncStatus,
+  triggerD1CatalogSync,
+  type SyncLogEntry,
+  type CacheVersionRow,
+  type ManualCatalogSyncStatus,
+} from '../../lib/syncLogService';
+
+function formatSyncTimestamp(iso?: string): string {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleString('bn-BD', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+}
+
+function getEntityMeta(entity: string) {
+  switch (entity) {
+    case 'categories':
+      return {
+        label: 'Categories',
+        bnLabel: 'মেইন ক্যাটাগরি',
+        icon: Layers,
+        badgeClass:
+          'bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-900/60',
+      };
+    case 'subcategories':
+      return {
+        label: 'Subcategories',
+        bnLabel: 'সাব-ক্যাটাগরি',
+        icon: FolderTree,
+        badgeClass:
+          'bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-900/60',
+      };
+    case 'products':
+      return {
+        label: 'Products',
+        bnLabel: 'প্রোডাক্ট',
+        icon: Package,
+        badgeClass:
+          'bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-400 border-amber-200 dark:border-amber-900/60',
+      };
+    default:
+      return {
+        label: entity || 'Catalog',
+        bnLabel: entity || 'ক্যাটালগ',
+        icon: Database,
+        badgeClass:
+          'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800',
+      };
+  }
+}
+
+function getActionLabel(action: string): string {
+  switch (action) {
+    case 'create':
+      return 'তৈরি (Create)';
+    case 'update':
+      return 'আপডেট (Update)';
+    case 'delete':
+      return 'ডিলিট (Delete)';
+    case 'bulk_move':
+      return 'বাল্ক মুভ (Bulk Move)';
+    case 'bulk_update':
+      return 'বাল্ক আপডেট (Bulk Update)';
+    case 'bulk_delete':
+      return 'বাল্ক ডিলিট (Bulk Delete)';
+    case 'client_sync':
+      return 'ইনক্রিমেন্টাল সিঙ্ক';
+    default:
+      return action || 'Sync';
+  }
+}
+
+export default function SubAdminSyncPage() {
+  const { user, profile } = useAuth();
+  const actorEmail = user?.email || profile?.email || undefined;
+
+  const [logs, setLogs] = useState<SyncLogEntry[]>([]);
+  const [cacheVersions, setCacheVersions] = useState<CacheVersionRow[]>([]);
+  const [manualSyncStatus, setManualSyncStatus] = useState<ManualCatalogSyncStatus | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [manualSyncing, setManualSyncing] = useState(false);
+  const [entityFilter, setEntityFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'success' | 'failed'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [toast, setToast] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+
+  const showToast = (text: string, type: 'success' | 'error' = 'success') => {
+    setToast({ text, type });
+    setTimeout(() => setToast(null), 4500);
+  };
+
+  const loadSyncData = useCallback(async () => {
+    setLoading(true);
+    const [logsRes, statusRes] = await Promise.all([
+      fetchSyncLogs(50),
+      fetchManualSyncStatus(),
+    ]);
+    setLogs(logsRes.logs);
+    setCacheVersions(logsRes.cacheVersions);
+    setManualSyncStatus(statusRes);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    void loadSyncData();
+    const handleUpdated = () => {
+      void loadSyncData();
+    };
+    window.addEventListener('bexo_sync_logs_updated', handleUpdated);
+    return () => window.removeEventListener('bexo_sync_logs_updated', handleUpdated);
+  }, [loadSyncData]);
+
+  const isAutoSyncOn = manualSyncStatus?.auto_sync_enabled === true;
+  const isManualSwitchOn = manualSyncStatus?.manual_sync_enabled === true;
+  const isLockActive = manualSyncStatus?.lock?.active === true;
+  const hasMoreToResume = Boolean(
+    manualSyncStatus?.checkpoint?.has_more || manualSyncStatus?.tombstone_checkpoint?.has_more
+  );
+
+  // Fail-closed: button is enabled ONLY when status loaded, manual switch is explicitly ON,
+  // no sync is currently running, and no distributed lock is active.
+  const isSyncButtonDisabled = loading || manualSyncing || !isManualSwitchOn || isLockActive;
+
+  const syncButtonDisabledReason = loading
+    ? 'সিঙ্ক স্ট্যাটাস লোড হচ্ছে...'
+    : manualSyncing
+      ? 'ইনক্রিমেন্টাল সিঙ্ক চলছে, অনুগ্রহ করে অপেক্ষা করুন...'
+      : isLockActive
+        ? 'অন্য একটি সিঙ্ক এখন চলছে — শেষ হলে আবার চেষ্টা করুন।'
+        : !isManualSwitchOn
+          ? manualSyncStatus?.fetch_error
+            ? `স্ট্যাটাস যাচাই করা যায়নি: ${manualSyncStatus.fetch_error}`
+            : 'Manual Switch (CATALOG_MANUAL_SYNC_ENABLED) বন্ধ আছে — চালু না করা পর্যন্ত সিঙ্ক চালানো যাবে না।'
+          : '';
+
+  const handleManualIncrementalSync = async () => {
+    if (isSyncButtonDisabled) return;
+    setManualSyncing(true);
+    const res = await triggerD1CatalogSync({
+      actorEmail,
+      source: 'sub_admin_manual_incremental_d1_sync',
+    });
+    setManualSyncing(false);
+
+    if (res.success || res.sync_status === 'partial') {
+      const prodW = res.d1_product_rows_written ?? res.rows_written ?? 0;
+      const metaW = res.d1_meta_rows_written ?? 0;
+      const cvTag = res.cache_version ? `, v${res.cache_version}` : '';
+      showToast(
+        res.sync_status === 'partial'
+          ? `আংশিক সিঙ্ক সম্পন্ন (আরো বাকি আছে): changed=${res.rows_changed ?? 0} (+${res.inserted ?? 0}/~${res.updated ?? 0}/-${res.deleted ?? 0}), product_w=${prodW}, meta_w=${metaW}${cvTag}`
+          : `ইনক্রিমেন্টাল সিঙ্ক সম্পন্ন: changed=${res.rows_changed ?? 0} (+${res.inserted ?? 0}/~${res.updated ?? 0}/-${res.deleted ?? 0}), product_w=${prodW}, meta_w=${metaW}, kv=${res.snapshot_published ? 'published' : 'unchanged'}${cvTag}`
+      );
+    } else {
+      showToast(`Manual Incremental Sync ব্যর্থ হয়েছে: ${res.error || 'অজানা ত্রুটি'}`, 'error');
+    }
+    await loadSyncData();
+  };
+
+  const filteredLogs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return logs.filter((entry) => {
+      if (entityFilter !== 'all' && entry.entity_type !== entityFilter) return false;
+      if (statusFilter !== 'all' && entry.status !== statusFilter) return false;
+      if (q) {
+        const hay = `${entry.entity_type} ${entry.action} ${entry.target_name} ${entry.details} ${entry.actor_email || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [logs, entityFilter, statusFilter, searchQuery]);
+
+  const statusDisplayError =
+    manualSyncStatus?.last_error || manualSyncStatus?.fetch_error || null;
+
+  return (
+    <div className="space-y-5 pb-16 text-xs">
+      {toast && (
+        <div
+          className={`fixed top-16 right-6 z-[100] px-4 py-3 rounded-[10px] shadow-sm flex items-center gap-2 text-xs font-semibold border ${
+            toast.type === 'error'
+              ? 'bg-rose-50 dark:bg-rose-950/90 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900'
+              : 'bg-emerald-50 dark:bg-emerald-950/90 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900'
+          }`}
+        >
+          {toast.type === 'error' ? (
+            <XCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+          ) : (
+            <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+          )}
+          <span>{toast.text}</span>
+        </div>
+      )}
+
+      {/* Header */}
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-[10px] bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 text-[#104b98] dark:text-blue-400 flex items-center justify-center shrink-0">
+            <RefreshCw className="w-5 h-5" strokeWidth={1.5} />
+          </div>
+          <div>
+            <h1 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              ক্যাটালগ সিঙ্ক (Manual Incremental Sync)
+            </h1>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              Auto Sync ও Manual Switch স্ট্যাটাস, সর্বশেষ সিঙ্ক ফলাফল, পরিবর্তিত রো সংখ্যা এবং নিরাপদ ইনক্রিমেন্টাল সিঙ্ক কন্ট্রোল।
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => void loadSyncData()}
+            disabled={loading}
+            className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors whitespace-nowrap"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} strokeWidth={1.5} />
+            <span>রিফ্রেশ</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleManualIncrementalSync()}
+            disabled={isSyncButtonDisabled}
+            title={syncButtonDisabledReason || 'শুধু পরিবর্তিত ও ডিলিট হওয়া রো সিঙ্ক করুন'}
+            className="h-9 inline-flex items-center gap-1.5 px-4 rounded-[10px] bg-[#104b98] hover:bg-[#0d3d7d] text-white text-xs font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+          >
+            <Database className={`w-3.5 h-3.5 ${manualSyncing ? 'animate-pulse' : ''}`} strokeWidth={1.5} />
+            <span>
+              {manualSyncing
+                ? 'সিঙ্ক হচ্ছে...'
+                : hasMoreToResume
+                  ? 'Resume Incremental Sync'
+                  : 'Manual Incremental Sync'}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Explicit disabled reason notice */}
+      {isSyncButtonDisabled && syncButtonDisabledReason && (
+        <div
+          className={`rounded-xl border px-4 py-3 flex items-start gap-2.5 text-xs ${
+            manualSyncStatus?.fetch_error
+              ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-300'
+              : 'bg-zinc-50 dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
+          }`}
+        >
+          {manualSyncStatus?.fetch_error ? (
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" strokeWidth={1.5} />
+          ) : (
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#104b98] dark:text-blue-400" strokeWidth={1.5} />
+          )}
+          <span>
+            <strong className="font-semibold">বাটন নিষ্ক্রিয়:</strong> {syncButtonDisabledReason}
+          </span>
+        </div>
+      )}
+
+      {/* Sync Status Panel (Same data admin sees) */}
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Database className="w-4 h-4 text-[#104b98] dark:text-blue-400 shrink-0" strokeWidth={1.5} />
+            <h2 className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+              Manual Incremental D1/KV Sync Status
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+            <span
+              className={`px-2 py-0.5 rounded-md border ${
+                isAutoSyncOn
+                  ? 'border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300'
+                  : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300'
+              }`}
+            >
+              Auto Sync: {isAutoSyncOn ? 'চালু (ON)' : 'বন্ধ (OFF)'}
+            </span>
+            <span
+              className={`px-2 py-0.5 rounded-md border ${
+                isManualSwitchOn
+                  ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400'
+                  : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400'
+              }`}
+            >
+              Manual Switch: {isManualSwitchOn ? 'চালু (ON)' : 'বন্ধ (OFF)'}
+            </span>
+            {hasMoreToResume && (
+              <span className="px-2 py-0.5 rounded-md border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300">
+                Resume বাকি আছে
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-3">
+            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">সর্বশেষ সিঙ্ক সময়</p>
+            <p className="text-xs font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100 mt-1">
+              {formatSyncTimestamp(manualSyncStatus?.last_sync_at || undefined)}
+            </p>
+            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+              অবস্থা: {manualSyncStatus?.last_sync_status || 'idle'}
+            </p>
+          </div>
+
+          <div className="rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-3">
+            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">পরিবর্তিত রো (সর্বশেষ রান)</p>
+            <p className="text-sm font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100 mt-1">
+              {manualSyncStatus?.last_run?.rows_changed ?? 0}
+            </p>
+            <p className="text-[10px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400 mt-0.5">
+              চেষ্টা: {manualSyncStatus?.last_run?.attempted_count ?? 0} | +{manualSyncStatus?.last_run?.inserted ?? 0} / ~{manualSyncStatus?.last_run?.updated ?? 0} / -{manualSyncStatus?.last_run?.deleted ?? 0} | ব্যর্থ: {manualSyncStatus?.last_run?.failed_count ?? 0}
+            </p>
+          </div>
+
+          <div className="rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-3">
+            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">D1 রাইট (আজকের সীমা)</p>
+            <p className="text-sm font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100 mt-1">
+              {(manualSyncStatus?.daily_guard?.rows_written_today ?? 0).toLocaleString()} /{' '}
+              {(manualSyncStatus?.daily_guard?.limit ?? 90000).toLocaleString()}
+            </p>
+            <p className="text-[10px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400 mt-0.5">
+              প্রোডাক্ট: {manualSyncStatus?.last_run?.d1_product_rows_written ?? manualSyncStatus?.last_run?.rows_written ?? 0} | মেটা: {manualSyncStatus?.last_run?.d1_meta_rows_written ?? 0}
+            </p>
+          </div>
+
+          <div className="rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-3">
+            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">সর্বশেষ ত্রুটি (Error)</p>
+            <p
+              className={`text-xs mt-1 break-words ${
+                statusDisplayError
+                  ? 'font-semibold text-rose-600 dark:text-rose-400'
+                  : 'text-emerald-700 dark:text-emerald-400 font-medium'
+              }`}
+            >
+              {statusDisplayError || 'কোনো ত্রুটি নেই'}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Live Cache Versions (read-only) */}
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-zinc-200 dark:border-zinc-800 p-4">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <Database className="w-3.5 h-3.5 text-[#104b98] dark:text-blue-400" strokeWidth={1.5} />
+            লাইভ রিমোট Cache Versions
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {cacheVersions.length > 0 ? (
+            cacheVersions.map((cv) => (
+              <div
+                key={cv.key}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs"
+              >
+                <span className="font-semibold text-zinc-700 dark:text-zinc-300">{cv.key}</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900/60 text-[#104b98] dark:text-blue-400 font-mono font-semibold tabular-nums text-[11px]">
+                  v{cv.version}
+                </span>
+              </div>
+            ))
+          ) : (
+            <span className="text-xs text-zinc-400">কোনো রিমোট cache_versions পাওয়া যায়নি</span>
+          )}
+        </div>
+      </div>
+
+      {/* Filters & Search */}
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-zinc-200 dark:border-zinc-800 p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400 mr-1">
+            <Filter className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>ফিল্টার:</span>
+          </div>
+          {[
+            { id: 'all', label: 'সব' },
+            { id: 'products', label: 'প্রোডাক্ট' },
+            { id: 'categories', label: 'ক্যাটাগরি' },
+            { id: 'subcategories', label: 'সাব-ক্যাটাগরি' },
+          ].map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setEntityFilter(opt.id)}
+              className={`h-8 px-3 rounded-[8px] text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                entityFilter === opt.id
+                  ? 'bg-[#104b98] text-white border-[#104b98]'
+                  : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as 'all' | 'success' | 'failed')}
+            className="h-9 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] px-3 text-xs font-semibold text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-[#104b98]"
+          >
+            <option value="all">সব স্ট্যাটাস</option>
+            <option value="success">শুধু সফল</option>
+            <option value="failed">শুধু ব্যর্থ</option>
+          </select>
+
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="নাম বা বিবরণ খুঁজুন..."
+              className="w-full h-9 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] pl-8 pr-3 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-[#104b98]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Sync Events List (Last 50, read-only) */}
+      <div className="bg-white dark:bg-[#111113] rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+        {loading ? (
+          <div className="p-10 text-center space-y-2">
+            <RefreshCw className="w-5 h-5 text-[#104b98] animate-spin mx-auto" strokeWidth={1.5} />
+            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">সিঙ্ক স্ট্যাটাস ও লগ লোড হচ্ছে...</p>
+          </div>
+        ) : filteredLogs.length === 0 ? (
+          <div className="p-10 text-center space-y-2">
+            <Database className="w-7 h-7 text-zinc-300 dark:text-zinc-700 mx-auto" strokeWidth={1.5} />
+            <p className="text-sm font-bold text-zinc-700 dark:text-zinc-300">কোনো সিঙ্ক লগ পাওয়া যায়নি</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              প্রোডাক্ট/ক্যাটাগরি পরিবর্তন বা Manual Incremental Sync চালালে এখানে লগ দেখা যাবে।
+            </p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                  <th className="py-3 px-4">স্ট্যাটাস</th>
+                  <th className="py-3 px-4">ধরন (Entity)</th>
+                  <th className="py-3 px-4">অ্যাকশন ও টার্গেট</th>
+                  <th className="py-3 px-4">বিস্তারিত</th>
+                  <th className="py-3 px-4">সময়</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 text-xs">
+                {filteredLogs.map((log) => {
+                  const meta = getEntityMeta(log.entity_type);
+                  const EntityIcon = meta.icon;
+                  const isSuccess = log.status === 'success';
+                  const isPartial = log.status === 'partial';
+                  return (
+                    <tr key={log.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-colors">
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {isSuccess ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60 font-semibold text-[11px]">
+                            <CheckCircle2 className="w-3 h-3" strokeWidth={1.5} />
+                            <span>সফল</span>
+                          </span>
+                        ) : isPartial ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-900/60 font-semibold text-[11px]">
+                            <AlertTriangle className="w-3 h-3" strokeWidth={1.5} />
+                            <span>আংশিক</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 font-semibold text-[11px]">
+                            <XCircle className="w-3 h-3" strokeWidth={1.5} />
+                            <span>ব্যর্থ</span>
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border font-semibold text-[11px] ${meta.badgeClass}`}
+                        >
+                          <EntityIcon className="w-3 h-3" strokeWidth={1.5} />
+                          <span>{meta.bnLabel}</span>
+                        </span>
+                      </td>
+
+                      <td className="py-3 px-4">
+                        <div className="font-semibold text-zinc-900 dark:text-zinc-100">{log.target_name || '—'}</div>
+                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 flex items-center gap-2">
+                          <span>{getActionLabel(log.action)}</span>
+                          {log.cache_version != null && (
+                            <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono tabular-nums text-[10px]">
+                              v{log.cache_version}
+                            </span>
+                          )}
+                        </div>
+                      </td>
+
+                      <td className="py-3 px-4 max-w-md">
+                        <p
+                          className={`text-xs ${
+                            isSuccess ? 'text-zinc-600 dark:text-zinc-400' : 'text-rose-600 dark:text-rose-400 font-semibold'
+                          }`}
+                        >
+                          {log.details || '—'}
+                        </p>
+                        {log.actor_email && (
+                          <p className="text-[10px] text-zinc-400 mt-0.5 font-mono">{log.actor_email}</p>
+                        )}
+                      </td>
+
+                      <td className="py-3 px-4 whitespace-nowrap text-[11px] text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
+                        <div className="inline-flex items-center gap-1">
+                          <Clock className="w-3 h-3 text-zinc-400" strokeWidth={1.5} />
+                          <span>{formatSyncTimestamp(log.created_at)}</span>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

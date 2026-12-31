@@ -1,0 +1,53 @@
+# BexoBD Dropshipping robots.txt
+# Canonical host: https://www.bexobd.online
+# Search engines and AI answer crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended)
+# are permitted on all public pages under User-agent: *.
+
+User-agent: *
+Allow: /
+Allow: /api/media/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /register
+Disallow: /complete-profile
+Disallow: /auth/
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /cart
+Disallow: /orders
+Disallow: /my-orders
+Disallow: /withdraw
+Disallow: /withdrawals
+Disallow: /cashout
+Disallow: /cash-out
+Disallow: /cashput
+Disallow: /payout
+Disallow: /add-balance
+Disallow: /addbalance
+Disallow: /recharge
+Disallow: /settings
+Disallow: /profile
+Disallow: /profile/
+Disallow: /passive-income
+Disallow: /passive-income/
+Disallow: /ad-account
+Disallow: /balance-statement
+Disallow: /sales-profit
+Disallow: /sales
+Disallow: /support
+Disallow: /support/
+Disallow: /support-center
+Disallow: /tickets
+Disallow: /subscriptions
+Disallow: /sales-guideline
+Disallow: /ecommerce-website
+Disallow: /ecommerce-website/
+Disallow: /verify-invoice
+Disallow: /customize-print
+Disallow: /vendor-zone
+
+Sitemap: https://www.bexobd.online/sitemap.xml

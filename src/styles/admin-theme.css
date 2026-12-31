@@ -1,0 +1,1287 @@
+/* BexoBD Admin & Sub-Admin Corbel theme layer.
+ * Applies the Corbel frosted-glass analytics design system (light + dark,
+ * 4 palettes: mono, pastel, ocean, sage) strictly inside .admin-panel-root
+ * while preserving every existing route, Supabase query, modal, and permission.
+ */
+
+.admin-panel-root {
+  --cb-bg: #e6ecef;
+  --cb-mesh-a: #bcd9f2;
+  --cb-mesh-b: #bfe6d6;
+  --cb-mesh-c: #f6cfc7;
+  --cb-glass: rgba(255, 255, 255, .58);
+  --cb-glass-2: rgba(255, 255, 255, .72);
+  --cb-glass-3: rgba(255, 255, 255, .9);
+  --cb-rim: rgba(255, 255, 255, .86);
+  --cb-float: #fbfcfd;
+  --cb-surface: #fbfcfd;
+  --cb-surface-2: rgba(255, 255, 255, .55);
+  --cb-well: rgba(20, 32, 42, .06);
+  --cb-line: rgba(20, 32, 42, .09);
+  --cb-line-2: rgba(20, 32, 42, .16);
+  --cb-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 24px 48px -30px rgba(28, 60, 82, .26);
+  --cb-shadow-lift: 0 1px 2px rgba(20, 32, 42, .05), 0 14px 30px -16px rgba(28, 60, 82, .28);
+  --cb-shadow-pop: 0 24px 60px -18px rgba(20, 40, 56, .34), 0 2px 6px rgba(20, 40, 56, .08);
+  --cb-text: #14202a;
+  --cb-muted: #4c5a65;
+  --cb-faint: #5f6d78;
+  --cb-primary: #2a6f9a;
+  --cb-primary-2: #8ec3ea;
+  --cb-primary-ink: #1d5578;
+  --cb-primary-soft: #d6e8f5;
+  --cb-pill: #14202a;
+  --cb-on-pill: #f3f7f8;
+  --cb-dock: #14202a;
+  --cb-on-dock: #f3f7f8;
+  --cb-sky: #a9d2f1;
+  --cb-mint: #a7e1ca;
+  --cb-coral: #f6b4a3;
+  --cb-lemon: #f1e08f;
+  --cb-ocean: #1f4d6a;
+  --cb-oc-1: #a9d2f1;
+  --cb-oc-2: #a7e1ca;
+  --cb-oc-3: #f1e08f;
+  --cb-sat: 1;
+  --cb-c1: #2a6f9a;
+  --cb-c2: #8ec3ea;
+  --cb-c3: #2f9a7e;
+  --cb-c4: #df7659;
+  --cb-c5: #cf9426;
+  --cb-hatch: rgba(42, 111, 154, .22);
+  --cb-hatch-bg: rgba(42, 111, 154, .05);
+  --cb-heat-0: #e3ebef;
+  --cb-heat-1: #cbe1f0;
+  --cb-heat-2: #98c5e5;
+  --cb-heat-3: #5a9bc8;
+  --cb-heat-4: #2a6f9a;
+  --cb-up: #22735c;
+  --cb-up-soft: #d5eee4;
+  --cb-down: #b1412a;
+  --cb-down-soft: #f8e1da;
+  --cb-warn: #85580a;
+  --cb-warn-soft: #f5ead2;
+  --cb-sea: #1b6e78;
+  --cb-sea-soft: #d3ecee;
+
+  /* Legacy alias vars so existing inline refs continue to harmonize */
+  --admin-bg: var(--cb-bg);
+  --admin-surface: var(--cb-float);
+  --admin-border: var(--cb-line);
+  --admin-text: var(--cb-text);
+  --admin-muted: var(--cb-muted);
+  --admin-primary: var(--cb-primary);
+  --desk-paper: var(--cb-float);
+  --desk-canvas: var(--cb-bg);
+  --desk-ink: var(--cb-text);
+  --desk-ink-2: var(--cb-muted);
+  --desk-muted: var(--cb-faint);
+  --desk-line: var(--cb-line);
+  --desk-soft: var(--cb-well);
+  --desk-soft-2: var(--cb-surface-2);
+
+  color-scheme: light;
+  isolation: isolate;
+  background: var(--cb-bg) !important;
+  color: var(--cb-text) !important;
+  font-family: 'Urbanist', 'Avenir Next', 'Segoe UI', 'Hind Siliguri', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark .admin-panel-root,
+.admin-panel-root[data-theme="dark"] {
+  --cb-bg: #0c1216;
+  --cb-mesh-a: rgba(70, 140, 200, .30);
+  --cb-mesh-b: rgba(46, 160, 128, .22);
+  --cb-mesh-c: rgba(230, 120, 95, .14);
+  --cb-glass: rgba(255, 255, 255, .05);
+  --cb-glass-2: rgba(255, 255, 255, .085);
+  --cb-glass-3: #1d272e;
+  --cb-rim: rgba(255, 255, 255, .08);
+  --cb-float: #1a242b;
+  --cb-surface: #172129;
+  --cb-surface-2: rgba(255, 255, 255, .055);
+  --cb-well: rgba(255, 255, 255, .07);
+  --cb-line: rgba(255, 255, 255, .09);
+  --cb-line-2: rgba(255, 255, 255, .16);
+  --cb-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 24px 48px -30px rgba(0, 0, 0, .72);
+  --cb-shadow-lift: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 32px -16px rgba(0, 0, 0, .75);
+  --cb-shadow-pop: 0 24px 60px -18px rgba(0, 0, 0, .72), 0 0 0 1px rgba(255, 255, 255, .08);
+  --cb-text: #e8eef1;
+  --cb-muted: #a7b3bb;
+  --cb-faint: #8d9aa3;
+  --cb-primary: #79b6e3;
+  --cb-primary-2: #a9d2f1;
+  --cb-primary-ink: #a9d2f1;
+  --cb-primary-soft: rgba(121, 182, 227, .15);
+  --cb-pill: #e8eef1;
+  --cb-on-pill: #0f171c;
+  --cb-dock: rgba(255, 255, 255, .08);
+  --cb-on-dock: #e8eef1;
+  --cb-ocean: #24597a;
+  --cb-c1: #79b6e3;
+  --cb-c2: #b8daf3;
+  --cb-c3: #5fcaa8;
+  --cb-c4: #f09a82;
+  --cb-c5: #e7b552;
+  --cb-hatch: rgba(140, 195, 235, .26);
+  --cb-hatch-bg: rgba(140, 195, 235, .06);
+  --cb-heat-0: #172128;
+  --cb-heat-1: #1d3a50;
+  --cb-heat-2: #27597b;
+  --cb-heat-3: #3e83b4;
+  --cb-heat-4: #8ec3ea;
+  --cb-up: #6fd3b0;
+  --cb-up-soft: rgba(111, 211, 176, .13);
+  --cb-down: #f2937c;
+  --cb-down-soft: rgba(242, 147, 124, .13);
+  --cb-warn: #e8bd62;
+  --cb-warn-soft: rgba(232, 189, 98, .13);
+  --cb-sea: #6ccbd3;
+  --cb-sea-soft: rgba(108, 203, 211, .13);
+  color-scheme: dark;
+}
+
+/* ── Palette: Mono (default crisp monochrome) ──────────────────────────── */
+.admin-panel-root[data-palette="mono"] {
+  --cb-bg: #efefed;
+  --cb-mesh-a: #e1e1de;
+  --cb-mesh-b: #f9f9f7;
+  --cb-mesh-c: #e6e6e3;
+  --cb-glass: rgba(255, 255, 255, .68);
+  --cb-glass-2: rgba(255, 255, 255, .82);
+  --cb-glass-3: rgba(255, 255, 255, .96);
+  --cb-rim: rgba(255, 255, 255, .92);
+  --cb-float: #fcfcfb;
+  --cb-surface: #fcfcfb;
+  --cb-well: rgba(17, 17, 17, .06);
+  --cb-line: rgba(17, 17, 17, .09);
+  --cb-line-2: rgba(17, 17, 17, .17);
+  --cb-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 22px 44px -30px rgba(0, 0, 0, .2);
+  --cb-text: #121212;
+  --cb-muted: #4f4f4c;
+  --cb-faint: #636360;
+  --cb-primary: #121212;
+  --cb-primary-2: #a3a39e;
+  --cb-primary-ink: #121212;
+  --cb-primary-soft: #e4e4e1;
+  --cb-pill: #121212;
+  --cb-on-pill: #f6f6f4;
+  --cb-dock: #121212;
+  --cb-on-dock: #f6f6f4;
+  --cb-sky: #121212;
+  --cb-mint: #ffffff;
+  --cb-lemon: #e2e2de;
+  --cb-coral: #d2d2cd;
+  --cb-ocean: #121212;
+  --cb-oc-1: #ffffff;
+  --cb-oc-2: #8e8e89;
+  --cb-oc-3: #cfcfca;
+  --cb-c1: #121212;
+  --cb-c2: #b4b4af;
+  --cb-c3: #6a6a66;
+  --cb-c4: #8e8e89;
+  --cb-c5: #c8c8c3;
+  --cb-hatch: rgba(0, 0, 0, .16);
+  --cb-hatch-bg: rgba(0, 0, 0, .035);
+  --cb-heat-0: #e8e8e5;
+  --cb-heat-1: #d0d0cc;
+  --cb-heat-2: #a6a6a1;
+  --cb-heat-3: #696965;
+  --cb-heat-4: #121212;
+  --cb-sea: #3f3f3c;
+  --cb-sea-soft: #e4e4e1;
+  --cb-sat: 0;
+}
+
+html.dark .admin-panel-root[data-palette="mono"],
+.admin-panel-root[data-palette="mono"][data-theme="dark"] {
+  --cb-bg: #0b0b0b;
+  --cb-mesh-a: rgba(255, 255, 255, .05);
+  --cb-mesh-b: rgba(255, 255, 255, .025);
+  --cb-mesh-c: rgba(255, 255, 255, .035);
+  --cb-glass: rgba(255, 255, 255, .045);
+  --cb-glass-2: rgba(255, 255, 255, .08);
+  --cb-glass-3: #202020;
+  --cb-rim: rgba(255, 255, 255, .075);
+  --cb-float: #1a1a1a;
+  --cb-surface: #161616;
+  --cb-well: rgba(255, 255, 255, .065);
+  --cb-line: rgba(255, 255, 255, .085);
+  --cb-line-2: rgba(255, 255, 255, .16);
+  --cb-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 24px 48px -30px rgba(0, 0, 0, .8);
+  --cb-text: #ededeb;
+  --cb-muted: #a9a9a5;
+  --cb-faint: #8e8e8a;
+  --cb-primary: #ededeb;
+  --cb-primary-2: #6c6c68;
+  --cb-primary-ink: #ffffff;
+  --cb-primary-soft: rgba(255, 255, 255, .1);
+  --cb-pill: #ededeb;
+  --cb-on-pill: #111111;
+  --cb-dock: rgba(255, 255, 255, .08);
+  --cb-on-dock: #ededeb;
+  --cb-sky: #f0f0ee;
+  --cb-mint: #d6d6d2;
+  --cb-lemon: #c2c2bd;
+  --cb-coral: #ababa6;
+  --cb-ocean: #222222;
+  --cb-c1: #ededeb;
+  --cb-c2: #6c6c68;
+  --cb-c3: #a9a9a5;
+  --cb-c4: #8e8e8a;
+  --cb-c5: #c4c4bf;
+  --cb-hatch: rgba(255, 255, 255, .2);
+  --cb-hatch-bg: rgba(255, 255, 255, .04);
+  --cb-heat-0: #1a1a1a;
+  --cb-heat-1: #2e2e2e;
+  --cb-heat-2: #4c4c4a;
+  --cb-heat-3: #8a8a86;
+  --cb-heat-4: #ededeb;
+  --cb-sea: #c4c4bf;
+  --cb-sea-soft: rgba(255, 255, 255, .1);
+}
+
+/* ── Palette: Ocean ────────────────────────────────────────────────────── */
+.admin-panel-root[data-palette="ocean"] {
+  --cb-bg: #e4ebf0;
+  --cb-mesh-a: #b4d3ef;
+  --cb-mesh-b: #b6e2e6;
+  --cb-mesh-c: #cfe0f3;
+  --cb-sky: #9fcbef;
+  --cb-mint: #9fdce0;
+  --cb-lemon: #cfe3f5;
+  --cb-coral: #8fc6d6;
+  --cb-ocean: #173f5f;
+  --cb-oc-1: #9fcbef;
+  --cb-oc-2: #9fdce0;
+  --cb-oc-3: #ffffff;
+}
+
+html.dark .admin-panel-root[data-palette="ocean"],
+.admin-panel-root[data-palette="ocean"][data-theme="dark"] {
+  --cb-bg: #0a1118;
+  --cb-mesh-a: rgba(60, 130, 200, .34);
+  --cb-mesh-b: rgba(40, 160, 170, .24);
+  --cb-mesh-c: rgba(90, 140, 210, .16);
+  --cb-ocean: #1e4c70;
+}
+
+/* ── Palette: Sage ─────────────────────────────────────────────────────── */
+.admin-panel-root[data-palette="sage"] {
+  --cb-bg: #e9ebe4;
+  --cb-mesh-a: #cfe3c8;
+  --cb-mesh-b: #e6e2c6;
+  --cb-mesh-c: #c9e2d6;
+  --cb-primary: #2f6b4f;
+  --cb-primary-2: #9ccdb2;
+  --cb-primary-ink: #245640;
+  --cb-primary-soft: #dcede3;
+  --cb-sky: #bfe0c4;
+  --cb-mint: #a9dcc6;
+  --cb-lemon: #ece2a8;
+  --cb-coral: #e9c9a7;
+  --cb-ocean: #234a3a;
+  --cb-oc-1: #bfe0c4;
+  --cb-oc-2: #ece2a8;
+  --cb-oc-3: #ffffff;
+  --cb-c1: #2f6b4f;
+  --cb-c2: #9ccdb2;
+  --cb-c3: #5c9a3e;
+  --cb-c4: #d0864f;
+  --cb-c5: #c79a2a;
+  --cb-hatch: rgba(47, 107, 79, .22);
+  --cb-hatch-bg: rgba(47, 107, 79, .05);
+  --cb-heat-0: #e5ebe3;
+  --cb-heat-1: #cfe5d6;
+  --cb-heat-2: #9fcbb0;
+  --cb-heat-3: #5f9e7c;
+  --cb-heat-4: #2f6b4f;
+}
+
+html.dark .admin-panel-root[data-palette="sage"],
+.admin-panel-root[data-palette="sage"][data-theme="dark"] {
+  --cb-bg: #0c120f;
+  --cb-mesh-a: rgba(80, 160, 110, .28);
+  --cb-mesh-b: rgba(200, 180, 90, .14);
+  --cb-mesh-c: rgba(60, 150, 130, .2);
+  --cb-primary: #8fd1ad;
+  --cb-primary-2: #b9e3c8;
+  --cb-primary-ink: #b9e3c8;
+  --cb-primary-soft: rgba(143, 209, 173, .15);
+  --cb-ocean: #2a5845;
+  --cb-c1: #8fd1ad;
+  --cb-c2: #c9e8d3;
+  --cb-c3: #a6d36f;
+  --cb-c4: #f0a576;
+  --cb-c5: #e7c159;
+  --cb-hatch: rgba(150, 215, 175, .26);
+  --cb-hatch-bg: rgba(150, 215, 175, .06);
+  --cb-heat-0: #151d18;
+  --cb-heat-1: #1d3a2b;
+  --cb-heat-2: #295c43;
+  --cb-heat-3: #3f8d64;
+  --cb-heat-4: #8fd1ad;
+}
+
+/* ── Corbel core component classes ─────────────────────────────────────── */
+.admin-panel-root .cb-muted { color: var(--cb-muted); }
+.admin-panel-root .cb-faint { color: var(--cb-faint); }
+
+.admin-panel-root .cb-pane {
+  position: relative;
+  min-width: 0;
+  border-radius: 22px;
+  background: var(--cb-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
+}
+
+.admin-panel-root .cb-float {
+  background: var(--cb-float);
+  box-shadow: var(--cb-shadow-pop), inset 0 0 0 1px var(--cb-line);
+}
+
+.admin-panel-root .cb-well {
+  background: var(--cb-well);
+}
+
+.admin-panel-root .cb-seg-thumb {
+  background: var(--cb-glass-3);
+  box-shadow: 0 2px 8px rgba(20, 40, 56, .12);
+}
+
+html.dark .admin-panel-root .cb-seg-thumb,
+.admin-panel-root[data-theme="dark"] .cb-seg-thumb {
+  background: rgba(255, 255, 255, .16);
+}
+
+.admin-panel-root .cb-seg-label-active {
+  color: var(--cb-text);
+}
+
+.admin-panel-root .cb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cb-glass-2);
+  box-shadow: inset 0 0 0 1px var(--cb-line-2);
+  color: var(--cb-text);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, transform .18s;
+}
+
+.admin-panel-root .cb-btn:hover:not(:disabled) {
+  background: var(--cb-glass-3);
+}
+
+.admin-panel-root .cb-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.admin-panel-root .cb-btn-ink {
+  background: var(--cb-pill);
+  color: var(--cb-on-pill);
+  box-shadow: none;
+}
+
+.admin-panel-root .cb-btn-ink:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cb-pill) 84%, var(--cb-primary));
+}
+
+.admin-panel-root .cb-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--cb-muted);
+}
+
+.admin-panel-root .cb-btn-ghost:hover:not(:disabled) {
+  background: var(--cb-well);
+  color: var(--cb-text);
+}
+
+.admin-panel-root .cb-btn-sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 12.5px;
+}
+
+.admin-panel-root .cb-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cb-glass-2);
+  box-shadow: inset 0 0 0 1px var(--cb-line-2);
+  color: var(--cb-text);
+  font: inherit;
+  transition: box-shadow .2s;
+}
+
+.admin-panel-root .cb-input::placeholder { color: var(--cb-faint); }
+.admin-panel-root .cb-input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--cb-text);
+}
+
+.admin-panel-root .cb-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  padding: 0 7px 0 5px;
+  border-radius: 999px;
+  background: var(--cb-up-soft);
+  color: var(--cb-up);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-panel-root .cb-delta.is-down {
+  background: var(--cb-down-soft);
+  color: var(--cb-down);
+}
+
+.admin-panel-root .cb-delta.is-down svg { transform: rotate(180deg); }
+
+.admin-panel-root .cb-delta.is-neutral {
+  background: var(--cb-well);
+  color: var(--cb-muted);
+  padding: 0 8px;
+}
+
+/* Solid tinted KPI tiles */
+.admin-panel-root .cb-tile {
+  --cb-text: #14202a;
+  --cb-muted: rgba(20, 32, 42, .76);
+  --cb-faint: rgba(20, 32, 42, .68);
+  --cb-well: rgba(20, 32, 42, .08);
+  --cb-line: rgba(20, 32, 42, .12);
+  --cb-line-2: rgba(20, 32, 42, .2);
+  --cb-surface: rgba(255, 255, 255, .74);
+  --cb-up: #1b5e4a;
+  --cb-up-soft: rgba(255, 255, 255, .58);
+  --cb-down: #8f3220;
+  --cb-down-soft: rgba(255, 255, 255, .58);
+  --cb-primary: #14202a;
+  --cb-primary-ink: #14202a;
+  --cb-c1: #14202a;
+  --cb-c2: rgba(20, 32, 42, .32);
+  --cb-c3: #14202a;
+  --cb-rim: rgba(255, 255, 255, .44);
+  color: var(--cb-text);
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--cb-rim), 0 16px 34px -26px rgba(20, 40, 56, .28);
+}
+
+.admin-panel-root .cb-sky { background: var(--cb-sky); }
+.admin-panel-root .cb-mint { background: var(--cb-mint); }
+.admin-panel-root .cb-lemon { background: var(--cb-lemon); }
+.admin-panel-root .cb-coral { background: var(--cb-coral); }
+
+.admin-panel-root .cb-ocean,
+.admin-panel-root[data-palette="mono"]:not([data-theme="dark"]) .cb-sky {
+  --cb-text: #f3f7f8;
+  --cb-muted: rgba(243, 247, 248, .78);
+  --cb-faint: rgba(243, 247, 248, .68);
+  --cb-well: rgba(255, 255, 255, .13);
+  --cb-line: rgba(255, 255, 255, .14);
+  --cb-line-2: rgba(255, 255, 255, .24);
+  --cb-surface: var(--cb-ocean);
+  --cb-up: #8fe3c4;
+  --cb-up-soft: rgba(143, 227, 196, .16);
+  --cb-down: #ffb3a1;
+  --cb-down-soft: rgba(255, 179, 161, .16);
+  --cb-primary: #f3f7f8;
+  --cb-primary-ink: #f3f7f8;
+  --cb-c1: var(--cb-oc-1);
+  --cb-c2: var(--cb-oc-2);
+  --cb-c4: var(--cb-oc-3);
+  --cb-rim: rgba(255, 255, 255, .1);
+  color: var(--cb-text);
+}
+
+html.dark .admin-panel-root[data-palette="mono"] .cb-sky {
+  --cb-text: #121212;
+  --cb-muted: rgba(18, 18, 18, .76);
+  --cb-faint: rgba(18, 18, 18, .68);
+  --cb-well: rgba(18, 18, 18, .08);
+  --cb-line: rgba(18, 18, 18, .12);
+  --cb-line-2: rgba(18, 18, 18, .22);
+  --cb-surface: rgba(255, 255, 255, .7);
+  --cb-up: #1b5e4a;
+  --cb-up-soft: rgba(18, 18, 18, .08);
+  --cb-down: #8f3220;
+  --cb-down-soft: rgba(18, 18, 18, .08);
+  --cb-primary: #121212;
+  --cb-primary-ink: #121212;
+  --cb-c1: #121212;
+  --cb-c2: rgba(18, 18, 18, .32);
+  --cb-c3: #121212;
+  color: var(--cb-text);
+}
+
+.admin-panel-root .cb-ocean {
+  background: var(--cb-ocean);
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--cb-rim), 0 22px 44px -26px rgba(10, 22, 34, .45);
+}
+
+/* Force crisp ink inside tiles/ocean panels even when utility remaps apply */
+.admin-panel-root .cb-tile a,
+.admin-panel-root .cb-tile .cb-muted,
+.admin-panel-root .cb-tile .cb-faint,
+.admin-panel-root .cb-ocean a,
+.admin-panel-root .cb-ocean .cb-muted,
+.admin-panel-root .cb-ocean .cb-faint {
+  color: var(--cb-muted);
+}
+
+.admin-panel-root .cb-tile h2,
+.admin-panel-root .cb-ocean h2,
+.admin-panel-root .cb-ocean h3,
+.admin-panel-root .cb-tile b,
+.admin-panel-root .cb-ocean b {
+  color: var(--cb-text) !important;
+}
+
+.admin-panel-root .cb-hatch {
+  background: repeating-linear-gradient(-45deg, var(--cb-hatch) 0 2px, transparent 2px 7px), var(--cb-hatch-bg);
+}
+
+.admin-panel-root .cb-lens {
+  background: linear-gradient(180deg, var(--cb-primary-2), var(--cb-primary) 42%, var(--cb-primary-ink));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+.admin-panel-root .cb-tip {
+  background: var(--cb-pill);
+  color: var(--cb-on-pill);
+  box-shadow: var(--cb-shadow-pop);
+}
+
+.admin-panel-root .cb-tip .is-up { color: #5ee6b4; }
+.admin-panel-root .cb-tip .is-down { color: #ff9ea2; }
+html.dark .admin-panel-root .cb-tip .is-up { color: #08775a; }
+html.dark .admin-panel-root .cb-tip .is-down { color: #c22d34; }
+
+.admin-panel-root .cb-row { transition: background-color .15s; }
+.admin-panel-root .cb-row:hover { background: var(--cb-surface-2); }
+.admin-panel-root .cb-scroll { scrollbar-width: thin; scrollbar-color: var(--cb-line-2) transparent; }
+.admin-panel-root .cb-noscroll { scrollbar-width: none; }
+.admin-panel-root .cb-noscroll::-webkit-scrollbar { display: none; }
+
+/* Drifting ambient mesh */
+.admin-panel-root .cb-mesh i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(62px);
+  opacity: .9;
+}
+
+.admin-panel-root .cb-mesh i:nth-child(1) {
+  width: 60vmax;
+  height: 60vmax;
+  left: -18vmax;
+  top: -24vmax;
+  background: radial-gradient(closest-side, var(--cb-mesh-a), transparent);
+  animation: cb-drift-a 26s ease-in-out infinite alternate;
+}
+
+.admin-panel-root .cb-mesh i:nth-child(2) {
+  width: 68vmax;
+  height: 68vmax;
+  right: -24vmax;
+  bottom: -28vmax;
+  background: radial-gradient(closest-side, var(--cb-mesh-b), transparent);
+  animation: cb-drift-b 32s ease-in-out infinite alternate;
+}
+
+.admin-panel-root .cb-mesh i:nth-child(3) {
+  width: 44vmax;
+  height: 44vmax;
+  right: 10vmax;
+  top: -16vmax;
+  background: radial-gradient(closest-side, var(--cb-mesh-c), transparent);
+  animation: cb-drift-c 22s ease-in-out infinite alternate;
+}
+
+@keyframes cb-drift-a { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); } }
+@keyframes cb-drift-b { to { transform: translate3d(-7vmax, -5vmax, 0) scale(1.1); } }
+@keyframes cb-drift-c { to { transform: translate3d(-6vmax, 7vmax, 0) scale(.92); } }
+
+/* Palette picker */
+.admin-panel-root .cb-palette-picker {
+  background: var(--cb-well);
+  box-shadow: inset 0 0 0 1px var(--cb-line);
+}
+
+.admin-panel-root .cb-palette-swatch {
+  background: transparent;
+  color: var(--cb-muted);
+}
+
+.admin-panel-root .cb-palette-swatch:hover {
+  background: var(--cb-glass-2);
+  color: var(--cb-text);
+}
+
+.admin-panel-root .cb-palette-swatch.is-active {
+  background: var(--cb-glass-3);
+  color: var(--cb-text);
+  box-shadow: 0 2px 6px rgba(20, 32, 42, .12), inset 0 0 0 1px var(--cb-line-2);
+}
+
+html.dark .admin-panel-root .cb-palette-swatch.is-active {
+  background: rgba(255, 255, 255, .14);
+}
+
+/* ── Shell: sticky glass header, glass sidebar, main canvas ───────────── */
+
+.admin-panel-root > header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 64px;
+  padding-inline: 20px;
+  background: var(--cb-glass-2) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: var(--cb-line) !important;
+  box-shadow: 0 1px 0 var(--cb-rim) inset, 0 8px 24px -22px rgba(20, 32, 42, .25);
+  color: var(--cb-text) !important;
+}
+
+.admin-panel-root > header a,
+.admin-panel-root > header span {
+  color: var(--cb-text);
+}
+
+.admin-panel-root > header a span:last-child {
+  color: var(--cb-faint);
+}
+
+.admin-panel-root > header button:not(.cb-palette-swatch) {
+  border-radius: 999px !important;
+  border-color: var(--cb-line-2) !important;
+  background: var(--cb-glass-2) !important;
+  color: var(--cb-text) !important;
+}
+
+.admin-panel-root > header button:not(.cb-palette-swatch):hover:not(:disabled) {
+  background: var(--cb-glass-3) !important;
+}
+
+.admin-panel-root > header [class*="bg-[#c2410c]"] {
+  background: var(--cb-pill) !important;
+  color: var(--cb-on-pill) !important;
+}
+
+.admin-panel-root > header [class*="text-[#c2410c]"],
+.admin-panel-root > header [class*="text-orange-"],
+.admin-panel-root > header [class*="text-[#104b98]"],
+.admin-panel-root > header [class*="text-blue-400"] {
+  color: var(--cb-primary-ink) !important;
+}
+
+.admin-panel-root > header [class*="bg-emerald-50"],
+.admin-panel-root > header [class*="dark:bg-emerald-950"] {
+  background: var(--cb-up-soft) !important;
+  border-color: transparent !important;
+  border-radius: 999px !important;
+}
+
+.admin-panel-root > header [class*="text-emerald-"] {
+  color: var(--cb-up) !important;
+}
+
+.admin-panel-root > header [class*="bg-rose-50"],
+.admin-panel-root > header [class*="dark:bg-rose-950"] {
+  background: var(--cb-down-soft) !important;
+  border-color: transparent !important;
+  color: var(--cb-down) !important;
+}
+
+.admin-panel-root > header [class*="text-rose-"] {
+  color: var(--cb-down) !important;
+}
+
+.admin-panel-root > header [class*="bg-orange-50"],
+.admin-panel-root > header [class*="dark:bg-orange-950"] {
+  background: var(--cb-primary-soft) !important;
+  border-color: var(--cb-line-2) !important;
+  border-radius: 999px !important;
+}
+
+.admin-panel-root > .flex {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-panel-root > .flex > aside {
+  width: 244px !important;
+  flex-basis: 244px !important;
+  background: var(--cb-glass) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: var(--cb-line) !important;
+}
+
+.admin-panel-root > .flex > aside > div:first-child {
+  padding: 16px 14px !important;
+  gap: 12px !important;
+}
+
+.admin-panel-root .bexo-admin-main {
+  position: relative;
+  z-index: 1;
+  padding: 26px clamp(16px, 2.8vw, 40px) 44px !important;
+  background: transparent !important;
+}
+
+.admin-panel-root .bexo-admin-main > div {
+  max-width: 1440px !important;
+}
+
+/* Sidebar navigation */
+.admin-panel-root aside button {
+  border-radius: 12px !important;
+  font-family: inherit;
+}
+
+.admin-panel-root aside button[aria-expanded] {
+  color: var(--cb-faint) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .07em !important;
+  text-transform: uppercase;
+}
+
+.admin-panel-root aside button[aria-expanded="true"] {
+  color: var(--cb-text) !important;
+}
+
+.admin-panel-root aside button[aria-expanded="true"] svg {
+  color: var(--cb-primary-ink) !important;
+}
+
+.admin-panel-root aside button:hover:not(.admin-nav-item-active) {
+  background-color: var(--cb-well) !important;
+}
+
+.admin-panel-root .admin-nav-item-active,
+.admin-panel-root .admin-nav-item-active:hover,
+.admin-panel-root aside .admin-nav-item-active.admin-nav-item-active,
+.admin-panel-root aside .admin-nav-item-active.admin-nav-item-active:hover {
+  border-radius: 999px !important;
+  background: var(--cb-pill) !important;
+  color: var(--cb-on-pill) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 16px -8px rgba(15, 25, 35, .4);
+}
+
+.admin-panel-root .admin-nav-item-active svg,
+.admin-panel-root aside .admin-nav-item-active.admin-nav-item-active svg,
+.admin-panel-root aside .admin-nav-item-active.admin-nav-item-active span {
+  color: var(--cb-on-pill) !important;
+}
+
+.admin-panel-root aside [class*="bg-[#c2410c]"],
+.admin-panel-root aside [class*="bg-[#104b98]"] {
+  background: var(--cb-pill) !important;
+  color: var(--cb-on-pill) !important;
+}
+
+.admin-panel-root aside [class*="text-[#c2410c]"],
+.admin-panel-root aside [class*="text-[#104b98]"] {
+  color: var(--cb-primary-ink) !important;
+}
+
+.admin-panel-root aside [class*="bg-blue-50"],
+.admin-panel-root aside [class*="dark:bg-blue-950"] {
+  background: var(--cb-primary-soft) !important;
+  border-color: var(--cb-line) !important;
+  border-radius: 16px !important;
+}
+
+.admin-panel-root aside input {
+  border-radius: 999px !important;
+  background: var(--cb-glass-2) !important;
+  border-color: var(--cb-line-2) !important;
+  color: var(--cb-text) !important;
+}
+
+/* ── Typography inside main canvas ─────────────────────────────────────── */
+
+.admin-panel-root .bexo-admin-main h1 {
+  color: var(--cb-text) !important;
+  font-size: clamp(24px, 2.2vw, 32px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.028em !important;
+  line-height: 1.08 !important;
+}
+
+.admin-panel-root .bexo-admin-main .cb-tile h2,
+.admin-panel-root .bexo-admin-main .cb-ocean h2,
+.admin-panel-root .bexo-admin-main .cb-pane h2 {
+  color: var(--cb-text);
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.admin-panel-root .bexo-admin-main h2:not(.cb-keep-size) {
+  color: var(--cb-text);
+  letter-spacing: -.022em;
+}
+
+.admin-panel-root .bexo-admin-main h3 {
+  color: var(--cb-text);
+  letter-spacing: -.015em;
+}
+
+.admin-panel-root .bexo-admin-main p {
+  line-height: 1.5;
+}
+
+/* ── Neutral surface, border & text remaps for all sub-pages ───────────── */
+
+.admin-panel-root .bexo-admin-main [class~="bg-white"]:not(input):not(select):not(textarea):not(.cb-raw) {
+  background-color: var(--cb-glass-2) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.admin-panel-root .bexo-admin-main [class~="bg-white"][class~="border"]:not(input):not(select):not(textarea):not(button):not(a):not(.cb-tile):not(.cb-ocean):not(.cb-pane) {
+  border-color: var(--cb-rim) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cb-shadow) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="bg-zinc-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-zinc-50/"] {
+  background-color: var(--cb-well) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="bg-zinc-100"],
+.admin-panel-root .bexo-admin-main [class*="bg-zinc-100/"] {
+  background-color: var(--cb-surface-2) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="bg-zinc-900"] {
+  background-color: var(--cb-pill) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="bg-zinc-800"] {
+  background-color: color-mix(in srgb, var(--cb-pill) 85%, var(--cb-primary)) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:bg-[#111113]"] {
+  background-color: var(--cb-glass) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:bg-zinc-900"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-zinc-900/"] {
+  background-color: var(--cb-well) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:bg-zinc-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-zinc-950/"] {
+  background-color: var(--cb-bg) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:bg-zinc-800"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-zinc-800/"] {
+  background-color: var(--cb-surface-2) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class*="border-zinc-200"],
+.admin-panel-root .bexo-admin-main [class*="border-zinc-100"],
+.admin-panel-root .bexo-admin-main [class*="border-zinc-300"] {
+  border-color: var(--cb-line) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:border-zinc-800"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:border-zinc-700"] {
+  border-color: var(--cb-line) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="text-zinc-950"],
+.admin-panel-root .bexo-admin-main [class~="text-zinc-900"],
+.admin-panel-root .bexo-admin-main [class~="text-zinc-800"] {
+  color: var(--cb-text) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="text-zinc-700"],
+.admin-panel-root .bexo-admin-main [class~="text-zinc-600"] {
+  color: var(--cb-muted) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="text-zinc-500"],
+.admin-panel-root .bexo-admin-main [class~="text-zinc-400"] {
+  color: var(--cb-faint) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:text-zinc-100"],
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:text-zinc-50"] {
+  color: var(--cb-text) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:text-zinc-200"],
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:text-zinc-300"] {
+  color: var(--cb-muted) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:text-zinc-400"],
+html.dark .admin-panel-root .bexo-admin-main [class~="dark:text-zinc-500"] {
+  color: var(--cb-faint) !important;
+}
+
+/* ── Accent & semantic remaps into Corbel tokens ───────────────────────── */
+
+.admin-panel-root .bexo-admin-main [class*="text-[#c2410c]"],
+.admin-panel-root .bexo-admin-main [class~="text-orange-700"],
+.admin-panel-root .bexo-admin-main [class~="text-orange-600"],
+.admin-panel-root .bexo-admin-main [class~="text-orange-500"],
+.admin-panel-root .bexo-admin-main [class~="text-[#104b98]"],
+.admin-panel-root .bexo-admin-main [class~="text-blue-700"],
+.admin-panel-root .bexo-admin-main [class~="text-blue-600"] {
+  color: var(--cb-primary-ink) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-orange-400"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-orange-300"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-blue-400"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-blue-300"] {
+  color: var(--cb-primary-ink) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="text-emerald-700"],
+.admin-panel-root .bexo-admin-main [class~="text-emerald-600"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-emerald-400"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-emerald-300"] {
+  color: var(--cb-up) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="text-amber-700"],
+.admin-panel-root .bexo-admin-main [class~="text-amber-600"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-amber-400"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-amber-300"] {
+  color: var(--cb-warn) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class~="text-rose-700"],
+.admin-panel-root .bexo-admin-main [class~="text-rose-600"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-rose-400"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:text-rose-300"] {
+  color: var(--cb-down) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class*="bg-orange-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-orange-100"],
+.admin-panel-root .bexo-admin-main [class*="bg-blue-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-blue-100"],
+.admin-panel-root .bexo-admin-main [class*="bg-sky-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-indigo-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-purple-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-teal-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-cyan-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-pink-50"] {
+  background-color: var(--cb-primary-soft) !important;
+}
+
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-orange-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-orange-900"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-blue-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-blue-900"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-sky-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-indigo-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-purple-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-teal-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-cyan-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-pink-950"] {
+  background-color: var(--cb-primary-soft) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class*="bg-emerald-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-emerald-100"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-emerald-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-emerald-900"] {
+  background-color: var(--cb-up-soft) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class*="bg-amber-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-amber-100"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-amber-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-amber-900"] {
+  background-color: var(--cb-warn-soft) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class*="bg-rose-50"],
+.admin-panel-root .bexo-admin-main [class*="bg-rose-100"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-rose-950"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:bg-rose-900"] {
+  background-color: var(--cb-down-soft) !important;
+}
+
+.admin-panel-root .bexo-admin-main [class*="border-orange-200"],
+.admin-panel-root .bexo-admin-main [class*="border-orange-300"],
+.admin-panel-root .bexo-admin-main [class*="border-blue-200"],
+.admin-panel-root .bexo-admin-main [class*="border-blue-300"],
+.admin-panel-root .bexo-admin-main [class*="border-emerald-200"],
+.admin-panel-root .bexo-admin-main [class*="border-emerald-300"],
+.admin-panel-root .bexo-admin-main [class*="border-amber-200"],
+.admin-panel-root .bexo-admin-main [class*="border-amber-300"],
+.admin-panel-root .bexo-admin-main [class*="border-rose-200"],
+.admin-panel-root .bexo-admin-main [class*="border-rose-300"],
+.admin-panel-root .bexo-admin-main [class*="border-sky-200"],
+.admin-panel-root .bexo-admin-main [class*="border-indigo-200"],
+.admin-panel-root .bexo-admin-main [class*="border-purple-200"],
+.admin-panel-root .bexo-admin-main [class*="border-teal-200"],
+.admin-panel-root .bexo-admin-main [class*="border-cyan-200"],
+.admin-panel-root .bexo-admin-main [class*="border-pink-200"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:border-orange-900"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:border-blue-900"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:border-emerald-900"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:border-amber-900"],
+html.dark .admin-panel-root .bexo-admin-main [class*="dark:border-rose-900"] {
+  border-color: var(--cb-line-2) !important;
+}
+
+/* ── Forms ─────────────────────────────────────────────────────────────── */
+
+.admin-panel-root .bexo-admin-main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.admin-panel-root .bexo-admin-main select,
+.admin-panel-root .bexo-admin-main textarea {
+  min-height: 38px;
+  padding-block: 8px !important;
+  border: 1px solid var(--cb-line-2) !important;
+  border-radius: 14px !important;
+  background: var(--cb-glass-2) !important;
+  color: var(--cb-text) !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  box-shadow: none !important;
+}
+
+.admin-panel-root .bexo-admin-main input:not([class*="pl-"]):not([class*="px-"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.admin-panel-root .bexo-admin-main textarea {
+  padding-left: 12px !important;
+}
+
+.admin-panel-root .bexo-admin-main input:not([class*="pr-"]):not([class*="px-"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) {
+  padding-right: 12px !important;
+}
+
+.admin-panel-root .bexo-admin-main select {
+  padding-inline: 12px !important;
+  cursor: pointer;
+}
+
+.admin-panel-root .bexo-admin-main input::placeholder,
+.admin-panel-root .bexo-admin-main textarea::placeholder {
+  color: var(--cb-faint) !important;
+  opacity: .88;
+}
+
+.admin-panel-root .bexo-admin-main input:focus,
+.admin-panel-root .bexo-admin-main select:focus,
+.admin-panel-root .bexo-admin-main textarea:focus {
+  border-color: var(--cb-text) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cb-primary) 18%, transparent) !important;
+  outline: none !important;
+}
+
+.admin-panel-root .bexo-admin-main input[type="checkbox"],
+.admin-panel-root .bexo-admin-main input[type="radio"] {
+  accent-color: var(--cb-primary);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+
+.admin-panel-root .bexo-admin-main button {
+  font-family: inherit;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.admin-panel-root .bexo-admin-main button:not(.cb-btn):not(.cb-seg-label-active):not([role="tab"]) {
+  border-radius: 12px;
+}
+
+.admin-panel-root .bexo-admin-main button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.admin-panel-root .bexo-admin-main :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--cb-text) !important;
+  outline-offset: 2px;
+}
+
+.admin-panel-root .bexo-admin-main button[class*="bg-[#c2410c]"],
+.admin-panel-root .bexo-admin-main a[class*="bg-[#c2410c]"],
+.admin-panel-root .bexo-admin-main button[class*="bg-[#104b98]"],
+.admin-panel-root .bexo-admin-main a[class*="bg-[#104b98]"],
+.admin-panel-root .bexo-admin-main button[class*="bg-blue-600"],
+.admin-panel-root .bexo-admin-main button[class*="bg-blue-500"] {
+  border-color: var(--cb-pill) !important;
+  border-radius: 999px !important;
+  background: var(--cb-pill) !important;
+  color: var(--cb-on-pill) !important;
+}
+
+.admin-panel-root .bexo-admin-main button[class*="bg-[#c2410c]"]:hover:not(:disabled),
+.admin-panel-root .bexo-admin-main a[class*="bg-[#c2410c]"]:hover,
+.admin-panel-root .bexo-admin-main button[class*="bg-[#104b98]"]:hover:not(:disabled),
+.admin-panel-root .bexo-admin-main a[class*="bg-[#104b98]"]:hover {
+  background: color-mix(in srgb, var(--cb-pill) 85%, var(--cb-primary)) !important;
+}
+
+.admin-panel-root .bexo-admin-main button[class*="bg-emerald-600"],
+.admin-panel-root .bexo-admin-main button[class*="bg-emerald-500"] {
+  border-color: var(--cb-up) !important;
+  background: var(--cb-up) !important;
+  color: #ffffff !important;
+}
+
+.admin-panel-root .bexo-admin-main button[class*="bg-rose-600"],
+.admin-panel-root .bexo-admin-main button[class*="bg-rose-500"] {
+  border-color: var(--cb-down) !important;
+  background: var(--cb-down) !important;
+  color: #ffffff !important;
+}
+
+.admin-panel-root .bexo-admin-main button[class*="bg-amber-600"],
+.admin-panel-root .bexo-admin-main button[class*="bg-amber-500"] {
+  border-color: var(--cb-warn) !important;
+  background: var(--cb-warn) !important;
+  color: #ffffff !important;
+}
+
+.admin-panel-root .bexo-admin-main button[class*="bg-white"]:hover:not(:disabled),
+.admin-panel-root .bexo-admin-main button[class*="bg-zinc-50"]:hover:not(:disabled) {
+  background: var(--cb-glass-3) !important;
+}
+
+/* ── Tables ────────────────────────────────────────────────────────────── */
+
+.admin-panel-root .bexo-admin-main table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-panel-root .bexo-admin-main thead th {
+  padding: 11px 14px !important;
+  border-bottom: 1px solid var(--cb-line) !important;
+  background: var(--cb-surface-2) !important;
+  color: var(--cb-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-panel-root .bexo-admin-main tbody td {
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--cb-line) !important;
+  color: var(--cb-text) !important;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.admin-panel-root .bexo-admin-main tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+.admin-panel-root .bexo-admin-main tbody tr:hover td {
+  background: var(--cb-surface-2) !important;
+}
+
+/* ── Modals, drawers, notification panel & overlays ────────────────────── */
+
+.admin-panel-root .fixed.inset-0[class*="bg-zinc-950"],
+.admin-panel-root .fixed.inset-0[class*="bg-black"] {
+  background: rgba(12, 18, 22, .45) !important;
+  backdrop-filter: blur(4px);
+}
+
+.admin-panel-root .fixed.inset-0 [class~="bg-white"],
+html.dark .admin-panel-root .fixed.inset-0 [class~="dark:bg-[#111113]"] {
+  background-color: var(--cb-float) !important;
+  border-color: var(--cb-line) !important;
+  box-shadow: var(--cb-shadow-pop) !important;
+}
+
+.admin-panel-root .fixed.inset-0 [class~="bg-zinc-50"] {
+  background: var(--cb-well) !important;
+}
+
+/* ── Scrollbars ────────────────────────────────────────────────────────── */
+.admin-panel-root .bexo-admin-main * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cb-line-2) transparent;
+}
+
+/* ── Responsive shell ──────────────────────────────────────────────────── */
+@media (max-width: 1120px) {
+  .admin-panel-root .bexo-admin-main {
+    padding: 20px 18px 36px !important;
+  }
+}
+
+@media (max-width: 850px) {
+  .admin-panel-root > .flex > aside {
+    display: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-panel-root > header {
+    padding-inline: 10px;
+    height: 58px;
+  }
+
+  .admin-panel-root > header > div:last-child > a[href="/admin/sync-logs"],
+  .admin-panel-root > header > div:last-child > button[aria-label="Force Sync Global Cache"] {
+    display: none !important;
+  }
+
+  .admin-panel-root .bexo-admin-main {
+    padding: 16px 12px 28px !important;
+  }
+
+  .admin-panel-root .bexo-admin-main h1 {
+    font-size: 24px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-panel-root .cb-mesh i {
+    animation: none !important;
+  }
+
+  .admin-panel-root .bexo-admin-main *,
+  .admin-panel-root .bexo-admin-main *::before,
+  .admin-panel-root .bexo-admin-main *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
