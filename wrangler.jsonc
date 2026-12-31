@@ -1,12 +1,10 @@
 {
-  "name": "dropshipping",
+  "name": "dropshipping-testing",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-01-01",
   "keep_vars": true,
   "vars": {
-    "CATALOG_EVENT_SYNC_ENABLED": "true",
-    "CATALOG_AUTO_SYNC_ENABLED": "false",
-    "CATALOG_MANUAL_SYNC_ENABLED": "true"
+    "CATALOG_AUTO_SYNC_ENABLED": "false"
   },
   "triggers": {
     "crons": []
@@ -25,14 +23,14 @@
   "d1_databases": [
     {
       "binding": "CATALOG_DB",
-      "database_name": "bexobd-catalog",
-      "database_id": "f3d261e8-2fa9-494d-b2e7-4f75da6c7c21"
+      "database_name": "bexobd-catalog-testing",
+      "database_id": "d3f7d66a-c01c-41b1-890e-19621479706f"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "CATALOG_SNAPSHOT_KV",
-      "id": "596f9c7b1de64e4ebc07cd3d4840055a"
+      "id": "3a780ed9bc464fc8a444fb4eab8845a5"
     }
   ]
 }
