@@ -16,6 +16,7 @@ import { ChangePasswordFormValues } from '../types';
 import { FormField } from '../components/FormField';
 import { FormActions } from '../components/FormActions';
 import { UnsavedChangesDialog } from '../components/UnsavedChangesDialog';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface ChangePasswordFormProps {
   userEmail: string;
@@ -148,18 +149,18 @@ export function ChangePasswordForm({
               error={errors.current_password?.message}
               {...register('current_password')}
             />
-            <button
+            <GlassButton
               type="button"
               onClick={() => setShowCurrentPassword(!showCurrentPassword)}
               className="absolute right-3.5 top-9 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer p-1"
               aria-label="Toggle password visibility"
-            >
+             tint={0.5}>
               {showCurrentPassword ? (
                 <EyeOff className="w-4 h-4" strokeWidth={1.5} />
               ) : (
                 <Eye className="w-4 h-4" strokeWidth={1.5} />
               )}
-            </button>
+            </GlassButton>
           </div>
 
           <div className="mt-1.5 flex items-center justify-between text-[11px] gap-2 flex-wrap">
@@ -168,12 +169,12 @@ export function ChangePasswordForm({
                 ? 'আগের পাসওয়ার্ড মনে নেই?'
                 : 'Forgot current password?'}
             </span>
-            <button
+            <GlassButton
               type="button"
               onClick={handleForgotOtp}
               disabled={isSendingOtp}
               className="font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer flex items-center gap-1"
-            >
+             tint={0.5}>
               <Mail className="w-3 h-3" strokeWidth={1.5} />
               <span>
                 {isSendingOtp
@@ -182,7 +183,7 @@ export function ChangePasswordForm({
                     : 'Sending...'
                   : t('fields.forgot_password_link')}
               </span>
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -199,18 +200,18 @@ export function ChangePasswordForm({
             error={errors.new_password?.message}
             {...register('new_password')}
           />
-          <button
+          <GlassButton
             type="button"
             onClick={() => setShowNewPassword(!showNewPassword)}
             className="absolute right-3.5 top-9 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer p-1"
             aria-label="Toggle password visibility"
-          >
+           tint={0.5}>
             {showNewPassword ? (
               <EyeOff className="w-4 h-4" strokeWidth={1.5} />
             ) : (
               <Eye className="w-4 h-4" strokeWidth={1.5} />
             )}
-          </button>
+          </GlassButton>
         </div>
 
         {/* 3. Confirm Password */}
@@ -226,18 +227,18 @@ export function ChangePasswordForm({
             error={errors.confirm_password?.message}
             {...register('confirm_password')}
           />
-          <button
+          <GlassButton
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
             className="absolute right-3.5 top-9 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer p-1"
             aria-label="Toggle password visibility"
-          >
+           tint={0.5}>
             {showConfirmPassword ? (
               <EyeOff className="w-4 h-4" strokeWidth={1.5} />
             ) : (
               <Eye className="w-4 h-4" strokeWidth={1.5} />
             )}
-          </button>
+          </GlassButton>
         </div>
 
         {/* Form Actions */}

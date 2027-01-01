@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface UnsavedChangesDialogProps {
   isOpen: boolean;
@@ -43,20 +44,20 @@ export function UnsavedChangesDialog({
         </div>
 
         <div className="flex items-center justify-end gap-2 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-          <button
+          <GlassButton
             type="button"
             onClick={onCancel}
             className="px-4 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-[10px] transition-colors cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             {t('actions.stay')}
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             onClick={onConfirmDiscard}
             className="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-[10px] transition-colors cursor-pointer active:scale-95"
-          >
+           material="tinted" tint={0.5}>
             {t('actions.discard')}
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>

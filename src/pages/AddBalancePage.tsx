@@ -35,6 +35,7 @@ import {
   QrCode, 
   X 
 } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AddBalancePage() {
   const { profile, user } = useAuth();
@@ -319,9 +320,9 @@ export default function AddBalancePage() {
                   <QrCode className="w-4 h-4 text-[#c2410c]" strokeWidth={1.5} />
                   <span>পেমেন্ট QR কোড স্ক্যান করুন</span>
                 </h3>
-                <button onClick={() => setQrModalUrl(null)} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 rounded-[8px] cursor-pointer">
+                <GlassButton onClick={() => setQrModalUrl(null)} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 rounded-[8px] cursor-pointer" tint={0.5}>
                   <X className="w-5 h-5" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
               <div className="bg-white p-4 rounded-xl border border-zinc-200 inline-block">
                 <img src={qrModalUrl} alt="QR Code" className="w-56 h-56 object-contain mx-auto" />
@@ -329,31 +330,31 @@ export default function AddBalancePage() {
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 বিকাশ বা নগদ অ্যাপের &quot;Scan QR&quot; অপশন দিয়ে স্ক্যান করে পেমেন্ট সম্পন্ন করুন।
               </p>
-              <button
+              <GlassButton
                 onClick={() => setQrModalUrl(null)}
                 className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded-[10px] text-xs font-semibold transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 বন্ধ করুন
-              </button>
+              </GlassButton>
             </div>
           </div>
         )}
 
         {/* Tab Switcher */}
         <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <button
+          <GlassButton
             onClick={() => handleTabChange('form')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-[10px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               activeTab === 'form'
                 ? 'bg-[#c2410c] text-white'
                 : 'bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <Smartphone className="w-4 h-4" strokeWidth={1.5} />
             <span>টাকা যোগ করুন (Deposit)</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             onClick={() => {
               handleTabChange('history');
               loadHistory();
@@ -363,7 +364,7 @@ export default function AddBalancePage() {
                 ? 'bg-[#c2410c] text-white'
                 : 'bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <Clock className="w-4 h-4" strokeWidth={1.5} />
             <span>রিকোয়েস্ট হিস্ট্রি</span>
             {pendingCount > 0 && (
@@ -371,7 +372,7 @@ export default function AddBalancePage() {
                 {pendingCount} পেন্ডিং
               </span>
             )}
-          </button>
+          </GlassButton>
         </div>
 
         {/* TAB 1: FORM */}
@@ -408,7 +409,7 @@ export default function AddBalancePage() {
                   const isNagad = m.name.toLowerCase().includes('nagad') || m.name.includes('নগদ');
 
                   return (
-                    <button
+                    <GlassButton
                       key={m.id}
                       type="button"
                       onClick={() => setSelectedMethod(m.name)}
@@ -417,7 +418,7 @@ export default function AddBalancePage() {
                           ? 'border-[#c2410c] bg-orange-50/40 dark:bg-orange-950/20 ring-1 ring-[#c2410c]'
                           : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-[#111113]'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       <div className="flex items-center gap-3">
                         {m.image_url ? (
                           <img 
@@ -468,7 +469,7 @@ export default function AddBalancePage() {
                           <CheckCircle2 className="w-5 h-5 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
                         )}
                       </div>
-                    </button>
+                    </GlassButton>
                   );
                 })}
               </div>
@@ -488,14 +489,14 @@ export default function AddBalancePage() {
                       {activeMethodObj.number}
                     </span>
                   </div>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleCopy(activeMethodObj.number, 'number')}
                     className="flex items-center justify-center gap-1.5 px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors cursor-pointer shrink-0"
-                  >
+                   material="tinted" tint={0.5}>
                     {copiedText === 'number' ? <Check className="w-4 h-4" strokeWidth={1.5} /> : <Copy className="w-4 h-4" strokeWidth={1.5} />}
                     <span>{copiedText === 'number' ? 'কপি হয়েছে' : 'কপি নাম্বার'}</span>
-                  </button>
+                  </GlassButton>
                 </div>
               )}
 
@@ -515,14 +516,14 @@ export default function AddBalancePage() {
                   <span className="px-3 py-1.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] font-mono font-bold text-sm text-[#104b98] dark:text-sky-400 tabular-nums">
                     {profileId}
                   </span>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleCopy(profileId, 'profileId')}
                     className="px-3 py-1.5 bg-[#104b98] hover:bg-[#0d3d7d] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     {copiedText === 'profileId' ? <Check className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
                     <span>{copiedText === 'profileId' ? 'কপি হয়েছে' : 'আইডি কপি'}</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -559,7 +560,7 @@ export default function AddBalancePage() {
                 {/* Quick Chips */}
                 <div className="flex flex-wrap gap-2 mt-2.5">
                   {quickAmounts.map(val => (
-                    <button
+                    <GlassButton
                       key={val}
                       type="button"
                       onClick={() => setAmount(String(val))}
@@ -568,9 +569,9 @@ export default function AddBalancePage() {
                           ? 'bg-[#c2410c] text-white border-[#c2410c]'
                           : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       +৳{val}
-                    </button>
+                    </GlassButton>
                   ))}
                 </div>
               </div>
@@ -621,11 +622,11 @@ export default function AddBalancePage() {
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={submitting}
                 className="w-full py-3.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-[10px] text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
-              >
+               material="tinted" tint={0.5}>
                 {submitting ? (
                   <>
                     <RefreshCw className="w-5 h-5 animate-spin" strokeWidth={1.5} />
@@ -637,7 +638,7 @@ export default function AddBalancePage() {
                     <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
                   </>
                 )}
-              </button>
+              </GlassButton>
             </form>
 
           </div>
@@ -650,13 +651,13 @@ export default function AddBalancePage() {
               <h3 className="font-bold text-base text-zinc-900 dark:text-zinc-50 tabular-nums">
                 আপনার অ্যাড ব্যালেন্স আবেদনসমূহ ({history.length})
               </h3>
-              <button
+              <GlassButton
                 onClick={() => loadHistory(true)}
                 className="text-xs text-[#c2410c] hover:text-[#9a3412] font-semibold flex items-center gap-1 cursor-pointer"
-              >
+               tint={0.5}>
                 <RefreshCw className={`w-3.5 h-3.5 ${loadingHistory ? 'animate-spin' : ''}`} strokeWidth={1.5} />
                 <span>রিফ্রেশ</span>
-              </button>
+              </GlassButton>
             </div>
 
             {loadingHistory ? (
@@ -777,14 +778,14 @@ export default function AddBalancePage() {
                 })}
                 {hasMoreHistory && (
                   <div className="flex justify-center pt-2">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleLoadMoreHistory}
                       disabled={loadingMoreHistory}
                       className="px-4 py-2 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
-                    >
+                     material="tinted" tint={0.5}>
                       {loadingMoreHistory ? 'লোড হচ্ছে...' : 'আরও ৫০টি রিকোয়েস্ট লোড করুন (Load more)'}
-                    </button>
+                    </GlassButton>
                   </div>
                 )}
               </div>

@@ -85,7 +85,7 @@ export default function AddedToCartToastCard() {
       className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+4.75rem)] lg:bottom-6 right-3 sm:right-6 z-[95] w-[calc(100vw-24px)] max-w-[380px] bg-white/75 dark:bg-[#111113]/80 border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl p-3.5"
       role="status"
       aria-live="polite"
-    >
+     tint={0.5}>
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-[10px] bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-900/50 text-[#c2410c] dark:text-orange-400 flex items-center justify-center shrink-0">
           <ShoppingCart className="w-4 h-4" strokeWidth={1.5} />
@@ -104,7 +104,7 @@ export default function AddedToCartToastCard() {
               material="tinted"
               pull={false}
               className="!h-7 !w-7 !px-0 -mt-1 -mr-1 rounded-lg bg-white/30 dark:bg-white/5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
-            >
+             tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
             </GlassButton>
           </div>
@@ -131,7 +131,7 @@ export default function AddedToCartToastCard() {
               material="tinted"
               pull={false}
               className="!h-8 !px-3 rounded-[10px] text-xs font-semibold text-white bg-[#c2410c] hover:bg-[#9a3412]"
-            >
+             tint={0.5}>
               কার্ট দেখুন
             </GlassButton>
           </div>

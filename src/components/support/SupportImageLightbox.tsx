@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, Download, ZoomIn } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface SupportImageLightboxProps {
   isOpen: boolean;
@@ -55,13 +56,13 @@ export default function SupportImageLightbox({
             <span className="hidden sm:inline">ডাউনলোড</span>
           </a>
 
-          <button
+          <GlassButton
             onClick={onClose}
             className="p-2 rounded-[10px] bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
             title="বন্ধ করুন"
-          >
+           material="tinted" tint={0.5}>
             <X className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       </div>
 

@@ -87,6 +87,7 @@ import {
 } from '../lib/resellerOrderActionsService';
 import { getHdProductImageUrl, getThumbnailProductImageUrl, handleHdImageError } from '../lib/imageOptimizer';
 import { getSiteSocialSettings, DEFAULT_SITE_SETTINGS, type SiteSocialSettings } from '../lib/siteSettingsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export type TimelineEvent = OrderTimelineEvent;
 
@@ -1564,34 +1565,34 @@ export default function OrdersPage() {
                   {/* Top Control Bar (Strictly hidden during HD Image Download) */}
                   <div className="no-print print:hidden bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3 sm:p-4 rounded-xl space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2.5">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleCloseInvoiceView}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm font-bold text-zinc-700 dark:text-zinc-200 hover:text-[#c2410c] transition-colors cursor-pointer"
-                      >
+                       material="tinted" tint={0.5}>
                         <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
                         <span>সকল অর্ডারে ফিরে যান</span>
-                      </button>
+                      </GlassButton>
 
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleCopyOrderNumber(activeInvoiceOrder.orderNumber)}
                           className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono font-bold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                           title="অর্ডার আইডি কপি করুন"
-                        >
+                         material="tinted" tint={0.5}>
                           <span>#{activeInvoiceOrder.orderNumber}</span>
                           {copiedOrderNumber === activeInvoiceOrder.orderNumber ? (
                             <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} />
                           ) : (
                             <Copy className="w-3.5 h-3.5 text-zinc-400" strokeWidth={1.5} />
                           )}
-                        </button>
+                        </GlassButton>
 
                         {getStatusBadge(activeInvoiceOrder.status)}
 
                         {/* Delivery Charge in Invoice Toggle Button */}
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setShowDeliveryChargeInPdf(!showDeliveryChargeInPdf)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-bold transition-colors cursor-pointer border ${
@@ -1600,48 +1601,48 @@ export default function OrdersPage() {
                               : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
                           }`}
                           title="ইনভয়েসে ডেলিভারি চার্জ দেখাবেন কি না তা সুইচ করুন"
-                        >
+                         material="tinted" tint={0.5}>
                           <Truck className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>ইনভয়েসে চার্জ: {showDeliveryChargeInPdf ? 'দেখাচ্ছে (ON)' : 'বন্ধ (OFF)'}</span>
-                        </button>
+                        </GlassButton>
 
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleDownloadInvoice('png')}
                           disabled={isDownloadingPdf}
                           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[10px] bg-[#104b98] hover:bg-[#0d3c7a] text-white font-bold transition-colors cursor-pointer disabled:opacity-60"
-                        >
+                         material="tinted" tint={0.5}>
                           {isDownloadingPdf ? (
                             <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
                           ) : (
                             <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
                           )}
                           <span>{isDownloadingPdf ? 'ইমেজ তৈরি হচ্ছে...' : 'ইনভয়েস ডাউনলোড (HD PNG)'}</span>
-                        </button>
+                        </GlassButton>
 
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleDownloadInvoice('jpg')}
                           disabled={isDownloadingPdf}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition-colors cursor-pointer disabled:opacity-60"
-                        >
+                         material="tinted" tint={0.5}>
                           <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>JPG</span>
-                        </button>
+                        </GlassButton>
                       </div>
                     </div>
 
                     {/* Secondary Management Actions (Edit Brand, Payment) */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 text-xs">
                       <div className="flex flex-wrap items-center gap-2">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleStartEditUserInfo(targetProfile)}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] font-bold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
-                        >
+                         material="tinted" tint={0.5}>
                           <Pencil className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} />
                           <span>স্টোর তথ্য এডিট</span>
-                        </button>
+                        </GlassButton>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
@@ -1654,7 +1655,7 @@ export default function OrdersPage() {
 
                         {activeInvoiceOrder.status !== 'cancelled' && activeInvoiceOrder.paymentStatus !== 'Verification Pending' && !isDeliveryChargePaid && (
                           <>
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => {
                                 setPaymentErrorMessage(null);
@@ -1665,12 +1666,12 @@ export default function OrdersPage() {
                                 });
                               }}
                               className="bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold py-1.5 px-3.5 rounded-[10px] inline-flex items-center gap-1.5 transition-colors cursor-pointer tabular-nums"
-                            >
+                             material="tinted" tint={0.5}>
                               <Wallet className="w-3.5 h-3.5" strokeWidth={1.5} />
                               <span>ডেলিভারি চার্জ পেমেন্ট (৳{toBengaliNumber(activeInvoiceOrder.deliveryCharge)})</span>
-                            </button>
+                            </GlassButton>
 
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => {
                                 setPaymentErrorMessage(null);
@@ -1681,9 +1682,9 @@ export default function OrdersPage() {
                                 });
                               }}
                               className="bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-bold py-1.5 px-3 rounded-[10px] inline-flex items-center gap-1 transition-colors cursor-pointer border border-zinc-200 dark:border-zinc-800"
-                            >
+                             material="tinted" tint={0.5}>
                               <span>ফুল পেমেন্ট</span>
-                            </button>
+                            </GlassButton>
                           </>
                         )}
                       </div>
@@ -1704,13 +1705,13 @@ export default function OrdersPage() {
                             <Store className="w-4 h-4 text-emerald-600 shrink-0" strokeWidth={1.5} />
                             <span>স্টোর ব্র্যান্ড ও প্রতিনিধির তথ্য (ডাটাবেজে সেভ হবে এবং ইনভয়েসে প্রিন্ট হবে)</span>
                           </h4>
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => setIsEditingUserInfo(false)}
                             className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
-                          >
+                           tint={0.5}>
                             <X className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -1789,22 +1790,22 @@ export default function OrdersPage() {
                         </div>
 
                         <div className="flex justify-end gap-2 pt-1">
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => setIsEditingUserInfo(false)}
                             className="px-3 py-1.5 rounded-[8px] text-xs font-semibold bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer"
-                          >
+                           material="tinted" tint={0.5}>
                             বাতিল
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             onClick={handleSaveUserInfoToDb}
                             disabled={isSavingUserInfo}
                             className="px-4 py-1.5 rounded-[8px] text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-                          >
+                           material="tinted" tint={0.5}>
                             <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
                             <span>{isSavingUserInfo ? 'সেভ হচ্ছে...' : 'সেভ করুন'}</span>
-                          </button>
+                          </GlassButton>
                         </div>
                       </div>
                     )}
@@ -1864,14 +1865,14 @@ export default function OrdersPage() {
                     
                     {/* Action Button: Download & Share */}
                     <div className="flex flex-col items-center justify-center space-y-4">
-                      <button 
+                      <GlassButton 
                         onClick={handleDownloadAndShareInvoice}
                         disabled={isDownloadingPdf}
                         className="inline-flex items-center gap-2 px-6 py-2.5 rounded-[10px] border border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors disabled:opacity-50 cursor-pointer"
-                      >
+                       tint={0.5}>
                         <Download className="w-5 h-5" strokeWidth={1.5} />
                         <span>ডাউনলোড অ্যান্ড শেয়ার ইনভয়েস</span>
-                      </button>
+                      </GlassButton>
 
                       {/* Courier Link Section directly below Download Option */}
                       <div className="w-full max-w-md bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 text-center space-y-2.5">
@@ -1889,13 +1890,13 @@ export default function OrdersPage() {
                               </a>
                             </div>
                             <div className="flex justify-center">
-                              <button 
+                              <GlassButton 
                                 onClick={() => handleCopyTrackingLink()}
                                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-[8px] border border-emerald-600 bg-white dark:bg-zinc-900 text-emerald-700 dark:text-emerald-400 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer"
-                              >
+                               material="tinted" tint={0.5}>
                                 <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
                                 <span>{copiedTrackingLink ? 'লিংক কপি হয়েছে!' : 'ট্র্যাকিং লিংক কপি করুন'}</span>
-                              </button>
+                              </GlassButton>
                             </div>
                           </div>
                         ) : (
@@ -1942,12 +1943,12 @@ export default function OrdersPage() {
                         <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                           ম্যানুয়ালি কাস্টমারের ইমেইলে ইনভয়েস কপি ও কনফার্মেশন আপডেট পাঠাতে চাপুন:
                         </p>
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleSendInvoiceEmail(activeInvoiceOrder)}
                           disabled={sendingEmailOrder === activeInvoiceOrder.id}
                           className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[10px] bg-[#104b98] hover:bg-[#0d3c7a] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 shrink-0"
-                        >
+                         material="tinted" tint={0.5}>
                           {sendingEmailOrder === activeInvoiceOrder.id ? (
                             <>
                               <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -1964,7 +1965,7 @@ export default function OrdersPage() {
                               <span>কাস্টমারের ইমেইলে ইনভয়েস পাঠান</span>
                             </>
                           )}
-                        </button>
+                        </GlassButton>
                       </div>
                     </div>
 
@@ -2072,12 +2073,12 @@ export default function OrdersPage() {
 
                   {/* Bottom Direct Image Download Buttons (PNG & JPG Only — No PDF) */}
                   <div className="flex flex-wrap items-center justify-center gap-3 py-2 no-print">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleDownloadInvoice('png')}
                       disabled={isDownloadingPdf}
                       className="w-full sm:w-auto bg-[#104b98] hover:bg-[#0d3c7a] text-white text-xs sm:text-sm font-bold py-3 px-7 rounded-[10px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
-                    >
+                     material="tinted" tint={0.5}>
                       {isDownloadingPdf ? (
                         <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
                       ) : (
@@ -2088,17 +2089,17 @@ export default function OrdersPage() {
                           ? 'HD ইনভয়েস ইমেজ তৈরি হচ্ছে...'
                           : 'ইনভয়েস ডাউনলোড করুন (HD PNG Image)'}
                       </span>
-                    </button>
+                    </GlassButton>
 
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleDownloadInvoice('jpg')}
                       disabled={isDownloadingPdf}
                       className="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold py-3 px-6 rounded-[10px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
-                    >
+                     material="tinted" tint={0.5}>
                       <Download className="w-4 h-4" strokeWidth={1.5} />
                       <span>JPG ইমেজ ডাউনলোড (JPG)</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </>
               );
@@ -2115,7 +2116,7 @@ export default function OrdersPage() {
             {/* 1. Top 4 Navigation Cards */}
             <div className="rounded-xl p-1.5 sm:p-2 bg-zinc-100/80 dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800">
               <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setSearchParams(params => {
@@ -2132,14 +2133,14 @@ export default function OrdersPage() {
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   <ClipboardList className={`w-5 h-5 shrink-0 ${currentTab === 'list' ? 'text-white' : 'text-[#104b98] dark:text-sky-400'}`} strokeWidth={1.5} />
                   <span className="text-[10px] min-[380px]:text-[11px] sm:text-xs md:text-[13px] font-bold leading-tight whitespace-nowrap truncate max-w-full">
                     অর্ডার লিস্ট
                   </span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setSearchParams(params => {
@@ -2156,14 +2157,14 @@ export default function OrdersPage() {
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   <BarChart3 className={`w-5 h-5 shrink-0 ${currentTab === 'report' ? 'text-white' : 'text-[#104b98] dark:text-sky-400'}`} strokeWidth={1.5} />
                   <span className="text-[10px] min-[380px]:text-[11px] sm:text-xs md:text-[13px] font-bold leading-tight whitespace-nowrap truncate max-w-full">
                     অর্ডার রিপোর্ট
                   </span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setSearchParams(params => {
@@ -2180,14 +2181,14 @@ export default function OrdersPage() {
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   <TrendingUp className={`w-5 h-5 shrink-0 ${currentTab === 'sales' ? 'text-white' : 'text-[#104b98] dark:text-sky-400'}`} strokeWidth={1.5} />
                   <span className="text-[10px] min-[380px]:text-[11px] sm:text-xs md:text-[13px] font-bold leading-tight whitespace-nowrap truncate max-w-full">
                     সেলস ড্যাশবোর্ড
                   </span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setSearchParams(params => {
@@ -2203,12 +2204,12 @@ export default function OrdersPage() {
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   <Zap className={`w-5 h-5 shrink-0 ${currentTab === 'active' ? 'text-white' : 'text-[#104b98] dark:text-sky-400'}`} strokeWidth={1.5} />
                   <span className="text-[10px] min-[380px]:text-[11px] sm:text-xs md:text-[13px] font-bold leading-tight whitespace-nowrap truncate max-w-full">
                     অ্যাক্টিভ অর্ডারস
                   </span>
-                </button>
+                </GlassButton>
               </div>
             </div>
 
@@ -2228,14 +2229,14 @@ export default function OrdersPage() {
                         অর্ডার রিপোর্ট ফিল্টার
                       </h2>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleResetReportFilters}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer"
-                    >
+                     tint={0.5}>
                       <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                       <span>রিসেট</span>
-                    </button>
+                    </GlassButton>
                   </div>
 
                   {/* Row 1: Order Status & Customer Mobile */}
@@ -2323,14 +2324,14 @@ export default function OrdersPage() {
 
                   {/* Search Button */}
                   <div className="pt-1 flex items-center gap-2.5">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleApplyReportFilters}
                       className="px-5 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-[10px] text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       <Search className="w-4 h-4" strokeWidth={1.5} />
                       <span>রিপোর্ট খুঁজুন (Search)</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
 
@@ -2619,7 +2620,7 @@ export default function OrdersPage() {
                                 </td>
 
                                 <td className="px-0.5 py-2 sm:px-2 sm:py-2.5 text-center align-top">
-                                  <button
+                                  <GlassButton
                                     type="button"
                                     onClick={() => {
                                       setActiveInvoiceOrder(order);
@@ -2632,9 +2633,9 @@ export default function OrdersPage() {
                                     className="w-7 h-6 sm:w-8 sm:h-7 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[8px] inline-flex items-center justify-center cursor-pointer transition-colors"
                                     title="ইনভয়েস দেখুন (View Invoice)"
                                     aria-label="View Invoice"
-                                  >
+                                   material="tinted" tint={0.5}>
                                     <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
-                                  </button>
+                                  </GlassButton>
                                 </td>
                               </tr>
                             );
@@ -2689,25 +2690,25 @@ export default function OrdersPage() {
                       </span>
 
                       <div className="flex items-center border border-zinc-200 dark:border-zinc-700 rounded-[10px] overflow-hidden text-[11px] sm:text-xs">
-                        <button
+                        <GlassButton
                           type="button"
                           disabled={reportCurrentPage <= 1}
                           onClick={() => setReportCurrentPage(p => Math.max(1, p - 1))}
                           className="px-3 py-1.5 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed border-r border-zinc-200 dark:border-zinc-700 cursor-pointer"
-                        >
+                         material="tinted" tint={0.5}>
                           পূর্ববর্তী
-                        </button>
+                        </GlassButton>
                         <span className="px-3.5 py-1.5 bg-[#c2410c] text-white font-bold tabular-nums">
                           {reportCurrentPage}
                         </span>
-                        <button
+                        <GlassButton
                           type="button"
                           disabled={reportCurrentPage * reportPageSize >= filteredReportOrders.length}
                           onClick={() => setReportCurrentPage(p => p + 1)}
                           className="px-3 py-1.5 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed border-l border-zinc-200 dark:border-zinc-700 cursor-pointer"
-                        >
+                         material="tinted" tint={0.5}>
                           পরবর্তী
-                        </button>
+                        </GlassButton>
                       </div>
                     </div>
                   </div>
@@ -2755,7 +2756,7 @@ export default function OrdersPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleQuickSalesFilter('all')}
                         className={`px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-[8px] border transition-colors cursor-pointer ${
@@ -2763,10 +2764,10 @@ export default function OrdersPage() {
                             ? 'bg-[#c2410c] text-white border-[#c2410c]'
                             : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         সকল সময়
-                      </button>
-                      <button
+                      </GlassButton>
+                      <GlassButton
                         type="button"
                         onClick={() => handleQuickSalesFilter('today')}
                         className={`px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-[8px] border transition-colors cursor-pointer ${
@@ -2774,10 +2775,10 @@ export default function OrdersPage() {
                             ? 'bg-[#c2410c] text-white border-[#c2410c]'
                             : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         আজ
-                      </button>
-                      <button
+                      </GlassButton>
+                      <GlassButton
                         type="button"
                         onClick={() => handleQuickSalesFilter('7days')}
                         className={`px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-[8px] border transition-colors cursor-pointer ${
@@ -2785,10 +2786,10 @@ export default function OrdersPage() {
                             ? 'bg-[#c2410c] text-white border-[#c2410c]'
                             : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         গত ৭ দিন
-                      </button>
-                      <button
+                      </GlassButton>
+                      <GlassButton
                         type="button"
                         onClick={() => handleQuickSalesFilter('month')}
                         className={`px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-[8px] border transition-colors cursor-pointer ${
@@ -2796,9 +2797,9 @@ export default function OrdersPage() {
                             ? 'bg-[#c2410c] text-white border-[#c2410c]'
                             : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         এই মাস
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
 
@@ -2815,23 +2816,23 @@ export default function OrdersPage() {
                       onChange={(e) => setSalesToDate(e.target.value)}
                       className="flex-1 min-w-[130px] h-9 px-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:outline-hidden focus:border-[#c2410c]"
                     />
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleApplySalesFilters}
                       className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] shrink-0 inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors"
                       title="খুঁজুন"
-                    >
+                     material="tinted" tint={0.5}>
                       <Search className="w-3.5 h-3.5" strokeWidth={1.5} />
                       <span>ফিল্টার</span>
-                    </button>
+                    </GlassButton>
                     {(salesAppliedFilters.fromDate || salesAppliedFilters.toDate) && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleResetSalesFilters}
                         className="h-9 px-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
-                      >
+                       material="tinted" tint={0.5}>
                         রিসেট
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
                 </div>
@@ -2984,7 +2985,7 @@ export default function OrdersPage() {
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
                                 <CheckCircle2 className="w-3 h-3" strokeWidth={1.5} /> Delivered
                               </span>
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={() => {
                                   setActiveInvoiceOrder(rec.rawOrder);
@@ -2995,9 +2996,9 @@ export default function OrdersPage() {
                                   });
                                 }}
                                 className="px-2 py-0.5 rounded-[8px] border border-zinc-300 dark:border-zinc-700 text-[#104b98] dark:text-sky-400 hover:bg-[#104b98] hover:text-white hover:border-[#104b98] text-[11px] font-semibold transition-colors cursor-pointer"
-                              >
+                               tint={0.5}>
                                 বিস্তারিত »
-                              </button>
+                              </GlassButton>
                             </div>
                           </div>
                         </div>
@@ -3053,7 +3054,7 @@ export default function OrdersPage() {
                     </div>
 
                     {(currentTab === 'active' ? activeSubFilter !== 'all' : filterParam !== 'all') && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           if (currentTab === 'active') {
@@ -3068,9 +3069,9 @@ export default function OrdersPage() {
                           }
                         }}
                         className="text-[11px] sm:text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer shrink-0"
-                      >
+                       tint={0.5}>
                         সব দেখুন
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
 
@@ -3081,7 +3082,7 @@ export default function OrdersPage() {
                       aria-label="অ্যাক্টিভ অর্ডার স্ট্যাটাস ফিল্টার"
                       className="grid grid-cols-4 gap-1.5 sm:gap-2"
                     >
-                      <button
+                      <GlassButton
                         type="button"
                         role="radio"
                         aria-checked={activeSubFilter === 'all'}
@@ -3091,7 +3092,7 @@ export default function OrdersPage() {
                             ? 'bg-[#c2410c] border-[#c2410c] text-white'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-900 dark:text-zinc-100'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div
                           className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-colors ${
                             activeSubFilter === 'all'
@@ -3115,9 +3116,9 @@ export default function OrdersPage() {
                         >
                           {formatBnCount(statusCounts.active)}
                         </span>
-                      </button>
+                      </GlassButton>
 
-                      <button
+                      <GlassButton
                         type="button"
                         role="radio"
                         aria-checked={activeSubFilter === 'pending'}
@@ -3127,7 +3128,7 @@ export default function OrdersPage() {
                             ? 'bg-[#c2410c] border-[#c2410c] text-white'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-900 dark:text-zinc-100'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div
                           className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-colors ${
                             activeSubFilter === 'pending'
@@ -3151,9 +3152,9 @@ export default function OrdersPage() {
                         >
                           {formatBnCount(statusCounts.pending)}
                         </span>
-                      </button>
+                      </GlassButton>
 
-                      <button
+                      <GlassButton
                         type="button"
                         role="radio"
                         aria-checked={activeSubFilter === 'processing'}
@@ -3163,7 +3164,7 @@ export default function OrdersPage() {
                             ? 'bg-[#104b98] border-[#104b98] text-white'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-900 dark:text-zinc-100'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div
                           className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-colors ${
                             activeSubFilter === 'processing'
@@ -3187,9 +3188,9 @@ export default function OrdersPage() {
                         >
                           {formatBnCount(statusCounts.processing)}
                         </span>
-                      </button>
+                      </GlassButton>
 
-                      <button
+                      <GlassButton
                         type="button"
                         role="radio"
                         aria-checked={activeSubFilter === 'shipped'}
@@ -3199,7 +3200,7 @@ export default function OrdersPage() {
                             ? 'bg-emerald-700 border-emerald-700 text-white'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-900 dark:text-zinc-100'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div
                           className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-colors ${
                             activeSubFilter === 'shipped'
@@ -3223,13 +3224,13 @@ export default function OrdersPage() {
                         >
                           {formatBnCount(statusCounts.shipped)}
                         </span>
-                      </button>
+                      </GlassButton>
                     </div>
                   ) : (
                     /* Order List 6-Card Status Grid */
                     <div className="grid grid-cols-6 gap-1 min-[400px]:gap-1.5 sm:gap-2">
                       {/* 1. পেন্ডিং */}
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSearchParams(params => {
@@ -3250,7 +3251,7 @@ export default function OrdersPage() {
                             ? 'bg-orange-50 dark:bg-orange-950/40 border-[#c2410c]'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-orange-50/50'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-[8px] bg-[#c2410c] text-white flex items-center justify-center shrink-0">
                           <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
                         </div>
@@ -3260,10 +3261,10 @@ export default function OrdersPage() {
                         <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-[#c2410c] text-white text-[9px] sm:text-[11px] font-bold tabular-nums leading-tight">
                           {formatBnCount(statusCounts.pending)}
                         </span>
-                      </button>
+                      </GlassButton>
 
                       {/* 2. প্রসেসিং */}
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSearchParams(params => {
@@ -3284,7 +3285,7 @@ export default function OrdersPage() {
                             ? 'bg-sky-50 dark:bg-sky-950/40 border-[#104b98]'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-sky-50/50'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-[8px] bg-[#104b98]/10 text-[#104b98] dark:text-sky-400 flex items-center justify-center shrink-0">
                           <Settings className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
                         </div>
@@ -3294,10 +3295,10 @@ export default function OrdersPage() {
                         <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-[#104b98] text-white text-[9px] sm:text-[11px] font-bold tabular-nums leading-tight">
                           {formatBnCount(statusCounts.processing)}
                         </span>
-                      </button>
+                      </GlassButton>
 
                       {/* 3. শিপিং */}
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSearchParams(params => {
@@ -3318,7 +3319,7 @@ export default function OrdersPage() {
                             ? 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-700'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-cyan-50/50'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-[8px] bg-cyan-700/15 text-cyan-700 dark:text-cyan-400 flex items-center justify-center shrink-0">
                           <Truck className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
                         </div>
@@ -3328,10 +3329,10 @@ export default function OrdersPage() {
                         <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-cyan-700 text-white text-[9px] sm:text-[11px] font-bold tabular-nums leading-tight">
                           {formatBnCount(statusCounts.shipped)}
                         </span>
-                      </button>
+                      </GlassButton>
 
                       {/* 4. কমপ্লিট */}
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSearchParams(params => {
@@ -3352,7 +3353,7 @@ export default function OrdersPage() {
                             ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-700'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-emerald-50/50'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-[8px] bg-emerald-700 text-white flex items-center justify-center shrink-0">
                           <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
                         </div>
@@ -3362,10 +3363,10 @@ export default function OrdersPage() {
                         <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[9px] sm:text-[11px] font-bold tabular-nums leading-tight">
                           {formatBnCount(statusCounts.delivered)}
                         </span>
-                      </button>
+                      </GlassButton>
 
                       {/* 5. ক্যানসেল */}
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSearchParams(params => {
@@ -3386,7 +3387,7 @@ export default function OrdersPage() {
                             ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-700'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-rose-50/50'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-[8px] bg-rose-700 text-white flex items-center justify-center shrink-0">
                           <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
                         </div>
@@ -3396,10 +3397,10 @@ export default function OrdersPage() {
                         <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-rose-700 text-white text-[9px] sm:text-[11px] font-bold tabular-nums leading-tight">
                           {formatBnCount(statusCounts.cancelled)}
                         </span>
-                      </button>
+                      </GlassButton>
 
                       {/* 6. রিটার্ন */}
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSearchParams(params => {
@@ -3420,7 +3421,7 @@ export default function OrdersPage() {
                             ? 'bg-zinc-200 dark:bg-zinc-800 border-zinc-600'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-[8px] bg-zinc-700/15 text-zinc-700 dark:text-zinc-300 flex items-center justify-center shrink-0">
                           <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
                         </div>
@@ -3430,7 +3431,7 @@ export default function OrdersPage() {
                         <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-zinc-700 text-white text-[9px] sm:text-[11px] font-bold tabular-nums leading-tight">
                           {formatBnCount(statusCounts.returned)}
                         </span>
-                      </button>
+                      </GlassButton>
                     </div>
                   )}
                 </div>
@@ -3449,18 +3450,18 @@ export default function OrdersPage() {
                         className="w-full h-10 sm:h-11 pl-10 pr-8 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#c2410c]"
                       />
                       {searchQuery && (
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setSearchQuery('')}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 cursor-pointer"
                           aria-label="Clear search"
-                        >
+                         tint={0.5}>
                           <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       )}
                     </div>
 
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setShowListFilterPanel(prev => !prev)}
                       className={`h-10 sm:h-11 px-3.5 sm:px-4 rounded-[10px] border font-semibold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
@@ -3468,10 +3469,10 @@ export default function OrdersPage() {
                           ? 'bg-[#c2410c] text-white border-[#c2410c]'
                           : 'bg-white dark:bg-[#111113] text-zinc-800 dark:text-zinc-100 border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       <Filter className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
                       <span>ফিল্টার</span>
-                    </button>
+                    </GlassButton>
                   </div>
 
                   {/* Expandable Filter Panel */}
@@ -3528,7 +3529,7 @@ export default function OrdersPage() {
 
                       {hasExtraListFilters && (
                         <div className="flex justify-end">
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => {
                               setListPaymentFilter('all');
@@ -3537,10 +3538,10 @@ export default function OrdersPage() {
                               setListSortBy('newest');
                             }}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
-                          >
+                           tint={0.5}>
                             <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                             <span>সব ফিল্টার রিসেট করুন</span>
-                          </button>
+                          </GlassButton>
                         </div>
                       )}
                     </div>
@@ -3567,7 +3568,7 @@ export default function OrdersPage() {
                             আপনার সফলভাবে ডেলিভারিকৃত অর্ডারগুলোর বিস্তারিত ও প্রফিট হিস্টরি সহজেই দেখে নিতে পারেন।
                           </p>
                           <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => {
                                 setSearchParams((params) => {
@@ -3579,16 +3580,16 @@ export default function OrdersPage() {
                                 });
                               }}
                               className="px-3 py-1.5 rounded-[8px] bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors"
-                            >
+                             material="tinted" tint={0.5}>
                               View status
-                            </button>
-                            <button
+                            </GlassButton>
+                            <GlassButton
                               type="button"
                               onClick={() => setDismissedCompletedCard(true)}
                               className="px-3 py-1.5 rounded-[8px] bg-white dark:bg-zinc-900 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold cursor-pointer whitespace-nowrap hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
-                            >
+                             material="tinted" tint={0.5}>
                               Dismiss
-                            </button>
+                            </GlassButton>
                           </div>
                         </div>
                       </div>
@@ -3707,25 +3708,25 @@ export default function OrdersPage() {
 
                             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5">
                               {getCatalogStatusLabel(order.status)}
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={openOrderInvoice}
                                 className="px-2.5 py-0.5 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-[#104b98] dark:text-sky-400 hover:bg-[#104b98] hover:text-white hover:border-[#104b98] rounded-[8px] text-[11px] sm:text-xs font-semibold inline-flex items-center gap-0.5 transition-colors cursor-pointer"
-                              >
+                               material="tinted" tint={0.5}>
                                 <span>বিস্তারিত »</span>
-                              </button>
+                              </GlassButton>
                               {canResellerModifyOrder(order) && (
-                                <button
+                                <GlassButton
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleInitiateCancel(order);
                                   }}
                                   className="px-2.5 py-0.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-400 hover:bg-rose-700 hover:text-white rounded-[8px] text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
-                                >
+                                 material="tinted" tint={0.5}>
                                   <Trash2 className="w-3 h-3" strokeWidth={1.5} />
                                   <span>অর্ডার বাতিল</span>
-                                </button>
+                                </GlassButton>
                               )}
                             </div>
                           </div>
@@ -3757,15 +3758,15 @@ export default function OrdersPage() {
                               </p>
                             </div>
 
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={openOrderInvoice}
                               className="w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 hover:bg-[#c2410c] text-zinc-700 dark:text-zinc-300 hover:text-white border border-zinc-200 dark:border-zinc-800 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                               title="বিস্তারিত দেখুন"
                               aria-label="বিস্তারিত দেখুন"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
-                            </button>
+                            </GlassButton>
                           </div>
                         </div>
                       );
@@ -3801,7 +3802,7 @@ export default function OrdersPage() {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
             <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[12px] shadow-sm dark:shadow-none w-full max-w-[460px] p-6 sm:p-7 relative">
               
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setShowPaymentModal(prev => ({ ...prev, isOpen: false }));
@@ -3809,9 +3810,9 @@ export default function OrdersPage() {
                 }}
                 className="absolute right-3.5 top-3.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer transition-colors"
                 title="বন্ধ করুন"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
 
               {!selectedGateway ? (
                 <div className="text-center">
@@ -3834,17 +3835,17 @@ export default function OrdersPage() {
                   </div>
 
                   <div className="mt-2 mb-4">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleExecutePayment('ব্যালান্স')}
                       disabled={isProcessingPayment}
                       className="w-full max-w-[280px] mx-auto bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs sm:text-sm py-2.5 px-6 rounded-[10px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-75"
-                    >
+                     material="tinted" tint={0.5}>
                       {isProcessingPayment ? (
                         <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       ) : null}
                       <span>ব্যালান্স থেকে পেমেন্ট করুন»</span>
-                    </button>
+                    </GlassButton>
                     <p className="text-[11px] text-zinc-500 mt-1.5 tabular-nums">
                       ওয়ালেট ব্যালান্স: ৳{toBengaliNumber(liveWalletBalance)}
                     </p>
@@ -3861,14 +3862,14 @@ export default function OrdersPage() {
                     </p>
 
                     <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSelectedGateway('bkash');
                           setGatewayAccountNumber(activeInvoiceOrder.customerPhone || '');
                         }}
                         className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#e2136e] rounded-[10px] p-2.5 flex flex-col items-center justify-center gap-1.5 group cursor-pointer transition-colors"
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="h-7 flex items-center justify-center">
                           <svg className="h-6 w-auto" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M18 4L28 18L16 21L8 9L18 4Z" fill="#e2136e" />
@@ -3880,16 +3881,16 @@ export default function OrdersPage() {
                         <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-[#e2136e] transition-colors">
                           বিকাশ »
                         </span>
-                      </button>
+                      </GlassButton>
 
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSelectedGateway('nagad');
                           setGatewayAccountNumber(activeInvoiceOrder.customerPhone || '');
                         }}
                         className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#ea580c] rounded-[10px] p-2.5 flex flex-col items-center justify-center gap-1.5 group cursor-pointer transition-colors"
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="h-7 flex items-center justify-center">
                           <svg className="h-6 w-auto" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="16" cy="18" r="12" fill="#ea580c" />
@@ -3900,16 +3901,16 @@ export default function OrdersPage() {
                         <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-[#ea580c] transition-colors">
                           নগদ »
                         </span>
-                      </button>
+                      </GlassButton>
 
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSelectedGateway('rocket');
                           setGatewayAccountNumber(activeInvoiceOrder.customerPhone || '');
                         }}
                         className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#8c3494] rounded-[10px] p-2.5 flex flex-col items-center justify-center gap-1.5 group cursor-pointer transition-colors"
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="h-7 flex items-center justify-center">
                           <svg className="h-6 w-auto" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M6 28L15 6L24 20L17 21L14 28L12 22L6 28Z" fill="#8c3494" />
@@ -3919,7 +3920,7 @@ export default function OrdersPage() {
                         <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-[#8c3494] transition-colors">
                           রকেট »
                         </span>
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
                 </div>
@@ -3978,15 +3979,15 @@ export default function OrdersPage() {
                   </div>
 
                   <div className="flex items-center justify-between pt-2">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setSelectedGateway(null)}
                       className="px-4 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       « ফিরে যান
-                    </button>
+                    </GlassButton>
 
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleExecutePayment(selectedGateway === 'bkash' ? 'বিকাশ' : selectedGateway === 'nagad' ? 'নগদ' : 'রকেট')}
                       disabled={isProcessingPayment || !gatewayAccountNumber || !gatewayTrxId}
@@ -3997,12 +3998,12 @@ export default function OrdersPage() {
                             ? 'bg-[#ea580c] hover:bg-[#c2410c]' 
                             : 'bg-[#8c3494] hover:bg-[#6b21a8]'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       {isProcessingPayment ? (
                         <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       ) : null}
                       <span>পেমেন্ট সম্পন্ন করুন »</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               )}
@@ -4016,14 +4017,14 @@ export default function OrdersPage() {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
             <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[12px] shadow-sm dark:shadow-none w-full max-w-[480px] p-6 text-left relative">
               
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowCancelModal(prev => ({ ...prev, isOpen: false, order: null }))}
                 className="absolute right-3.5 top-3.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer transition-colors"
                 title="বন্ধ করুন"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
 
               <div className="flex items-start gap-3 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
@@ -4131,27 +4132,27 @@ export default function OrdersPage() {
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowCancelModal(prev => ({ ...prev, isOpen: false, order: null }))}
                   className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   না, ফিরে যান
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleConfirmCancelOrder}
                   disabled={isCancellingOrder}
                   className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-70"
-                >
+                 material="tinted" tint={0.5}>
                   {isCancellingOrder ? (
                     <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   )}
                   <span>হ্যাঁ, অর্ডার বাতিল করুন</span>
-                </button>
+                </GlassButton>
               </div>
 
             </div>
@@ -4163,14 +4164,14 @@ export default function OrdersPage() {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
             <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[12px] shadow-sm dark:shadow-none w-full max-w-lg p-6 sm:p-7 text-left relative">
               
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowContactSupportModal({ isOpen: false, order: null })}
                 className="absolute right-4 top-4 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1.5 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 title="বন্ধ করুন"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
 
               <div className="flex items-start gap-3.5 mb-4">
                 <div className="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800 flex items-center justify-center shrink-0 mt-0.5">
@@ -4277,13 +4278,13 @@ export default function OrdersPage() {
               })()}
 
               <div className="flex justify-end pt-3 border-t border-zinc-200 dark:border-zinc-800">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowContactSupportModal({ isOpen: false, order: null })}
                   className="px-5 py-2 bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 rounded-[10px] text-xs font-bold transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   ঠিক আছে, ফিরে যান
-                </button>
+                </GlassButton>
               </div>
 
             </div>
@@ -4294,13 +4295,13 @@ export default function OrdersPage() {
         {showEmailPromptModal && activeInvoiceOrder && (
           <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 animate-in fade-in duration-200">
             <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[12px] max-w-md w-full p-6 shadow-sm dark:shadow-none relative">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowEmailPromptModal(false)}
                 className="absolute right-4 top-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 rounded-[8px] cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
 
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-[10px] bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[#104b98] dark:text-sky-400 flex items-center justify-center shrink-0">
@@ -4336,19 +4337,19 @@ export default function OrdersPage() {
                 </div>
 
                 <div className="flex items-center justify-end gap-2.5 pt-2">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setShowEmailPromptModal(false)}
                     className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-bold transition-colors cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     বাতিল
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => handleSendInvoiceEmail(activeInvoiceOrder, manualCustomerEmailInput)}
                     disabled={!manualCustomerEmailInput.trim() || !manualCustomerEmailInput.includes('@') || sendingEmailOrder === activeInvoiceOrder.id}
                     className="inline-flex items-center gap-1.5 px-5 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     {sendingEmailOrder === activeInvoiceOrder.id ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -4360,7 +4361,7 @@ export default function OrdersPage() {
                         <span>ইনভয়েস ইমেইল করুন</span>
                       </>
                     )}
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             </div>

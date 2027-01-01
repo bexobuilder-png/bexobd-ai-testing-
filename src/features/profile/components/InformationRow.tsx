@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface InformationRowProps {
   icon?: React.ReactNode;
@@ -74,19 +75,19 @@ export function InformationRow({
           <div className="flex items-center gap-1.5 shrink-0">
             {badge}
             {copyable && copyValue !== '' && (value || copyValue) && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleCopy}
                 className="p-1.5 rounded-[8px] text-[#104b98] dark:text-sky-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 title={copied ? t('actions.copied') : t('actions.copy')}
                 aria-label={t('actions.copy')}
-              >
+               tint={0.5}>
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
                 ) : (
                   <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
                 )}
-              </button>
+              </GlassButton>
             )}
           </div>
         )}

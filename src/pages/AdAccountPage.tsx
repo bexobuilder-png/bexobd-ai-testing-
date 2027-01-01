@@ -30,6 +30,7 @@ import {
 import MethodEmblem from '../components/payout/MethodEmblem';
 import { biometricAuthService, isPasskeyGateRequired } from '../lib/biometricAuthService';
 import { toBengaliNumber } from '../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 type PageStep = 'select_method' | 'method_accounts' | 'add_form' | 'add_success' | 'edit_form';
 
@@ -442,13 +443,13 @@ export default function AdAccountPage() {
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{successMessage}</span>
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setSuccessMessage('')}
               className="text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer shrink-0"
-            >
+             tint={0.5}>
               বন্ধ
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -458,13 +459,13 @@ export default function AdAccountPage() {
               <AlertCircle className="w-4 h-4 text-[#e51b23] shrink-0" />
               <span>{errorMessage}</span>
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setErrorMessage('')}
               className="text-xs font-bold text-[#e51b23] hover:underline cursor-pointer shrink-0"
-            >
+             tint={0.5}>
               বন্ধ
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -490,15 +491,15 @@ export default function AdAccountPage() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => loadAllData(true)}
                     disabled={loading}
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
                     <span>রিফ্রেশ</span>
-                  </button>
+                  </GlassButton>
                   {accounts.length > 0 && (
                     <Link
                       to="/dashboard/withdraw"
@@ -553,7 +554,7 @@ export default function AdAccountPage() {
                     const count = (accountsByMethod.get(method.key.toLowerCase()) || []).length;
                     const isActiveMethod = selectedMethod?.key.toLowerCase() === method.key.toLowerCase();
                     return (
-                      <button
+                      <GlassButton
                         key={method.id}
                         type="button"
                         role="radio"
@@ -564,7 +565,7 @@ export default function AdAccountPage() {
                             ? 'bg-orange-50/70 dark:bg-orange-950/25 border-[#c2410c] text-zinc-900 dark:text-zinc-50'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-white dark:hover:bg-zinc-900/80'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="flex items-center gap-3 min-w-0">
                           <MethodEmblem
                             method={method.key}
@@ -596,7 +597,7 @@ export default function AdAccountPage() {
                           }`}
                           strokeWidth={1.5}
                         />
-                      </button>
+                      </GlassButton>
                     );
                   })}
                 </div>
@@ -678,36 +679,36 @@ export default function AdAccountPage() {
 
                         <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                           {meta && (
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => {
                                 setSelectedMethodKey(meta.key);
                                 setStep('method_accounts');
                               }}
                               className="px-3 py-1.5 rounded-[8px] border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer"
-                            >
+                             tint={0.5}>
                               ম্যানেজ
-                            </button>
+                            </GlassButton>
                           )}
                           {settings.allow_edit_account && (
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => openEditAccount(acc, meta)}
                               className="p-2 rounded-[8px] border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-[#c2410c] hover:border-[#c2410c]/40 cursor-pointer"
                               title="সম্পাদনা করুন"
-                            >
+                             tint={0.5}>
                               <Pencil className="w-3.5 h-3.5" strokeWidth={1.5} />
-                            </button>
+                            </GlassButton>
                           )}
                           {settings.allow_delete_account && (
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => setDeleteTarget(acc)}
                               className="p-2 rounded-[8px] border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-[#e51b23] hover:border-rose-300 cursor-pointer"
                               title="মুছে ফেলুন"
-                            >
+                             tint={0.5}>
                               <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                            </button>
+                            </GlassButton>
                           )}
                         </div>
                       </div>
@@ -727,7 +728,7 @@ export default function AdAccountPage() {
             {/* Subpage Header */}
             <div className="px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setErrorMessage('');
@@ -735,20 +736,20 @@ export default function AdAccountPage() {
                   }}
                   className="p-1.5 -ml-1 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer shrink-0"
                   aria-label="পেছনে যান"
-                >
+                 tint={0.5}>
                   <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
                 <h2 className="text-base font-bold text-zinc-900 dark:text-white truncate">
                   {selectedMethod.name_bn} অ্যাকাউন্ট যোগ করুন
                 </h2>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setStep('select_method')}
                 className="text-xs font-semibold text-[#104b98] dark:text-sky-400 hover:underline shrink-0 cursor-pointer"
-              >
+               tint={0.5}>
                 সকল মাধ্যম
-              </button>
+              </GlassButton>
             </div>
 
             <form onSubmit={handleAddSubmit} className="p-4 sm:p-6 space-y-4">
@@ -798,7 +799,7 @@ export default function AdAccountPage() {
                   {selectedMethod.bank_list && selectedMethod.bank_list.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-0.5">
                       {selectedMethod.bank_list.slice(0, 6).map(b => (
-                        <button
+                        <GlassButton
                           key={b}
                           type="button"
                           onClick={() => setForm(f => ({ ...f, bankName: b }))}
@@ -807,9 +808,9 @@ export default function AdAccountPage() {
                               ? 'bg-[#c2410c] text-white border-[#c2410c]'
                               : 'bg-zinc-50 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-[#c2410c]/50'
                           }`}
-                        >
+                         material="tinted" tint={0.5}>
                           {b}
-                        </button>
+                        </GlassButton>
                       ))}
                     </div>
                   )}
@@ -953,11 +954,11 @@ export default function AdAccountPage() {
               </div>
 
               {/* Submit Button */}
-              <button
+              <GlassButton
                 type="submit"
                 disabled={saving}
                 className="w-full py-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
+               material="tinted" tint={0.5}>
                 {saving ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -969,7 +970,7 @@ export default function AdAccountPage() {
                     <span>যাচাই ও সংরক্ষণ করুন</span>
                   </>
                 )}
-              </button>
+              </GlassButton>
 
               {/* Bottom Verification Note */}
               <div className="rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-3 flex items-center gap-2.5">
@@ -1071,14 +1072,14 @@ export default function AdAccountPage() {
             </div>
 
             <div className="space-y-2.5 pt-1">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setStep('method_accounts')}
                 className="w-full py-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
+               material="tinted" tint={0.5}>
                 <Home className="w-4 h-4" strokeWidth={1.5} />
                 <span>ঠিক আছে</span>
-              </button>
+              </GlassButton>
 
               <Link
                 to="/dashboard/withdraw"
@@ -1099,7 +1100,7 @@ export default function AdAccountPage() {
             {/* Header Bar */}
             <div className="px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setErrorMessage('');
@@ -1107,9 +1108,9 @@ export default function AdAccountPage() {
                   }}
                   className="p-1.5 -ml-1 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer shrink-0"
                   aria-label="পেছনে যান"
-                >
+                 tint={0.5}>
                   <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
                 <h2 className="text-base font-bold text-zinc-900 dark:text-white truncate">
                   {selectedMethod.name_bn} অ্যাকাউন্টসমূহ
                 </h2>
@@ -1199,34 +1200,34 @@ export default function AdAccountPage() {
                       {/* Account Actions */}
                       <div className="flex items-center gap-1.5 shrink-0">
                         {!acc.is_default && (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => handleSetDefault(acc)}
                             className="p-2 rounded-[8px] border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-amber-600 hover:border-amber-300 cursor-pointer"
                             title="প্রাইমারি করুন"
-                          >
+                           tint={0.5}>
                             <Star className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         )}
                         {settings.allow_edit_account && (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => openEditAccount(acc, selectedMethod)}
                             className="p-2 rounded-[8px] border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-[#c2410c] hover:border-[#c2410c]/40 cursor-pointer"
                             title="অ্যাকাউন্ট সম্পাদনা"
-                          >
+                           tint={0.5}>
                             <Pencil className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         )}
                         {settings.allow_delete_account && (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => setDeleteTarget(acc)}
                             className="p-2 rounded-[8px] border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-[#e51b23] hover:border-rose-300 cursor-pointer"
                             title="মুছে ফেলুন"
-                          >
+                           tint={0.5}>
                             <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         )}
                       </div>
                     </div>
@@ -1235,14 +1236,14 @@ export default function AdAccountPage() {
               )}
 
               {/* Add More Button */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => openAddMoreForMethod(selectedMethod)}
                 className="w-full py-3 rounded-[10px] border border-[#c2410c] text-[#c2410c] dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/30 font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
+               tint={0.5}>
                 <Plus className="w-4 h-4" strokeWidth={1.5} />
                 <span>আরও {selectedMethod.name_bn} নম্বর যোগ করুন</span>
-              </button>
+              </GlassButton>
             </div>
           </div>
         )}
@@ -1253,7 +1254,7 @@ export default function AdAccountPage() {
         {step === 'edit_form' && selectedMethod && editingAccount && (
           <div className="max-w-[560px] mx-auto bg-white dark:bg-[#111113] rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
             <div className="px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-2.5">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setErrorMessage('');
@@ -1262,9 +1263,9 @@ export default function AdAccountPage() {
                 }}
                 className="p-1.5 -ml-1 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer"
                 aria-label="পেছনে যান"
-              >
+               tint={0.5}>
                 <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
               <h2 className="text-base font-bold text-zinc-900 dark:text-white">
                 অ্যাকাউন্ট সম্পাদনা
               </h2>
@@ -1420,7 +1421,7 @@ export default function AdAccountPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setEditingAccount(null);
@@ -1428,17 +1429,17 @@ export default function AdAccountPage() {
                   }}
                   disabled={saving}
                   className="py-2.5 rounded-[10px] border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-bold text-sm cursor-pointer"
-                >
+                 tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={saving}
                   className="py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                >
+                 material="tinted" tint={0.5}>
                   <Check className="w-4 h-4" strokeWidth={1.5} />
                   <span>{saving ? 'আপডেট হচ্ছে...' : 'আপডেট করুন'}</span>
-                </button>
+                </GlassButton>
               </div>
             </form>
           </div>
@@ -1466,22 +1467,22 @@ export default function AdAccountPage() {
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2.5 pt-1">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setDeleteTarget(null)}
                 disabled={deleting}
                 className="py-2.5 rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs sm:text-sm font-semibold cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 না
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={confirmDelete}
                 disabled={deleting}
                 className="py-2.5 rounded-[10px] bg-[#e51b23] hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-50"
-              >
+               material="tinted" tint={0.5}>
                 {deleting ? 'মুছছে...' : 'মুছে ফেলুন'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

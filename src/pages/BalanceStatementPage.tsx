@@ -9,6 +9,7 @@ import {
 } from '../lib/walletLedgerService';
 import { useRealtimeCache } from '../lib/realtimeCache';
 import TypewriterLoader from '../components/ui/TypewriterLoader';
+import { GlassButton } from '@/components/liquid-glass';
 
 type SortField = 'created_at' | 'title' | 'amount' | 'running_balance';
 type SortDirection = 'asc' | 'desc';
@@ -251,7 +252,7 @@ export default function BalanceStatementPage() {
             className="w-full h-10 sm:h-[42px] pl-9 pr-9 py-1.5 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs sm:text-[13px] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#c2410c] transition-colors"
           />
           {searchTerm && (
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 setSearchTerm('');
@@ -259,9 +260,9 @@ export default function BalanceStatementPage() {
               }}
               aria-label="সার্চ মুছুন"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 rounded-[8px] cursor-pointer"
-            >
+             tint={0.5}>
               <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           )}
         </div>
 
@@ -420,17 +421,17 @@ export default function BalanceStatementPage() {
             </div>
 
             <div className="flex items-center gap-1.5">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={safeCurrentPage <= 1}
                 className="h-8 px-3 py-1 rounded-[8px] bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-45 text-[11px] sm:text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors cursor-pointer disabled:cursor-not-allowed"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 Previous
-              </button>
+              </GlassButton>
 
               {visiblePageNumbers.map((pageNum) => (
-                <button
+                <GlassButton
                   key={pageNum}
                   type="button"
                   onClick={() => setCurrentPage(pageNum)}
@@ -439,32 +440,32 @@ export default function BalanceStatementPage() {
                       ? 'bg-[#104b98] text-white border border-[#104b98]'
                       : 'bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
                   }`}
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   {pageNum}
-                </button>
+                </GlassButton>
               ))}
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 disabled={safeCurrentPage >= totalPages}
                 className="h-8 px-3 py-1 rounded-[8px] bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-45 text-[11px] sm:text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors cursor-pointer disabled:cursor-not-allowed"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 Next
-              </button>
+              </GlassButton>
             </div>
           </div>
 
           {canLoadOlder && (
             <div className="flex justify-center pt-1">
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleLoadOlder}
                 disabled={loadingOlder}
                 className="px-4 py-1.5 rounded-[8px] bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-[#104b98] dark:text-sky-400 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
-              >
+               material="tinted" tint={0.5}>
                 {loadingOlder ? 'লোড হচ্ছে...' : 'আরও পুরোনো লেনদেন লোড করুন'}
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>

@@ -9,6 +9,7 @@ import {
   getSiteSocialSettings,
   type SiteSocialSettings,
 } from '../lib/siteSettingsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function LearningVideosPage() {
   const { useSectionData } = useRealtimeCache();
@@ -56,13 +57,13 @@ export default function LearningVideosPage() {
                   Updating...
                 </span>
               )}
-              <button
+              <GlassButton
                 onClick={refetch}
                 className="px-3.5 py-2 text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-[10px] transition-colors text-zinc-700 dark:text-zinc-200 cursor-pointer flex items-center gap-1.5 border border-zinc-200 dark:border-zinc-700"
-              >
+               material="tinted" tint={0.5}>
                 <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>রিফ্রেশ</span>
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>

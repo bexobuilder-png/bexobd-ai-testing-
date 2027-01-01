@@ -19,6 +19,7 @@ import {
 import { Link } from 'react-router-dom';
 import SharedMethodEmblem from '../payout/MethodEmblem';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 export interface PayoutHistoryItem {
   id: string;
@@ -199,13 +200,13 @@ export default function WithdrawalHistoryView({
             </p>
           </div>
         </div>
-        <button
+        <GlassButton
           type="button"
           onClick={onToggleBalance}
           className="px-3.5 py-2 rounded-[10px] bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-100 whitespace-nowrap cursor-pointer shrink-0 transition-colors"
-        >
+         material="tinted" tint={0.5}>
           {showBalance ? 'লুকান' : 'দেখুন'}
-        </button>
+        </GlassButton>
       </div>
 
       {/* Main Withdrawal History Card */}
@@ -227,24 +228,24 @@ export default function WithdrawalHistoryView({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
+            <GlassButton
               type="button"
               onClick={onRefresh}
               disabled={loading}
               className="min-h-[40px] min-w-[40px] rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center cursor-pointer transition-colors"
               title="রিফ্রেশ করুন"
               aria-label="রিফ্রেশ করুন"
-            >
+             material="tinted" tint={0.5}>
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={onNewWithdraw}
               className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0"
-            >
+             material="tinted" tint={0.5}>
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               <span>নতুন উত্তোলন</span>
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -254,7 +255,7 @@ export default function WithdrawalHistoryView({
             {filterTabs.map((tab) => {
               const active = historyFilter === tab.id;
               return (
-                <button
+                <GlassButton
                   key={tab.id}
                   type="button"
                   onClick={() => onFilterChange(tab.id)}
@@ -263,9 +264,9 @@ export default function WithdrawalHistoryView({
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {tab.label} ({toBengaliNumber(tab.count)})
-                </button>
+                </GlassButton>
               );
             })}
           </div>
@@ -340,14 +341,14 @@ export default function WithdrawalHistoryView({
                   </p>
                 </div>
                 {payoutList.length === 0 && (
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={onNewWithdraw}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     <Plus className="w-4 h-4" strokeWidth={1.5} />
                     <span>প্রথম উত্তোলন করুন</span>
-                  </button>
+                  </GlassButton>
                 )}
               </div>
             </div>
@@ -468,15 +469,15 @@ export default function WithdrawalHistoryView({
 
         {hasMore && onLoadMore && (
           <div className="flex justify-center pt-1">
-            <button
+            <GlassButton
               type="button"
               onClick={onLoadMore}
               disabled={loadingMore}
               className="px-4 py-2 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-60 inline-flex items-center gap-2"
-            >
+             material="tinted" tint={0.5}>
               {loadingMore && <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />}
               <span>{loadingMore ? 'লোড হচ্ছে...' : 'আরও ৫০টি উত্তোলন লোড করুন (Load more)'}</span>
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -515,14 +516,14 @@ export default function WithdrawalHistoryView({
                   উত্তোলনের বিস্তারিত তথ্য
                 </h3>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setSelectedItem(null)}
                 className="w-8 h-8 rounded-[8px] border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-300 flex items-center justify-center cursor-pointer shrink-0"
                 aria-label="বন্ধ করুন"
-              >
+               size="sm" tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="p-5 space-y-4">
@@ -586,18 +587,18 @@ export default function WithdrawalHistoryView({
                       {selectedItem.accountNumber || '—'}
                     </span>
                     {selectedItem.accountNumber && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleCopy(selectedItem.accountNumber, 'acc')}
                         className="p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-[#c2410c] cursor-pointer"
                         title="কপি করুন"
-                      >
+                       tint={0.5}>
                         {copiedKey === 'acc' ? (
                           <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} />
                         ) : (
                           <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
                         )}
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
                 </div>
@@ -631,18 +632,18 @@ export default function WithdrawalHistoryView({
                       <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                         {selectedItem.trxId}
                       </span>
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleCopy(selectedItem.trxId, 'trx')}
                         className="p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-emerald-600 cursor-pointer"
                         title="TrxID কপি করুন"
-                      >
+                       tint={0.5}>
                         {copiedKey === 'trx' ? (
                           <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} />
                         ) : (
                           <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
                         )}
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
                 )}
@@ -678,13 +679,13 @@ export default function WithdrawalHistoryView({
                 </div>
               )}
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setSelectedItem(null)}
                 className="w-full py-2.5 rounded-[10px] bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold cursor-pointer transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 বন্ধ করুন
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

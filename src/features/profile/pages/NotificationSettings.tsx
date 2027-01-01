@@ -29,6 +29,7 @@ import {
   unsubscribeWebPush,
   sendTestWebPush,
 } from '../../../lib/webPushService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export function NotificationSettings() {
   const { t } = useTranslation();
@@ -71,12 +72,12 @@ export function NotificationSettings() {
           <p className="text-sm text-rose-600 dark:text-rose-400 font-semibold">
             {t('feedback.error_generic')}
           </p>
-          <button
+          <GlassButton
             onClick={() => refetch()}
             className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold rounded-[10px] cursor-pointer transition-colors"
-          >
+           material="tinted" tint={0.5}>
             {t('actions.retry')}
-          </button>
+          </GlassButton>
         </div>
       </ProfileLayout>
     );
@@ -229,50 +230,50 @@ export function NotificationSettings() {
               {pushSupported && !showIosHint && pushPerm !== 'denied' && (
                 pushPerm === 'granted' ? (
                   <>
-                    <button
+                    <GlassButton
                       type="button"
                       disabled={testPushBusy}
                       onClick={handleSendTestPush}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[#104b98] hover:bg-[#0d3d7d] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
-                    >
+                     material="tinted" tint={0.5}>
                       {testPushBusy ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
                       ) : (
                         <Send className="w-3.5 h-3.5" strokeWidth={1.5} />
                       )}
                       <span>টেস্ট পুশ পাঠান</span>
-                    </button>
-                    <button
+                    </GlassButton>
+                    <GlassButton
                       type="button"
                       disabled={pushBusy}
                       onClick={handleEnableDevicePush}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
-                    >
+                     material="tinted" tint={0.5}>
                       ডিভাইস সিঙ্ক করুন
-                    </button>
-                    <button
+                    </GlassButton>
+                    <GlassButton
                       type="button"
                       disabled={pushBusy}
                       onClick={handleDisableDevicePush}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 text-rose-700 dark:text-rose-300 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
-                    >
+                     material="tinted" tint={0.5}>
                       বন্ধ করুন
-                    </button>
+                    </GlassButton>
                   </>
                 ) : (
-                  <button
+                  <GlassButton
                     type="button"
                     disabled={pushBusy}
                     onClick={handleEnableDevicePush}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     {pushBusy ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
                     ) : (
                       <BellRing className="w-3.5 h-3.5" strokeWidth={1.5} />
                     )}
                     <span>পুশ নোটিফিকেশন চালু করুন</span>
-                  </button>
+                  </GlassButton>
                 )
               )}
             </div>
@@ -323,7 +324,7 @@ export function NotificationSettings() {
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 role="switch"
                 aria-checked={prefs.order_updates}
@@ -334,13 +335,13 @@ export function NotificationSettings() {
                     ? 'bg-[#104b98]'
                     : 'bg-zinc-200 dark:bg-zinc-700'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 <div
                   className={`bg-white w-4.5 h-4.5 rounded-full shadow-xs transform transition-transform ${
                     prefs.order_updates ? 'translate-x-5.5' : 'translate-x-0'
                   }`}
                 />
-              </button>
+              </GlassButton>
             </div>
 
             {/* 2. Balance & Payout */}
@@ -359,7 +360,7 @@ export function NotificationSettings() {
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 role="switch"
                 aria-checked={prefs.balance_payout}
@@ -370,13 +371,13 @@ export function NotificationSettings() {
                     ? 'bg-[#104b98]'
                     : 'bg-zinc-200 dark:bg-zinc-700'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 <div
                   className={`bg-white w-4.5 h-4.5 rounded-full shadow-xs transform transition-transform ${
                     prefs.balance_payout ? 'translate-x-5.5' : 'translate-x-0'
                   }`}
                 />
-              </button>
+              </GlassButton>
             </div>
 
             {/* 3. Product Announcements */}
@@ -395,7 +396,7 @@ export function NotificationSettings() {
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 role="switch"
                 aria-checked={prefs.product_announcements}
@@ -406,7 +407,7 @@ export function NotificationSettings() {
                     ? 'bg-[#104b98]'
                     : 'bg-zinc-200 dark:bg-zinc-700'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 <div
                   className={`bg-white w-4.5 h-4.5 rounded-full shadow-xs transform transition-transform ${
                     prefs.product_announcements
@@ -414,7 +415,7 @@ export function NotificationSettings() {
                       : 'translate-x-0'
                   }`}
                 />
-              </button>
+              </GlassButton>
             </div>
 
             {/* 4. Marketing Promos */}
@@ -433,7 +434,7 @@ export function NotificationSettings() {
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 role="switch"
                 aria-checked={prefs.marketing_promos}
@@ -444,7 +445,7 @@ export function NotificationSettings() {
                     ? 'bg-[#104b98]'
                     : 'bg-zinc-200 dark:bg-zinc-700'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 <div
                   className={`bg-white w-4.5 h-4.5 rounded-full shadow-xs transform transition-transform ${
                     prefs.marketing_promos
@@ -452,7 +453,7 @@ export function NotificationSettings() {
                       : 'translate-x-0'
                   }`}
                 />
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

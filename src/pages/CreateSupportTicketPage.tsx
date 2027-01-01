@@ -20,6 +20,7 @@ import SupportFaqSection from '../components/support/SupportFaqSection';
 import { ArrowLeft, Inbox } from 'lucide-react';
 import { toBengaliNumber } from '../data/categoryCatalog';
 import { triggerPushPromptOpportunity } from '../lib/webPushService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function CreateSupportTicketPage() {
   const { profile, user } = useAuth();
@@ -85,23 +86,23 @@ export default function CreateSupportTicketPage() {
       <div className="w-full max-w-[1040px] mx-auto space-y-4 sm:space-y-5">
         {/* Top Quick Nav Row */}
         <div className="flex items-center justify-between gap-3">
-          <button
+          <GlassButton
             type="button"
             onClick={() => navigate('/dashboard/support/tickets?view=list')}
             className="min-h-[42px] px-3.5 py-2 rounded-[10px] bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-2"
-          >
+           material="tinted" tint={0.5}>
             <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             <span>হেল্পডেস্কে ফিরুন</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => navigate('/dashboard/support/tickets?view=list')}
             className="min-h-[42px] px-4 py-2 rounded-[10px] bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900/60 text-[#104b98] dark:text-sky-400 hover:bg-sky-100/80 dark:hover:bg-sky-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer inline-flex items-center gap-2 tabular-nums"
-          >
+           material="tinted" tint={0.5}>
             <Inbox className="w-4 h-4" strokeWidth={1.5} />
             <span>আমার প্রেরিত টিকেট ({toBengaliNumber(tickets.length)})</span>
-          </button>
+          </GlassButton>
         </div>
 
         {/* Hero Banner */}

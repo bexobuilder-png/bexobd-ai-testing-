@@ -36,6 +36,7 @@ import supportAgentImg from '../../assets/images/support_agent_1793311773256.jpg
 import SupportImageLightbox from './SupportImageLightbox';
 import { compressImageToBlob } from '../../lib/imageOptimizer';
 import { uploadToSiteAssets } from '../../lib/storageService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface TicketConversationViewProps {
   ticket: SupportTicket;
@@ -211,14 +212,14 @@ export default function TicketConversationView({
       {/* 1. Top App Bar */}
       <div className="p-2.5 sm:p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 flex items-center justify-between gap-2 sm:gap-3 shrink-0 min-w-0">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button
+          <GlassButton
             onClick={onBackToList}
             className="lg:hidden p-2 rounded-[10px] bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0"
             title="তালিকায় ফিরুন"
             aria-label="Back to tickets list"
-          >
+           material="tinted" tint={0.5}>
             <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
 
           <div className="relative shrink-0">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100">
@@ -255,30 +256,30 @@ export default function TicketConversationView({
           </span>
 
           <div className="relative" ref={menuRef}>
-            <button
+            <GlassButton
               onClick={() => setShowMenu(!showMenu)}
               className="p-2 rounded-[10px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               title="অতিরিক্ত অপশন"
               aria-label="More options"
-            >
+             material="tinted" tint={0.5}>
               <MoreVertical className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
 
             {showMenu && (
               <div className="absolute right-0 top-full mt-1.5 w-56 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-lg p-1.5 z-30 text-xs font-medium">
-                <button
+                <GlassButton
                   onClick={handleCopyTicketId}
                   className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer text-left"
-                >
+                 tint={0.5}>
                   <Copy className="w-4 h-4 text-zinc-400" strokeWidth={1.5} />
                   <span>{copiedId ? 'আইডি কপি হয়েছে' : 'টিকেট আইডি কপি করুন'}</span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   onClick={handleToggleResolve}
                   disabled={isUpdatingStatus}
                   className="w-full flex items-center gap-2 p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer text-left"
-                >
+                 tint={0.5}>
                   {ticket.status === 'resolved' || ticket.status === 'closed' ? (
                     <>
                       <RotateCcw className="w-4 h-4 text-[#c2410c]" strokeWidth={1.5} />
@@ -290,7 +291,7 @@ export default function TicketConversationView({
                       <span>সমাধান হয়েছে চিহ্নিত করুন</span>
                     </>
                   )}
-                </button>
+                </GlassButton>
 
                 {callCenterPhone.trim() && (
                   <>
@@ -470,14 +471,14 @@ export default function TicketConversationView({
           <MessageSquare className="w-3 h-3 text-[#c2410c]" strokeWidth={1.5} /> সাজেস্ট:
         </span>
         {STARTER_QUICK_CHIPS.map((chip, idx) => (
-          <button
+          <GlassButton
             key={idx}
             type="button"
             onClick={() => setReplyText(chip)}
             className="px-2.5 py-1 bg-white dark:bg-[#111113] hover:bg-orange-50 dark:hover:bg-orange-950/30 border border-zinc-200 dark:border-zinc-800 rounded-lg text-[11px] font-medium text-zinc-700 dark:text-zinc-300 hover:text-[#c2410c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             {chip}
-          </button>
+          </GlassButton>
         ))}
       </div>
 
@@ -499,13 +500,13 @@ export default function TicketConversationView({
             </span>
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={handleRemovePendingAttachment}
             className="p-1 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -516,16 +517,16 @@ export default function TicketConversationView({
             <AlertCircle className="w-4 h-4 shrink-0 text-[#e51b23]" strokeWidth={1.5} />
             <span className="truncate">{sendError || attachmentError}</span>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               setSendError(null);
               setAttachmentError(null);
             }}
             className="p-1 text-rose-500 hover:text-rose-700 cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -560,11 +561,11 @@ export default function TicketConversationView({
           className="flex-1 min-w-0 h-10 px-3 sm:px-4 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-[#c2410c] transition-colors"
         />
 
-        <button
+        <GlassButton
           type="submit"
           disabled={isSending || (!replyText.trim() && !pendingAttachment)}
           className="h-10 px-3 sm:px-5 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-semibold rounded-[10px] text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0"
-        >
+         material="tinted" tint={0.5}>
           {isSending ? (
             <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
           ) : (
@@ -573,7 +574,7 @@ export default function TicketConversationView({
               <span className="hidden sm:inline">পাঠান</span>
             </>
           )}
-        </button>
+        </GlassButton>
       </form>
 
       {/* Lightbox Modal */}

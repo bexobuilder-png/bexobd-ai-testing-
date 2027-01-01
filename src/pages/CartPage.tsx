@@ -23,6 +23,8 @@ import {
 import { walletLedgerService, invalidateWalletLedgerCache } from '../lib/walletLedgerService';
 import { triggerPushPromptOpportunity } from '../lib/webPushService';
 import { isSyntheticDemoOrder } from '../lib/realtimeCache';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 interface CartItem {
   id: string;
@@ -652,7 +654,8 @@ export default function CartPage() {
       <div className="w-full max-w-4xl mx-auto py-2 font-sans text-zinc-800 dark:text-zinc-200">
         
         {/* ================= BEXOBD PAGE BANNER ================= */}
-        <section className="rounded-xl p-5 sm:p-6 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 mb-6 flex items-center gap-4">
+        <section className="rounded-xl p-5 sm:p-6 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 mb-6 flex items-center gap-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center shrink-0">
             <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 text-[#104b98] dark:text-sky-400" strokeWidth={1.5} />
           </div>
@@ -711,14 +714,14 @@ export default function CartPage() {
                     </div>
 
                     {/* Delete button */}
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleRemoveItem(item.id)}
                       className="w-9 h-10 sm:w-10 sm:h-10 border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                       title="মুছে ফেলুন"
-                    >
+                     tint={0.5}>
                       <Trash2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                 ))}
               </div>
@@ -1038,23 +1041,23 @@ export default function CartPage() {
                       <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" strokeWidth={1.5} />
                       <span>{formError}</span>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setFormError(null)}
                       className="text-rose-400 hover:text-rose-600 p-0.5 cursor-pointer"
-                    >
+                     tint={0.5}>
                       <X className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                 )}
 
                 {/* 9. Primary Submit Button: অর্ডার কনফার্ম করুন */}
                 <div className="pt-2">
-                  <button
+                  <GlassButton
                     type="submit"
                     disabled={isSubmitting}
                     className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold py-3.5 text-base sm:text-lg rounded-[10px] transition-colors cursor-pointer text-center flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-50"
-                  >
+                   material="tinted" tint={0.5}>
                     {isSubmitting ? (
                       <>
                         <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -1063,17 +1066,17 @@ export default function CartPage() {
                     ) : (
                       <span>অর্ডার কনফার্ম করুন ≫</span>
                     )}
-                  </button>
+                  </GlassButton>
                 </div>
 
                 <div className="pt-2 flex justify-start">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setCurrentStep('customer_report')}
                     className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 font-medium cursor-pointer"
-                  >
+                   tint={0.5}>
                     « কাস্টমার রিপোর্টে ফিরে যান
-                  </button>
+                  </GlassButton>
                 </div>
 
               </form>
@@ -1140,11 +1143,11 @@ export default function CartPage() {
                 </div>
               )}
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isCheckingReport || !isPhoneValid}
                 className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm py-3 px-4 rounded-[10px] transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed mt-3"
-              >
+               material="tinted" tint={0.5}>
                 {isCheckingReport ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -1153,7 +1156,7 @@ export default function CartPage() {
                 ) : (
                   <span>কাস্টমারের রিপোর্ট চেক করুন</span>
                 )}
-              </button>
+              </GlassButton>
             </form>
 
             {/* Results Display */}
@@ -1177,13 +1180,13 @@ export default function CartPage() {
 
             {isOrderButtonVisible && (
               <div className="mt-5">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setCurrentStep('checkout_details')}
                   className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm sm:text-base py-3 px-4 rounded-[10px] transition-colors cursor-pointer text-center flex items-center justify-center gap-1.5"
-                >
+                 material="tinted" tint={0.5}>
                   <span>অর্ডার করুন ≫</span>
-                </button>
+                </GlassButton>
               </div>
             )}
 
@@ -1196,13 +1199,13 @@ export default function CartPage() {
 
             {/* Back button to cart */}
             <div className="pt-3 flex justify-start">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setCurrentStep('cart')}
                 className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 font-medium cursor-pointer"
-              >
+               tint={0.5}>
                 « কার্ট তালিকায় ফিরে যান
-              </button>
+              </GlassButton>
             </div>
 
           </div>
@@ -1226,7 +1229,8 @@ export default function CartPage() {
         ) : (
           
           /* CART CARD LIST */
-          <section className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 sm:p-7 sm:px-8">
+          <section className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 sm:p-7 sm:px-8" data-glass-host="">
+            <GlassLayer tint={0.5} swell={false} />
             
             {/* List of Cart Items */}
             <div className="space-y-4 sm:space-y-6">
@@ -1271,15 +1275,15 @@ export default function CartPage() {
                   </div>
 
                   {/* Delete Button */}
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleRemoveItem(item.id)}
                     className="w-10 h-10 sm:w-11 sm:h-11 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                     aria-label="পণ্য মুছুন"
                     title="মুছে ফেলুন"
-                  >
+                   tint={0.5}>
                     <Trash2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} />
-                  </button>
+                  </GlassButton>
                 </div>
               ))}
             </div>
@@ -1307,13 +1311,13 @@ export default function CartPage() {
                 ≪ সিলেক্ট প্রোডাক্ট
               </Link>
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowTermsModal(true)}
                 className="flex-1 sm:flex-initial text-center bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-base px-4 sm:px-7 py-3 min-h-[46px] rounded-[10px] transition-colors cursor-pointer flex items-center justify-center"
-              >
+               size="lg" material="tinted" tint={0.5}>
                 অর্ডার করুন ≫
-              </button>
+              </GlassButton>
             </div>
 
           </section>
@@ -1323,13 +1327,13 @@ export default function CartPage() {
         {showInsufficientBalanceModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
             <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[12px] shadow-sm dark:shadow-none w-full max-w-[430px] p-6 sm:p-7 text-center relative">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowInsufficientBalanceModal(false)}
                 className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer rounded-[8px]"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
 
               <div className="w-14 h-14 rounded-[10px] bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 flex items-center justify-center text-rose-600 dark:text-rose-400 mx-auto mb-4">
                 <Wallet className="w-7 h-7" strokeWidth={1.5} />
@@ -1365,24 +1369,24 @@ export default function CartPage() {
               </p>
 
               <div className="flex items-center justify-center gap-3">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowInsufficientBalanceModal(false)}
                   className="px-4 py-2.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 rounded-[10px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বন্ধ করুন
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setShowInsufficientBalanceModal(false);
                     navigate('/dashboard/add-balance');
                   }}
                   className="px-5 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
-                >
+                 material="tinted" tint={0.5}>
                   <span>ব্যালেন্স অ্যাড করুন »</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -1410,25 +1414,25 @@ export default function CartPage() {
 
               {/* Action Buttons */}
               <div className="flex items-center justify-center gap-3">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowConfirmWarningModal(false)}
                   className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 rounded-[10px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বন্ধ করুন
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleFinalOrderSubmit}
                   disabled={isSubmitting}
                   className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
-                >
+                 material="tinted" tint={0.5}>
                   {isSubmitting ? (
                     <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   ) : null}
                   <span>অর্ডার কনফার্ম করুন</span>
-                </button>
+                </GlassButton>
               </div>
 
             </div>
@@ -1441,14 +1445,14 @@ export default function CartPage() {
             <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[12px] shadow-sm dark:shadow-none w-full max-w-xl p-6 sm:p-8 my-8 relative">
               
               {/* Close Button */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowTermsModal(false)}
                 className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer rounded-[8px] transition-colors"
                 title="বন্ধ করুন"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
 
               {/* Title */}
               <div className="text-center font-bold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100 mb-3">
@@ -1504,16 +1508,16 @@ export default function CartPage() {
 
               {/* Agree Button at Bottom Right */}
               <div className="flex items-center justify-end">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setShowTermsModal(false);
                     setCurrentStep('customer_report');
                   }}
                   className="bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs sm:text-sm font-semibold py-2.5 px-5 rounded-[10px] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <span>হ্যাঁ, রাজি আছি »</span>
-                </button>
+                </GlassButton>
               </div>
 
             </div>

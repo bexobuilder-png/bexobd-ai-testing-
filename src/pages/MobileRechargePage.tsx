@@ -43,6 +43,7 @@ import {
   GlobalPaymentSettings,
   DEFAULT_GLOBAL_PAYMENT_SETTINGS 
 } from '../lib/videoPaymentService';
+import { GlassButton } from '@/components/liquid-glass';
 
 type TabType = 'home' | 'recharge' | 'wifi' | 'recharge-report' | 'wifi-report';
 
@@ -620,7 +621,7 @@ export default function MobileRechargePage() {
           <div className="max-w-5xl mx-auto mb-4 p-3.5 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-xl text-xs flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
             <div className="flex-1 font-medium">{errorMessage}</div>
-            <button onClick={() => setErrorMessage('')} className="text-red-400 hover:text-red-600 font-bold cursor-pointer">×</button>
+            <GlassButton onClick={() => setErrorMessage('')} className="text-red-400 hover:text-red-600 font-bold cursor-pointer" tint={0.5}>×</GlassButton>
           </div>
         )}
 
@@ -646,12 +647,12 @@ export default function MobileRechargePage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setIsAddBalanceOpen(true)}
                       title="ব্যালেন্স যোগ করুন"
                       className="inline-flex items-center gap-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 rounded-[10px] px-3.5 py-2.5 cursor-pointer transition-colors text-left"
-                    >
+                     material="tinted" tint={0.5}>
                       <IconMiniWallet3D className="w-7 h-7 sm:w-9 sm:h-9 shrink-0" />
                       <div className="min-w-0">
                         <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 leading-tight">
@@ -664,7 +665,7 @@ export default function MobileRechargePage() {
                       <span className="ml-1 w-6 h-6 rounded-md bg-[#c2410c] text-white text-sm font-bold flex items-center justify-center shrink-0">
                         +
                       </span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
 
@@ -684,11 +685,11 @@ export default function MobileRechargePage() {
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
 
               {/* Card 1: মোবাইল রিচার্জ */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleSelectTab('recharge', { resetStep: true })}
                 className="text-left bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 rounded-xl p-3.5 sm:p-5 min-h-[108px] sm:min-h-[124px] transition-colors cursor-pointer group flex items-center gap-3"
-              >
+               material="tinted" tint={0.5}>
                 <div className="shrink-0">
                   <IconMobileRecharge3D className="w-10 h-10 sm:w-12 sm:h-12" />
                 </div>
@@ -703,14 +704,14 @@ export default function MobileRechargePage() {
                 <span className="w-7 h-7 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 group-hover:bg-[#c2410c] text-zinc-600 dark:text-zinc-300 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                 </span>
-              </button>
+              </GlassButton>
 
               {/* Card 2: বিল পেমেন্ট */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleSelectTab('wifi', { resetStep: true })}
                 className="text-left bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#104b98]/50 rounded-xl p-3.5 sm:p-5 min-h-[108px] sm:min-h-[124px] transition-colors cursor-pointer group flex items-center gap-3"
-              >
+               material="tinted" tint={0.5}>
                 <div className="shrink-0">
                   <IconBillPayment3D className="w-10 h-10 sm:w-12 sm:h-12" />
                 </div>
@@ -725,14 +726,14 @@ export default function MobileRechargePage() {
                 <span className="w-7 h-7 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 group-hover:bg-[#104b98] text-zinc-600 dark:text-zinc-300 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                 </span>
-              </button>
+              </GlassButton>
 
               {/* Card 3: রিসেলিং ড্যাশবোর্ড */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => navigate('/dashboard')}
                 className="text-left bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 rounded-xl p-3.5 sm:p-5 min-h-[108px] sm:min-h-[124px] transition-colors cursor-pointer group flex items-center gap-3"
-              >
+               material="tinted" tint={0.5}>
                 <div className="shrink-0">
                   <IconResellingDashboard3D className="w-10 h-10 sm:w-12 sm:h-12" />
                 </div>
@@ -747,14 +748,14 @@ export default function MobileRechargePage() {
                 <span className="w-7 h-7 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 group-hover:bg-[#c2410c] text-zinc-600 dark:text-zinc-300 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                 </span>
-              </button>
+              </GlassButton>
 
               {/* Card 4: রিচার্জ রিপোর্ট */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleSelectTab('recharge-report')}
                 className="text-left bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-emerald-600/50 rounded-xl p-3.5 sm:p-5 min-h-[108px] sm:min-h-[124px] transition-colors cursor-pointer group flex items-center gap-3"
-              >
+               material="tinted" tint={0.5}>
                 <div className="shrink-0">
                   <IconRechargeReport3D className="w-10 h-10 sm:w-12 sm:h-12" />
                 </div>
@@ -769,14 +770,14 @@ export default function MobileRechargePage() {
                 <span className="w-7 h-7 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 group-hover:bg-emerald-600 text-zinc-600 dark:text-zinc-300 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                 </span>
-              </button>
+              </GlassButton>
 
               {/* Card 5: বিল পে রিপোর্ট */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleSelectTab('wifi-report')}
                 className="text-left bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#104b98]/50 rounded-xl p-3.5 sm:p-5 min-h-[108px] sm:min-h-[124px] transition-colors cursor-pointer group flex items-center gap-3"
-              >
+               material="tinted" tint={0.5}>
                 <div className="shrink-0">
                   <IconBillReport3D className="w-10 h-10 sm:w-12 sm:h-12" />
                 </div>
@@ -791,14 +792,14 @@ export default function MobileRechargePage() {
                 <span className="w-7 h-7 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 group-hover:bg-[#104b98] text-zinc-600 dark:text-zinc-300 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                 </span>
-              </button>
+              </GlassButton>
 
               {/* Card 6: ব্যালেন্স স্টেটমেন্ট */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => navigate('/dashboard/balance-statement')}
                 className="text-left bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 rounded-xl p-3.5 sm:p-5 min-h-[108px] sm:min-h-[124px] transition-colors cursor-pointer group flex items-center gap-3"
-              >
+               material="tinted" tint={0.5}>
                 <div className="shrink-0">
                   <IconBalanceStatement3D className="w-10 h-10 sm:w-12 sm:h-12" />
                 </div>
@@ -813,7 +814,7 @@ export default function MobileRechargePage() {
                 <span className="w-7 h-7 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 group-hover:bg-[#c2410c] text-zinc-600 dark:text-zinc-300 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                 </span>
-              </button>
+              </GlassButton>
 
             </div>
 
@@ -837,14 +838,14 @@ export default function MobileRechargePage() {
                   </div>
                 </div>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => navigate('/dashboard/support')}
                   className="shrink-0 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-[10px] flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
-                >
+                 material="tinted" tint={0.5}>
                   <span>সাপোর্ট নিন</span>
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
             </div>
 
@@ -868,21 +869,21 @@ export default function MobileRechargePage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setIsAddBalanceOpen(true)}
                     className="px-3 py-1.5 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-[#c2410c] dark:text-orange-400 font-mono tabular-nums cursor-pointer hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     ৳ {stats.walletBalance.toFixed(2)} +
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => handleSelectTab('home')}
                     className="px-3 py-1.5 rounded-[10px] bg-[#104b98] hover:bg-[#0d3d7d] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>BexoPay হোম</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             </div>
@@ -957,7 +958,7 @@ export default function MobileRechargePage() {
                     {/* Quick amount chips */}
                     <div className="flex flex-wrap gap-2 mt-2.5">
                       {PRESET_AMOUNTS.map((amt) => (
-                        <button
+                        <GlassButton
                           key={amt}
                           type="button"
                           onClick={() => setAmount(amt.toString())}
@@ -966,21 +967,21 @@ export default function MobileRechargePage() {
                               ? 'bg-[#c2410c] text-white border-[#c2410c]'
                               : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
                           }`}
-                        >
+                         material="tinted" tint={0.5}>
                           ৳ {amt}
-                        </button>
+                        </GlassButton>
                       ))}
                     </div>
                   </div>
 
                   {/* পরবর্তী » Button */}
                   <div className="pt-2">
-                    <button
+                    <GlassButton
                       type="submit"
                       className="w-full py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-sm transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       পরবর্তী »
-                    </button>
+                    </GlassButton>
                   </div>
 
                 </form>
@@ -1014,7 +1015,7 @@ export default function MobileRechargePage() {
                     </label>
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setRechargePaySource('WALLET')}
                         className={`p-3 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-2.5 ${
@@ -1022,7 +1023,7 @@ export default function MobileRechargePage() {
                             ? 'border-[#c2410c] bg-orange-50/50 dark:bg-orange-950/20 ring-1 ring-[#c2410c]'
                             : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-zinc-300 dark:hover:border-zinc-700'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <Wallet className="w-4 h-4 text-[#c2410c] dark:text-orange-400 shrink-0 mt-0.5" strokeWidth={1.5} />
                         <div>
                           <div className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">রিসেলিং ওয়ালেট</div>
@@ -1030,9 +1031,9 @@ export default function MobileRechargePage() {
                             ব্যালেন্স: ৳ {stats.walletBalance.toFixed(2)}
                           </div>
                         </div>
-                      </button>
+                      </GlassButton>
 
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setRechargePaySource('BKASH')}
                         className={`p-3 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-2.5 ${
@@ -1040,13 +1041,13 @@ export default function MobileRechargePage() {
                             ? 'border-[#c2410c] bg-orange-50/50 dark:bg-orange-950/20 ring-1 ring-[#c2410c]'
                             : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-zinc-300 dark:hover:border-zinc-700'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <CreditCard className="w-4 h-4 text-[#104b98] dark:text-sky-400 shrink-0 mt-0.5" strokeWidth={1.5} />
                         <div>
                           <div className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">বিকাশ / নগদ</div>
                           <div className="text-[11px] text-zinc-500 dark:text-zinc-400">ম্যানুয়াল পেমেন্ট</div>
                         </div>
-                      </button>
+                      </GlassButton>
                     </div>
 
                     {rechargePaySource !== 'WALLET' && (
@@ -1061,7 +1062,7 @@ export default function MobileRechargePage() {
                               { id: 'NAGAD', label: 'নগদ' },
                               { id: 'ROCKET', label: 'রকেট' },
                             ] as const).map((mfs) => (
-                              <button
+                              <GlassButton
                                 key={mfs.id}
                                 type="button"
                                 onClick={() => setRechargePaySource(mfs.id)}
@@ -1070,9 +1071,9 @@ export default function MobileRechargePage() {
                                     ? 'border-[#c2410c] bg-orange-50 dark:bg-orange-950/30 text-[#c2410c] dark:text-orange-400'
                                     : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700'
                                 }`}
-                              >
+                               material="tinted" tint={0.5}>
                                 {mfs.label}
-                              </button>
+                              </GlassButton>
                             ))}
                           </div>
                         </div>
@@ -1087,13 +1088,13 @@ export default function MobileRechargePage() {
                                 <span className="font-semibold text-zinc-800 dark:text-zinc-200">{pm.name}:</span>
                                 <span className="font-mono text-[#c2410c] dark:text-orange-400 ml-1 font-semibold tabular-nums">{pm.number}</span>
                               </div>
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={() => copyToClipboard(pm.number, pm.id)}
                                 className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-400 cursor-pointer"
-                              >
+                               tint={0.5}>
                                 {copiedId === pm.id ? <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
-                              </button>
+                              </GlassButton>
                             </div>
                           ))}
                         </div>
@@ -1122,19 +1123,19 @@ export default function MobileRechargePage() {
 
                   {/* Action Buttons */}
                   <div className="pt-2 flex items-center gap-3">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setRechargeStep(1)}
                       className="flex-1 py-2.5 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 font-semibold rounded-[10px] text-xs transition-colors cursor-pointer"
-                    >
+                     tint={0.5}>
                       « পরিবর্তন করুন
-                    </button>
-                    <button
+                    </GlassButton>
+                    <GlassButton
                       type="button"
                       onClick={handleRechargeSubmit}
                       disabled={submitting}
                       className="flex-1 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {submitting ? (
                         <>
                           <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
@@ -1143,7 +1144,7 @@ export default function MobileRechargePage() {
                       ) : (
                         'রিচার্জ নিশ্চিত করুন »'
                       )}
-                    </button>
+                    </GlassButton>
                   </div>
 
                 </div>
@@ -1170,21 +1171,21 @@ export default function MobileRechargePage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setIsAddBalanceOpen(true)}
                     className="px-3 py-1.5 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-[#104b98] dark:text-sky-400 font-mono tabular-nums cursor-pointer hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     ৳ {stats.walletBalance.toFixed(2)} +
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => handleSelectTab('home')}
                     className="px-3 py-1.5 rounded-[10px] bg-[#104b98] hover:bg-[#0d3d7d] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>BexoPay হোম</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             </div>
@@ -1285,12 +1286,12 @@ export default function MobileRechargePage() {
                   </div>
 
                   <div className="pt-2">
-                    <button
+                    <GlassButton
                       type="submit"
                       className="w-full py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-sm transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       পরবর্তী »
-                    </button>
+                    </GlassButton>
                   </div>
 
                 </form>
@@ -1330,7 +1331,7 @@ export default function MobileRechargePage() {
                     </label>
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setWifiPaySource('WALLET')}
                         className={`p-3 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-2.5 ${
@@ -1338,7 +1339,7 @@ export default function MobileRechargePage() {
                             ? 'border-[#c2410c] bg-orange-50/50 dark:bg-orange-950/20 ring-1 ring-[#c2410c]'
                             : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-zinc-300 dark:hover:border-zinc-700'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <Wallet className="w-4 h-4 text-[#104b98] dark:text-sky-400 shrink-0 mt-0.5" strokeWidth={1.5} />
                         <div>
                           <div className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">রিসেলিং ওয়ালেট</div>
@@ -1346,9 +1347,9 @@ export default function MobileRechargePage() {
                             ব্যালেন্স: ৳ {stats.walletBalance.toFixed(2)}
                           </div>
                         </div>
-                      </button>
+                      </GlassButton>
 
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setWifiPaySource('BKASH')}
                         className={`p-3 rounded-xl border text-left transition-colors cursor-pointer flex items-start gap-2.5 ${
@@ -1356,13 +1357,13 @@ export default function MobileRechargePage() {
                             ? 'border-[#c2410c] bg-orange-50/50 dark:bg-orange-950/20 ring-1 ring-[#c2410c]'
                             : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-zinc-300 dark:hover:border-zinc-700'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <CreditCard className="w-4 h-4 text-[#c2410c] dark:text-orange-400 shrink-0 mt-0.5" strokeWidth={1.5} />
                         <div>
                           <div className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">বিকাশ / নগদ</div>
                           <div className="text-[11px] text-zinc-500 dark:text-zinc-400">ম্যানুয়াল সেন্ড মানি</div>
                         </div>
-                      </button>
+                      </GlassButton>
                     </div>
 
                     {wifiPaySource !== 'WALLET' && (
@@ -1377,7 +1378,7 @@ export default function MobileRechargePage() {
                               { id: 'NAGAD', label: 'নগদ' },
                               { id: 'ROCKET', label: 'রকেট' },
                             ] as const).map((mfs) => (
-                              <button
+                              <GlassButton
                                 key={mfs.id}
                                 type="button"
                                 onClick={() => setWifiPaySource(mfs.id)}
@@ -1386,9 +1387,9 @@ export default function MobileRechargePage() {
                                     ? 'border-[#c2410c] bg-orange-50 dark:bg-orange-950/30 text-[#c2410c] dark:text-orange-400'
                                     : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700'
                                 }`}
-                              >
+                               material="tinted" tint={0.5}>
                                 {mfs.label}
-                              </button>
+                              </GlassButton>
                             ))}
                           </div>
                         </div>
@@ -1403,13 +1404,13 @@ export default function MobileRechargePage() {
                                 <span className="font-semibold text-zinc-800 dark:text-zinc-200">{pm.name}:</span>
                                 <span className="font-mono text-[#104b98] dark:text-sky-400 ml-1 font-semibold tabular-nums">{pm.number}</span>
                               </div>
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={() => copyToClipboard(pm.number, pm.id)}
                                 className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-400 cursor-pointer"
-                              >
+                               tint={0.5}>
                                 {copiedId === pm.id ? <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
-                              </button>
+                              </GlassButton>
                             </div>
                           ))}
                         </div>
@@ -1438,19 +1439,19 @@ export default function MobileRechargePage() {
 
                   {/* Action Buttons */}
                   <div className="pt-2 flex items-center gap-3">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setWifiStep(1)}
                       className="flex-1 py-2.5 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 font-semibold rounded-[10px] text-xs transition-colors cursor-pointer"
-                    >
+                     tint={0.5}>
                       « পরিবর্তন করুন
-                    </button>
-                    <button
+                    </GlassButton>
+                    <GlassButton
                       type="button"
                       onClick={handleWifiSubmit}
                       disabled={submitting}
                       className="flex-1 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {submitting ? (
                         <>
                           <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
@@ -1459,7 +1460,7 @@ export default function MobileRechargePage() {
                       ) : (
                         'বিল পে নিশ্চিত করুন »'
                       )}
-                    </button>
+                    </GlassButton>
                   </div>
 
                 </div>
@@ -1485,14 +1486,14 @@ export default function MobileRechargePage() {
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">আপনার মোবাইল রিচার্জের সম্পূর্ণ ইতিহাস ও স্ট্যাটাস</p>
                   </div>
                 </div>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleSelectTab('home')}
                   className="px-3.5 py-2 rounded-[10px] bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>BexoPay হোম</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
 
@@ -1501,20 +1502,20 @@ export default function MobileRechargePage() {
               {/* Switcher tabs between Recharge Report & WiFi Bill Pay Report */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3.5">
                 <div className="flex items-center gap-2">
-                  <button
+                  <GlassButton
                     onClick={() => handleSelectTab('recharge-report')}
                     className="flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] text-xs font-semibold bg-[#c2410c] text-white cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     <FileText className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>মোবাইল রিচার্জ রিপোর্ট</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     onClick={() => handleSelectTab('wifi-report')}
                     className="flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer transition-colors"
-                  >
+                   tint={0.5}>
                     <CreditCard className="w-3.5 h-3.5 text-[#104b98] dark:text-sky-400" strokeWidth={1.5} />
                     <span>ওয়াইফাই বিল পে রিপোর্ট</span>
-                  </button>
+                  </GlassButton>
                 </div>
 
                 {/* Filter & Search */}
@@ -1532,7 +1533,7 @@ export default function MobileRechargePage() {
 
                   <div className="flex rounded-[8px] bg-zinc-100 dark:bg-zinc-900 p-0.5 text-xs border border-zinc-200 dark:border-zinc-800">
                     {(['all', 'pending', 'approved', 'rejected'] as const).map((st) => (
-                      <button
+                      <GlassButton
                         key={st}
                         onClick={() => setReportStatusFilter(st)}
                         className={`px-2.5 py-1 rounded-[6px] font-semibold transition-colors cursor-pointer ${
@@ -1540,9 +1541,9 @@ export default function MobileRechargePage() {
                             ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
                             : 'text-zinc-600 dark:text-zinc-400'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         {st === 'all' ? 'সব' : st === 'pending' ? 'পেন্ডিং' : st === 'approved' ? 'সফল' : 'বাতিল'}
-                      </button>
+                      </GlassButton>
                     ))}
                   </div>
                 </div>
@@ -1552,12 +1553,12 @@ export default function MobileRechargePage() {
                 <div className="text-center py-12 px-4 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50 dark:bg-zinc-900/40">
                   <Smartphone className="w-10 h-10 text-zinc-400 dark:text-zinc-600 mx-auto mb-2" strokeWidth={1.5} />
                   <div className="font-semibold text-zinc-700 dark:text-zinc-300 text-xs">কোনো রিচার্জ রেকর্ড পাওয়া যায়নি</div>
-                  <button
+                  <GlassButton
                     onClick={() => handleSelectTab('recharge', { resetStep: true })}
                     className="mt-3 px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold rounded-[10px] cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     এখনই রিচার্জ করুন
-                  </button>
+                  </GlassButton>
                 </div>
               ) : (
                 <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
@@ -1649,14 +1650,14 @@ export default function MobileRechargePage() {
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">আপনার ওয়াইফাই ও ইউটিলিটি বিল পেমেন্টের ইতিহাস</p>
                   </div>
                 </div>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleSelectTab('home')}
                   className="px-3.5 py-2 rounded-[10px] bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>BexoPay হোম</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
 
@@ -1665,20 +1666,20 @@ export default function MobileRechargePage() {
               {/* Switcher tabs between Recharge Report & WiFi Bill Pay Report */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3.5">
                 <div className="flex items-center gap-2">
-                  <button
+                  <GlassButton
                     onClick={() => handleSelectTab('recharge-report')}
                     className="flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer transition-colors"
-                  >
+                   tint={0.5}>
                     <FileText className="w-3.5 h-3.5 text-[#059669]" strokeWidth={1.5} />
                     <span>মোবাইল রিচার্জ রিপোর্ট</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     onClick={() => handleSelectTab('wifi-report')}
                     className="flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] text-xs font-semibold bg-[#c2410c] text-white cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     <CreditCard className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>ওয়াইফাই বিল পে রিপোর্ট</span>
-                  </button>
+                  </GlassButton>
                 </div>
 
                 {/* Search & Filter */}
@@ -1696,7 +1697,7 @@ export default function MobileRechargePage() {
 
                   <div className="flex rounded-[8px] bg-zinc-100 dark:bg-zinc-900 p-0.5 text-xs border border-zinc-200 dark:border-zinc-800">
                     {(['all', 'pending', 'approved', 'rejected'] as const).map((st) => (
-                      <button
+                      <GlassButton
                         key={st}
                         onClick={() => setReportStatusFilter(st)}
                         className={`px-2.5 py-1 rounded-[6px] font-semibold transition-colors cursor-pointer ${
@@ -1704,9 +1705,9 @@ export default function MobileRechargePage() {
                             ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
                             : 'text-zinc-600 dark:text-zinc-400'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         {st === 'all' ? 'সব' : st === 'pending' ? 'পেন্ডিং' : st === 'approved' ? 'সফল' : 'বাতিল'}
-                      </button>
+                      </GlassButton>
                     ))}
                   </div>
                 </div>
@@ -1716,12 +1717,12 @@ export default function MobileRechargePage() {
                 <div className="text-center py-12 px-4 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50 dark:bg-zinc-900/40">
                   <Wifi className="w-10 h-10 text-zinc-400 dark:text-zinc-600 mx-auto mb-2" strokeWidth={1.5} />
                   <div className="font-semibold text-zinc-700 dark:text-zinc-300 text-xs">কোনো বিল পে রেকর্ড পাওয়া যায়নি</div>
-                  <button
+                  <GlassButton
                     onClick={() => handleSelectTab('wifi', { resetStep: true })}
                     className="mt-3 px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold rounded-[10px] cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     এখনই বিল পে করুন
-                  </button>
+                  </GlassButton>
                 </div>
               ) : (
                 <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
@@ -1820,24 +1821,24 @@ export default function MobileRechargePage() {
             </p>
 
             <div className="pt-2 flex items-center gap-2.5">
-              <button
+              <GlassButton
                 onClick={() => {
                   setSuccessModal({ ...successModal, isOpen: false });
                   handleSelectTab(successModal.type === 'recharge' ? 'recharge-report' : 'wifi-report', { replace: true });
                 }}
                 className="flex-1 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-semibold rounded-[10px] text-xs transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 রিপোর্ট দেখুন
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 onClick={() => {
                   setSuccessModal({ ...successModal, isOpen: false });
                   handleSelectTab(successModal.type, { replace: true, resetStep: true });
                 }}
                 className="flex-1 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 {successModal.type === 'recharge' ? 'নতুন রিচার্জ' : 'নতুন বিল পে'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

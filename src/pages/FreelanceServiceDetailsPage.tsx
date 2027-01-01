@@ -4,6 +4,7 @@ import { ArrowLeft, Briefcase, CheckCircle2, ChevronRight, Loader2, X, AlertCirc
 import DashboardLayout from '../components/dashboard/DashboardLayout';
 import { getFreelanceServices, FreelanceService, submitFreelanceOrder } from '../lib/freelanceService';
 import { getPaymentMethods, PaymentMethod } from '../lib/videoPaymentService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function FreelanceServiceDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -89,13 +90,13 @@ export default function FreelanceServiceDetailsPage() {
     <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-6 pb-10">
         
-        <button 
+        <GlassButton 
           onClick={() => navigate('/dashboard/freelance')}
           className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400 hover:text-[#c2410c] dark:hover:text-orange-400 transition-colors font-semibold cursor-pointer"
-        >
+         tint={0.5}>
           <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
           ফিরে যান
-        </button>
+        </GlassButton>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           
@@ -135,12 +136,12 @@ export default function FreelanceServiceDetailsPage() {
                   </div>
                   <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">অর্ডার সফল হয়েছে</h2>
                   <p className="text-zinc-500 dark:text-zinc-400 mb-8 font-medium text-sm">আমাদের টিম খুব শীঘ্রই আপনার সাথে যোগাযোগ করবে।</p>
-                  <button
+                  <GlassButton
                     onClick={() => navigate('/dashboard/freelance')}
                     className="w-full py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-[10px] transition-colors cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     মার্কেটপ্লেসে ফিরে যান
-                  </button>
+                  </GlassButton>
                 </div>
               ) : (
                 <>
@@ -197,12 +198,12 @@ export default function FreelanceServiceDetailsPage() {
                       </div>
                     )}
 
-                    <button
+                    <GlassButton
                       type="submit"
                       className="w-full py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-[10px] transition-colors text-base mt-3 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       Pay Now
-                    </button>
+                    </GlassButton>
                   </form>
                 </>
               )}
@@ -214,12 +215,12 @@ export default function FreelanceServiceDetailsPage() {
         {showPaymentModal && (
           <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl w-full max-w-md p-6 sm:p-7 shadow-lg relative max-h-[90vh] overflow-y-auto">
-              <button 
+              <GlassButton 
                 onClick={() => setShowPaymentModal(false)}
                 className="absolute top-4 right-4 p-2 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded-[8px] transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
               
               <div className="text-center mb-6 pt-2">
                 <h2 className="text-xl font-bold text-zinc-900 dark:text-white">পেমেন্ট করুন</h2>
@@ -230,11 +231,11 @@ export default function FreelanceServiceDetailsPage() {
                 <div className="space-y-3">
                   <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-3">পেমেন্ট মেথড নির্বাচন করুন:</p>
                   {paymentMethods.map(method => (
-                    <button
+                    <GlassButton
                       key={method.id}
                       onClick={() => setSelectedMethod(method)}
                       className="w-full p-3.5 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] hover:border-[#c2410c] transition-colors group cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                         <div className="flex items-center gap-3">
                           {method.image_url ? (
                             <img src={method.image_url} alt={method.name} className="w-8 h-8 rounded-[8px] object-cover" />
@@ -244,7 +245,7 @@ export default function FreelanceServiceDetailsPage() {
                           <span className="font-bold text-zinc-800 dark:text-zinc-200">{method.name}</span>
                         </div>
                         <ChevronRight className="w-5 h-5 text-zinc-400 group-hover:text-[#c2410c]" strokeWidth={1.5} />
-                      </button>
+                      </GlassButton>
                     ))}
                   </div>
                 ) : (
@@ -298,20 +299,20 @@ export default function FreelanceServiceDetailsPage() {
                   )}
 
                   <div className="flex items-center gap-3 pt-4">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setSelectedMethod(null)}
                       className="px-4 py-2.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold rounded-[10px] hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       পরিবর্তন
-                    </button>
-                    <button
+                    </GlassButton>
+                    <GlassButton
                       type="submit"
                       disabled={isSubmitting}
                       className="flex-1 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-[10px] transition-colors flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" strokeWidth={1.5} /> : 'সাবমিট করুন'}
-                    </button>
+                    </GlassButton>
                   </div>
                 </form>
               )}

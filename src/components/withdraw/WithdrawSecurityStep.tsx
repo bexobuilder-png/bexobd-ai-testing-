@@ -16,6 +16,7 @@ import { supabase, getFriendlyAuthErrorMessage } from '../../lib/supabase';
 import type { PayoutAccount } from '../../lib/payoutAccountService';
 import { notifyChangeEvent } from '../../lib/changeNotificationService';
 import MethodEmblem from '../payout/MethodEmblem';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface MethodDisplayMeta {
   key: string;
@@ -506,12 +507,12 @@ export default function WithdrawSecurityStep({
       {/* ================================================================ */}
       {hasActivePasskeys && (
         <div className="space-y-3 pt-1">
-          <button
+          <GlassButton
             type="button"
             disabled={passkeyBusy}
             onClick={onOpenBiometric}
             className="w-full py-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-          >
+           material="tinted" tint={0.5}>
             <Fingerprint className="w-4 h-4" strokeWidth={1.5} />
             <span>
               {passkeyBusy
@@ -520,7 +521,7 @@ export default function WithdrawSecurityStep({
                 ? 'পাসকি / ফিঙ্গারপ্রিন্ট দিয়ে যাচাই করুন'
                 : 'পাসকি চ্যালেঞ্জ প্রস্তুত হচ্ছে...'}
             </span>
-          </button>
+          </GlassButton>
           <p className="text-[11px] text-center text-zinc-500 dark:text-zinc-400 leading-relaxed">
             নিরাপত্তার স্বার্থে পাসকি চালু থাকলে প্রতিবার টাকা উত্তোলনে নতুন এককালীন পাসকি অনুমোদন বাধ্যতামূলক।
           </p>
@@ -540,14 +541,14 @@ export default function WithdrawSecurityStep({
               <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                 নতুন পিন লিখুন (৪–৬ সংখ্যা)
               </label>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowText((s) => !s)}
                 className="text-[11px] font-semibold text-[#c2410c] dark:text-orange-400 flex items-center gap-1 cursor-pointer"
-              >
+               tint={0.5}>
                 {showText ? <EyeOff className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />}
                 <span>{showText ? 'লুকান' : 'দেখুন'}</span>
-              </button>
+              </GlassButton>
             </div>
             <div className="relative">
               <Lock className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.5} />
@@ -601,14 +602,14 @@ export default function WithdrawSecurityStep({
             </div>
           </div>
 
-          <button
+          <GlassButton
             type="submit"
             disabled={busy || newPin.length < 4 || confirmPin.length < 4}
             className="w-full py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-45 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-          >
+           material="tinted" tint={0.5}>
             <span>{busy ? 'সংরক্ষণ হচ্ছে...' : 'পিন সেভ করুন ও এগিয়ে যান'}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </form>
       )}
 
@@ -632,21 +633,21 @@ export default function WithdrawSecurityStep({
                 }}
                 className="w-full pl-10 pr-11 py-2.5 rounded-[10px] border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#111113] text-base font-bold tracking-[0.2em] text-zinc-900 dark:text-zinc-100 placeholder:tracking-normal placeholder:font-normal placeholder:text-sm focus:outline-none focus:border-[#c2410c] focus:ring-2 focus:ring-[#c2410c]/15 tabular-nums"
               />
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowText((s) => !s)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
                 aria-label="পিন দেখুন বা লুকান"
-              >
+               tint={0.5}>
                 {showText ? <EyeOff className="w-4 h-4" strokeWidth={1.5} /> : <Eye className="w-4 h-4" strokeWidth={1.5} />}
-              </button>
+              </GlassButton>
             </div>
 
             <div className="flex items-center justify-between gap-2 mt-1.5">
               <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
                 উত্তোলন পিন অথবা অ্যাকাউন্ট পাসওয়ার্ড দিন
               </span>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   onError('');
@@ -654,20 +655,20 @@ export default function WithdrawSecurityStep({
                   setMode('forgot_send_otp');
                 }}
                 className="text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer shrink-0"
-              >
+               tint={0.5}>
                 পিন ভুলে গেছেন?
-              </button>
+              </GlassButton>
             </div>
           </div>
 
-          <button
+          <GlassButton
             type="submit"
             disabled={busy || !pinInput.trim()}
             className="w-full py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-45 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-          >
+           material="tinted" tint={0.5}>
             <span>{busy ? 'যাচাই হচ্ছে...' : 'যাচাই করুন'}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </form>
       )}
 
@@ -677,37 +678,37 @@ export default function WithdrawSecurityStep({
       {showNumericKeypad && (
         <div className="grid grid-cols-3 gap-2 pt-1">
           {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
-            <button
+            <GlassButton
               key={digit}
               type="button"
               onClick={() => handleKeypadDigit(digit)}
               className="h-11 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.98] text-lg font-bold text-zinc-900 dark:text-zinc-100 transition-colors cursor-pointer tabular-nums"
-            >
+             size="lg" material="tinted" tint={0.5}>
               {digit}
-            </button>
+            </GlassButton>
           ))}
-          <button
+          <GlassButton
             type="button"
             onClick={handleKeypadBackspace}
             className="h-11 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 active:scale-[0.98] flex items-center justify-center text-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer"
             aria-label="মুছুন"
-          >
+           size="lg" material="tinted" tint={0.5}>
             <Delete className="w-5 h-5" strokeWidth={1.5} />
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             onClick={() => handleKeypadDigit('0')}
             className="h-11 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.98] text-lg font-bold text-zinc-900 dark:text-zinc-100 transition-colors cursor-pointer tabular-nums"
-          >
+           size="lg" material="tinted" tint={0.5}>
             0
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             onClick={handleKeypadClear}
             className="h-11 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 active:scale-[0.98] text-xs font-semibold text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
-          >
+           size="lg" material="tinted" tint={0.5}>
             ক্লিয়ার
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -730,27 +731,27 @@ export default function WithdrawSecurityStep({
             </div>
           </div>
 
-          <button
+          <GlassButton
             type="submit"
             disabled={busy || !userEmail}
             className="w-full py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-45 text-white font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-          >
+           material="tinted" tint={0.5}>
             <span>{busy ? 'কোড পাঠানো হচ্ছে...' : 'জিমেইলে ভেরিফিকেশন কোড পাঠান'}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
 
           <div className="flex items-center justify-between gap-2 text-xs pt-1">
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 onError('');
                 setMode('verify_pin');
               }}
               className="text-zinc-600 dark:text-zinc-400 font-semibold hover:underline cursor-pointer"
-            >
+             tint={0.5}>
               পিন মনে আছে? ফিরে যান
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => {
                 onError('');
@@ -760,9 +761,9 @@ export default function WithdrawSecurityStep({
                 setMode('forgot_password_reset');
               }}
               className="text-[#c2410c] dark:text-orange-400 font-semibold hover:underline cursor-pointer"
-            >
+             tint={0.5}>
               লগইন পাসওয়ার্ড দিয়ে রিসেট
-            </button>
+            </GlassButton>
           </div>
         </form>
       )}
@@ -799,36 +800,36 @@ export default function WithdrawSecurityStep({
                 পুনরায় কোড পাঠাতে <strong className="text-[#c2410c]">{formatTimer(resendCooldown)}</strong> অপেক্ষা করুন
               </span>
             ) : (
-              <button
+              <GlassButton
                 type="button"
                 disabled={busy}
                 onClick={() => handleSendGmailOtp()}
                 className="text-[#c2410c] dark:text-orange-400 font-semibold hover:underline cursor-pointer"
-              >
+               tint={0.5}>
                 পুনরায় কোড পাঠান
-              </button>
+              </GlassButton>
             )}
           </div>
 
-          <button
+          <GlassButton
             type="submit"
             disabled={busy || otpDigits.join('').length < 6}
             className="w-full py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-45 text-white font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-          >
+           material="tinted" tint={0.5}>
             <span>{busy ? 'যাচাই হচ্ছে...' : 'কোড যাচাই করুন'}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               onError('');
               setMode('forgot_send_otp');
             }}
             className="w-full text-center text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:underline cursor-pointer"
-          >
+           tint={0.5}>
             পেছনে যান
-          </button>
+          </GlassButton>
         </form>
       )}
 
@@ -873,36 +874,36 @@ export default function WithdrawSecurityStep({
             />
           </div>
           <div className="flex gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 onError('');
                 setMode('forgot_send_otp');
               }}
               className="px-4 py-2.5 rounded-[10px] border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900"
-            >
+             tint={0.5}>
               ফিরে যান
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="submit"
               disabled={busy}
               className="flex-1 py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               {busy ? 'যাচাই হচ্ছে...' : 'পিন রিসেট ও নিশ্চিত করুন'}
-            </button>
+            </GlassButton>
           </div>
         </form>
       )}
 
       {/* Bottom Back Link */}
-      <button
+      <GlassButton
         type="button"
         onClick={onBack}
         className="w-full py-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 inline-flex items-center justify-center gap-1.5 cursor-pointer"
-      >
+       tint={0.5}>
         <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
         <span>পূর্ববর্তী ধাপে ফিরে যান</span>
-      </button>
+      </GlassButton>
     </div>
   );
 }

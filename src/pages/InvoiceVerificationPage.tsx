@@ -23,6 +23,7 @@ import {
 } from '../lib/invoiceUtils';
 import SEO from '../components/SEO';
 import { useInPublicLayout } from '../components/PublicLayout';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface VerifiedInvoiceRecord {
   invoice_number: string;
@@ -253,13 +254,13 @@ export default function InvoiceVerificationPage() {
                   className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-[10px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100 focus:outline-hidden focus:border-[#c2410c]"
                 />
               </div>
-              <button
+              <GlassButton
                 type="submit"
                 disabled={loading || !searchInput.trim()}
                 className="px-4 sm:px-5 py-2.5 min-h-[44px] rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-50 shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-              >
+               size="lg" material="tinted" tint={0.5}>
                 {loading ? 'যাচাই হচ্ছে...' : 'যাচাই করুন'}
-              </button>
+              </GlassButton>
             </div>
           </form>
 

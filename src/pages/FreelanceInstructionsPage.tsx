@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, ChevronsRight } from 'lucide-react';
 import DashboardLayout from '../components/dashboard/DashboardLayout';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function FreelanceInstructionsPage() {
   const navigate = useNavigate();
@@ -10,13 +11,13 @@ export default function FreelanceInstructionsPage() {
     <DashboardLayout>
       <div className="max-w-5xl mx-auto space-y-4 sm:space-y-5 pb-10">
         <div className="flex items-center justify-between">
-          <button 
+          <GlassButton 
             onClick={() => navigate('/dashboard/freelance')}
             className="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 hover:text-[#c2410c] dark:hover:text-orange-400 transition-colors font-semibold px-3 py-1.5 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
+           tint={0.5}>
             <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             ফিরে যান
-          </button>
+          </GlassButton>
         </div>
 
         {/* Card 1: Our Services */}

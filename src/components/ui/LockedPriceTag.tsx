@@ -1,5 +1,6 @@
 import type React from 'react';
 import { Lock } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface LockedPriceTagProps {
   size?: 'compact' | 'grid' | 'detail' | 'detail-row';
@@ -75,7 +76,7 @@ export default function LockedPriceTag({
 
   if (onClick) {
     return (
-      <button
+      <GlassButton
         type="button"
         onClick={onClick}
         title={title}
@@ -83,9 +84,9 @@ export default function LockedPriceTag({
         className={`group/price inline-flex items-center justify-center cursor-pointer select-none touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef233c]/40 rounded-lg ${
           isGrid ? 'gap-2 mb-1 mt-0.5' : isDetail || isDetailRow ? 'gap-1.5' : 'w-full gap-1.5 mt-1'
         }`}
-      >
+       tint={0.5}>
         {content}
-      </button>
+      </GlassButton>
     );
   }
 

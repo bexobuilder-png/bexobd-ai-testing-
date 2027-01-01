@@ -10,6 +10,7 @@ import {
   findDistrictByName,
   getThanasForDistrict,
 } from '../../../data/bangladeshGeoData';
+import { GlassButton } from '@/components/liquid-glass';
 
 export function AddressDetails() {
   const { t, i18n } = useTranslation();
@@ -35,12 +36,12 @@ export function AddressDetails() {
           <p className="text-sm text-rose-600 dark:text-rose-400 font-semibold">
             {t('feedback.error_generic')}
           </p>
-          <button
+          <GlassButton
             onClick={() => refetch()}
             className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold rounded-[10px] cursor-pointer transition-colors"
-          >
+           material="tinted" tint={0.5}>
             {t('actions.retry')}
-          </button>
+          </GlassButton>
         </div>
       </ProfileLayout>
     );

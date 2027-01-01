@@ -24,6 +24,7 @@ import {
 } from '../../lib/supportTicketService';
 import { compressImageToBlob } from '../../lib/imageOptimizer';
 import { uploadToSiteAssets } from '../../lib/storageService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface CreateSupportTicketCardProps {
   userId: string;
@@ -382,15 +383,15 @@ export default function CreateSupportTicketCard({
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleRemoveAttachment}
                 className="min-w-[40px] min-h-[40px] p-2 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-[10px] transition-colors cursor-pointer flex items-center justify-center"
                 title="মুছে ফেলুন"
                 aria-label="সংযুক্ত ফাইল মুছে ফেলুন"
-              >
+               tint={0.5}>
                 <Trash2 className="w-4.5 h-4.5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
           ) : (
             <div>
@@ -438,11 +439,11 @@ export default function CreateSupportTicketCard({
         </div>
 
         {/* 6. সাবমিট করুন */}
-        <button
+        <GlassButton
           type="submit"
           disabled={isSubmitting || isReadingFile}
           className="w-full py-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-        >
+         material="tinted" tint={0.5}>
           {isSubmitting ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -454,7 +455,7 @@ export default function CreateSupportTicketCard({
               <span>টিকেট সাবমিট করুন</span>
             </>
           )}
-        </button>
+        </GlassButton>
       </form>
     </div>
   );

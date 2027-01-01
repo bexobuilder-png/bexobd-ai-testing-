@@ -15,6 +15,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import DashboardLayout from '../../../components/dashboard/DashboardLayout';
 import { useAuth } from '../../../contexts/AuthContext';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface ProfileLayoutProps {
   children: React.ReactNode;
@@ -249,16 +250,16 @@ export function ProfileLayout({
                   </div>
                   <span>{t('nav.support')}</span>
                 </Link>
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleLogout}
                   className="w-full flex items-center gap-2.5 p-2.5 rounded-[8px] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold text-rose-600 dark:text-rose-400 transition-colors cursor-pointer active:scale-98"
-                >
+                 tint={0.5}>
                   <div className="w-7 h-7 rounded-[8px] bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 flex items-center justify-center shrink-0">
                     <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </div>
                   <span>{t('nav.logout')}</span>
-                </button>
+                </GlassButton>
               </div>
             </aside>
 

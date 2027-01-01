@@ -2,6 +2,7 @@ import React from 'react';
 import { SupportTicket, TicketStatus } from '../../lib/supportTicketService';
 import { toBengaliNumber } from '../../data/categoryCatalog';
 import { MessageSquare, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface SupportStatsBarProps {
   tickets: SupportTicket[];
@@ -69,7 +70,7 @@ export default function SupportStatsBar({
         const isActive = activeFilter === item.id;
 
         return (
-          <button
+          <GlassButton
             key={item.id}
             type="button"
             onClick={() => onFilterChange(item.id)}
@@ -78,7 +79,7 @@ export default function SupportStatsBar({
                 ? 'bg-orange-50/40 dark:bg-orange-950/20 border-[#c2410c]'
                 : 'bg-white dark:bg-[#111113] border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 truncate">
                 {item.label}
@@ -100,7 +101,7 @@ export default function SupportStatsBar({
             <div className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-0.5 truncate">
               {item.englishLabel}
             </div>
-          </button>
+          </GlassButton>
         );
       })}
     </div>

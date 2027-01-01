@@ -25,6 +25,7 @@ import {
   type SiteSocialSettings,
 } from '../lib/siteSettingsService';
 import { getSafePasswordResetRedirectUrl, notifyPasswordChanged } from '../lib/passwordEmailNotify';
+import { GlassButton } from '@/components/liquid-glass';
 
 // Official Gmail Multi-Color Icon
 function GmailIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -436,11 +437,11 @@ export default function ForgotPasswordPage() {
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isLoadingRequest}
                 className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] py-3 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 {isLoadingRequest ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 ) : (
@@ -449,7 +450,7 @@ export default function ForgotPasswordPage() {
                     <ArrowRight className="w-4.5 h-4.5 stroke-[1.5]" />
                   </>
                 )}
-              </button>
+              </GlassButton>
             </form>
           </div>
         )}
@@ -508,22 +509,22 @@ export default function ForgotPasswordPage() {
                     OTP পুনরায় পাঠাতে <span className="text-[#c2410c] font-semibold tabular-nums">{formatTimer(resendCooldown)}</span> অপেক্ষা করুন
                   </span>
                 ) : (
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={handleResendOtp}
                     disabled={isResending}
                     className="text-[#c2410c] font-semibold hover:underline cursor-pointer"
-                  >
+                   tint={0.5}>
                     কোড পাননি? পুনরায় OTP পাঠান
-                  </button>
+                  </GlassButton>
                 )}
               </div>
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isVerifyingOtp || otpDigits.join('').length < 6}
                 className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] py-3 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 {isVerifyingOtp ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 ) : (
@@ -532,7 +533,7 @@ export default function ForgotPasswordPage() {
                     <ArrowRight className="w-4.5 h-4.5 stroke-[1.5]" />
                   </>
                 )}
-              </button>
+              </GlassButton>
             </form>
           </div>
         )}
@@ -569,14 +570,14 @@ export default function ForgotPasswordPage() {
                     aria-label="নতুন পাসওয়ার্ড"
                     required
                   />
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setShowNewPassword(!showNewPassword)}
                     aria-label={showNewPassword ? 'নতুন পাসওয়ার্ড লুকান' : 'নতুন পাসওয়ার্ড দেখুন'}
                     className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-zinc-600 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded-lg"
-                  >
+                   tint={0.5}>
                     {showNewPassword ? <EyeOff className="w-4 h-4 stroke-[1.5]" /> : <Eye className="w-4 h-4 stroke-[1.5]" />}
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -597,22 +598,22 @@ export default function ForgotPasswordPage() {
                     aria-label="পাসওয়ার্ড নিশ্চিত করুন"
                     required
                   />
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={showConfirmPassword ? 'কনফার্ম পাসওয়ার্ড লুকান' : 'কনফার্ম পাসওয়ার্ড দেখুন'}
                     className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-zinc-600 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded-lg"
-                  >
+                   tint={0.5}>
                     {showConfirmPassword ? <EyeOff className="w-4 h-4 stroke-[1.5]" /> : <Eye className="w-4 h-4 stroke-[1.5]" />}
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isUpdatingPassword}
                 className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] py-3 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 {isUpdatingPassword ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 ) : (
@@ -621,7 +622,7 @@ export default function ForgotPasswordPage() {
                     <ArrowRight className="w-4.5 h-4.5 stroke-[1.5]" />
                   </>
                 )}
-              </button>
+              </GlassButton>
             </form>
           </div>
         )}

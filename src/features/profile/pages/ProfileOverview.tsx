@@ -28,6 +28,7 @@ import { useTheme } from '../../../contexts/ThemeContext';
 import ThemeToggle from '../../../components/ThemeToggle';
 import { calculateProfileCompletion } from '../utils/profileFormatters';
 import { usePWAInstall } from '../../../hooks/usePWAInstall';
+import { GlassButton } from '@/components/liquid-glass';
 
 export function ProfileOverview() {
   const { t, i18n } = useTranslation();
@@ -72,12 +73,12 @@ export function ProfileOverview() {
           <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
             {t('feedback.error_generic')}
           </h2>
-          <button
+          <GlassButton
             onClick={() => refetch()}
             className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold rounded-[10px] cursor-pointer active:scale-95 transition-colors"
-          >
+           material="tinted" tint={0.5}>
             {t('actions.retry')}
-          </button>
+          </GlassButton>
         </div>
       </DashboardLayout>
     );
@@ -147,14 +148,14 @@ export function ProfileOverview() {
                   </p>
                 </div>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={install}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#104b98] hover:bg-[#0d3d7d] text-white text-xs font-semibold rounded-[10px] shrink-0 active:scale-95 transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>{t('nav.install_app', 'ইনস্টল')}</span>
-              </button>
+              </GlassButton>
             </div>
           )}
 
@@ -293,14 +294,14 @@ export function ProfileOverview() {
             </div>
 
             {/* 3. Distinct Logout Button */}
-            <button
+            <GlassButton
               type="button"
               onClick={handleLogout}
               className="w-full flex items-center justify-center gap-2 p-3.5 min-h-[50px] rounded-[10px] bg-white dark:bg-[#111113] hover:bg-rose-50 dark:hover:bg-rose-950/20 border border-zinc-200 dark:border-zinc-800 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-semibold transition-colors cursor-pointer active:scale-98"
-            >
+             material="tinted" tint={0.5}>
               <LogOut className="w-4 h-4" strokeWidth={1.5} />
               <span>{t('nav.logout')}</span>
-            </button>
+            </GlassButton>
           </section>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Check, Clock, Hand, RefreshCw } from 'lucide-react';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface HoldToConfirmOverlayProps {
   disabled?: boolean;
@@ -134,7 +135,7 @@ export default function HoldToConfirmOverlay({
     <>
       {/* Primary Interactive Hold Button */}
       <div className="pt-0.5 pb-1">
-        <button
+        <GlassButton
           type="button"
           disabled={disabled || isSubmitting}
           onPointerDown={(e) => {
@@ -159,7 +160,7 @@ export default function HoldToConfirmOverlay({
               ? 'border-[#c2410c] bg-[#c2410c]/5 dark:bg-[#c2410c]/10 text-zinc-900 dark:text-zinc-100'
               : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#111113] hover:border-[#c2410c]/60 text-zinc-900 dark:text-zinc-100'
           }`}
-        >
+         material="tinted" tint={0.5}>
           {/* Subtle live fill bar */}
           <span
             className="absolute inset-y-0 left-0 bg-[#c2410c]/20 dark:bg-[#c2410c]/25 pointer-events-none transition-none"
@@ -177,7 +178,7 @@ export default function HoldToConfirmOverlay({
               {isSubmitting ? 'উত্তোলন প্রসেস হচ্ছে...' : 'সেন্ড মানি করতে ট্যাপ করে ধরে রাখুন'}
             </span>
           </span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* Hold Progress Modal Overlay */}

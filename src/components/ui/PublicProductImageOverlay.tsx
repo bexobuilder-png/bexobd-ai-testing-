@@ -1,6 +1,7 @@
 import React, { useId } from 'react';
 import { Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface PublicProductImageOverlayProps {
   size?: 'sm' | 'md' | 'lg';
@@ -104,7 +105,7 @@ export default function PublicProductImageOverlay({
         </svg>
 
         {/* Interactive Center Lock Seal -> navigates to Registration / Login */}
-        <button
+        <GlassButton
           type="button"
           onClick={handleLockClick}
           title="স্পষ্ট ছবি ও দাম দেখতে রেজিস্ট্রেশন বা লগইন করুন"
@@ -116,14 +117,14 @@ export default function PublicProductImageOverlay({
               ? 'px-2.5 py-1 text-[10px] font-semibold'
               : 'w-7 h-7 sm:w-8 sm:h-8'
           }`}
-        >
+         size="sm" material="tinted" tint={0.5}>
           <Lock className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
           {(isLarge || isMedium) && (
             <span className="tracking-wide whitespace-nowrap">
               {isLarge ? 'রেজিস্ট্রেশন / লগইন' : 'আনলক'}
             </span>
           )}
-        </button>
+        </GlassButton>
       </div>
     </div>
   );

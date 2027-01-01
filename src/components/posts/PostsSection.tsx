@@ -40,6 +40,7 @@ import { QUERY_KEYS } from '../../lib/queryClient';
 import { useAuth } from '../../contexts/AuthContext';
 import PostCard from './PostCard';
 import PostModal from './PostModal';
+import { GlassButton, GlassTabs } from '@/components/liquid-glass';
 
 export interface PostsSectionProps {
   id?: string;
@@ -490,7 +491,7 @@ export default function PostsSection({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 clearPostHydrationCache();
@@ -499,10 +500,10 @@ export default function PostsSection({
               disabled={loading}
               className="min-h-[42px] px-3.5 rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
               aria-label="পোস্ট রিফ্রেশ করুন"
-            >
+             material="tinted" tint={0.5}>
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span className="hidden sm:inline">রিফ্রেশ</span>
-            </button>
+            </GlassButton>
 
             {viewAllHref && (
               <Link
@@ -519,74 +520,56 @@ export default function PostsSection({
         {/* Horizontal Category Filter Chips (Facebook-feed style) */}
         <div className="space-y-2.5">
           <div className="relative flex items-center gap-1.5">
-            <button
+            <GlassButton
               type="button"
               onClick={() => scrollChips(mainChipsRef, 'left')}
               className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
               aria-label="ক্যাটাগরি বামে স্ক্রল করুন"
-            >
+             material="tinted" tint={0.5}>
               <ChevronLeft className="w-4 h-4" />
-            </button>
+            </GlassButton>
 
             <div
               ref={mainChipsRef}
-              role="tablist"
-              aria-label="মূল ক্যাটাগরি ফিল্টার"
-              className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 flex-1 min-w-0 scroll-smooth"
+              className="flex-1 min-w-0 overflow-x-auto no-scrollbar py-1 scroll-smooth"
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={!selectedMainCategoryId}
-                onClick={handleSelectAll}
-                className={`min-h-[38px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] ${
-                  !selectedMainCategoryId
-                    ? 'bg-[#c2410c] text-white border-[#c2410c] shadow-sm'
-                    : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700 hover:border-[#c2410c]/60 dark:hover:border-orange-500/60'
-                }`}
-              >
-                সব
-              </button>
-
-              {categories.map((cat) => {
-                const active = selectedMainCategoryId === cat.id;
-                const label = cat.nameBn || cat.name;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => handleSelectMainCategory(cat.id)}
-                    className={`min-h-[38px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] ${
-                      active
-                        ? 'bg-[#c2410c] text-white border-[#c2410c] shadow-sm'
-                        : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700 hover:border-[#c2410c]/60 dark:hover:border-orange-500/60'
-                    }`}
-                  >
-                    <span>{label}</span>
-                    {cat.totalCount > 0 && (
-                      <span
-                        className={`text-[11px] tabular-nums ${
-                          active ? 'text-orange-100' : 'text-zinc-400 dark:text-zinc-500'
-                        }`}
-                      >
-                        {toBengaliNumber(cat.totalCount)}
+              <GlassTabs
+                aria-label="মূল ক্যাটাগরি ফিল্টার"
+                value={selectedMainCategoryId ?? '__all_main_categories__'}
+                onValueChange={(value) => {
+                  if (value === '__all_main_categories__') handleSelectAll();
+                  else handleSelectMainCategory(value);
+                }}
+                size="md"
+                highlightClassName="bg-[#c2410c]/50"
+                className="w-max"
+                options={[
+                  { value: '__all_main_categories__', label: 'সব' },
+                  ...categories.map((cat) => ({
+                    value: cat.id,
+                    label: (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>{cat.nameBn || cat.name}</span>
+                        {cat.totalCount > 0 && (
+                          <span className="text-[11px] tabular-nums text-zinc-500 dark:text-zinc-300">
+                            {toBengaliNumber(cat.totalCount)}
+                          </span>
+                        )}
                       </span>
-                    )}
-                  </button>
-                );
-              })}
+                    ),
+                  })),
+                ]}
+              />
             </div>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => scrollChips(mainChipsRef, 'right')}
               className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
               aria-label="ক্যাটাগরি ডানে স্ক্রল করুন"
-            >
+             material="tinted" tint={0.5}>
               <ChevronRight className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
 
           {/* Subcategory Filter Chips (shown when a main category is selected) */}
@@ -594,52 +577,41 @@ export default function PostsSection({
             <div className="flex items-center gap-1.5 pl-0 sm:pl-1">
               <div
                 ref={subChipsRef}
-                role="tablist"
-                aria-label={`${activeMainCategory.nameBn || activeMainCategory.name} সাব-ক্যাটাগরি ফিল্টার`}
-                className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1 min-w-0 scroll-smooth"
+                className="flex-1 min-w-0 overflow-x-auto no-scrollbar py-0.5 scroll-smooth"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={!selectedSubcategory}
-                  onClick={() => handleSelectSubcategory(null)}
-                  className={`min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104b98] ${
-                    !selectedSubcategory
-                      ? 'bg-[#104b98] text-white border-[#104b98]'
-                      : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-[#104b98]/60'
-                  }`}
-                >
-                  সব ({activeMainCategory.nameBn || activeMainCategory.name})
-                </button>
-
-                {activeMainCategory.subcategories.map((sub) => {
-                  const active = selectedSubcategory?.id === sub.id;
-                  return (
-                    <button
-                      key={sub.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => handleSelectSubcategory(sub)}
-                      className={`min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104b98] ${
-                        active
-                          ? 'bg-[#104b98] text-white border-[#104b98]'
-                          : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-[#104b98]/60'
-                      }`}
-                    >
-                      <span>{sub.name}</span>
-                      {sub.count > 0 && (
-                        <span
-                          className={`text-[10px] tabular-nums ${
-                            active ? 'text-blue-100' : 'text-zinc-400 dark:text-zinc-500'
-                          }`}
-                        >
-                          {toBengaliNumber(sub.count)}
+                <GlassTabs
+                  aria-label={`${activeMainCategory.nameBn || activeMainCategory.name} সাব-ক্যাটাগরি ফিল্টার`}
+                  value={selectedSubcategory?.id ?? '__all_subcategories__'}
+                  onValueChange={(value) => {
+                    if (value === '__all_subcategories__') handleSelectSubcategory(null);
+                    else {
+                      const selected = activeMainCategory.subcategories.find((sub) => sub.id === value);
+                      if (selected) handleSelectSubcategory(selected);
+                    }
+                  }}
+                  size="md"
+                  highlightClassName="bg-[#104b98]/50"
+                  className="w-max"
+                  options={[
+                    {
+                      value: '__all_subcategories__',
+                      label: `সব (${activeMainCategory.nameBn || activeMainCategory.name})`,
+                    },
+                    ...activeMainCategory.subcategories.map((sub) => ({
+                      value: sub.id,
+                      label: (
+                        <span className="inline-flex items-center gap-1.5">
+                          <span>{sub.name}</span>
+                          {sub.count > 0 && (
+                            <span className="text-[10px] tabular-nums text-zinc-500 dark:text-zinc-300">
+                              {toBengaliNumber(sub.count)}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </button>
-                  );
-                })}
+                      ),
+                    })),
+                  ]}
+                />
               </div>
             </div>
           )}
@@ -658,13 +630,13 @@ export default function PostsSection({
                 <p className="text-xs sm:text-sm opacity-90 mt-0.5">{error}</p>
               </div>
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => void loadPosts({ append: false, forceRefresh: true })}
               className="min-h-[42px] px-4 rounded-[10px] bg-red-100 hover:bg-red-200 dark:bg-red-900/40 dark:hover:bg-red-900/60 text-red-800 dark:text-red-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
-            >
+             material="tinted" tint={0.5}>
               আবার চেষ্টা করুন
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -690,13 +662,13 @@ export default function PostsSection({
               অন্য একটি ক্যাটাগরি বেছে নিন অথবা সকল প্রোডাক্ট পোস্ট একসাথে দেখুন।
             </p>
             {isFiltered && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleSelectAll}
                 className="min-h-[42px] px-5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-sm font-semibold transition-colors cursor-pointer inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-              >
+               material="tinted" tint={0.5}>
                 সব পোস্ট দেখুন
-              </button>
+              </GlassButton>
             )}
           </div>
         )}
@@ -722,12 +694,12 @@ export default function PostsSection({
             {(hasMore && showLoadMore) || (viewAllHref && posts.length > 0) ? (
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 {hasMore && showLoadMore && (
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => void loadPosts({ append: true })}
                     disabled={loadingMore}
                     className="min-h-[46px] px-7 rounded-[10px] bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 hover:border-[#c2410c] dark:hover:border-orange-500 text-zinc-900 dark:text-zinc-100 hover:text-[#c2410c] dark:hover:text-orange-400 text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-                  >
+                   size="lg" material="tinted" tint={0.5}>
                     {loadingMore ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -736,7 +708,7 @@ export default function PostsSection({
                     ) : (
                       <span>আরও পোস্ট দেখুন</span>
                     )}
-                  </button>
+                  </GlassButton>
                 )}
 
                 {viewAllHref && (

@@ -94,7 +94,7 @@ export default function NeonSearchBar({
               material="tinted"
               pull={false}
               className="!h-8 !w-8 !px-0 rounded-lg bg-white/45 dark:bg-zinc-800/45 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
-            >
+             tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
             </GlassButton>
           )}
@@ -111,7 +111,7 @@ export default function NeonSearchBar({
             className={`filter-icon !h-8 !w-8 !px-0 rounded-lg bg-white/45 dark:bg-zinc-800/45 ${
               filterActive ? '!border-[#c2410c] !text-[#c2410c] !bg-orange-50 dark:!bg-orange-950/30' : ''
             }`}
-          >
+           tint={0.5}>
             <SlidersHorizontal className="w-4 h-4" strokeWidth={1.5} />
           </GlassButton>
         </div>

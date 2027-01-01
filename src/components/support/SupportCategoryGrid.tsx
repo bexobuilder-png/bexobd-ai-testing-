@@ -1,6 +1,7 @@
 import React from 'react';
 import { SUPPORT_CATEGORIES, SupportCategoryInfo } from '../../lib/supportTicketService';
 import { ArrowRight } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface SupportCategoryGridProps {
   onSelectCategory: (category: SupportCategoryInfo) => void;
@@ -22,12 +23,12 @@ export default function SupportCategoryGrid({ onSelectCategory }: SupportCategor
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
         {SUPPORT_CATEGORIES.map((cat) => (
-          <button
+          <GlassButton
             key={cat.id}
             type="button"
             onClick={() => onSelectCategory(cat)}
             className="group flex flex-col justify-between p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 transition-colors text-left cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <div>
               <div className="w-10 h-10 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-lg mb-2.5">
                 {cat.icon}
@@ -50,7 +51,7 @@ export default function SupportCategoryGrid({ onSelectCategory }: SupportCategor
               <span>টিকেট খুলুন</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
             </div>
-          </button>
+          </GlassButton>
         ))}
       </div>
     </div>

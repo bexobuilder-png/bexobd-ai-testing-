@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SellerProfileData } from '../types';
 import { changeLanguage } from '../../../lib/i18n';
 import { supabase } from '../../../lib/supabase';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface SellerIdentityCardProps {
   profile: SellerProfileData;
@@ -102,16 +103,16 @@ export function SellerIdentityCard({
             )}
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
             aria-label={t('header.change_photo')}
             title={t('header.change_photo')}
             className="absolute right-0 bottom-0 w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] bg-[#0a3673] hover:bg-[#082b5c] text-white flex items-center justify-center border border-white/80 cursor-pointer transition-transform active:scale-90"
-          >
+           size="sm" material="tinted" tint={0.5}>
             <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Right Identity Info */}
@@ -168,7 +169,7 @@ export function SellerIdentityCard({
             </Link>
 
             <div className="inline-flex items-center rounded-[8px] bg-white/10 border border-white/20 p-0.5">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleLanguageSwitch('bn')}
                 className={`px-2 py-0.5 text-[10px] font-bold rounded-[6px] transition-colors cursor-pointer ${
@@ -176,10 +177,10 @@ export function SellerIdentityCard({
                     ? 'bg-white text-zinc-900'
                     : 'text-white/90 hover:text-white'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 বাংলা
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={() => handleLanguageSwitch('en')}
                 className={`px-2 py-0.5 text-[10px] font-bold rounded-[6px] transition-colors cursor-pointer ${
@@ -187,9 +188,9 @@ export function SellerIdentityCard({
                     ? 'bg-white text-zinc-900'
                     : 'text-white/90 hover:text-white'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 EN
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

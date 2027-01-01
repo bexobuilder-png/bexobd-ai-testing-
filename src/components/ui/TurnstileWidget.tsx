@@ -6,6 +6,7 @@ import {
   getCachedSiteSocialSettings,
 } from '../../lib/siteSettingsService';
 import AccountSupportCard from './AccountSupportCard';
+import { GlassButton } from '@/components/liquid-glass';
 
 declare global {
   interface Window {
@@ -273,17 +274,17 @@ export default function TurnstileWidget({
           <p className="text-[11px] font-normal text-zinc-600 dark:text-zinc-300 leading-snug">
             যাচাইকরণ লোড হয়নি। আবার চেষ্টা করুন।
           </p>
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               turnstileScriptPromise = null;
               setReloadAttempt((n) => n + 1);
             }}
             className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>পুনরায় চেষ্টা</span>
-          </button>
+          </GlassButton>
         </div>
       )}
       {loadFailed && failureCount >= 3 && (
@@ -297,17 +298,17 @@ export default function TurnstileWidget({
             buttonLabel={supportLabel || 'WhatsApp সাপোর্টে মেসেজ দিন'}
             supportNumber={fallbackNumber}
           />
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               turnstileScriptPromise = null;
               setReloadAttempt((n) => n + 1);
             }}
             className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <RefreshCw className="h-3 w-3" strokeWidth={1.5} />
             <span>আবার চেষ্টা করুন</span>
-          </button>
+          </GlassButton>
         </div>
       )}
     </div>

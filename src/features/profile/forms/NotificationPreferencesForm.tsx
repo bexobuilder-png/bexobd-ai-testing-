@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { NotificationPreferences } from '../types';
 import { FormActions } from '../components/FormActions';
 import { UnsavedChangesDialog } from '../components/UnsavedChangesDialog';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface NotificationPreferencesFormProps {
   initialPreferences?: NotificationPreferences;
@@ -126,7 +127,7 @@ export function NotificationPreferencesForm({
               </div>
             </div>
 
-            <button
+            <GlassButton
               type="button"
               role="switch"
               aria-checked={preferences.order_updates}
@@ -136,7 +137,7 @@ export function NotificationPreferencesForm({
                   ? 'bg-[#104b98]'
                   : 'bg-zinc-200 dark:bg-zinc-700'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <div
                 className={`bg-white w-4.5 h-4.5 rounded-full shadow-xs transform transition-transform ${
                   preferences.order_updates
@@ -144,7 +145,7 @@ export function NotificationPreferencesForm({
                     : 'translate-x-0'
                 }`}
               />
-            </button>
+            </GlassButton>
           </div>
 
           {/* 2. Balance & Payout Toggle */}
@@ -163,7 +164,7 @@ export function NotificationPreferencesForm({
               </div>
             </div>
 
-            <button
+            <GlassButton
               type="button"
               role="switch"
               aria-checked={preferences.balance_payout}
@@ -173,7 +174,7 @@ export function NotificationPreferencesForm({
                   ? 'bg-[#104b98]'
                   : 'bg-zinc-200 dark:bg-zinc-700'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <div
                 className={`bg-white w-4.5 h-4.5 rounded-full shadow-xs transform transition-transform ${
                   preferences.balance_payout
@@ -181,7 +182,7 @@ export function NotificationPreferencesForm({
                     : 'translate-x-0'
                 }`}
               />
-            </button>
+            </GlassButton>
           </div>
 
           {/* 3. Product Announcements */}
@@ -200,7 +201,7 @@ export function NotificationPreferencesForm({
               </div>
             </div>
 
-            <button
+            <GlassButton
               type="button"
               role="switch"
               aria-checked={preferences.product_announcements}
@@ -210,7 +211,7 @@ export function NotificationPreferencesForm({
                   ? 'bg-[#104b98]'
                   : 'bg-zinc-200 dark:bg-zinc-700'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <div
                 className={`bg-white w-4.5 h-4.5 rounded-full shadow-xs transform transition-transform ${
                   preferences.product_announcements
@@ -218,7 +219,7 @@ export function NotificationPreferencesForm({
                     : 'translate-x-0'
                 }`}
               />
-            </button>
+            </GlassButton>
           </div>
 
           {/* 4. Marketing Promos */}
@@ -237,7 +238,7 @@ export function NotificationPreferencesForm({
               </div>
             </div>
 
-            <button
+            <GlassButton
               type="button"
               role="switch"
               aria-checked={preferences.marketing_promos}
@@ -247,7 +248,7 @@ export function NotificationPreferencesForm({
                   ? 'bg-[#104b98]'
                   : 'bg-zinc-200 dark:bg-zinc-700'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <div
                 className={`bg-white w-4.5 h-4.5 rounded-full shadow-xs transform transition-transform ${
                   preferences.marketing_promos
@@ -255,7 +256,7 @@ export function NotificationPreferencesForm({
                     : 'translate-x-0'
                 }`}
               />
-            </button>
+            </GlassButton>
           </div>
         </div>
 

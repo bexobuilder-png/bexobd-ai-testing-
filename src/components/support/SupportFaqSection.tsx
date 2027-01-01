@@ -13,6 +13,7 @@ import {
   getSiteSocialSettings,
   DEFAULT_SITE_SETTINGS,
 } from '../../lib/siteSettingsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface FaqItem {
   id: string;
@@ -253,14 +254,14 @@ export default function SupportFaqSection({
           )}
 
           {!hotlineDisplay && !secondaryDisplay && (
-            <button
+            <GlassButton
               type="button"
               onClick={onOpenCreateTicket}
               className="min-h-[40px] px-4 py-2 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <MessageSquare className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               <span>টিকেট খুলুন</span>
-            </button>
+            </GlassButton>
           )}
         </div>
       </div>
@@ -268,7 +269,7 @@ export default function SupportFaqSection({
       {/* Category Filter Tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 text-xs">
         {categories.map((cat) => (
-          <button
+          <GlassButton
             key={cat}
             type="button"
             onClick={() => setActiveCategory(cat)}
@@ -277,9 +278,9 @@ export default function SupportFaqSection({
                 ? 'bg-[#c2410c] text-white'
                 : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
             }`}
-          >
+           material="tinted" tint={0.5}>
             {cat === 'all' ? 'সব প্রশ্ন' : cat}
-          </button>
+          </GlassButton>
         ))}
       </div>
 
@@ -297,11 +298,11 @@ export default function SupportFaqSection({
                 key={item.id}
                 className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-zinc-50/40 dark:bg-zinc-900/40 transition-colors"
               >
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => toggleAccordion(item.id)}
                   className="w-full p-3.5 sm:p-4 text-left flex items-center justify-between gap-3 cursor-pointer hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50 transition-colors"
-                >
+                 tint={0.5}>
                   <span className="font-semibold text-xs sm:text-sm text-zinc-900 dark:text-white">
                     {item.question}
                   </span>
@@ -312,7 +313,7 @@ export default function SupportFaqSection({
                       <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
                     )}
                   </div>
-                </button>
+                </GlassButton>
 
                 {isOpen && (
                   <div className="px-4 pb-4 pt-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed border-t border-zinc-200/70 dark:border-zinc-800">
@@ -341,14 +342,14 @@ export default function SupportFaqSection({
           </div>
         </div>
 
-        <button
+        <GlassButton
           type="button"
           onClick={onOpenCreateTicket}
           className="px-4 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5"
-        >
+         material="tinted" tint={0.5}>
           <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>সাপোর্ট টিকেট খুলুন</span>
-        </button>
+        </GlassButton>
       </div>
     </div>
   );

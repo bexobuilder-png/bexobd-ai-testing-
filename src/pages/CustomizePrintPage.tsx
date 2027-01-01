@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useInPublicLayout } from '../components/PublicLayout';
 import SEO from '../components/SEO';
 import { safeNavigateBack } from '../lib/navigationUtils';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function CustomizePrintPage() {
   const navigate = useNavigate();
@@ -23,14 +24,14 @@ export default function CustomizePrintPage() {
       />
       {/* Back Button */}
       <div className="mb-4">
-        <button
+        <GlassButton
           type="button"
           onClick={() => safeNavigateBack(navigate, isDashboardRoute ? '/dashboard/products' : '/')}
           className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-        >
+         size="lg" material="tinted" tint={0.5}>
           <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
           <span>পেছনে যান</span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* Clean White Page Area */}

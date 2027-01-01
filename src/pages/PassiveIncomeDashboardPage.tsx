@@ -34,6 +34,8 @@ import {
   History
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 interface DailyCommissionRow {
   dateKey: string;
@@ -234,14 +236,14 @@ export default function PassiveIncomeDashboardPage() {
 
         {/* Back to Passive Income Policy Page */}
         <div className="flex items-center justify-between">
-          <button
+          <GlassButton
             type="button"
             onClick={() => navigate('/dashboard/passive-income')}
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#104b98] dark:text-sky-400 hover:text-[#c2410c] transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             <span>প্যাসিভ ইনকাম নীতিমালা ও নির্দেশনা</span>
-          </button>
+          </GlassButton>
           <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 font-mono tabular-nums">
             লেভেল-১: ৳{toBengaliNumber(commissionPerProduct.toFixed(2))} / প্রোডাক্ট
           </span>
@@ -254,7 +256,8 @@ export default function PassiveIncomeDashboardPage() {
         )}
 
         {/* 1. HERO BANNER: প্যাসিভ ইনকাম ড্যাশবোর্ড */}
-        <section className="relative overflow-hidden rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 px-3.5 py-3 sm:px-5 sm:py-4">
+        <section className="relative overflow-hidden rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 px-3.5 py-3 sm:px-5 sm:py-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="grid grid-cols-12 items-center gap-2">
             <div className="col-span-7 sm:col-span-8 space-y-1 z-10">
               <div className="flex items-center gap-2">
@@ -317,13 +320,13 @@ export default function PassiveIncomeDashboardPage() {
               <span className="text-[9.5px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
                 উত্তোলনযোগ্য অর্থ
               </span>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowWithdrawModal(true)}
                 className="px-2 py-0.5 rounded-[8px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-[9.5px] sm:text-[11px] font-semibold transition-colors cursor-pointer shrink-0 whitespace-nowrap"
-              >
+               material="tinted" tint={0.5}>
                 উইথড্র
-              </button>
+              </GlassButton>
             </div>
           </div>
 
@@ -349,7 +352,8 @@ export default function PassiveIncomeDashboardPage() {
         </section>
 
         {/* 3. SELLER CODE & 7-ORDER POLICY BAR */}
-        <section className="rounded-xl bg-zinc-900 dark:bg-[#111113] p-3.5 sm:p-4 text-white border border-zinc-800">
+        <section className="rounded-xl bg-zinc-900 dark:bg-[#111113] p-3.5 sm:p-4 text-white border border-zinc-800" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
               <h2 className="text-xs sm:text-sm font-bold flex items-center gap-1.5">
@@ -366,14 +370,14 @@ export default function PassiveIncomeDashboardPage() {
                 <span className="font-mono tabular-nums text-base sm:text-lg font-bold tracking-widest text-amber-300">
                   {activeReferralCode}
                 </span>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => copyToClipboard(activeReferralCode)}
                   className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
-                >
+                 material="tinted" tint={0.5}>
                   {copiedCode ? <Check className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
                   <span>{copiedCode ? 'কপি হয়েছে' : 'কপি'}</span>
-                </button>
+                </GlassButton>
               </div>
             ) : (
               <div className="bg-zinc-800/80 px-3 py-2 rounded-[10px] border border-zinc-700 space-y-1.5 min-w-[215px] shrink-0">
@@ -396,7 +400,8 @@ export default function PassiveIncomeDashboardPage() {
         </section>
 
         {/* 4. মোট টিম মেম্বার */}
-        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3 sm:p-4 space-y-3">
+        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3 sm:p-4 space-y-3" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-[8px] bg-zinc-100 dark:bg-zinc-800 text-[#104b98] dark:text-sky-400 flex items-center justify-center">
@@ -454,7 +459,8 @@ export default function PassiveIncomeDashboardPage() {
         </section>
 
         {/* 5. মোট টিম ডেলিভারি অর্ডার */}
-        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3 sm:p-4 space-y-3">
+        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3 sm:p-4 space-y-3" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-[8px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
@@ -512,7 +518,8 @@ export default function PassiveIncomeDashboardPage() {
         </section>
 
         {/* 6. গত ১০ দিনের টিম সেলস কমিশন */}
-        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3 sm:p-4 space-y-3">
+        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3 sm:p-4 space-y-3" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-7 h-7 rounded-[8px] bg-zinc-100 dark:bg-zinc-800 text-[#104b98] dark:text-sky-400 flex items-center justify-center shrink-0">
@@ -619,18 +626,19 @@ export default function PassiveIncomeDashboardPage() {
           </div>
 
           {/* View More Button */}
-          <button
+          <GlassButton
             type="button"
             onClick={() => setShowAllHistoryModal(true)}
             className="w-full py-2.5 px-4 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-[#104b98] dark:text-sky-400 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Eye className="w-4 h-4" strokeWidth={1.5} />
             <span>আরও দেখুন (View More) »</span>
-          </button>
+          </GlassButton>
         </section>
 
         {/* 7. BOTTOM MOTIVATIONAL TIP BANNER */}
-        <section className="rounded-xl bg-zinc-50 dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 px-3.5 py-3 flex items-center justify-between gap-2">
+        <section className="rounded-xl bg-zinc-50 dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 px-3.5 py-3 flex items-center justify-between gap-2" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-center gap-2 min-w-0">
             <div className="w-7 h-7 rounded-[8px] bg-amber-100 dark:bg-amber-950/50 text-[#c2410c] dark:text-amber-400 flex items-center justify-center shrink-0">
               <Lightbulb className="w-4 h-4" strokeWidth={1.5} />
@@ -664,13 +672,13 @@ export default function PassiveIncomeDashboardPage() {
                     <p className="text-[11px] text-zinc-300">লেভেল-১ রেফারেল কমিশন এবং উত্তোলনের তালিকা</p>
                   </div>
                 </div>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowAllHistoryModal(false)}
                   className="p-1.5 rounded-[8px] bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <X className="w-4 h-4" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
 
               <div className="p-4 sm:p-5 space-y-4 overflow-y-auto custom-scrollbar">
@@ -774,13 +782,13 @@ export default function PassiveIncomeDashboardPage() {
             >
               <div className="p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
                 <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">উইথড্র রিকোয়েস্ট</h3>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowWithdrawModal(false)}
                   className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-[8px] transition-colors cursor-pointer"
-                >
+                 tint={0.5}>
                   <X className="w-5 h-5" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
 
               <form onSubmit={handleWithdraw} className="p-5 space-y-4">
@@ -830,13 +838,13 @@ export default function PassiveIncomeDashboardPage() {
                   />
                 </div>
 
-                <button
+                <GlassButton
                   type="submit"
                   disabled={submitting}
                   className="w-full bg-[#c2410c] hover:bg-[#9a3412] disabled:bg-zinc-400 text-white py-3.5 rounded-[10px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   {submitting ? 'প্রসেসিং হচ্ছে...' : 'রিকোয়েস্ট পাঠান'}
-                </button>
+                </GlassButton>
               </form>
             </motion.div>
           </div>
@@ -852,9 +860,9 @@ export default function PassiveIncomeDashboardPage() {
         >
           {msg.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} /> : <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />}
           <span>{msg.text}</span>
-          <button type="button" onClick={() => setMsg(null)} className="ml-1 opacity-70 hover:opacity-100 cursor-pointer">
+          <GlassButton type="button" onClick={() => setMsg(null)} className="ml-1 opacity-70 hover:opacity-100 cursor-pointer" tint={0.5}>
             ×
-          </button>
+          </GlassButton>
         </div>
       )}
     </DashboardLayout>

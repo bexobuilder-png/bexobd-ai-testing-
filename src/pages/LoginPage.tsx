@@ -40,6 +40,7 @@ import {
   type SiteSocialSettings,
 } from '../lib/siteSettingsService';
 import PasskeyPendingGate from '../components/auth/PasskeyPendingGate';
+import { GlassButton } from '@/components/liquid-glass';
 
 // Official Gmail Multi-Color Icon
 function GmailIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -880,7 +881,7 @@ export default function LoginPage() {
               {/* ================= OTP VERIFICATION SCREEN ================= */}
               {otpSent ? (
                 <div className="relative">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       setOtpSent(false);
@@ -889,9 +890,9 @@ export default function LoginPage() {
                     className="absolute -top-2 -right-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 w-9 h-9 flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                     title="পূর্ববর্তী ধাপে ফিরুন"
                     aria-label="পূর্ববর্তী ধাপে ফিরুন"
-                  >
+                   tint={0.5}>
                     <X className="w-4 h-4 stroke-[1.5]" />
-                  </button>
+                  </GlassButton>
 
                   <div className="w-full flex justify-center mb-3 select-none">
                     <img 
@@ -961,14 +962,14 @@ export default function LoginPage() {
                       ) : (
                         <div className="flex items-center justify-center gap-1.5 text-xs">
                           <span className="text-zinc-500 dark:text-zinc-400">কোড পাননি?</span>
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={handleResendOtp}
                             disabled={isResending || (requiresTurnstile && !turnstileToken)}
                             className="font-semibold text-[#c2410c] hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                          >
+                           tint={0.5}>
                             {isResending ? 'পাঠানো হচ্ছে...' : 'পুনরায় কোড পাঠান'}
-                          </button>
+                          </GlassButton>
                         </div>
                       )}
                     </div>
@@ -986,11 +987,11 @@ export default function LoginPage() {
                       />
                     )}
 
-                    <button
+                    <GlassButton
                       type="submit"
                       disabled={isVerifyingOtp}
                       className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold py-2.5 px-5 rounded-[10px] transition-colors flex items-center justify-center gap-2 cursor-pointer text-sm disabled:opacity-50"
-                    >
+                     material="tinted" tint={0.5}>
                       {isVerifyingOtp ? (
                         <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       ) : (
@@ -999,7 +1000,7 @@ export default function LoginPage() {
                           <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                         </>
                       )}
-                    </button>
+                    </GlassButton>
                   </form>
                 </div>
               ) : (
@@ -1008,33 +1009,33 @@ export default function LoginPage() {
                   <div className="mb-5 relative">
                     <div className="flex justify-end mb-2">
                       <div className="relative">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setLangMenuOpen(!langMenuOpen)}
                           aria-label="ভাষা নির্বাচন করুন"
                           aria-expanded={langMenuOpen}
                           className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg hover:border-zinc-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-                        >
+                         material="tinted" tint={0.5}>
                           <Globe className="w-3 h-3 text-zinc-500 stroke-[1.5]" />
                           <span>{currentLang === 'bn' ? 'বাংলা' : 'English'}</span>
                           <ChevronDown className="w-3 h-3 text-zinc-400 stroke-[1.5]" />
-                        </button>
+                        </GlassButton>
                         {langMenuOpen && (
                           <div className="absolute right-0 mt-1 w-28 bg-white dark:bg-[#111113] rounded-[10px] shadow-md border border-zinc-200 dark:border-zinc-800 py-1 z-30 text-left">
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => { setCurrentLang('bn'); changeLanguage('bn'); setLangMenuOpen(false); }}
                               className="w-full text-left px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
-                            >
+                             tint={0.5}>
                               বাংলা
-                            </button>
-                            <button
+                            </GlassButton>
+                            <GlassButton
                               type="button"
                               onClick={() => { setCurrentLang('en'); changeLanguage('en'); setLangMenuOpen(false); }}
                               className="w-full text-left px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
-                            >
+                             tint={0.5}>
                               English
-                            </button>
+                            </GlassButton>
                           </div>
                         )}
                       </div>
@@ -1106,28 +1107,28 @@ export default function LoginPage() {
                           autoComplete="current-password"
                           className="w-full bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-[10px] py-2.5 pl-10 pr-11 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-[#c2410c] focus:ring-2 focus:ring-[#c2410c]/15 transition-colors text-left"
                         />
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
                           aria-label={showPassword ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখুন'}
                           className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded-lg"
-                        >
+                         tint={0.5}>
                           {showPassword ? <EyeOff className="h-4 w-4 stroke-[1.5]" /> : <Eye className="h-4 w-4 stroke-[1.5]" />}
-                        </button>
+                        </GlassButton>
                       </div>
                     )}
 
                     {/* Options row */}
                     <div className="flex items-center justify-between text-xs pt-0.5">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setAuthMethod(authMethod === 'otp' ? 'password' : 'otp')}
                         className="text-zinc-600 dark:text-zinc-400 hover:text-[#c2410c] underline font-medium cursor-pointer"
-                      >
+                       tint={0.5}>
                         {currentLang === 'en'
                           ? (authMethod === 'otp' ? 'Login with Password' : 'Login with OTP')
                           : (authMethod === 'otp' ? 'পাসওয়ার্ড দিয়ে লগইন করুন' : 'ওটিপি কোড দিয়ে লগইন করুন')}
-                      </button>
+                      </GlassButton>
                       {authMethod === 'password' && (
                         <Link to="/forgot-password" className="text-[#c2410c] hover:underline font-medium">
                           {currentLang === 'en' ? 'Forgot password?' : 'পাসওয়ার্ড ভুলে গেছেন?'}
@@ -1149,11 +1150,11 @@ export default function LoginPage() {
                     )}
 
                     {/* Submit Button */}
-                    <button
+                    <GlassButton
                       type="submit"
                       disabled={isLoading || (requiresTurnstile && !turnstileToken)}
                       className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold py-2.5 px-5 rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer text-sm mt-1"
-                    >
+                     material="tinted" tint={0.5}>
                       {isLoading ? (
                         <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       ) : (
@@ -1166,7 +1167,7 @@ export default function LoginPage() {
                           <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                         </>
                       )}
-                    </button>
+                    </GlassButton>
                   </form>
                 </div>
               )}
@@ -1181,33 +1182,33 @@ export default function LoginPage() {
 
               {/* Social Buttons */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleOAuthSignIn('google')}
                   disabled={isLoading || !!socialLoading}
                   className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-white dark:bg-[#111113] hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] font-medium text-xs transition-colors cursor-pointer disabled:opacity-60"
-                >
+                 material="tinted" tint={0.5}>
                   {socialLoading === 'google' ? (
                     <div className="w-3.5 h-3.5 border-2 border-[#4285F4] border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <GoogleIcon className="w-4 h-4 shrink-0" />
                   )}
                   <span className="whitespace-nowrap">Google দিয়ে লগইন</span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleOAuthSignIn('facebook')}
                   disabled={isLoading || !!socialLoading}
                   className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-white dark:bg-[#111113] hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] font-medium text-xs transition-colors cursor-pointer disabled:opacity-60"
-                >
+                 material="tinted" tint={0.5}>
                   {socialLoading === 'facebook' ? (
                     <div className="w-3.5 h-3.5 border-2 border-[#1877F2] border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <FacebookIcon className="w-4 h-4 shrink-0" />
                   )}
                   <span className="whitespace-nowrap">Facebook দিয়ে লগইন</span>
-                </button>
+                </GlassButton>
               </div>
 
               {/* Bottom Registration Prompt */}
@@ -1284,7 +1285,7 @@ export default function LoginPage() {
             {/* ================= MOBILE OTP VERIFICATION SCREEN ================= */}
             {otpSent ? (
               <div className="relative">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setOtpSent(false);
@@ -1293,9 +1294,9 @@ export default function LoginPage() {
                   className="absolute -top-2 -right-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 w-9 h-9 flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                   title="পূর্ববর্তী ধাপে ফিরুন"
                   aria-label="পূর্ববর্তী ধাপে ফিরুন"
-                >
+                 tint={0.5}>
                   <X className="w-4 h-4 stroke-[1.5]" />
-                </button>
+                </GlassButton>
 
                 <div className="w-full flex justify-center mb-2.5 select-none">
                   <img 
@@ -1365,14 +1366,14 @@ export default function LoginPage() {
                     ) : (
                       <div className="flex items-center justify-center gap-1 text-xs">
                         <span className="text-zinc-500 dark:text-zinc-400">কোড পাননি?</span>
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={handleResendOtp}
                           disabled={isResending || (requiresTurnstile && !turnstileToken)}
                           className="font-semibold text-[#c2410c] hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
+                         tint={0.5}>
                           {isResending ? 'পাঠানো হচ্ছে...' : 'পুনরায় কোড পাঠান'}
-                        </button>
+                        </GlassButton>
                       </div>
                     )}
                   </div>
@@ -1390,11 +1391,11 @@ export default function LoginPage() {
                     />
                   )}
 
-                  <button
+                  <GlassButton
                     type="submit"
                     disabled={isVerifyingOtp}
                     className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer text-sm disabled:opacity-50"
-                  >
+                   material="tinted" tint={0.5}>
                     {isVerifyingOtp ? (
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     ) : (
@@ -1403,7 +1404,7 @@ export default function LoginPage() {
                         <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                       </>
                     )}
-                  </button>
+                  </GlassButton>
                 </form>
               </div>
             ) : (
@@ -1451,14 +1452,14 @@ export default function LoginPage() {
                       autoComplete="current-password"
                       className="w-full bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-[10px] py-2.5 pl-10 pr-11 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-[#c2410c] focus:ring-2 focus:ring-[#c2410c]/15 transition-colors text-left"
                     />
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখুন'}
                       className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded-lg"
-                    >
+                     tint={0.5}>
                       {showPassword ? <EyeOff className="h-4 w-4 stroke-[1.5]" /> : <Eye className="h-4 w-4 stroke-[1.5]" />}
-                    </button>
+                    </GlassButton>
                   </div>
 
                   {/* Remember Me & Forgot Password Row */}
@@ -1491,11 +1492,11 @@ export default function LoginPage() {
                   )}
 
                   {/* Submit Button */}
-                  <button
+                  <GlassButton
                     type="submit"
                     disabled={isLoading || (requiresTurnstile && !turnstileToken)}
                     className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer text-sm mt-1"
-                  >
+                   material="tinted" tint={0.5}>
                     {isLoading ? (
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     ) : (
@@ -1504,7 +1505,7 @@ export default function LoginPage() {
                         <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                       </>
                     )}
-                  </button>
+                  </GlassButton>
                 </form>
               </div>
             )}
@@ -1520,33 +1521,33 @@ export default function LoginPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleOAuthSignIn('google')}
                     disabled={isLoading || !!socialLoading}
                     className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-white dark:bg-[#111113] hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] font-medium text-xs transition-colors cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     {socialLoading === 'google' ? (
                       <div className="w-3.5 h-3.5 border-2 border-[#4285F4] border-t-transparent rounded-full animate-spin" />
                     ) : (
                       <GoogleIcon className="w-4 h-4 shrink-0" />
                     )}
                     <span className="whitespace-nowrap">Google দিয়ে লগইন</span>
-                  </button>
+                  </GlassButton>
 
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleOAuthSignIn('facebook')}
                     disabled={isLoading || !!socialLoading}
                     className="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-white dark:bg-[#111113] hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] font-medium text-xs transition-colors cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     {socialLoading === 'facebook' ? (
                       <div className="w-3.5 h-3.5 border-2 border-[#1877F2] border-t-transparent rounded-full animate-spin" />
                     ) : (
                       <FacebookIcon className="w-4 h-4 shrink-0" />
                     )}
                     <span className="whitespace-nowrap">Facebook দিয়ে লগইন</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </>
             )}

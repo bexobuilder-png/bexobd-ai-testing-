@@ -38,6 +38,7 @@ import {
   type SiteSocialSettings
 } from '../lib/siteSettingsService';
 import PasskeyPendingGate from '../components/auth/PasskeyPendingGate';
+import { GlassButton } from '@/components/liquid-glass';
 
 function normalizeBangladeshPhone(raw: string): string {
   const bnToEn = raw.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
@@ -617,13 +618,13 @@ export default function CompleteProfilePage() {
                       WhatsApp নম্বর <span className="text-zinc-400 font-normal">(ঐচ্ছিক)</span>
                     </label>
                     {mobileNumber && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setWhatsappNumber(mobileNumber)}
                         className="text-[10px] font-semibold text-[#104b98] dark:text-blue-400 hover:underline cursor-pointer"
-                      >
+                       tint={0.5}>
                         মোবাইলের মতোই
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
                   <div className={inputContainerClass}>
@@ -783,14 +784,14 @@ export default function CompleteProfilePage() {
                       className="w-full bg-transparent border-none focus:ring-0 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 font-medium text-xs sm:text-sm p-0 outline-none pr-8"
                       required
                     />
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখুন'}
                       className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded-[8px]"
-                    >
+                     tint={0.5}>
                       {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.5} /> : <Eye className="w-4 h-4" strokeWidth={1.5} />}
-                    </button>
+                    </GlassButton>
                   </div>
                   {password.length > 0 && password.length < PASSWORD_MIN_LENGTH ? (
                     <p className="mt-1.5 text-[11px] font-medium text-red-600 dark:text-red-400">
@@ -824,14 +825,14 @@ export default function CompleteProfilePage() {
                       className="w-full bg-transparent border-none focus:ring-0 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 font-medium text-xs sm:text-sm p-0 outline-none pr-8"
                       required
                     />
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                       aria-label={showConfirmPassword ? 'কনফার্ম পাসওয়ার্ড লুকান' : 'কনফার্ম পাসওয়ার্ড দেখুন'}
                       className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded-[8px]"
-                    >
+                     tint={0.5}>
                       {showConfirmPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.5} /> : <Eye className="w-4 h-4" strokeWidth={1.5} />}
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               </div>
@@ -859,11 +860,11 @@ export default function CompleteProfilePage() {
             </div>
 
             {/* Submit Button */}
-            <button
+            <GlassButton
               type="submit"
               disabled={isLoading}
               className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm sm:text-base py-3 rounded-[10px] transition-colors flex items-center justify-center gap-1.5 mt-3 cursor-pointer disabled:opacity-50"
-            >
+             material="tinted" tint={0.5}>
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
@@ -872,7 +873,7 @@ export default function CompleteProfilePage() {
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                 </>
               )}
-            </button>
+            </GlassButton>
 
           </form>
 
@@ -920,13 +921,13 @@ export default function CompleteProfilePage() {
               </p>
             </div>
 
-            <button
+            <GlassButton
               onClick={handleOkClick}
               className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm sm:text-base py-3 rounded-[10px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <span>ড্যাশবোর্ডে প্রবেশ করুন</span>
               <ArrowRight className="w-4 h-4 stroke-[1.5]" />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}

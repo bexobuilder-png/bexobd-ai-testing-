@@ -19,6 +19,7 @@ import {
   sendCustomerAiMessage,
   setStoredCustomerSession,
 } from '../lib/aiSupportService';
+import { GlassButton } from '@/components/liquid-glass';
 
 const QUICK_PROMPTS = [
   'ডেলিভারি চার্জ ও সময়সূচি',
@@ -448,14 +449,14 @@ export default function AiAssistantPage() {
                   <div className="flex flex-col items-start" aria-live="polite">
                     <div className="w-full max-w-[86%] sm:max-w-md bg-[#fdfbf7] dark:bg-[#1c1a18] border border-black/[0.08] dark:border-white/[0.08] rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-xs text-[#5e554a] dark:text-[#aaa398]">
                       <span>উত্তর আসতে স্বাভাবিকের চেয়ে বেশি সময় লাগছে। আমাদের সাপোর্ট টিম দেখে উত্তর দেবেন অথবা আবার চেষ্টা করুন।</span>
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => void handleSendText(lastSentText || lastMessage?.text || '')}
                         className="shrink-0 h-8 px-3 rounded-lg border border-black/[0.1] dark:border-white/[0.1] bg-[#f7f4ee] dark:bg-[#262421] hover:bg-[#efe9df] dark:hover:bg-[#302d29] text-[#9a3412] dark:text-[#fb923c] font-medium cursor-pointer inline-flex items-center gap-1.5"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         <RotateCw className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>আবার চেষ্টা করুন</span>
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
                 )}
@@ -476,15 +477,15 @@ export default function AiAssistantPage() {
                   <p className="text-xs text-[#7b7266] dark:text-[#8a847a]">প্রশ্ন বেছে নিন</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {QUICK_PROMPTS.map((prompt) => (
-                      <button
+                      <GlassButton
                         key={prompt}
                         type="button"
                         disabled={sending}
                         onClick={() => void handleSendText(prompt)}
                         className="text-left px-3 py-3 rounded-lg bg-[#fdfbf7] dark:bg-[#1c1a18] hover:bg-[#efe9df] dark:hover:bg-[#262421] border border-black/[0.08] dark:border-white/[0.08] text-xs font-medium text-[#1f1b16] dark:text-[#efe9de] transition-colors duration-150 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-                      >
+                       material="tinted" tint={0.5}>
                         {prompt}
-                      </button>
+                      </GlassButton>
                     ))}
                   </div>
                 </div>
@@ -510,19 +511,19 @@ export default function AiAssistantPage() {
               placeholder="প্রশ্ন লিখুন"
               className="flex-1 bg-transparent text-sm text-[#1f1b16] dark:text-[#efe9de] placeholder:text-[#7b7266] dark:placeholder:text-[#8a847a] focus:outline-none resize-none py-2 max-h-32 leading-5"
             />
-            <button
+            <GlassButton
               type="submit"
               disabled={!draft.trim() || sending || loadingSession || !sessionDetail}
               className="h-9 px-4 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0 active:scale-[0.98]"
               aria-label="পাঠান"
-            >
+             material="tinted" tint={0.5}>
               {sending ? (
                 <RotateCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
               ) : (
                 <ArrowUp className="w-4 h-4" strokeWidth={1.5} />
               )}
               <span>পাঠান</span>
-            </button>
+            </GlassButton>
           </div>
           <div className="flex items-center justify-between text-xs text-[#7b7266] dark:text-[#8a847a] px-1">
             <span className="inline-flex items-center gap-1.5">

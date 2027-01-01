@@ -16,6 +16,7 @@ import { PersonalInfoFormValues, SellerProfileData } from '../types';
 import { FormField } from '../components/FormField';
 import { FormActions } from '../components/FormActions';
 import { UnsavedChangesDialog } from '../components/UnsavedChangesDialog';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface PersonalInfoFormProps {
   initialData: SellerProfileData;
@@ -158,27 +159,27 @@ export function PersonalInfoForm({
                 )}
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploadingAvatar}
                 className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#104b98] hover:bg-[#0d3d7d] text-white rounded-[6px] flex items-center justify-center border border-white dark:border-zinc-900 cursor-pointer"
                 title={t('header.change_photo')}
                 aria-label={t('header.change_photo')}
-              >
+               material="tinted" tint={0.5}>
                 <Camera className="w-3 h-3" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="space-y-1">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploadingAvatar}
                 className="px-3.5 py-1.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold rounded-[10px] text-zinc-800 dark:text-zinc-200 transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 {t('header.change_photo')}
-              </button>
+              </GlassButton>
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                 {t('header.photo_hint')}
               </p>

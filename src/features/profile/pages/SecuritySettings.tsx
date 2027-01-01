@@ -30,6 +30,7 @@ import {
   type PasskeyStatusSnapshot,
 } from '../../../lib/biometricAuthService';
 import BiometricSetupModal from '../../../components/biometric/BiometricSetupModal';
+import { GlassButton } from '@/components/liquid-glass';
 
 export function SecuritySettings() {
   const { t, i18n } = useTranslation();
@@ -290,12 +291,12 @@ export function SecuritySettings() {
           <p className="text-sm text-rose-600 dark:text-rose-400 font-semibold">
             {t('feedback.error_generic')}
           </p>
-          <button
+          <GlassButton
             onClick={() => refetch()}
             className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold rounded-[10px] cursor-pointer transition-colors"
-          >
+           material="tinted" tint={0.5}>
             {t('actions.retry')}
-          </button>
+          </GlassButton>
         </div>
       </ProfileLayout>
     );
@@ -430,11 +431,11 @@ export function SecuritySettings() {
 
           {/* 4. Optional WebAuthn Passkey Security Section */}
           <div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setPanelOpen((v) => !v)}
               className="w-full group flex items-center justify-between p-4 sm:p-5 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-colors text-left cursor-pointer"
-            >
+             tint={0.5}>
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-10 h-10 rounded-[8px] bg-orange-50 text-[#c2410c] dark:bg-orange-950/60 dark:text-orange-400 flex items-center justify-center shrink-0">
                   <Fingerprint className="w-5 h-5" strokeWidth={1.5} />
@@ -468,7 +469,7 @@ export function SecuritySettings() {
                   strokeWidth={1.5}
                 />
               </div>
-            </button>
+            </GlassButton>
 
             {panelOpen && (
               <div className="px-4 sm:px-5 pb-5 pt-2 bg-zinc-50/70 dark:bg-zinc-900/40 border-t border-zinc-200/80 dark:border-zinc-800 space-y-4">
@@ -500,7 +501,7 @@ export function SecuritySettings() {
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleTogglePasskey}
                       disabled={loadingPasskeys || actionBusy}
@@ -509,19 +510,19 @@ export function SecuritySettings() {
                           ? 'bg-zinc-100 dark:bg-zinc-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700'
                           : 'bg-[#c2410c] hover:bg-[#9a3412] text-white'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       {isPasskeyActive ? 'পাসকি OFF করুন' : 'পাসকি ON করুন'}
-                    </button>
+                    </GlassButton>
 
                     {isPasskeyActive && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setShowSetupModal(true)}
                         className="px-3 py-2 rounded-[10px] bg-[#104b98] hover:bg-[#0d3d7d] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
-                      >
+                       material="tinted" tint={0.5}>
                         <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>নতুন ডিভাইস</span>
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
                 </div>
@@ -553,7 +554,7 @@ export function SecuritySettings() {
                               : ''}
                           </div>
                         </div>
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => {
                             resetActionForm();
@@ -562,9 +563,9 @@ export function SecuritySettings() {
                           }}
                           className="p-2 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-[8px] cursor-pointer shrink-0"
                           title="বাতিল করুন"
-                        >
+                         tint={0.5}>
                           <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       </div>
                     ))}
                   </div>
@@ -573,34 +574,34 @@ export function SecuritySettings() {
                 {/* Backup Codes & Recovery Quick Actions */}
                 {isPasskeyActive && (
                   <div className="flex flex-wrap gap-2">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => {
                         resetActionForm();
                         setActiveAction('backup_codes');
                       }}
                       className="px-3 py-2 rounded-[10px] bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 text-xs font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       <KeyRound className="w-3.5 h-3.5 text-[#c2410c]" strokeWidth={1.5} />
                       <span>
                         ব্যাকআপ কোড তৈরি করুন (অবশিষ্ট: {statusData?.backupCodesRemaining ?? 0})
                       </span>
-                    </button>
+                    </GlassButton>
 
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => {
                         resetActionForm();
                         setActiveAction('lost_recovery');
                       }}
                       className="px-3 py-2 rounded-[10px] bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-rose-400 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {coolingDate
                         ? coolingElapsed
                           ? 'লস্ট-ডিভাইস রিকভারি সম্পন্ন করুন'
                           : 'লস্ট-ডিভাইস রিকভারি চলমান'
                         : 'ডিভাইস হারালে রিকভারি'}
-                    </button>
+                    </GlassButton>
                   </div>
                 )}
 
@@ -611,11 +612,11 @@ export function SecuritySettings() {
                       <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
                         এককালীন ব্যাকআপ কোডসমূহ (একবারই দেখাবে)
                       </span>
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleCopyCodes}
                         className="px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 rounded-md text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
-                      >
+                       material="tinted" tint={0.5}>
                         {copiedCodes ? (
                           <>
                             <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} />
@@ -627,7 +628,7 @@ export function SecuritySettings() {
                             <span>সব কপি করুন</span>
                           </>
                         )}
-                      </button>
+                      </GlassButton>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
                       {generatedCodes.map((code) => (
@@ -692,31 +693,31 @@ export function SecuritySettings() {
                         className="flex-1 px-3 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-mono focus:outline-none focus:border-[#c2410c]"
                         required={activeAction === 'disable_passkey' || activeAction === 'lost_recovery'}
                       />
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleSendOtp}
                         disabled={otpSending}
                         className="px-3 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-semibold rounded-[10px] cursor-pointer shrink-0"
-                      >
+                       material="tinted" tint={0.5}>
                         {otpSending ? 'পাঠাচ্ছে...' : otpSent ? 'পুনরায়' : 'ওটিপি পাঠান'}
-                      </button>
+                      </GlassButton>
                     </div>
 
                     <div className="flex justify-end gap-2 pt-1">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={resetActionForm}
                         className="px-3.5 py-2 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold rounded-[10px] cursor-pointer"
-                      >
+                       material="tinted" tint={0.5}>
                         বাতিল
-                      </button>
-                      <button
+                      </GlassButton>
+                      <GlassButton
                         type="submit"
                         disabled={actionBusy}
                         className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white text-xs font-semibold rounded-[10px] cursor-pointer"
-                      >
+                       material="tinted" tint={0.5}>
                         {actionBusy ? 'প্রসেস হচ্ছে...' : 'নিশ্চিত করুন'}
-                      </button>
+                      </GlassButton>
                     </div>
                   </form>
                 )}

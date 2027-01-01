@@ -8,6 +8,7 @@ import {
   savePendingUnlockRedirect,
 } from '../../lib/unlockRedirect';
 import LockedPriceTag from './LockedPriceTag';
+import { GlassButton } from '@/components/liquid-glass';
 
 export interface UnlockTargetProduct {
   id: string;
@@ -82,14 +83,14 @@ export default function PriceUnlockModal({
               </p>
             </div>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={onClose}
             aria-label="বন্ধ করুন"
             className="w-8 h-8 rounded-[8px] border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
-          >
+           size="sm" material="tinted" tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         <div className="p-4 sm:p-5 space-y-4">
@@ -140,22 +141,22 @@ export default function PriceUnlockModal({
 
           {/* Primary Actions */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <button
+            <GlassButton
               type="button"
               onClick={() => handleAuthNavigate(loginUrl)}
               className="w-full py-2.5 px-4 rounded-[10px] border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               <LogIn className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               <span>লগইন করে দাম দেখুন</span>
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => handleAuthNavigate(registerUrl)}
               className="w-full py-2.5 px-4 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               <UserPlus className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               <span>ফ্রি রেজিস্ট্রেশন করুন</span>
-            </button>
+            </GlassButton>
           </div>
 
           {showViewDetailsLink && (

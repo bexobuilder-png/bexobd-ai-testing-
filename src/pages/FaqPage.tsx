@@ -35,6 +35,8 @@ import {
 } from '../lib/siteSettingsService';
 import bexoSupportAvatar from '../assets/images/bexo_support_avatar_1794866745235.jpg';
 import { sanitizeExternalUrl, sanitizeHref } from '../lib/urlSafety';
+import { GlassButton, GlassTabs } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 function WhatsAppLogo({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -184,7 +186,8 @@ export default function FaqPage() {
 
       <div className="max-w-3xl mx-auto space-y-5 font-sans">
         {/* Clean Editorial Header */}
-        <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-5 py-5 sm:px-6 sm:py-6">
+        <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-5 py-5 sm:px-6 sm:py-6" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-[10px] bg-orange-50 dark:bg-orange-950/30 border border-orange-200/70 dark:border-orange-900/40 text-[#c2410c] dark:text-orange-400 flex items-center justify-center shrink-0">
               <HelpCircle className="w-5 h-5" strokeWidth={1.5} />
@@ -219,58 +222,39 @@ export default function FaqPage() {
               className="w-full h-11 pl-10 pr-11 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs sm:text-sm font-medium focus:outline-none focus:border-[#c2410c] transition-colors"
             />
             {searchQuery && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="সার্চ মুছুন"
                 className="absolute right-0.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-[10px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 flex items-center justify-center transition-colors cursor-pointer"
-              >
+               size="lg" tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             )}
           </div>
 
-          <button
+          <GlassButton
             type="submit"
             className="h-11 px-5 sm:px-6 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-          >
+           size="lg" material="tinted" tint={0.5}>
             খুঁজুন
-          </button>
+          </GlassButton>
         </form>
 
         {/* 4 Category Filter Tiles */}
-        <div
-          role="tablist"
+        <GlassTabs
           aria-label="সাধারণ জিজ্ঞাসার বিভাগ"
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
-        >
-          {categories.map(({ id, label, Icon }) => {
-            const isActive = activeCategory === id;
-
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveCategory(id)}
-                className={`flex items-center sm:flex-col justify-start sm:justify-center gap-2 sm:gap-1.5 px-3 py-2.5 sm:py-3 min-h-[44px] rounded-[10px] border text-left sm:text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] ${
-                  isActive
-                    ? 'bg-[#c2410c] text-white border-[#c2410c]'
-                    : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
-                }`}
-              >
-                <Icon
-                  className={`w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 ${
-                    isActive ? 'text-white' : 'text-[#c2410c] dark:text-orange-400'
-                  }`}
-                  strokeWidth={1.5}
-                />
-                <span className="text-xs font-semibold leading-tight">{label}</span>
-              </button>
-            );
-          })}
-        </div>
+          value={activeCategory}
+          onValueChange={setActiveCategory}
+          size="lg"
+          highlightClassName="bg-[#c2410c]/50"
+          className="!grid !w-full grid-cols-2 sm:grid-cols-4 rounded-[10px]"
+          options={categories.map(({ id, label, Icon }) => ({
+            value: id,
+            label,
+            icon: <Icon className="size-4 shrink-0 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />,
+          }))}
+        />
 
         {/* FAQ Accordion Cards */}
         <div className="space-y-2.5">
@@ -281,16 +265,16 @@ export default function FaqPage() {
               </div>
               <span>আপনার সার্চ অনুযায়ী কোনো উত্তর পাওয়া যায়নি।</span>
               {searchQuery || activeCategory !== 'all' ? (
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setSearchQuery('');
                     setActiveCategory('all');
                   }}
                   className="px-4 py-2 min-h-[44px] rounded-[10px] bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-semibold text-xs hover:border-[#c2410c] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-                >
+                 size="lg" material="tinted" tint={0.5}>
                   সকল প্রশ্ন দেখুন
-                </button>
+                </GlassButton>
               ) : null}
             </div>
           ) : (
@@ -306,12 +290,12 @@ export default function FaqPage() {
                       : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
                   }`}
                 >
-                  <button
+                  <GlassButton
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setActiveQuestionKey(isOpen ? null : faq.q)}
                     className="w-full min-h-[44px] flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#c2410c]"
-                  >
+                   size="lg" tint={0.5}>
                     <div className="flex items-center gap-3 min-w-0">
                       {renderFaqRowBadge(faq.originalIndex)}
                       <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-[13px] sm:text-[15px] leading-snug">
@@ -324,7 +308,7 @@ export default function FaqPage() {
                       }`}
                       strokeWidth={1.5}
                     />
-                  </button>
+                  </GlassButton>
 
                   <AnimatePresence initial={false}>
                     {isOpen && (
@@ -348,7 +332,8 @@ export default function FaqPage() {
         </div>
 
         {/* Bottom Support Strip */}
-        <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-4 py-4 sm:px-5 sm:py-4">
+        <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-4 py-4 sm:px-5 sm:py-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
             <div className="flex items-center gap-3.5 min-w-0">
               <img
@@ -414,7 +399,8 @@ export default function FaqPage() {
 
         {/* COD & Payout Quick Policy Overview */}
         {!isDashboardRoute && (
-          <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
+          <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4" data-glass-host="">
+            <GlassLayer tint={0.5} swell={false} />
             <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50">
               ড্রপশিপিং, ক্যাশ অন ডেলিভারি (COD) ও প্রফিট পেমেন্টের সংক্ষিপ্ত নিয়মাবলী
             </h2>

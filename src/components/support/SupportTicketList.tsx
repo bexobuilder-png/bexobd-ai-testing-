@@ -7,6 +7,7 @@ import {
 } from '../../lib/supportTicketService';
 import { toBengaliNumber } from '../../data/categoryCatalog';
 import { Search, Plus, MessageSquare } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface SupportTicketListProps {
   tickets: SupportTicket[];
@@ -63,7 +64,7 @@ export default function SupportTicketList({
         </div>
 
         <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200/70 dark:border-zinc-800 rounded-[10px] text-xs font-semibold tabular-nums">
-          <button
+          <GlassButton
             type="button"
             onClick={() => onFilterChange('all')}
             className={`flex-1 py-1.5 rounded-[8px] text-center transition-colors cursor-pointer ${
@@ -71,11 +72,11 @@ export default function SupportTicketList({
                 ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white font-semibold'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
-          >
+           material="tinted" tint={0.5}>
             সব ({toBengaliNumber(tickets.length)})
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => onFilterChange('open')}
             className={`flex-1 py-1.5 rounded-[8px] text-center transition-colors cursor-pointer ${
@@ -83,11 +84,11 @@ export default function SupportTicketList({
                 ? 'bg-white dark:bg-zinc-800 text-[#c2410c] dark:text-orange-400 font-semibold'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
-          >
+           material="tinted" tint={0.5}>
             ওপেন ({toBengaliNumber(tickets.filter((t) => t.status === 'open').length)})
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => onFilterChange('in_progress')}
             className={`flex-1 py-1.5 rounded-[8px] text-center transition-colors cursor-pointer ${
@@ -95,11 +96,11 @@ export default function SupportTicketList({
                 ? 'bg-white dark:bg-zinc-800 text-amber-600 dark:text-amber-400 font-semibold'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
-          >
+           material="tinted" tint={0.5}>
             চলমান ({toBengaliNumber(tickets.filter((t) => t.status === 'in_progress').length)})
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => onFilterChange('resolved')}
             className={`flex-1 py-1.5 rounded-[8px] text-center transition-colors cursor-pointer ${
@@ -107,9 +108,9 @@ export default function SupportTicketList({
                 ? 'bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 font-semibold'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
-          >
+           material="tinted" tint={0.5}>
             সমাধান ({toBengaliNumber(tickets.filter((t) => t.status === 'resolved' || t.status === 'closed').length)})
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -146,13 +147,13 @@ export default function SupportTicketList({
                   : 'আপনার কোনো প্রশ্ন বা সমস্যা থাকলে নতুন টিকেট খুলে সাপোর্ট নিন।'}
               </p>
             </div>
-            <button
+            <GlassButton
               onClick={onOpenCreateModal}
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               <span>নতুন টিকেট তৈরি করুন</span>
-            </button>
+            </GlassButton>
           </div>
         ) : (
           filtered.map((t) => {
@@ -226,13 +227,13 @@ export default function SupportTicketList({
 
       {/* Quick Footer Action */}
       <div className="p-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 flex items-center justify-between gap-2">
-        <button
+        <GlassButton
           onClick={onOpenCreateModal}
           className="w-full py-2.5 px-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-        >
+         material="tinted" tint={0.5}>
           <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>নতুন টিকেট তৈরি করুন</span>
-        </button>
+        </GlassButton>
       </div>
     </div>
   );

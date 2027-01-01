@@ -16,6 +16,7 @@ import {
 } from 'motion/react';
 import { ArrowUp, Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { GlassButton } from '@/components/liquid-glass';
 
 export type CorbelPalette = 'mono' | 'pastel' | 'ocean' | 'sage';
 export type CorbelTheme = 'light' | 'dark';
@@ -118,7 +119,7 @@ export function CorbelPalettePicker({
       {CORBEL_PALETTES.map((p) => {
         const active = p.id === palette;
         return (
-          <button
+          <GlassButton
             key={p.id}
             type="button"
             onClick={() => onChange(p.id)}
@@ -128,7 +129,7 @@ export function CorbelPalettePicker({
             className={`cb-palette-swatch inline-flex items-center justify-center rounded-full transition-transform cursor-pointer ${
               compact ? 'h-6 w-6' : 'h-7 px-2 gap-1.5 text-[11px] font-semibold'
             } ${active ? 'is-active' : ''}`}
-          >
+           size="sm" tint={0.5}>
             <span className="inline-flex items-center -space-x-1" aria-hidden="true">
               {p.swatches.map((hex, idx) => (
                 <span
@@ -139,7 +140,7 @@ export function CorbelPalettePicker({
               ))}
             </span>
             {!compact && <span>{p.label}</span>}
-          </button>
+          </GlassButton>
         );
       })}
     </div>
@@ -268,7 +269,7 @@ export function CorbelSegmented<T extends string>({
         const on = it.id === value;
         const n = counts?.[it.id];
         return (
-          <button
+          <GlassButton
             key={it.id}
             type="button"
             role={tabs ? 'tab' : undefined}
@@ -279,7 +280,7 @@ export function CorbelSegmented<T extends string>({
             className={`relative z-[1] inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-semibold transition-colors cursor-pointer ${
               small ? 'h-7 px-3 text-xs' : 'h-8 px-3.5 text-[12.5px]'
             } ${on ? 'cb-seg-label-active' : 'cb-muted hover:text-[var(--cb-text)]'}`}
-          >
+           size="sm" tint={0.5}>
             {it.label}
             {n !== undefined && (
               <span
@@ -290,7 +291,7 @@ export function CorbelSegmented<T extends string>({
                 {n}
               </span>
             )}
-          </button>
+          </GlassButton>
         );
       })}
     </div>

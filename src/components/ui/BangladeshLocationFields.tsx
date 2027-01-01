@@ -10,6 +10,7 @@ import {
   type DistrictGeo,
   type ThanaGeo,
 } from '../../data/bangladeshGeoData';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface BangladeshLocationFieldsProps {
   district: string;
@@ -192,7 +193,7 @@ export function BangladeshLocationFields({
       thana.trim().toLowerCase() === t.name.toLowerCase() ||
       thana.trim() === t.nameBn;
     return (
-      <button
+      <GlassButton
         key={`${t.name}-${t.nameBn}`}
         type="button"
         onClick={() => handleSelectThana(t.name)}
@@ -201,7 +202,7 @@ export function BangladeshLocationFields({
             ? 'bg-orange-50 dark:bg-orange-950/40 text-[#c2410c] dark:text-orange-300 font-semibold'
             : 'text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/80'
         }`}
-      >
+       material="tinted" tint={0.5}>
         <div className="min-w-0">
           <div className="truncate">{formatThanaLabel(t)}</div>
           {t.aliases && t.aliases.length > 0 && (
@@ -211,7 +212,7 @@ export function BangladeshLocationFields({
           )}
         </div>
         {isSelected && <Check className="w-3.5 h-3.5 shrink-0 text-[#c2410c]" strokeWidth={2} />}
-      </button>
+      </GlassButton>
     );
   };
 
@@ -252,13 +253,13 @@ export function BangladeshLocationFields({
             {isBn ? 'জেলা / সিটি (District / City)' : 'District / City'}{' '}
             {required && <span className="text-red-500">*</span>}
           </label>
-          <button
+          <GlassButton
             type="button"
             onClick={() => setDistrictOpen((o) => !o)}
             className={triggerClass(Boolean(districtError))}
             aria-expanded={districtOpen}
             aria-haspopup="listbox"
-          >
+           tint={0.5}>
             <div className="flex items-center gap-2 min-w-0">
               <MapPin className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" strokeWidth={1.5} />
               {matchedDistrict ? (
@@ -281,7 +282,7 @@ export function BangladeshLocationFields({
               }`}
               strokeWidth={1.5}
             />
-          </button>
+          </GlassButton>
 
           {districtOpen && (
             <div className="absolute left-0 right-0 z-50 mt-1.5 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-lg overflow-hidden">
@@ -297,14 +298,14 @@ export function BangladeshLocationFields({
                     className="w-full pl-8 pr-7 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-[8px] text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#c2410c]"
                   />
                   {districtQuery && (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setDistrictQuery('')}
                       className="absolute right-2 text-zinc-400 hover:text-zinc-600 cursor-pointer"
                       aria-label="Clear search"
-                    >
+                     tint={0.5}>
                       <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   )}
                 </div>
               </div>
@@ -322,7 +323,7 @@ export function BangladeshLocationFields({
                       {districts.map((d) => {
                         const isSelected = matchedDistrict?.name === d.name;
                         return (
-                          <button
+                          <GlassButton
                             key={d.name}
                             type="button"
                             onClick={() => handleSelectDistrict(d)}
@@ -331,7 +332,7 @@ export function BangladeshLocationFields({
                                 ? 'bg-orange-50 dark:bg-orange-950/40 text-[#c2410c] dark:text-orange-300 font-semibold'
                                 : 'text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/80'
                             }`}
-                          >
+                           material="tinted" tint={0.5}>
                             <div className="flex items-center gap-2 min-w-0">
                               <span className="truncate">{formatDistrictLabel(d)}</span>
                               {d.isCityCorporation && (
@@ -341,7 +342,7 @@ export function BangladeshLocationFields({
                               )}
                             </div>
                             {isSelected && <Check className="w-3.5 h-3.5 shrink-0 text-[#c2410c]" strokeWidth={2} />}
-                          </button>
+                          </GlassButton>
                         );
                       })}
                     </div>
@@ -364,14 +365,14 @@ export function BangladeshLocationFields({
             {isBn ? 'থানা / উপজেলা / এলাকা' : 'City Area / Thana / Upazila'}{' '}
             {required && <span className="text-red-500">*</span>}
           </label>
-          <button
+          <GlassButton
             type="button"
             disabled={!district}
             onClick={() => district && setThanaOpen((o) => !o)}
             className={triggerClass(Boolean(thanaError), !district)}
             aria-expanded={thanaOpen}
             aria-haspopup="listbox"
-          >
+           tint={0.5}>
             <div className="flex items-center gap-2 min-w-0">
               <Building2 className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" strokeWidth={1.5} />
               {matchedThana ? (
@@ -400,7 +401,7 @@ export function BangladeshLocationFields({
               }`}
               strokeWidth={1.5}
             />
-          </button>
+          </GlassButton>
 
           {thanaOpen && district && (
             <div className="absolute left-0 right-0 z-50 mt-1.5 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-lg overflow-hidden">
@@ -416,14 +417,14 @@ export function BangladeshLocationFields({
                     className="w-full pl-8 pr-7 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-[8px] text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#c2410c]"
                   />
                   {thanaQuery && (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setThanaQuery('')}
                       className="absolute right-2 text-zinc-400 hover:text-zinc-600 cursor-pointer"
                       aria-label="Clear search"
-                    >
+                     tint={0.5}>
                       <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   )}
                 </div>
               </div>
@@ -451,15 +452,15 @@ export function BangladeshLocationFields({
                     <p className="text-xs text-zinc-400">
                       {isBn ? 'তালিকায় পাওয়া যায়নি' : 'Not found in list'}
                     </p>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleSelectThana(thanaQuery.trim())}
                       className="w-full px-3 py-2 bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-950/60 text-[#c2410c] dark:text-orange-300 border border-orange-200 dark:border-orange-900/60 rounded-[8px] text-xs font-semibold cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {isBn
                         ? `"${thanaQuery.trim()}" হিসেবে ব্যবহার করুন`
                         : `Use "${thanaQuery.trim()}"`}
-                    </button>
+                    </GlassButton>
                   </div>
                 )}
 

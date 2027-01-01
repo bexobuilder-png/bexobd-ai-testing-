@@ -9,6 +9,7 @@ import {
   getSiteSocialSettings,
   type SiteSocialSettings,
 } from '../lib/siteSettingsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function FreelanceMarketplacePage() {
   const [services, setServices] = useState<FreelanceService[]>([]);
@@ -67,18 +68,18 @@ export default function FreelanceMarketplacePage() {
           </div>
           
           <div className="flex flex-wrap gap-3 shrink-0">
-            <button 
+            <GlassButton 
               onClick={() => navigate('/dashboard/freelance-instructions')}
               className="px-5 py-2.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 font-semibold rounded-[10px] transition-colors cursor-pointer text-sm"
-            >
+             material="tinted" tint={0.5}>
               নির্দেশনা সমূহ
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               onClick={() => navigate('/dashboard/support/tickets')}
               className="px-5 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] transition-colors cursor-pointer text-sm"
-            >
+             material="tinted" tint={0.5}>
               Join as Expert
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -137,12 +138,12 @@ export default function FreelanceMarketplacePage() {
                   </div>
                   
                   <div className="mt-auto pt-3">
-                    <button 
+                    <GlassButton 
                       onClick={() => navigate(`/dashboard/freelance/${service.id}`)}
                       className="w-full py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white text-sm font-bold rounded-[10px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       Service details <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               </div>

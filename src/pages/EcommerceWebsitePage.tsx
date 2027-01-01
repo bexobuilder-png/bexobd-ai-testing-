@@ -44,6 +44,8 @@ import {
 import { getSiteSocialSettings, getSupportHours, SiteSocialSettings, DEFAULT_SITE_SETTINGS } from '../lib/siteSettingsService';
 import { getPaymentMethods, PaymentMethod } from '../lib/videoPaymentService';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 export default function EcommerceWebsitePage() {
   const navigate = useNavigate();
@@ -468,31 +470,32 @@ export default function EcommerceWebsitePage() {
 
           {/* Centered Side-by-Side CTA Buttons Below Hero */}
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 max-w-[330px] sm:max-w-md mx-auto">
-            <button
+            <GlassButton
               type="button"
               onClick={handleHeroOrderClick}
               className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 sm:px-5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-[11px] min-[380px]:text-xs sm:text-sm transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={1.5} />
               <span className="truncate">এখনই অর্ডার করুন</span>
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={handleDemoClick}
               className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 sm:px-5 rounded-[10px] bg-white dark:bg-[#111113] hover:bg-zinc-50 dark:hover:bg-zinc-900 text-[#104b98] dark:text-sky-400 border border-zinc-200 dark:border-zinc-800 font-bold text-[11px] min-[380px]:text-xs sm:text-sm transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <span className="w-4 h-4 rounded-md bg-[#104b98] text-white flex items-center justify-center shrink-0">
                 <Play className="w-2 h-2 fill-current ml-0.5" />
               </span>
               <span className="truncate">{pageConfig.demo_url ? 'ডেমো দেখুন' : 'বিস্তারিত জানুন'}</span>
-            </button>
+            </GlassButton>
           </div>
         </section>
 
         {/* ================================================================= */}
         {/* 2. 4-COLUMN TRUST FEATURE STRIP                                   */}
         {/* ================================================================= */}
-        <section className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl py-3 px-1.5 sm:p-4">
+        <section className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl py-3 px-1.5 sm:p-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="grid grid-cols-4 divide-x divide-zinc-200 dark:divide-zinc-800">
             <div className="flex flex-col items-center text-center gap-1.5 px-1 sm:px-2">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 text-[#104b98] dark:text-sky-400 flex items-center justify-center shrink-0">
@@ -605,14 +608,14 @@ export default function EcommerceWebsitePage() {
               <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
                 অ্যাডমিন প্যানেল থেকে প্যাকেজ আপলোড করার সাথে সাথে এখানে প্রদর্শিত হবে। কাস্টম ওয়েবসাইট বা অ্যাপের জন্য কথা বলুন।
               </p>
-              <button
+              <GlassButton
                 type="button"
                 onClick={openInquiryModal}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
                 <span>ওয়েবসাইটের বিষয়ে কথা বলুন</span>
-              </button>
+              </GlassButton>
             </div>
           ) : (
             <div className={packageGridClass}>
@@ -675,14 +678,14 @@ export default function EcommerceWebsitePage() {
                         ))}
                       </ul>
 
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => navigate(`/dashboard/ecommerce-website/package/${pkg.id}`)}
                         className={`w-full py-2 sm:py-2.5 px-2 sm:px-4 rounded-[10px] text-white font-bold text-[9px] sm:text-sm flex items-center justify-center gap-1 transition-colors cursor-pointer ${theme.btnBg}`}
-                      >
+                       tint={0.5}>
                         <span className="truncate">{pkg.button_text || 'অর্ডার করুন'}</span>
                         <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" strokeWidth={1.5} />
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
                 );
@@ -735,7 +738,8 @@ export default function EcommerceWebsitePage() {
         {/* ================================================================= */}
         {/* 6. BOTTOM SUPPORT BANNER                                          */}
         {/* ================================================================= */}
-        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3.5 sm:p-5">
+        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3.5 sm:p-5" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="grid grid-cols-12 gap-3 sm:gap-5 items-center">
             <div className="col-span-4 sm:col-span-3 flex items-center justify-center">
               <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 shrink-0">
@@ -792,14 +796,14 @@ export default function EcommerceWebsitePage() {
                   </a>
                 )}
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={openInquiryModal}
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-[10px] sm:text-xs transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <MessageSquare className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                   <span>কথা বলার অনুরোধ পাঠান</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -812,7 +816,8 @@ export default function EcommerceWebsitePage() {
         {/* 7. USER'S SUBMITTED WEBSITE ORDERS & INQUIRIES                    */}
         {/* ================================================================= */}
         {myRequests.length > 0 && (
-          <section className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 space-y-3">
+          <section className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 sm:p-5 space-y-3" data-glass-host="">
+            <GlassLayer tint={0.5} swell={false} />
             <div className="flex items-center justify-between">
               <h3 className="text-xs sm:text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 <Globe2 className="w-4 h-4 text-[#104b98] dark:text-sky-400" strokeWidth={1.5} />
@@ -902,13 +907,13 @@ export default function EcommerceWebsitePage() {
                     </p>
                   </div>
                 </div>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setModalMode(null)}
                   className="p-1.5 rounded-[8px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
-                >
+                 tint={0.5}>
                   <X className="w-5 h-5" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
 
               {/* Form */}
@@ -1011,7 +1016,7 @@ export default function EcommerceWebsitePage() {
                       পেমেন্ট পদ্ধতি নির্বাচন করুন
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setPaymentOption('talk_later')}
                         className={`py-2.5 px-3 rounded-[10px] border text-left font-bold transition-colors cursor-pointer ${
@@ -1019,11 +1024,11 @@ export default function EcommerceWebsitePage() {
                             ? 'bg-sky-50 dark:bg-sky-950/40 border-[#104b98] text-[#104b98] dark:text-sky-300'
                             : 'bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         কথা বলে পেমেন্ট করব (বুকিং)
-                      </button>
+                      </GlassButton>
                       {paymentMethods.length > 0 && (
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setPaymentOption('pay_now')}
                           className={`py-2.5 px-3 rounded-[10px] border text-left font-bold transition-colors cursor-pointer ${
@@ -1031,9 +1036,9 @@ export default function EcommerceWebsitePage() {
                               ? 'bg-orange-50 dark:bg-orange-950/40 border-[#c2410c] text-[#c2410c] dark:text-orange-300'
                               : 'bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
                           }`}
-                        >
+                         material="tinted" tint={0.5}>
                           এখনই পেমেন্ট করব (bKash/Nagad)
-                        </button>
+                        </GlassButton>
                       )}
                     </div>
 
@@ -1041,7 +1046,7 @@ export default function EcommerceWebsitePage() {
                       <div className="space-y-3 pt-1">
                         <div className="flex flex-wrap gap-2">
                           {paymentMethods.map((m) => (
-                            <button
+                            <GlassButton
                               key={m.id}
                               type="button"
                               onClick={() => setSelectedMethodId(m.id)}
@@ -1050,9 +1055,9 @@ export default function EcommerceWebsitePage() {
                                   ? 'bg-[#c2410c] text-white border-[#c2410c]'
                                   : 'bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700'
                               }`}
-                            >
+                             material="tinted" tint={0.5}>
                               {m.name}
-                            </button>
+                            </GlassButton>
                           ))}
                         </div>
 
@@ -1068,14 +1073,14 @@ export default function EcommerceWebsitePage() {
                               <p className="text-[11px] text-zinc-500 mt-0.5">{selectedMethod.instruction}</p>
                             )}
                           </div>
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => handleCopyNumber(selectedMethod.number, selectedMethod.id)}
                             className="px-2.5 py-1.5 rounded-[8px] bg-zinc-100 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-200 font-bold flex items-center gap-1 cursor-pointer shrink-0"
-                          >
+                           material="tinted" tint={0.5}>
                             <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
                             <span>{copiedId === selectedMethod.id ? 'কপি হয়েছে' : 'কপি'}</span>
-                          </button>
+                          </GlassButton>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1112,18 +1117,18 @@ export default function EcommerceWebsitePage() {
                 )}
 
                 <div className="flex gap-2.5 pt-2">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setModalMode(null)}
                     className="px-4 py-2.5 rounded-[10px] bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     বাতিল
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="submit"
                     disabled={submitting}
                     className="flex-1 py-2.5 px-4 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     {submitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -1132,7 +1137,7 @@ export default function EcommerceWebsitePage() {
                     ) : (
                       <span>{modalMode === 'order' ? 'অর্ডার নিশ্চিত করুন' : 'অনুরোধ পাঠান'}</span>
                     )}
-                  </button>
+                  </GlassButton>
                 </div>
               </form>
             </div>
