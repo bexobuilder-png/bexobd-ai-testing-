@@ -4,7 +4,9 @@
   "compatibility_date": "2026-01-01",
   "keep_vars": true,
   "vars": {
-    "CATALOG_AUTO_SYNC_ENABLED": "false"
+    "CATALOG_EVENT_SYNC_ENABLED": "false",
+    "CATALOG_AUTO_SYNC_ENABLED": "false",
+    "CATALOG_MANUAL_SYNC_ENABLED": "false"
   },
   "triggers": {
     "crons": []
@@ -34,4 +36,3 @@
     }
   ]
 }
-// Preview Worker only: dropshipping-testing, test D1/KV.

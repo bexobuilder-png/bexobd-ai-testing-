@@ -24,6 +24,7 @@ import {
   Clock,
   Sparkles
 } from 'lucide-react';
+import { GlassActionButton } from '@/components/liquid-glass/glass-action-button';
 import { supabase } from '../../lib/supabase';
 import {
   EcommercePackage,
@@ -104,9 +105,6 @@ export default function AdminEcommerceWebsitePage() {
   const [pkgWhyDescription, setPkgWhyDescription] = useState('');
   const [pkgDemoUrl, setPkgDemoUrl] = useState('');
   const [savingPkg, setSavingPkg] = useState(false);
-
-  // Settings Save State
-  const [savingSettings, setSavingSettings] = useState(false);
 
   const showMsg = (type: 'success' | 'error', text: string) => {
     setMessage({ type, text });
@@ -414,18 +412,17 @@ export default function AdminEcommerceWebsitePage() {
     }
   };
 
-  const handleSavePageSettings = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSavingSettings(true);
-    try {
-      const saved = await saveEcommercePageConfig(pageConfig);
-      setPageConfig(saved);
-      showMsg('success', 'ওয়েবসাইট পেজ ও যোগাযোগ সেটিংস সফলভাবে সংরক্ষিত হয়েছে!');
-    } catch (err: any) {
-      showMsg('error', err?.message || 'সেটিংস সেভ করতে সমস্যা হয়েছে।');
-    } finally {
-      setSavingSettings(false);
-    }
+  const handleDeployPageSettings = async () => {
+    const saved = await saveEcommercePageConfig(pageConfig);
+    setPageConfig(saved);
+    showMsg('success', 'ওয়েবসাইট পেজ ও যোগাযোগ সেটিংস সফলভাবে সংরক্ষিত হয়েছে!');
+  };
+
+  const handleDeployPageSettingsError = (error: unknown) => {
+    showMsg(
+      'error',
+      error instanceof Error ? error.message : 'সেটিংস deploy করতে সমস্যা হয়েছে।',
+    );
   };
 
   return (
@@ -1205,7 +1202,7 @@ export default function AdminEcommerceWebsitePage() {
         /* ================================================================= */
         /* TAB 3: PAGE & CONTACT SETTINGS                                    */
         /* ================================================================= */
-        <form onSubmit={handleSavePageSettings} className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 sm:p-6 space-y-5 text-xs">
+        <form onSubmit={(event) => event.preventDefault()} className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 sm:p-6 space-y-5 text-xs">
           <div className="border-b border-zinc-200 dark:border-zinc-800 pb-3">
             <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">হিরো সেকশন, ডেমো লিংক ও যোগাযোগ সেটিংস</h2>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -1316,14 +1313,18 @@ export default function AdminEcommerceWebsitePage() {
           </div>
 
           <div className="flex justify-end pt-2">
-            <button
+            <GlassActionButton
               type="submit"
-              disabled={savingSettings}
-              className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] flex items-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+              material="tinted"
+              className="bg-[#c2410c] text-white"
+              pendingLabel="Deploying…"
+              successLabel="Deployed"
+              errorLabel="Deploy failed — retry"
+              onAction={handleDeployPageSettings}
+              onActionError={handleDeployPageSettingsError}
             >
-              {savingSettings ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} /> : <Save className="w-4 h-4" strokeWidth={1.5} />}
-              <span>সেটিংস সংরক্ষণ করুন</span>
-            </button>
+              Deploy
+            </GlassActionButton>
           </div>
         </form>
       )}

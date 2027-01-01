@@ -23,13 +23,14 @@ import {
   EntryPopupDisplayMode,
   EntryPopupFrequency,
   DEFAULT_ENTRY_POPUP_CONFIG,
-  getEntryPopupConfig,
+  getEntryPopupConfigForAdmin,
   saveEntryPopupConfig,
   hasPopupRenderableContent,
 } from '../../lib/entryPopupService';
 import { EntryPopupCard } from '../../components/AnnouncementPopup';
-import { compressImageClientSide, compressImageToBlob } from '../../lib/imageOptimizer';
+import { compressImageToBlob } from '../../lib/imageOptimizer';
 import { uploadToSiteAssets } from '../../lib/storageService';
+import { sanitizeHref } from '../../lib/urlSafety';
 
 const QUICK_LINKS = [
   { label: 'কোনো লিংক নেই', url: '' },
@@ -49,16 +50,32 @@ export default function AdminEntryPopupPage() {
   const [toast, setToast] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const togglingRef = useRef(false);
 
   const showToast = (text: string, type: 'success' | 'error' = 'success') => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
     setToast({ text, type });
-    setTimeout(() => setToast(null), 4000);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 4000);
   };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   const loadConfig = async () => {
     try {
       setLoading(true);
-      const data = await getEntryPopupConfig(true);
+      const data = await getEntryPopupConfigForAdmin();
       setConfig(data);
     } catch (err) {
       console.error('Error loading entry popup config:', err);
@@ -73,13 +90,20 @@ export default function AdminEntryPopupPage() {
   }, []);
 
   const handleQuickToggle = async () => {
-    const nextActive = !config.is_active;
-    const optimistic = { ...config, is_active: nextActive };
+    if (togglingRef.current || loading || saving) return;
+    togglingRef.current = true;
+
+    const prevConfig = config;
+    const nextActive = !prevConfig.is_active;
+    const optimistic = { ...prevConfig, is_active: nextActive };
     setConfig(optimistic);
 
     try {
       setTogglingStatus(true);
-      const saved = await saveEntryPopupConfig(optimistic);
+      const saved = await saveEntryPopupConfig(
+        { is_active: nextActive },
+        prevConfig
+      );
       setConfig(saved);
       if (nextActive) {
         if (hasPopupRenderableContent(saved)) {
@@ -92,10 +116,11 @@ export default function AdminEntryPopupPage() {
       }
     } catch (err: any) {
       console.error(err);
-      setConfig((prev) => ({ ...prev, is_active: !nextActive }));
+      setConfig(prevConfig);
       showToast(err?.message || 'স্ট্যাটাস পরিবর্তন করতে ব্যর্থ হয়েছে', 'error');
     } finally {
       setTogglingStatus(false);
+      togglingRef.current = false;
     }
   };
 
@@ -105,34 +130,21 @@ export default function AdminEntryPopupPage() {
 
     try {
       setUploadingImage(true);
-      const webpBlob = await compressImageToBlob(file, 800, 800, 0.78, 95 * 1024);
+      const webpBlob = await compressImageToBlob(file, 1200, 1200, 0.82, 180 * 1024);
       const uploadRes = await uploadToSiteAssets(webpBlob, 'popups');
 
       if (uploadRes.url) {
         setConfig((prev) => ({ ...prev, image_url: uploadRes.url }));
         showToast('সাইনবোর্ড ইমেজ সফলভাবে আপলোড হয়েছে! সেভ বাটনে ক্লিক করুন।');
       } else {
-        const fallbackDataUrl = await compressImageClientSide(file, 800, 800, 0.72);
-        if (fallbackDataUrl) {
-          setConfig((prev) => ({ ...prev, image_url: fallbackDataUrl }));
-          showToast('সাইনবোর্ড ইমেজ প্রস্তুত হয়েছে! সেভ বাটনে ক্লিক করুন।');
-        } else {
-          showToast('ইমেজ প্রসেস করতে সমস্যা হয়েছে', 'error');
-        }
+        showToast(
+          uploadRes.error || 'স্টোরেজে ইমেজ আপলোড ব্যর্থ হয়েছে! অনুগ্রহ করে সরাসরি ইমেজ URL ব্যবহার করুন।',
+          'error'
+        );
       }
     } catch (err) {
       console.error('Popup image upload error:', err);
-      try {
-        const fallbackDataUrl = await compressImageClientSide(file, 800, 800, 0.72);
-        if (fallbackDataUrl) {
-          setConfig((prev) => ({ ...prev, image_url: fallbackDataUrl }));
-          showToast('সাইনবোর্ড ইমেজ যুক্ত করা হয়েছে! সেভ বাটনে ক্লিক করুন।');
-        } else {
-          showToast('ইমেজ আপলোড করতে ব্যর্থ হয়েছে', 'error');
-        }
-      } catch {
-        showToast('ইমেজ আপলোড করতে ব্যর্থ হয়েছে', 'error');
-      }
+      showToast('ইমেজ আপলোড করতে ব্যর্থ হয়েছে! অনুগ্রহ করে সরাসরি ইমেজ URL ব্যবহার করুন।', 'error');
     } finally {
       setUploadingImage(false);
       if (fileInputRef.current) {
@@ -143,6 +155,11 @@ export default function AdminEntryPopupPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (config.link_url.trim() && !sanitizeHref(config.link_url.trim(), '')) {
+      showToast('অবৈধ ক্লিক লিংক দেওয়া হয়েছে! অনুগ্রহ করে সঠিক /path বা https:// লিংক দিন।', 'error');
+      return;
+    }
 
     if (config.is_active) {
       const hasImg = Boolean(config.image_url.trim());
@@ -170,7 +187,7 @@ export default function AdminEntryPopupPage() {
 
     try {
       setSaving(true);
-      const saved = await saveEntryPopupConfig(config);
+      const saved = await saveEntryPopupConfig(config, config);
       setConfig(saved);
       showToast(
         saved.is_active
@@ -187,17 +204,30 @@ export default function AdminEntryPopupPage() {
 
   const handleResetAndDisable = async () => {
     const emptyConfig: EntryPopupConfig = {
-      ...DEFAULT_ENTRY_POPUP_CONFIG, is_active: false, emergency: false, title: '', badge_text: '',
+      is_active: false,
+      emergency: false,
+      display_mode: 'both',
+      image_url: '',
+      link_url: '',
+      badge_text: '',
+      title: '',
+      subtitle: '',
+      description: '',
+      highlight_title: '',
+      highlight_text: '',
+      button_text: '',
+      footer_text: '',
+      frequency: 'once_per_session',
       updated_at: new Date().toISOString(),
     };
     try {
       setSaving(true);
-      const saved = await saveEntryPopupConfig(emptyConfig);
+      const saved = await saveEntryPopupConfig(emptyConfig, emptyConfig);
       setConfig(saved);
       showToast('পপআপের সব কন্টেন্ট মুছে ফেলা হয়েছে এবং পপআপ বন্ধ করা হয়েছে।');
     } catch (err: any) {
       console.error(err);
-      showToast('রিসেট করতে সমস্যা হয়েছে', 'error');
+      showToast(err?.message || 'রিসেট করতে সমস্যা হয়েছে', 'error');
     } finally {
       setSaving(false);
     }
@@ -212,7 +242,7 @@ export default function AdminEntryPopupPage() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed top-16 right-6 z-50 px-4 py-3 rounded-[10px] shadow-sm flex items-center gap-2 text-xs font-semibold border ${
+          className={`fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm z-50 px-4 py-3 rounded-[10px] shadow-md flex items-center gap-2 text-xs font-semibold border ${
             toast.type === 'success'
               ? 'bg-emerald-50 dark:bg-emerald-950/90 border-emerald-200 dark:border-emerald-900/60 text-emerald-800 dark:text-emerald-300'
               : 'bg-rose-50 dark:bg-rose-950/90 border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-300'
@@ -300,15 +330,16 @@ export default function AdminEntryPopupPage() {
           </div>
         </div>
 
-        <label className="inline-flex items-center gap-2.5 cursor-pointer shrink-0 select-none">
+        <div className="inline-flex items-center gap-2.5 shrink-0 select-none">
           <span className="text-xs font-semibold">{config.is_active ? 'চালু (ON)' : 'বন্ধ (OFF)'}</span>
           <button
             type="button"
             role="switch"
             aria-checked={config.is_active}
+            aria-label={config.is_active ? 'পপআপ বন্ধ করুন' : 'পপআপ চালু করুন'}
             disabled={loading || togglingStatus}
             onClick={handleQuickToggle}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer disabled:opacity-50 ${
               config.is_active ? 'bg-emerald-600' : 'bg-zinc-300 dark:bg-zinc-700'
             }`}
           >
@@ -318,7 +349,7 @@ export default function AdminEntryPopupPage() {
               }`}
             />
           </button>
-        </label>
+        </div>
       </div>
 
       {loading ? (
@@ -633,7 +664,24 @@ export default function AdminEntryPopupPage() {
               </div>
             )}
 
-            <label className="flex items-center gap-2 text-sm font-semibold text-red-600 dark:text-red-400 bg-white dark:bg-[#111113] border border-red-200 dark:border-red-900/60 rounded-xl p-3"><input type="checkbox" checked={Boolean(config.emergency)} onChange={(e) => setConfig((prev) => ({ ...prev, emergency: e.target.checked }))} /> Emergency mode — show immediately (bypass dwell/interaction)</label>{/* 4. FREQUENCY & SAVE ACTIONS */}
+            <label className="flex items-start gap-2.5 cursor-pointer select-none bg-white dark:bg-[#111113] border border-red-200 dark:border-red-900/60 rounded-xl p-4">
+              <input
+                type="checkbox"
+                checked={Boolean(config.emergency)}
+                onChange={(e) => setConfig((prev) => ({ ...prev, emergency: e.target.checked }))}
+                className="w-4 h-4 mt-0.5 accent-red-600 rounded shrink-0"
+              />
+              <div className="space-y-0.5">
+                <p className="text-xs font-bold text-red-600 dark:text-red-400">
+                  ইমার্জেন্সি মোড (তাৎক্ষণিক প্রদর্শন)
+                </p>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  চালু থাকলে ভিজিটর ওয়েবসাইটে প্রবেশের সাথে সাথেই পপআপটি দেখতে পাবেন (১০ সেকেন্ড অপেক্ষা করবে না)।
+                </p>
+              </div>
+            </label>
+
+            {/* 4. FREQUENCY & SAVE ACTIONS */}
             <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 space-y-4">
               <div className="space-y-2">
                 <label className="block text-xs font-bold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
@@ -742,7 +790,7 @@ export default function AdminEntryPopupPage() {
 
               {!config.is_active && isRenderable && (
                 <p className="text-[11px] text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 rounded-[10px] px-3 py-2 font-medium">
-                  নোট: বর্তমানে পপআপটি <strong>বন্ধ (OFF)</strong> অবস্থায় আছে। উপরে "পপআপ চালু করুন (ON)" বাটনে ক্লিক করলে এটি ভিজিটরদের সামনে দেখাবে।
+                  নোট: বর্তমানে পপআপটি <strong>বন্ধ (OFF)</strong> অবস্থায় আছে। উপরে <strong>"পপআপ বন্ধ আছে (OFF)"</strong> বাটনে ক্লিক করে চালু করলে এটি ভিজিটরদের সামনে দেখাবে।
                 </p>
               )}
             </div>

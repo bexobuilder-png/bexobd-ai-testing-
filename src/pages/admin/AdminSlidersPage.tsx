@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, ChangeEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Image as ImageIcon, Plus, Trash2, Edit3, ExternalLink, Check, X, Upload, 
-  Sparkles, ArrowUp, ArrowDown, Save, Eye, CheckCircle2, AlertCircle, RefreshCw,
-  Megaphone, Gauge, Sliders, ToggleLeft, ToggleRight, PanelTop
+  Image as ImageIcon, Plus, Trash2, X, Upload, 
+  Sparkles, Save, CheckCircle2, AlertCircle, RefreshCw,
+  Megaphone, Gauge, PanelTop
 } from 'lucide-react';
 import { getSliders, saveAllSliders, SliderItem } from '../../lib/sliderService';
 import { compressImageToBlob } from '../../lib/imageOptimizer';
@@ -11,9 +11,7 @@ import { uploadToSiteAssets } from '../../lib/storageService';
 import { 
   getSiteAnnouncement, 
   saveSiteAnnouncement, 
-  getCachedAnnouncement,
-  DEFAULT_ANNOUNCEMENT_CONFIG,
-  AnnouncementConfig 
+  DEFAULT_ANNOUNCEMENT_CONFIG
 } from '../../lib/siteAnnouncementService';
 
 export default function AdminSlidersPage() {
@@ -28,7 +26,7 @@ export default function AdminSlidersPage() {
 
   // Announcement Ticker State
   const [announcementText, setAnnouncementText] = useState('');
-  const [announcementSpeed, setAnnouncementSpeed] = useState<number>(38);
+  const [announcementSpeed, setAnnouncementSpeed] = useState<string>('38');
   const [announcementIsActive, setAnnouncementIsActive] = useState(true);
   const [announcementBadge, setAnnouncementBadge] = useState('ঘোষণা');
   const [savingAnnouncement, setSavingAnnouncement] = useState(false);
@@ -39,26 +37,47 @@ export default function AdminSlidersPage() {
   const [formBadge, setFormBadge] = useState('BEXO BD');
   const [formImageUrl, setFormImageUrl] = useState('');
   const [formLinkUrl, setFormLinkUrl] = useState('/dashboard/products');
-  const [formOrder, setFormOrder] = useState<number>(1);
+  const [formOrder, setFormOrder] = useState<string>('1');
   const [formIsActive, setFormIsActive] = useState(true);
   const [uploadingImage, setUploadingImage] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    loadData();
+    void loadData(false);
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
   }, []);
 
-  const loadData = async () => {
+  useEffect(() => {
+    if (!isModalOpen && !deleteSliderId) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (deleteSliderId && !deletingSlider) {
+          setDeleteSliderId(null);
+        } else if (isModalOpen && !saving) {
+          setIsModalOpen(false);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isModalOpen, deleteSliderId, deletingSlider, saving]);
+
+  const loadData = async (forceRefresh = false) => {
     try {
       setLoading(true);
       const [slidersData, annConfig] = await Promise.all([
-        getSliders(),
-        getSiteAnnouncement()
+        getSliders(forceRefresh),
+        getSiteAnnouncement(forceRefresh)
       ]);
       setSliders(slidersData);
       setAnnouncementText(annConfig.text || DEFAULT_ANNOUNCEMENT_CONFIG.text);
-      setAnnouncementSpeed(annConfig.speed_seconds || 38);
+      setAnnouncementSpeed(String(annConfig.speed_seconds || 38));
       setAnnouncementIsActive(annConfig.is_active ?? true);
       setAnnouncementBadge(annConfig.badge_text || 'ঘোষণা');
     } catch (err) {
@@ -70,9 +89,18 @@ export default function AdminSlidersPage() {
   };
 
   const showToast = (text: string, type: 'success' | 'error' = 'success') => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
     setToastMessage({ text, type });
-    setTimeout(() => setToastMessage(null), 3500);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
+    }, 3500);
   };
+
+  const getClampedAnnouncementSpeed = () =>
+    Math.max(10, Math.min(120, Number(announcementSpeed) || 38));
 
   const handleSaveAnnouncement = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,18 +109,21 @@ export default function AdminSlidersPage() {
       return;
     }
 
+    const clampedSpeed = getClampedAnnouncementSpeed();
+    setAnnouncementSpeed(String(clampedSpeed));
+
     try {
       setSavingAnnouncement(true);
       await saveSiteAnnouncement({
         text: announcementText.trim(),
-        speed_seconds: Number(announcementSpeed) || 38,
+        speed_seconds: clampedSpeed,
         is_active: announcementIsActive,
         badge_text: announcementBadge.trim() || 'ঘোষণা'
       });
       showToast('হেডলাইন ঘোষণা সফলভাবে সেভ ও লাইভ করা হয়েছে!');
     } catch (err: any) {
       console.error(err);
-      showToast('ঘোষণা আপডেট করতে ব্যর্থ হয়েছে', 'error');
+      showToast(err?.message || 'ঘোষণা আপডেট করতে ব্যর্থ হয়েছে', 'error');
     } finally {
       setSavingAnnouncement(false);
     }
@@ -110,7 +141,7 @@ export default function AdminSlidersPage() {
     setFormBadge('BEXO BD');
     setFormImageUrl('');
     setFormLinkUrl('/dashboard/products');
-    setFormOrder(sliders.length + 1);
+    setFormOrder(String(sliders.length + 1));
     setFormIsActive(true);
     setIsModalOpen(true);
   };
@@ -122,7 +153,7 @@ export default function AdminSlidersPage() {
     setFormBadge(item.badge || '');
     setFormImageUrl(item.image_url || '');
     setFormLinkUrl(item.link_url || '');
-    setFormOrder(item.order_index || 1);
+    setFormOrder(String(item.order_index ?? 1));
     setFormIsActive(item.is_active ?? true);
     setIsModalOpen(true);
   };
@@ -133,8 +164,8 @@ export default function AdminSlidersPage() {
 
     try {
       setUploadingImage(true);
-      // Compress and resize: WebP, max 800px wide, under 95 KB
-      const webpBlob = await compressImageToBlob(file, 800, 800, 0.78, 95 * 1024);
+      // Compress and resize: WebP, max 1280px wide for sharp desktop banners
+      const webpBlob = await compressImageToBlob(file, 1280, 1280, 0.82, 180 * 1024);
       
       // Upload to public Supabase Storage bucket 'site-assets'
       const uploadRes = await uploadToSiteAssets(webpBlob, 'sliders');
@@ -160,6 +191,8 @@ export default function AdminSlidersPage() {
       return;
     }
 
+    const parsedOrder = Math.max(1, Number(formOrder) || (editingId ? 1 : sliders.length + 1));
+
     try {
       setSaving(true);
       let updated: SliderItem[];
@@ -174,7 +207,7 @@ export default function AdminSlidersPage() {
               badge: formBadge.trim(),
               image_url: formImageUrl.trim(),
               link_url: formLinkUrl.trim(),
-              order_index: Number(formOrder) || 1,
+              order_index: parsedOrder,
               is_active: formIsActive
             };
           }
@@ -188,7 +221,7 @@ export default function AdminSlidersPage() {
           badge: formBadge.trim(),
           image_url: formImageUrl.trim(),
           link_url: formLinkUrl.trim(),
-          order_index: Number(formOrder) || (sliders.length + 1),
+          order_index: parsedOrder,
           is_active: formIsActive,
           created_at: new Date().toISOString()
         };
@@ -276,7 +309,8 @@ export default function AdminSlidersPage() {
             <span>এন্ট্রি পপআপ কন্ট্রোল</span>
           </Link>
           <button
-            onClick={loadData}
+            type="button"
+            onClick={() => void loadData(true)}
             disabled={loading}
             className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
           >
@@ -368,7 +402,8 @@ export default function AdminSlidersPage() {
                   min={10}
                   max={120}
                   value={announcementSpeed}
-                  onChange={(e) => setAnnouncementSpeed(Number(e.target.value) || 38)}
+                  onChange={(e) => setAnnouncementSpeed(e.target.value)}
+                  onBlur={() => setAnnouncementSpeed(String(getClampedAnnouncementSpeed()))}
                   className="w-24 h-9 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] px-3 text-xs font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#c2410c]"
                 />
                 <span className="text-[11px] text-zinc-500 dark:text-zinc-400">সেকেন্ড (কম = দ্রুত, বেশি = ধীর)</span>
@@ -382,9 +417,9 @@ export default function AdminSlidersPage() {
                   <button
                     key={preset.val}
                     type="button"
-                    onClick={() => setAnnouncementSpeed(preset.val)}
+                    onClick={() => setAnnouncementSpeed(String(preset.val))}
                     className={`px-2 py-1 rounded-[8px] text-[10px] font-semibold border cursor-pointer transition-colors ${
-                      announcementSpeed === preset.val
+                      Number(announcementSpeed) === preset.val
                         ? 'bg-[#c2410c] text-white border-[#c2410c]'
                         : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
@@ -437,7 +472,7 @@ export default function AdminSlidersPage() {
               <div className="overflow-hidden relative flex-1 whitespace-nowrap">
                 <div 
                   className="animate-marquee-seamless hover:[animation-play-state:paused]" 
-                  style={{ animationDuration: `${announcementSpeed}s` }}
+                  style={{ animationDuration: `${getClampedAnnouncementSpeed()}s` }}
                 >
                   <span className="mr-8">{announcementText || 'আপনার ঘোষণা টেক্সট এখানে দেখাবে...'}</span>
                   <span className="mr-8">{announcementText || 'আপনার ঘোষণা টেক্সট এখানে দেখাবে...'}</span>
@@ -481,7 +516,23 @@ export default function AdminSlidersPage() {
               <div key={item.id || idx} className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2.5">
                   <div className="aspect-[8/3] w-full bg-zinc-100 dark:bg-zinc-900 rounded-[10px] overflow-hidden border border-zinc-200 dark:border-zinc-800 relative">
-                    <img src={item.image_url} alt={item.title || 'Slider'} width={400} height={150} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    <img
+                      src={item.image_url}
+                      alt={item.title || 'Slider'}
+                      width={400}
+                      height={150}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        const fallback = idx % 2 === 0 ? '/assets/aistudio/slider_1.webp' : '/assets/aistudio/slider_2.webp';
+                        if (!target.src.endsWith(fallback)) {
+                          target.src = fallback;
+                        }
+                      }}
+                      className="w-full h-full object-cover"
+                    />
                     <div className="absolute top-2 right-2">
                       <button
                         onClick={() => handleToggleActive(item.id, item.is_active)}
@@ -524,25 +575,32 @@ export default function AdminSlidersPage() {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-zinc-950/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl max-w-lg w-full overflow-hidden shadow-sm">
-            <div className="px-5 py-4 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <div
+          className="fixed inset-0 bg-zinc-950/50 z-50 flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !saving) {
+              setIsModalOpen(false);
+            }
+          }}
+        >
+          <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-sm">
+            <div className="px-5 py-4 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0">
               <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100">{editingId ? 'স্লাইডার এডিট' : 'নতুন স্লাইডার'}</h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer">
+              <button type="button" onClick={() => setIsModalOpen(false)} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer">
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
-            <form onSubmit={handleSaveSlider} className="p-5 space-y-3.5 text-xs">
+            <form onSubmit={handleSaveSlider} className="p-5 space-y-3.5 text-xs overflow-y-auto">
               <div>
                 <label className="block font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">ব্যানার ছবি আপলোড বা ইমেজ URL *</label>
                 <div className="flex gap-2">
                   <input
-                    type="url"
+                    type="text"
                     required
                     value={formImageUrl}
                     onChange={e => setFormImageUrl(e.target.value)}
-                    placeholder="https://..."
+                    placeholder="https://... অথবা /assets/..."
                     className="flex-1 h-9 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] px-3 text-zinc-900 dark:text-zinc-100 font-mono focus:outline-none focus:border-[#c2410c]"
                   />
                   <input
@@ -564,7 +622,22 @@ export default function AdminSlidersPage() {
                 </div>
                 {formImageUrl && (
                   <div className="mt-2 rounded-[10px] overflow-hidden border border-zinc-200 dark:border-zinc-800 h-24 bg-zinc-50 dark:bg-zinc-900">
-                    <img src={formImageUrl} alt="Slider preview" width={400} height={150} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    <img
+                      src={formImageUrl}
+                      alt="Slider preview"
+                      width={400}
+                      height={150}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (!target.src.endsWith('/assets/aistudio/slider_1.webp')) {
+                          target.src = '/assets/aistudio/slider_1.webp';
+                        }
+                      }}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                 )}
               </div>
@@ -576,7 +649,14 @@ export default function AdminSlidersPage() {
                 </div>
                 <div>
                   <label className="block font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">ক্রম নম্বর (Order)</label>
-                  <input type="number" min={1} value={formOrder} onChange={e => setFormOrder(Number(e.target.value) || 1)} className="w-full h-9 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] px-3 text-zinc-900 dark:text-zinc-100 font-mono tabular-nums focus:outline-none focus:border-[#c2410c]" />
+                  <input
+                    type="number"
+                    min={1}
+                    value={formOrder}
+                    onChange={e => setFormOrder(e.target.value)}
+                    onBlur={() => setFormOrder(String(Math.max(1, Number(formOrder) || 1)))}
+                    className="w-full h-9 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] px-3 text-zinc-900 dark:text-zinc-100 font-mono tabular-nums focus:outline-none focus:border-[#c2410c]"
+                  />
                 </div>
               </div>
 
@@ -620,7 +700,14 @@ export default function AdminSlidersPage() {
 
       {/* Delete Confirmation Modal */}
       {deleteSliderId && (
-        <div className="fixed inset-0 bg-zinc-950/50 z-[60] flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 bg-zinc-950/50 z-[60] flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !deletingSlider) {
+              setDeleteSliderId(null);
+            }
+          }}
+        >
           <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl max-w-sm w-full overflow-hidden shadow-sm">
             <div className="px-5 py-4 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
               <div className="w-8 h-8 rounded-[8px] bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0">

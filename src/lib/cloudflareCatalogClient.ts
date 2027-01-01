@@ -42,6 +42,7 @@ export interface CloudflarePostsListPayload {
 
 export interface CloudflareProductDetailPayload {
   product: Record<string, any> | null;
+  batch_siblings?: Array<Record<string, any>>;
   notFound?: boolean;
   source?: string;
 }
@@ -273,6 +274,7 @@ export async function fetchCloudflareCatalogProducts(
     stock?: string;
     sort?: string;
     code?: string;
+    post_group_key?: string;
     active_only?: boolean;
     search?: string;
   },
@@ -301,6 +303,7 @@ export async function fetchCloudflareCatalogProducts(
     if (params.stock && params.stock !== 'all') sp.set('stock', params.stock);
     if (params.sort) sp.set('sort', params.sort);
     if (params.code) sp.set('code', params.code);
+    if (params.post_group_key) sp.set('post_group_key', params.post_group_key);
     if (params.active_only === false) sp.set('active_only', 'false');
     if (params.search) sp.set('search', params.search);
 
@@ -414,6 +417,7 @@ export async function fetchCloudflareCatalogProductDetail(
     }
     return {
       product: res.json.product,
+      ...(Array.isArray(res.json.batch_siblings) ? { batch_siblings: res.json.batch_siblings } : {}),
       source: res.json.source,
     };
   } catch {

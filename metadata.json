@@ -1,8 +1,6 @@
 {
-  "name": "Remix DropShip BD - Dropshipping \u0026 Reselling Platform ai experiments ",
-  "description": "দেশের সর্ববৃহৎ ও বিশ্বস্ত ড্রপশিপিং প্ল্যাটফর্ম। জিরো ইনভেস্টমেন্টে শুরু করুন আপনার অনলাইন ব্যবসা।",
+  "name": "BexoBD Dropshipping - Dropshipping & Reselling Platform",
+  "description": "Learn dropshipping and reselling step by step in Bangladesh with BexoBD Dropshipping.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

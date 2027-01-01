@@ -697,7 +697,9 @@ export default function RegisterPage() {
                     return (
                       <input
                         key={idx}
-                        ref={(el) => (otpInputRefs.current[idx] = el)}
+                        ref={(el) => {
+                          otpInputRefs.current[idx] = el;
+                        }}
                         type="text"
                         inputMode="numeric"
                         maxLength={1}

@@ -176,11 +176,11 @@ export const CATALOG_SNAPSHOT_SELF_HEAL_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24h
 
 // Strict storefront product columns — NEVER includes internal `cost_price`.
 const STOREFRONT_PRODUCT_COLUMNS =
-  'id, name, slug, code, category_id, image_url, reseller_price, regular_price, stock_status, is_new, is_boosting, is_top_selling, is_verified, unit, rating, sort_order, stock_quantity, sizes, colors, is_active, gallery, description, created_at, updated_at';
+  'id, name, slug, code, category_id, image_url, reseller_price, regular_price, stock_status, is_new, is_boosting, is_top_selling, is_verified, unit, rating, sort_order, stock_quantity, sizes, colors, is_active, gallery, description, post_group_key, created_at, updated_at';
 
 // Slim public snapshot columns — excludes `cost_price`, `reseller_price`, AND heavy `gallery` / `description`.
 const PUBLIC_SNAPSHOT_PRODUCT_COLUMNS =
-  'id, name, slug, code, category_id, image_url, regular_price, stock_status, is_new, is_boosting, is_top_selling, is_verified, unit, rating, sort_order, stock_quantity, sizes, colors, is_active, created_at, updated_at';
+  'id, name, slug, code, category_id, image_url, regular_price, stock_status, is_new, is_boosting, is_top_selling, is_verified, unit, rating, sort_order, stock_quantity, sizes, colors, is_active, post_group_key, created_at, updated_at';
 
 export const SLIM_LIST_PRODUCT_FIELDS = [
   'id',
@@ -202,6 +202,7 @@ export const SLIM_LIST_PRODUCT_FIELDS = [
   'sizes',
   'colors',
   'is_active',
+  'post_group_key',
   'created_at',
   'updated_at',
 ] as const;
@@ -1183,15 +1184,27 @@ async function fetchAllProductsFromSupabase(
   let lastId: string | null = null;
   let truncated = false;
 
+  let activeSelectCols = STOREFRONT_PRODUCT_COLUMNS;
   for (let page = 0; page < MAX_PRODUCT_SYNC_PAGES; page++) {
     const cursorFilter = lastId ? `&id=gt.${encodeURIComponent(lastId)}` : '';
-    const url =
+    const buildUrl = (cols: string) =>
       `${supabaseConfig.url}/rest/v1/products` +
-      `?select=${encodeURIComponent(STOREFRONT_PRODUCT_COLUMNS)}` +
+      `?select=${encodeURIComponent(cols)}` +
       `${cursorFilter}` +
       `&order=id.asc` +
       `&limit=${PRODUCT_SYNC_PAGE_SIZE}`;
-    const resp = await fetch(url, { headers });
+    let resp = await fetch(buildUrl(activeSelectCols), { headers });
+    if (!resp.ok && resp.status === 400 && activeSelectCols.includes('post_group_key')) {
+      const errText = await resp.clone().text().catch(() => '');
+      if (errText.includes('post_group_key')) {
+        activeSelectCols = activeSelectCols
+          .split(',')
+          .map((c) => c.trim())
+          .filter((c) => c && c !== 'post_group_key')
+          .join(', ');
+        resp = await fetch(buildUrl(activeSelectCols), { headers });
+      }
+    }
     if (!resp.ok) {
       throw new Error(`Supabase products fetch failed (HTTP ${resp.status})`);
     }
@@ -1236,6 +1249,7 @@ async function fetchActivePublicProductsFromSupabase(
   let truncated = false;
   let lastId: string | null = null;
 
+  let activePublicSelectCols = PUBLIC_SNAPSHOT_PRODUCT_COLUMNS;
   for (let page = 0; page < MAX_PRODUCT_SYNC_PAGES; page++) {
     if (requestsMade >= maxRequests) {
       if (page === 0) {
@@ -1246,15 +1260,27 @@ async function fetchActivePublicProductsFromSupabase(
     }
 
     const cursorFilter = lastId ? `&id=gt.${encodeURIComponent(lastId)}` : '';
-    const url =
+    const buildUrl = (cols: string) =>
       `${supabaseConfig.url}/rest/v1/products` +
-      `?select=${encodeURIComponent(PUBLIC_SNAPSHOT_PRODUCT_COLUMNS)}` +
+      `?select=${encodeURIComponent(cols)}` +
       `&is_active=eq.true&slug=neq.freelance_service` +
       `${cursorFilter}` +
       `&order=id.asc` +
       `&limit=${PRODUCT_SYNC_PAGE_SIZE}`;
-    const resp = await fetch(url, { headers });
+    let resp = await fetch(buildUrl(activePublicSelectCols), { headers });
     requestsMade++;
+    if (!resp.ok && resp.status === 400 && activePublicSelectCols.includes('post_group_key')) {
+      const errText = await resp.clone().text().catch(() => '');
+      if (errText.includes('post_group_key')) {
+        activePublicSelectCols = activePublicSelectCols
+          .split(',')
+          .map((c) => c.trim())
+          .filter((c) => c && c !== 'post_group_key')
+          .join(', ');
+        resp = await fetch(buildUrl(activePublicSelectCols), { headers });
+        requestsMade++;
+      }
+    }
     if (!resp.ok) {
       throw new Error(`Supabase public products fetch failed (HTTP ${resp.status}, page ${page})`);
     }
@@ -1298,18 +1324,30 @@ async function fetchChangedProductsFromSupabase(
   let cursorId: string | null = null;
   let truncated = false;
 
+  let activeIncSelectCols = STOREFRONT_PRODUCT_COLUMNS;
   for (let page = 0; page < MAX_PRODUCT_SYNC_PAGES; page++) {
     const keysetFilter =
       cursorUpdatedAt && cursorId
         ? `&or=(updated_at.gt.${encodeURIComponent(`"${cursorUpdatedAt}"`)},and(updated_at.eq.${encodeURIComponent(`"${cursorUpdatedAt}"`)},id.gt.${encodeURIComponent(`"${cursorId}"`)}))`
         : `&updated_at=gt.${encodeURIComponent(sinceIso)}`;
-    const url =
+    const buildUrl = (cols: string) =>
       `${supabaseConfig.url}/rest/v1/products` +
-      `?select=${encodeURIComponent(STOREFRONT_PRODUCT_COLUMNS)}` +
+      `?select=${encodeURIComponent(cols)}` +
       `${keysetFilter}` +
       `&order=updated_at.asc,id.asc` +
       `&limit=${PRODUCT_SYNC_PAGE_SIZE}`;
-    const resp = await fetch(url, { headers });
+    let resp = await fetch(buildUrl(activeIncSelectCols), { headers });
+    if (!resp.ok && resp.status === 400 && activeIncSelectCols.includes('post_group_key')) {
+      const errText = await resp.clone().text().catch(() => '');
+      if (errText.includes('post_group_key')) {
+        activeIncSelectCols = activeIncSelectCols
+          .split(',')
+          .map((c) => c.trim())
+          .filter((c) => c && c !== 'post_group_key')
+          .join(', ');
+        resp = await fetch(buildUrl(activeIncSelectCols), { headers });
+      }
+    }
     if (!resp.ok) {
       throw new Error(`Supabase incremental products fetch failed (HTTP ${resp.status})`);
     }
@@ -4485,6 +4523,7 @@ function buildCanonicalProductsCacheUrl(url: URL, version: string): string {
     'stock',
     'sort',
     'code',
+    'post_group_key',
     'active_only',
     'search',
   ];
@@ -5202,6 +5241,7 @@ export function filterAndPaginateSnapshotProducts(
   const stockFilter = (url.searchParams.get('stock') || 'all').trim();
   const sortBy = (url.searchParams.get('sort') || 'default').trim();
   const codeNeedle = (url.searchParams.get('code') || '').trim();
+  const postGroupKeyNeedle = (url.searchParams.get('post_group_key') || '').trim();
   const activeOnly = url.searchParams.get('active_only') !== 'false';
   const search = (url.searchParams.get('search') || '').trim().slice(0, 100);
 
@@ -5231,6 +5271,12 @@ export function filterAndPaginateSnapshotProducts(
   if (codeNeedle) {
     const cn = codeNeedle.toLowerCase();
     filtered = filtered.filter((p) => String(p.code || '').toLowerCase() === cn);
+  }
+
+  if (postGroupKeyNeedle) {
+    filtered = filtered.filter(
+      (p) => String(p.post_group_key ?? p.post_batch_key ?? '').trim() === postGroupKeyNeedle
+    );
   }
 
   if (filter === 'new') {
@@ -6598,7 +6644,11 @@ export async function handleCatalogPublicSettings(
   request?: Request
 ): Promise<Response> {
   const edgeCache = getCatalogEdgeCache();
-  const clientEtag = request?.headers.get('if-none-match') || null;
+  const reqUrl = request ? new URL(request.url) : null;
+  const bypassInternalCache = Boolean(
+    reqUrl && (reqUrl.searchParams.has('refresh') || reqUrl.searchParams.get('cache') === 'no')
+  );
+  const clientEtag = bypassInternalCache ? null : request?.headers.get('if-none-match') || null;
   const versionHint = await resolveSnapshotVersionHint(env);
 
   const hasValidPublicSettingsPayload = (payload: unknown): boolean => {
@@ -6616,7 +6666,7 @@ export async function handleCatalogPublicSettings(
     );
   };
 
-  if (edgeCache && versionHint) {
+  if (edgeCache && versionHint && !bypassInternalCache) {
     try {
       const cacheKey = buildEdgeCacheKey(
         `https://cache.bexobd.online/catalog/${encodeURIComponent(versionHint)}/public-settings-v2`
@@ -6912,7 +6962,18 @@ export function filterAndGroupCatalogPosts(
   });
 
   if (filter === 'new') {
-    filtered = filtered.filter((p) => p.is_new === true || p.is_new_post === true);
+    const newPostGroupKeys = new Set<string>();
+    for (const p of filtered) {
+      if (p.is_new === true || p.is_new_post === true) {
+        const gKey = String(p.post_group_key ?? p.post_batch_key ?? '').trim();
+        if (gKey) newPostGroupKeys.add(gKey);
+      }
+    }
+    filtered = filtered.filter((p) => {
+      if (p.is_new === true || p.is_new_post === true) return true;
+      const gKey = String(p.post_group_key ?? p.post_batch_key ?? '').trim();
+      return Boolean(gKey && newPostGroupKeys.has(gKey));
+    });
   } else if (filter === 'boosting') {
     filtered = filtered.filter((p) => p.is_boosting === true);
   } else if (filter === 'top_selling' || filter === 'top-selling') {
@@ -7353,6 +7414,414 @@ export async function lookupProductDetailFromD1(
   return outcome.status === 'found' ? outcome.product : null;
 }
 
+function escapeSqlLikePattern(raw: string): string {
+  return raw.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_');
+}
+
+function parseWorkerBatchGallery(rawGallery: unknown): string[] {
+  if (!rawGallery) return [];
+  const out: string[] = [];
+  const pushClean = (val: unknown) => {
+    if (typeof val !== 'string') return;
+    const trimmed = val.trim();
+    if (trimmed && !out.includes(trimmed)) out.push(trimmed);
+  };
+  if (Array.isArray(rawGallery)) {
+    for (const item of rawGallery) {
+      if (typeof item === 'string') pushClean(item);
+      else if (item && typeof item === 'object' && 'url' in item) {
+        pushClean((item as { url?: unknown }).url);
+      }
+    }
+    return out;
+  }
+  if (typeof rawGallery === 'string') {
+    const trimmed = rawGallery.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          for (const item of parsed) {
+            pushClean(typeof item === 'string' ? item : (item as { url?: unknown })?.url);
+          }
+          return out;
+        }
+      } catch {
+        // Fall through to delimiter parsing
+      }
+    }
+    if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+      const inner = trimmed.slice(1, -1).trim();
+      if (!inner) return [];
+      const tokens = inner.match(/"(?:[^"\\]|\\.)*"|[^,]+/g) || [];
+      for (const token of tokens) {
+        const unquoted = token
+          .trim()
+          .replace(/^"|"$/g, '')
+          .replace(/\\"/g, '"')
+          .replace(/\\\\/g, '\\');
+        pushClean(unquoted);
+      }
+      return out;
+    }
+    if (/[\r\n]/.test(trimmed) || /,\s*(?:https?:\/\/|\/|data:|blob:)/i.test(trimmed)) {
+      for (const part of trimmed.split(/[\r\n]+|,(?=\s*(?:https?:\/\/|\/|data:|blob:))/i)) {
+        pushClean(part);
+      }
+      return out;
+    }
+    pushClean(trimmed);
+  }
+  return out;
+}
+
+function normalizeWorkerBatchCode(rawCode: unknown): string {
+  if (typeof rawCode !== 'string' && typeof rawCode !== 'number') return '';
+  const bnToEn = String(rawCode).replace(/[০-৯]/g, (ch) => String(ch.charCodeAt(0) - 0x09e6));
+  return bnToEn
+    .replace(/^(?:sku\s*:\s*|#)+/i, '')
+    .trim()
+    .toLowerCase();
+}
+
+/**
+ * Unwraps `/api/media/*`, `/cdn/images/*`, and `wsrv.nl` wrappers into a canonical
+ * comparison key so raw D1 URLs and rewritten public URLs match accurately.
+ */
+function normalizeWorkerBatchImageKey(
+  rawUrl: unknown,
+  supabaseConfig?: SupabaseRuntimeConfig
+): string {
+  if (typeof rawUrl !== 'string') return '';
+  let current = unwrapLegacyProxyMediaUrl(rawUrl).trim();
+  if (!current) return '';
+  if (current.startsWith('//')) current = `https:${current}`;
+
+  // Canonicalize Supabase storage or /api/media/product/sb/:bucket/:objectPath into `bucket/objectPath`
+  const proxySbMatch = current.match(
+    /^(?:https?:\/\/(?:www\.)?bexobd\.online)?\/(?:cdn\/images|api\/media\/(?:banner|category|product\/sb))\/([^/?#]+)\/([^?#]+)/i
+  );
+  if (proxySbMatch) {
+    const bucket = proxySbMatch[1].trim().toLowerCase();
+    const obj = proxySbMatch[2].trim().replace('_thumb.webp', '.webp').toLowerCase();
+    return `${bucket}/${obj}`;
+  }
+
+  const sbParts = parseSupabaseStoragePartsFromUrl(current, supabaseConfig);
+  if (sbParts) {
+    const obj = sbParts.objectPath.trim().replace('_thumb.webp', '.webp').toLowerCase();
+    return `${sbParts.bucket.trim().toLowerCase()}/${obj}`;
+  }
+
+  let out = current;
+  if (out.includes('_thumb.webp')) {
+    out = out.replace('_thumb.webp', '.webp');
+  }
+  if ((out.includes('bexobd.com') || out.includes('shopbasebd.com')) && out.includes('/products/') && out.includes('_S_')) {
+    out = out.replace('_S_', '_L_').replace(/\.(jpg|png)$/i, '.jpeg');
+  }
+  try {
+    const parsed = new URL(out, 'https://bexobd.online');
+    const basePath = parsed.pathname.replace('/render/image/public/', '/object/public/');
+    const idParam = parsed.searchParams.get('id');
+    const hostPart = /^https?:\/\//i.test(out) ? parsed.hostname.toLowerCase() : '';
+    return `${hostPart}${basePath}${idParam ? `?id=${idParam}` : ''}`.toLowerCase();
+  } catch {
+    return out.split('?')[0].toLowerCase();
+  }
+}
+
+/**
+ * Extracts raw, un-rewritten substring needles safe for SQL `LIKE` against raw D1
+ * `products.payload.gallery` JSON (never searches for `/api/media/product/...`).
+ */
+function extractWorkerRawMediaNeedles(
+  rawUrl: unknown,
+  supabaseConfig?: SupabaseRuntimeConfig
+): string[] {
+  if (typeof rawUrl !== 'string') return [];
+  let current = unwrapLegacyProxyMediaUrl(rawUrl).trim();
+  if (!current || current.startsWith('data:') || current.startsWith('blob:')) return [];
+  if (current.startsWith('//')) current = `https:${current}`;
+
+  const needles: string[] = [];
+  const pushNeedle = (val: string) => {
+    const clean = val.trim();
+    if (clean.length >= 10 && !needles.includes(clean)) {
+      needles.push(clean);
+    }
+  };
+
+  // 1. Supabase storage / proxy path -> `bucket/objectPath`
+  const proxySbMatch = current.match(
+    /^(?:https?:\/\/(?:www\.)?bexobd\.online)?\/(?:cdn\/images|api\/media\/(?:banner|category|product\/sb))\/([^/?#]+)\/([^?#]+)/i
+  );
+  if (proxySbMatch) {
+    const bucket = proxySbMatch[1].trim();
+    const obj = proxySbMatch[2].trim();
+    if (bucket && obj && !obj.includes('..')) {
+      pushNeedle(`${bucket}/${obj}`);
+      const baseName = obj.split('/').pop() || '';
+      if (baseName.length >= 14 && !/^(?:image|photo|product|cover)\.[a-z0-9]+$/i.test(baseName)) {
+        pushNeedle(baseName);
+      }
+      return needles;
+    }
+  }
+
+  const sbParts = parseSupabaseStoragePartsFromUrl(current, supabaseConfig);
+  if (sbParts) {
+    pushNeedle(`${sbParts.bucket}/${sbParts.objectPath}`);
+    const baseName = sbParts.objectPath.split('/').pop() || '';
+    if (baseName.length >= 14 && !/^(?:image|photo|product|cover)\.[a-z0-9]+$/i.test(baseName)) {
+      pushNeedle(baseName);
+    }
+    return needles;
+  }
+
+  // 2. External CDN or relative asset URL -> pathname (scheme-agnostic) + unique filename
+  try {
+    const parsed = new URL(current, 'https://bexobd.online');
+    const pathPart = parsed.pathname.replace(/^\/+/, '');
+    if (pathPart && !pathPart.startsWith('api/media/')) {
+      if (pathPart.length >= 12) {
+        pushNeedle(pathPart);
+      }
+      const baseName = pathPart.split('/').pop() || '';
+      if (baseName.length >= 14 && !/^(?:image|photo|product|cover)\.[a-z0-9]+$/i.test(baseName)) {
+        pushNeedle(baseName);
+      }
+    }
+  } catch {
+    if (!current.startsWith('/api/media/') && current.length >= 12) {
+      pushNeedle(current.split('?')[0]);
+    }
+  }
+
+  return needles;
+}
+
+function normalizeWorkerGalleryKey(
+  rawGallery: unknown,
+  supabaseConfig?: SupabaseRuntimeConfig
+): string {
+  const unique = Array.from(
+    new Set(
+      parseWorkerBatchGallery(rawGallery)
+        .map((g) => normalizeWorkerBatchImageKey(g, supabaseConfig))
+        .filter(Boolean)
+    )
+  );
+  if (unique.length <= 1) return '';
+  return unique.sort().join('|');
+}
+
+function isSameWorkerBatch(
+  base: Record<string, any>,
+  candidate: Record<string, any>,
+  supabaseConfig?: SupabaseRuntimeConfig
+): boolean {
+  if (!candidate?.id || String(candidate.id) === String(base.id)) return false;
+
+  const baseGroupKey = String(base.post_group_key ?? base.post_batch_key ?? '').trim();
+  const candGroupKey = String(candidate.post_group_key ?? candidate.post_batch_key ?? '').trim();
+  if (baseGroupKey && candGroupKey && baseGroupKey === candGroupKey) return true;
+
+  const baseCode = normalizeWorkerBatchCode(base.code);
+  const candCode = normalizeWorkerBatchCode(candidate.code);
+  if (baseCode && candCode && baseCode === candCode) return true;
+
+  const baseGalleryKey = normalizeWorkerGalleryKey(base.gallery, supabaseConfig);
+  const candGalleryKey = normalizeWorkerGalleryKey(candidate.gallery, supabaseConfig);
+  if (baseGalleryKey && candGalleryKey && baseGalleryKey === candGalleryKey) return true;
+
+  const baseImg = normalizeWorkerBatchImageKey(base.image_url, supabaseConfig);
+  const candImg = normalizeWorkerBatchImageKey(candidate.image_url, supabaseConfig);
+  const baseGallerySet = new Set(
+    parseWorkerBatchGallery(base.gallery)
+      .map((g) => normalizeWorkerBatchImageKey(g, supabaseConfig))
+      .filter(Boolean)
+  );
+  const candGallerySet = new Set(
+    parseWorkerBatchGallery(candidate.gallery)
+      .map((g) => normalizeWorkerBatchImageKey(g, supabaseConfig))
+      .filter(Boolean)
+  );
+  if (
+    baseGallerySet.size > 1 &&
+    candGallerySet.size > 1 &&
+    baseImg &&
+    candImg &&
+    baseGallerySet.has(candImg) &&
+    candGallerySet.has(baseImg)
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Looks up public sibling SKU rows in the exact same uploaded batch from D1
+ * (matching `post_group_key`, exact `code`, exact shared multi-photo `gallery`,
+ * or bidirectional gallery membership). Uses unwrapped raw media path needles so
+ * rewritten `/api/media/product/...` URLs always match raw D1 `payload.gallery`.
+ * NEVER includes `reseller_price` or `cost_price`.
+ */
+async function lookupBatchSiblingsFromD1(
+  db: D1DatabaseLike,
+  baseProduct: Record<string, any>,
+  supabaseConfig: SupabaseRuntimeConfig
+): Promise<Array<Record<string, any>>> {
+  const baseId = String(baseProduct?.id || '').trim();
+  if (!baseId) return [];
+
+  const postGroupKey = String(baseProduct.post_group_key ?? baseProduct.post_batch_key ?? '').trim();
+  const codeLower = normalizeWorkerBatchCode(baseProduct.code);
+  const categoryId = baseProduct.category_id ? String(baseProduct.category_id).trim() : '';
+  const nameTrimmed = String(baseProduct.name || '').trim();
+  const baseImg = String(baseProduct.image_url || '').trim();
+  const baseGalleryList = parseWorkerBatchGallery(baseProduct.gallery);
+
+  const seenIds = new Set<string>([baseId]);
+  const siblings: Array<Record<string, any>> = [];
+
+  const ingestRows = (rows: Array<{ payload: string }> | undefined) => {
+    for (const r of rows || []) {
+      const parsed = safeJsonParseObject(r?.payload);
+      if (!parsed || !parsed.id || parsed.is_active === false || parsed.slug === 'freelance_service') continue;
+      const candId = String(parsed.id);
+      if (seenIds.has(candId)) continue;
+      const sanitized = stripResellerPricingForGuest(sanitizeProductForCaller(parsed, false, supabaseConfig));
+      if (!isSameWorkerBatch(baseProduct, sanitized, supabaseConfig)) continue;
+      seenIds.add(candId);
+      siblings.push({
+        id: sanitized.id,
+        name: sanitized.name,
+        slug: sanitized.slug,
+        code: sanitized.code,
+        image_url: sanitized.image_url,
+        regular_price: sanitized.regular_price,
+        category_id: sanitized.category_id,
+        gallery: sanitized.gallery,
+        ...(sanitized.post_group_key ? { post_group_key: sanitized.post_group_key } : {}),
+        created_at: sanitized.created_at,
+        sort_order: sanitized.sort_order,
+      });
+    }
+  };
+
+  if (postGroupKey) {
+    try {
+      const res = await db
+        .prepare(
+          `SELECT payload FROM products WHERE is_active = 1 AND (slug IS NULL OR slug != 'freelance_service') AND (json_extract(payload, '$.post_group_key') = ?1 OR json_extract(payload, '$.post_batch_key') = ?1) LIMIT 60`
+        )
+        .bind(postGroupKey)
+        .all<{ payload: string }>();
+      ingestRows(res.results);
+    } catch {
+      // ignore optional JSON lookup error
+    }
+  }
+
+  if (codeLower) {
+    try {
+      const res = await db
+        .prepare(
+          `SELECT payload FROM products WHERE is_active = 1 AND (slug IS NULL OR slug != 'freelance_service') AND code_lower = ?1 LIMIT 24`
+        )
+        .bind(codeLower)
+        .all<{ payload: string }>();
+      ingestRows(res.results);
+    } catch {
+      // ignore if code_lower absent
+    }
+  }
+
+  if (baseGalleryList.length > 1) {
+    // Collect distinct raw, scheme-agnostic needles so rewritten `/api/media/product/...` URLs match raw D1 JSON
+    const needleSources = [baseImg, ...baseGalleryList].filter(Boolean);
+    const searchNeedles: string[] = [];
+    for (const src of needleSources) {
+      const extracted = extractWorkerRawMediaNeedles(src, supabaseConfig);
+      for (const n of extracted) {
+        if (!searchNeedles.includes(n)) searchNeedles.push(n);
+      }
+      if (searchNeedles.length >= 3) break;
+    }
+
+    for (const needle of searchNeedles) {
+      if (siblings.length >= Math.max(0, baseGalleryList.length - 1)) break;
+      const escapedNeedle = `%${escapeSqlLikePattern(needle)}%`;
+      if (categoryId) {
+        try {
+          const res = await db
+            .prepare(
+              `SELECT payload FROM products WHERE is_active = 1 AND (slug IS NULL OR slug != 'freelance_service') AND category_id = ?1 AND json_extract(payload, '$.gallery') LIKE ?2 ESCAPE '\\' LIMIT 60`
+            )
+            .bind(categoryId, escapedNeedle)
+            .all<{ payload: string }>();
+          ingestRows(res.results);
+        } catch {
+          // fall through to category-agnostic lookup
+        }
+      }
+      if (siblings.length === 0) {
+        try {
+          const res = await db
+            .prepare(
+              `SELECT payload FROM products WHERE is_active = 1 AND (slug IS NULL OR slug != 'freelance_service') AND json_extract(payload, '$.gallery') LIKE ?1 ESCAPE '\\' LIMIT 60`
+            )
+            .bind(escapedNeedle)
+            .all<{ payload: string }>();
+          ingestRows(res.results);
+        } catch {
+          // ignore optional JSON lookup error
+        }
+      }
+      if (siblings.length > 0) break;
+    }
+
+    if (siblings.length === 0 && nameTrimmed) {
+      try {
+        const res = categoryId
+          ? await db
+              .prepare(
+                `SELECT payload FROM products WHERE is_active = 1 AND (slug IS NULL OR slug != 'freelance_service') AND category_id = ?1 AND trim(json_extract(payload, '$.name')) = ?2 ORDER BY sort_order DESC, updated_at DESC LIMIT 120`
+              )
+              .bind(categoryId, nameTrimmed)
+              .all<{ payload: string }>()
+          : await db
+              .prepare(
+                `SELECT payload FROM products WHERE is_active = 1 AND (slug IS NULL OR slug != 'freelance_service') AND trim(json_extract(payload, '$.name')) = ?1 ORDER BY sort_order DESC, updated_at DESC LIMIT 120`
+              )
+              .bind(nameTrimmed)
+              .all<{ payload: string }>();
+        ingestRows(res.results);
+      } catch {
+        // ignore optional JSON lookup error
+      }
+      if (siblings.length === 0 && categoryId) {
+        try {
+          const res = await db
+            .prepare(
+              `SELECT payload FROM products WHERE is_active = 1 AND (slug IS NULL OR slug != 'freelance_service') AND trim(json_extract(payload, '$.name')) = ?1 ORDER BY sort_order DESC, updated_at DESC LIMIT 120`
+            )
+            .bind(nameTrimmed)
+            .all<{ payload: string }>();
+          ingestRows(res.results);
+        } catch {
+          // ignore optional JSON lookup error
+        }
+      }
+    }
+  }
+
+  return siblings;
+}
+
 /**
  * GET /api/catalog/products/:slugOrId
  * On-demand single-product detail lookup backed by Cloudflare Edge Cache + D1 PK/indexed read.
@@ -7491,12 +7960,33 @@ export async function handleCatalogProductDetail(
     );
   }
 
-  const detailHash = computeCanonicalContentHash({ id: publicProduct.id, u: publicProduct.updated_at || '', p: publicProduct.regular_price || 0 });
+  let batchSiblings: Array<Record<string, any>> = [];
+  if (env.CATALOG_DB && source === 'd1') {
+    batchSiblings = await lookupBatchSiblingsFromD1(env.CATALOG_DB, publicProduct, supabaseConfig);
+  }
+
+  const siblingsSig = batchSiblings
+    .map((s) => `${String(s.id || '')}:${String(s.code || '')}`)
+    .sort()
+    .join(',');
+  const detailHash = computeCanonicalContentHash({
+    id: publicProduct.id,
+    u: publicProduct.updated_at || '',
+    p: publicProduct.regular_price || 0,
+    s: siblingsSig,
+  });
   const etag = `"${snapshotHash}-${publicProduct.id}-${detailHash.slice(0, 8)}"`;
+  const hasPendingGroupSiblings =
+    Boolean(String(publicProduct.post_group_key ?? publicProduct.post_batch_key ?? '').trim()) &&
+    batchSiblings.length === 0;
+  const cacheControl = hasPendingGroupSiblings
+    ? 'public, max-age=15, s-maxage=30, stale-while-revalidate=60'
+    : CATALOG_EDGE_CACHE_CONTROL;
+
   const headers: Record<string, string> = {
     ...corsHeaders,
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': CATALOG_EDGE_CACHE_CONTROL,
+    'Cache-Control': cacheControl,
     ETag: etag,
     'X-Catalog-Source': source,
     'X-Catalog-Version': snapshotVersion,
@@ -7506,10 +7996,18 @@ export async function handleCatalogProductDetail(
     return new Response(null, { status: 304, headers });
   }
 
-  const response = new Response(JSON.stringify({ success: true, source, product: publicProduct }), {
-    status: 200,
-    headers,
-  });
+  const response = new Response(
+    JSON.stringify({
+      success: true,
+      source,
+      product: publicProduct,
+      ...(batchSiblings.length > 0 ? { batch_siblings: batchSiblings } : {}),
+    }),
+    {
+      status: 200,
+      headers,
+    }
+  );
 
   if (edgeCache) {
     const cacheKey = buildEdgeCacheKey(
@@ -7690,10 +8188,14 @@ export async function handleCatalogBanners(
   request?: Request
 ): Promise<Response> {
   const edgeCache = getCatalogEdgeCache();
-  const clientEtag = request?.headers.get('if-none-match') || null;
+  const reqUrl = request ? new URL(request.url) : null;
+  const bypassInternalCache = Boolean(
+    reqUrl && (reqUrl.searchParams.has('refresh') || reqUrl.searchParams.get('cache') === 'no')
+  );
+  const clientEtag = bypassInternalCache ? null : request?.headers.get('if-none-match') || null;
   const versionHint = await resolveSnapshotVersionHint(env);
 
-  if (edgeCache && versionHint) {
+  if (edgeCache && versionHint && !bypassInternalCache) {
     try {
       const cacheKey = buildEdgeCacheKey(
         `https://cache.bexobd.online/catalog/${encodeURIComponent(versionHint)}/banners`
@@ -8758,3 +9260,174 @@ export async function handleWorkerSitemapXml(
 
   return resp;
 }
+
+const SYNCABLE_PUBLIC_SETTING_KEYS = new Set([
+  'site_entry_popup',
+  'site_announcement_ticker',
+]);
+
+/**
+ * Syncs ONE single public setting row (`site_entry_popup` or `site_announcement_ticker`)
+ * directly from Supabase -> D1 `public_settings`, bumps `cache_versions.video_settings` in D1,
+ * and purges the internal public-settings Edge Cache entry so admin ON/OFF toggles apply instantly.
+ */
+export async function syncSinglePublicSettingToD1(
+  env: CatalogMediaEnv,
+  supabaseConfig: SupabaseRuntimeConfig,
+  key: string,
+  ctx?: ExecutionContextLike
+): Promise<{
+  success: boolean;
+  key: string;
+  d1_updated: boolean;
+  edge_purged: boolean;
+  updated_at?: string;
+  error?: string;
+}> {
+  if (!SYNCABLE_PUBLIC_SETTING_KEYS.has(key)) {
+    return { success: false, key, d1_updated: false, edge_purged: false, error: 'Unsupported setting key' };
+  }
+
+  let d1Updated = false;
+  let updatedAt: string | undefined;
+
+  try {
+    const preferServiceRole = Boolean(supabaseConfig.serviceRoleKey);
+    const headers = getSupabaseReadHeaders(supabaseConfig, preferServiceRole);
+    const resp = await fetch(
+      `${supabaseConfig.url}/rest/v1/video_settings?select=id,youtube_url,premium_group_url,premium_price,updated_at&id=eq.${encodeURIComponent(key)}&limit=1`,
+      { headers }
+    );
+
+    if (!resp.ok) {
+      return {
+        success: false,
+        key,
+        d1_updated: false,
+        edge_purged: false,
+        error: `Supabase fetch failed (HTTP ${resp.status})`,
+      };
+    }
+
+    const rows = (await resp.json().catch(() => null)) as Array<Record<string, any>> | null;
+    const row = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+    updatedAt = typeof row?.updated_at === 'string' && row.updated_at ? row.updated_at : new Date().toISOString();
+
+    if (env.CATALOG_DB) {
+      await ensureD1Schema(env.CATALOG_DB);
+      if (row) {
+        const sanitizedRow = {
+          id: String(row.id || key),
+          youtube_url: typeof row.youtube_url === 'string' ? row.youtube_url : '',
+          premium_group_url: typeof row.premium_group_url === 'string' ? row.premium_group_url : '',
+          premium_price: Number(row.premium_price) || 0,
+          updated_at: updatedAt,
+        };
+        await env.CATALOG_DB
+          .prepare(
+            `INSERT INTO public_settings (key, payload, updated_at)
+             VALUES (?1, ?2, ?3)
+             ON CONFLICT(key) DO UPDATE SET
+               payload = excluded.payload,
+               updated_at = excluded.updated_at`
+          )
+          .bind(`vs:${key}`, JSON.stringify(sanitizedRow), updatedAt)
+          .run();
+      } else {
+        await env.CATALOG_DB
+          .prepare(`DELETE FROM public_settings WHERE key = ?1`)
+          .bind(`vs:${key}`)
+          .run();
+      }
+
+      // Sync cache_versions.video_settings inside D1 public_settings if present
+      const verRow = await env.CATALOG_DB
+        .prepare(`SELECT payload FROM public_settings WHERE key = 'cache_versions' LIMIT 1`)
+        .first<{ payload: string }>();
+      let versionsMap: Record<string, number> = {};
+      if (verRow?.payload) {
+        try {
+          const parsed = JSON.parse(verRow.payload);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            versionsMap = parsed as Record<string, number>;
+          }
+        } catch {
+          versionsMap = {};
+        }
+      }
+      versionsMap.video_settings = (Number(versionsMap.video_settings) || 0) + 1;
+      await env.CATALOG_DB
+        .prepare(
+          `INSERT INTO public_settings (key, payload, updated_at)
+           VALUES ('cache_versions', ?1, ?2)
+           ON CONFLICT(key) DO UPDATE SET
+             payload = excluded.payload,
+             updated_at = excluded.updated_at`
+        )
+        .bind(JSON.stringify(versionsMap), new Date().toISOString())
+        .run();
+
+      d1Updated = true;
+    }
+  } catch (err: any) {
+    return {
+      success: false,
+      key,
+      d1_updated: d1Updated,
+      edge_purged: false,
+      error: err?.message || 'Failed syncing setting to D1',
+    };
+  }
+
+  let edgePurged = false;
+  const edgeCache = getCatalogEdgeCache();
+  if (edgeCache && typeof (edgeCache as { delete?: (req: Request) => Promise<boolean> }).delete === 'function') {
+    const versionHint = await resolveSnapshotVersionHint(env);
+    const cacheKeys = new Set<string>();
+    if (versionHint) {
+      cacheKeys.add(`https://cache.bexobd.online/catalog/${encodeURIComponent(versionHint)}/public-settings-v2`);
+    }
+    if (env.CATALOG_DB) {
+      try {
+        const metaRow = await env.CATALOG_DB
+          .prepare(`SELECT value FROM sync_meta WHERE key = 'snapshot_version' LIMIT 1`)
+          .first<{ value: string }>();
+        if (metaRow?.value) {
+          cacheKeys.add(
+            `https://cache.bexobd.online/catalog/${encodeURIComponent(String(metaRow.value))}/public-settings-v2`
+          );
+        }
+      } catch {
+        // ignore D1 meta read failure
+      }
+    }
+    cacheKeys.add('https://cache.bexobd.online/catalog/v1/public-settings-v2');
+    cacheKeys.add('https://cache.bexobd.online/catalog/d1-v1/public-settings-v2');
+
+    const purgeOps = [...cacheKeys].map(async (urlStr) => {
+      try {
+        const deleted = await (edgeCache as { delete: (req: Request) => Promise<boolean> }).delete(
+          buildEdgeCacheKey(urlStr)
+        );
+        if (deleted) edgePurged = true;
+      } catch {
+        // ignore cache delete errors
+      }
+    });
+    const all = Promise.all(purgeOps);
+    if (ctx && typeof ctx.waitUntil === 'function') {
+      ctx.waitUntil(all);
+    } else {
+      await all;
+    }
+  }
+
+  return {
+    success: true,
+    key,
+    d1_updated: d1Updated,
+    edge_purged: edgePurged,
+    updated_at: updatedAt,
+  };
+}
+

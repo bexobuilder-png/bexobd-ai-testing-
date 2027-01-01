@@ -1832,6 +1832,7 @@ button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .bexo-header .balance svg{width:16px;height:16px;flex:none}
 .bexo-header .notif-btn,.bexo-header .profile{height:36px;width:36px;flex:none}
 button[aria-label^="Go to slide"]{min-height:0!important;min-width:0!important;padding:0!important}
+button[role="switch"]{min-height:0!important;padding:0!important}
 @media (max-width:600px){.bexo-header .balance{height:34px;padding:0 10px;font-size:11.5px;gap:5px}.bexo-header .balance svg{width:15px;height:15px}.bexo-header .notif-btn,.bexo-header .profile{height:34px;width:34px}} @media (max-width:480px){.bexo-header .balance{height:32px;padding:0 8px;font-size:11px;gap:4px}.bexo-header .balance svg{width:14px;height:14px}.bexo-header .notif-btn,.bexo-header .profile{height:32px;width:32px}}
 
 @media (max-width:480px){.bexo-header .balance{height:32px;padding:0 8px;font-size:11px;gap:4px}.bexo-header .balance svg{width:14px;height:14px}.bexo-header .notif-btn,.bexo-header .profile{height:32px;width:32px}}@media (max-width:360px){.bexo-header .balance{height:30px;padding:0 7px;font-size:10.5px;gap:3px}.bexo-header .balance svg{width:14px;height:14px}.bexo-header .notif-btn,.bexo-header .profile{height:30px;width:30px}}

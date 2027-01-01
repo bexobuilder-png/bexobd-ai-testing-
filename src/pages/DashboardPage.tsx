@@ -12,13 +12,13 @@ export default function DashboardPage() {
   // Warm & coordinate shared dashboard query keys so widgets & route transitions share cached entries without concurrent duplicate fetches
   useQuery({
     queryKey: QUERY_KEYS.homeSliders,
-    queryFn: getSliders,
+    queryFn: () => getSliders(false),
     placeholderData: () => getCachedSliders(),
   });
 
   useQuery({
     queryKey: QUERY_KEYS.siteAnnouncement,
-    queryFn: getSiteAnnouncement,
+    queryFn: () => getSiteAnnouncement(false),
     placeholderData: () => getCachedAnnouncement(),
   });
 

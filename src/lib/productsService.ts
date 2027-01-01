@@ -95,7 +95,7 @@ export const ADMIN_PRODUCT_LIST_COLUMNS =
   'id, name, code, image_url, regular_price, stock_status, category_id, slug, sizes, is_active, sort_order, created_at';
 
 export const PRODUCT_LIST_COLUMNS =
-  'id, name, slug, code, category_id, image_url, regular_price, stock_status, is_new, is_boosting, is_top_selling, is_verified, unit, rating, sort_order, stock_quantity, sizes, colors, is_active, created_at';
+  'id, name, slug, code, category_id, image_url, regular_price, stock_status, is_new, is_boosting, is_top_selling, is_verified, unit, rating, sort_order, stock_quantity, sizes, colors, is_active, post_group_key, created_at';
 
 export const PRODUCT_FEED_COLUMNS =
   `${PRODUCT_LIST_COLUMNS}, gallery, description`;
@@ -388,6 +388,7 @@ export interface AdminProductItem {
   subcategoryId?: string;
   subcategoryName?: string;
   stock_count?: number;
+  post_group_key?: string | null;
   created_at: string;
   updated_at: string;
   categories?: {
@@ -432,6 +433,7 @@ export interface ProductFormData {
   display_placement?: 'top' | 'bottom' | 'keep' | 'custom';
   split_gallery_as_serial_products?: boolean;
   serial_codes?: string[];
+  post_group_key?: string | null;
 }
 
 export interface CategoryItem {
@@ -711,16 +713,22 @@ export function compareProductCodesSerial(aCode?: string | null, bCode?: string 
   return serialCodeCollator.compare(cleanA, cleanB);
 }
 
+function getBatchImageComparisonKey(url?: string | null): string {
+  const hd = getHdProductImageUrl(url);
+  if (!hd) return '';
+  return canonicalProductImageKey(hd) || hd.trim().toLowerCase();
+}
+
 /**
  * Computes a normalized batch key for products sharing the exact same multi-photo gallery.
  */
 export function getGalleryBatchKey(gallery?: string[] | null): string {
   if (!Array.isArray(gallery) || gallery.length <= 1) return '';
-  return gallery
-    .map(img => getHdProductImageUrl(img))
-    .filter(Boolean)
-    .sort()
-    .join('|');
+  const unique = Array.from(
+    new Set(gallery.map((img) => getBatchImageComparisonKey(img)).filter(Boolean))
+  );
+  if (unique.length <= 1) return '';
+  return unique.sort().join('|');
 }
 
 /**
@@ -1466,6 +1474,9 @@ export function rowToAdminProduct(
     is_top_selling: row.is_top_selling,
     sales_count: row.sales_count !== undefined && row.sales_count !== null ? Number(row.sales_count) : 0,
     sort_order: row.sort_order !== undefined && row.sort_order !== null ? Number(row.sort_order) : 0,
+    ...(row.post_group_key !== undefined && row.post_group_key !== null && String(row.post_group_key).trim() !== ''
+      ? { post_group_key: String(row.post_group_key).trim() }
+      : {}),
     created_at: row.created_at,
     updated_at: row.updated_at || row.created_at,
     categories: row.categories || (cachedCat ? { id: cachedCat.id, name: cachedCat.name, slug: cachedCat.slug } : null)
@@ -2400,6 +2411,9 @@ export async function fetchPublicProductByIdOrSlug(
           await loadCategoriesFromSupabase(true);
         }
         const cfMapped = rowToAdminProduct(cfRow, { useHdImages: true });
+        if (Array.isArray(cfDetail.batch_siblings) && cfDetail.batch_siblings.length > 0) {
+          (cfMapped as any).batch_siblings = cfDetail.batch_siblings;
+        }
         if (Number(cfMapped?.reseller_price) > 0) {
           productDetailMemoryCache.set(cleanKey, {
             product: cfMapped,
@@ -2428,21 +2442,30 @@ export async function fetchPublicProductByIdOrSlug(
 export interface ProductBatchSiblingItem {
   id: string;
   name: string;
+  slug?: string;
   image_url: string;
   code?: string;
   reseller_price: number;
   regular_price?: number;
   category_id?: string | null;
   gallery?: string[];
+  post_group_key?: string | null;
   created_at?: string;
   sort_order?: number;
+}
+
+function getNormalizedPostGroupKey(item: { post_group_key?: string | null; post_batch_key?: string | null }): string {
+  const raw = item?.post_group_key ?? item?.post_batch_key;
+  if (typeof raw !== 'string') return '';
+  return raw.trim();
 }
 
 /**
  * Determines whether two product rows belong strictly to the same uploaded product batch:
  * 1. Same product ID
- * 2. Exact matching non-empty SKU code
- * 3. Exact shared multi-photo gallery uploaded together in the same batch (or bidirectional gallery membership)
+ * 2. Exact matching non-empty `post_group_key` (or `post_batch_key`)
+ * 3. Exact matching non-empty SKU code
+ * 4. Exact shared multi-photo gallery uploaded together in the same batch (or bidirectional gallery membership)
  */
 export function areProductsSameBatch(
   base: {
@@ -2454,6 +2477,8 @@ export function areProductsSameBatch(
     regular_price?: number;
     category_id?: string | null;
     gallery?: string[];
+    post_group_key?: string | null;
+    post_batch_key?: string | null;
     created_at?: string;
   },
   candidate: {
@@ -2465,11 +2490,19 @@ export function areProductsSameBatch(
     regular_price?: number;
     category_id?: string | null;
     gallery?: string[];
+    post_group_key?: string | null;
+    post_batch_key?: string | null;
     created_at?: string;
   }
 ): boolean {
   if (!candidate?.id) return false;
   if (candidate.id === base.id) return true;
+
+  const baseGroupKey = getNormalizedPostGroupKey(base);
+  const candGroupKey = getNormalizedPostGroupKey(candidate);
+  if (baseGroupKey && candGroupKey && baseGroupKey === candGroupKey) {
+    return true;
+  }
 
   const baseCode = normalizeProductCodeDigits(base.code).toUpperCase();
   const candCode = normalizeProductCodeDigits(candidate.code).toUpperCase();
@@ -2483,13 +2516,17 @@ export function areProductsSameBatch(
     return true;
   }
 
-  const baseHdImage = getHdProductImageUrl(base.image_url);
-  const candHdImage = getHdProductImageUrl(candidate.image_url);
+  const baseHdImage = getBatchImageComparisonKey(base.image_url);
+  const candHdImage = getBatchImageComparisonKey(candidate.image_url);
   const baseGallerySet = new Set(
-    (Array.isArray(base.gallery) ? base.gallery : []).map((g) => getHdProductImageUrl(g)).filter(Boolean)
+    (Array.isArray(base.gallery) ? base.gallery : [])
+      .map((g) => getBatchImageComparisonKey(g))
+      .filter(Boolean)
   );
   const candGallerySet = new Set(
-    (Array.isArray(candidate.gallery) ? candidate.gallery : []).map((g) => getHdProductImageUrl(g)).filter(Boolean)
+    (Array.isArray(candidate.gallery) ? candidate.gallery : [])
+      .map((g) => getBatchImageComparisonKey(g))
+      .filter(Boolean)
   );
   if (
     baseGallerySet.size > 1 &&
@@ -2506,30 +2543,36 @@ export function areProductsSameBatch(
 }
 
 /**
- * Fetch sibling variants strictly from the exact same multi-photo upload batch or matching SKU
+ * Fetch sibling variants strictly from the exact same multi-photo upload batch, post_group_key, or matching SKU
  * with slim columns, deduplicated in-flight and cached in memory by remote products version.
  */
 export async function fetchProductBatchSiblings(product: {
   id: string;
   name?: string;
+  slug?: string;
   image_url?: string;
   code?: string;
   reseller_price?: number;
   regular_price?: number;
   category_id?: string | null;
   gallery?: string[];
+  post_group_key?: string | null;
+  post_batch_key?: string | null;
+  batch_siblings?: Array<Record<string, any>>;
   created_at?: string;
   sort_order?: number;
 }): Promise<ProductBatchSiblingItem[]> {
   const selfItem: ProductBatchSiblingItem = {
     id: product.id,
     name: product.name || '',
+    slug: product.slug,
     image_url: getHdProductImageUrl(product.image_url),
     code: product.code,
     reseller_price: Number(product.reseller_price || 0),
     regular_price: product.regular_price != null ? Number(product.regular_price) : undefined,
     category_id: product.category_id,
     gallery: product.gallery,
+    post_group_key: getNormalizedPostGroupKey(product) || null,
     created_at: product.created_at,
     sort_order: product.sort_order,
   };
@@ -2539,9 +2582,11 @@ export async function fetchProductBatchSiblings(product: {
   }
 
   const currentCode = product.code?.trim() || '';
+  const currentGroupKey = getNormalizedPostGroupKey(product);
   const dbGalleryKey = getGalleryBatchKey(product.gallery);
   const productNameTrimmed = product.name?.trim() || '';
-  const batchCacheKey = `${product.id}::${currentCode}::${dbGalleryKey}::${productNameTrimmed}`;
+  const embeddedSiblings = Array.isArray(product.batch_siblings) ? product.batch_siblings : [];
+  const batchCacheKey = `${product.id}::${currentGroupKey}::${currentCode}::${dbGalleryKey}::${productNameTrimmed}::${embeddedSiblings.length}`;
 
   return dedupeInFlight(`product_batch_siblings_${batchCacheKey}`, async () => {
     try {
@@ -2562,39 +2607,58 @@ export async function fetchProductBatchSiblings(product: {
       const toSibling = (item: any): ProductBatchSiblingItem => ({
         id: item.id,
         name: item.name,
+        slug: item.slug,
         image_url: getHdProductImageUrl(item.image_url),
         code: item.code,
         reseller_price: Number(item.reseller_price || 0),
         regular_price: item.regular_price != null ? Number(item.regular_price) : undefined,
         category_id: item.category_id,
         gallery: item.gallery,
+        post_group_key: getNormalizedPostGroupKey(item) || null,
         created_at: item.created_at,
         sort_order: item.sort_order,
       });
 
-      const [cfSkuRes, cfNameRes] = await Promise.all([
+      const [cfGroupRes, cfSkuRes, cfDetailRes] = await Promise.all([
+        currentGroupKey
+          ? fetchCloudflareCatalogProducts({ post_group_key: currentGroupKey, limit: 60, active_only: true })
+          : Promise.resolve(null),
         currentCode
           ? fetchCloudflareCatalogProducts({ code: currentCode, limit: 24, active_only: true })
           : Promise.resolve(null),
-        productNameTrimmed && Boolean(dbGalleryKey)
-          ? fetchCloudflareCatalogProducts({ search: productNameTrimmed, limit: 60, active_only: true })
+        embeddedSiblings.length === 0 && (Boolean(dbGalleryKey) || Boolean(currentGroupKey) || Boolean(currentCode))
+          ? fetchCloudflareCatalogProductDetail(product.slug || product.id)
           : Promise.resolve(null),
       ]);
 
-      if (cfSkuRes || cfNameRes) {
-        const mergedRaw: any[] = [];
-        if (Array.isArray(cfSkuRes?.products)) mergedRaw.push(...cfSkuRes.products);
-        if (Array.isArray(cfNameRes?.products)) mergedRaw.push(...cfNameRes.products);
+      const detailSiblings =
+        embeddedSiblings.length > 0
+          ? embeddedSiblings
+          : Array.isArray(cfDetailRes?.batch_siblings)
+          ? cfDetailRes.batch_siblings
+          : [];
+
+      const mergedRaw: any[] = [];
+      if (detailSiblings.length > 0) mergedRaw.push(...detailSiblings);
+      if (Array.isArray(cfGroupRes?.products)) mergedRaw.push(...cfGroupRes.products);
+      if (Array.isArray(cfSkuRes?.products)) mergedRaw.push(...cfSkuRes.products);
+
+      if (mergedRaw.length > 0) {
         const hydratedRows = await hydrateProductsWithResellerPricesIfSignedIn(mergedRaw);
 
         hydratedRows.forEach((item: any) => {
           if (!item?.id || batchById.has(item.id)) return;
           const fromSku =
             Array.isArray(cfSkuRes?.products) && cfSkuRes.products.some((s: any) => s?.id === item.id);
-          if (fromSku || areProductsSameBatch(product, item)) {
+          const fromGroup =
+            Array.isArray(cfGroupRes?.products) && cfGroupRes.products.some((s: any) => s?.id === item.id);
+          if (fromSku || fromGroup || areProductsSameBatch(product, item)) {
             batchById.set(item.id, toSibling(item));
           }
         });
+      }
+
+      if (batchById.size > 1 || cfGroupRes || cfSkuRes || cfDetailRes || embeddedSiblings.length > 0) {
         const batchList = resolveDuplicateBatchSerialSkus(Array.from(batchById.values())).sort((a, b) =>
           compareProductCodesSerial(a.code, b.code)
         );
@@ -3289,7 +3353,10 @@ export async function createProduct(formData: ProductFormData): Promise<{ produc
       colors: sanitizedColors,
       code: generatedCode,
       is_top_selling: formData.is_top_selling !== undefined ? Boolean(formData.is_top_selling) : false,
-      sort_order: targetSortOrder
+      sort_order: targetSortOrder,
+      ...(formData.post_group_key !== undefined
+        ? { post_group_key: formData.post_group_key ? String(formData.post_group_key).trim() : null }
+        : {}),
     };
 
     if (!isSupabaseConfigured()) {
@@ -3785,13 +3852,22 @@ export async function upsertProductsInBatches(
           : i === 0
           ? Boolean(formData.is_new ?? true)
           : false;
-      const imageUrl = String(formData.image_url || '').trim();
-      const hdGallery =
+      const imageUrl = normalizeProductSourceImageUrl(String(formData.image_url || '').trim()) || String(formData.image_url || '').trim();
+      const rawNormalizedGallery =
         formData.gallery && formData.gallery.length > 0
-          ? formData.gallery.map((u) => String(u || '').trim()).filter(Boolean)
+          ? formData.gallery
+              .map((u) => normalizeProductSourceImageUrl(String(u || '').trim()) || String(u || '').trim())
+              .filter(Boolean)
           : imageUrl
           ? [imageUrl]
           : [];
+      const hdGallery = Array.from(
+        new Set(
+          imageUrl && !rawNormalizedGallery.includes(imageUrl)
+            ? [imageUrl, ...rawNormalizedGallery]
+            : rawNormalizedGallery
+        )
+      );
 
       const itemSortOrder = atomicSortOrders
         ? atomicSortOrders[i]
@@ -3827,6 +3903,9 @@ export async function upsertProductsInBatches(
         code: generatedCode,
         is_top_selling: formData.is_top_selling !== undefined ? Boolean(formData.is_top_selling) : false,
         sort_order: itemSortOrder,
+        ...(formData.post_group_key !== undefined
+          ? { post_group_key: formData.post_group_key ? String(formData.post_group_key).trim() : null }
+          : {}),
       });
     }
 
@@ -4528,6 +4607,63 @@ export async function resumePersistedImportJob(
 }
 
 /**
+ * Generates a unique, deterministic-safe grouping key for a multi-photo split SKU upload batch.
+ */
+export function buildPostGroupKeyForBatch(seedCode?: string | null, nonce?: string): string {
+  const cleanCode = String(seedCode || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '')
+    .slice(0, 24);
+  const stamp = nonce
+    ? String(nonce).replace(/[^a-z0-9_-]+/gi, '').slice(0, 24)
+    : `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  return cleanCode ? `batch_${cleanCode}_${stamp}` : `batch_${stamp}`;
+}
+
+/**
+ * Builds linked serial-SKU product payloads for a multi-photo upload so EVERY row
+ * preserves the full uploaded `gallery[]` AND shares one explicit `post_group_key`.
+ * Only the first row carries `is_new_post: true` (when requested), while all sibling
+ * rows stay linked in both Product Details and Post Feed without duplicating posts.
+ */
+export function buildSerialSplitProductPayloads(
+  baseForm: Omit<ProductFormData, 'split_gallery_as_serial_products' | 'serial_codes'>,
+  galleryList: string[],
+  allocatedCodes: string[],
+  options: { postGroupKey?: string } = {}
+): ProductFormData[] {
+  const normalizedGallery = Array.from(
+    new Set(
+      galleryList
+        .map((u) => normalizeProductSourceImageUrl(String(u || '').trim()) || String(u || '').trim())
+        .filter(Boolean)
+    )
+  );
+  if (normalizedGallery.length === 0) return [];
+  const existingGroupKey =
+    typeof baseForm.post_group_key === 'string' && baseForm.post_group_key.trim()
+      ? baseForm.post_group_key.trim()
+      : '';
+  const sharedGroupKey =
+    options.postGroupKey?.trim() ||
+    existingGroupKey ||
+    (normalizedGallery.length > 1
+      ? buildPostGroupKeyForBatch(allocatedCodes[0] || baseForm.code)
+      : '');
+  const wantsNewPost = Boolean(baseForm.is_new_post ?? true);
+
+  return normalizedGallery.map((imgUrl, idx) => ({
+    ...baseForm,
+    code: allocatedCodes[idx] || (idx === 0 ? baseForm.code : ''),
+    image_url: imgUrl,
+    gallery: [...normalizedGallery],
+    ...(sharedGroupKey ? { post_group_key: sharedGroupKey } : {}),
+    is_new_post: idx === 0 ? wantsNewPost : false,
+  }));
+}
+
+/**
  * Create Multiple Products in Supabase simultaneously (Bulk Multi-Variant Split)
  * Uses 200-row batched upserts with paused realtime and single cache_versions bump.
  */
@@ -4597,6 +4733,11 @@ export async function updateProduct(
     if (formData.is_top_selling !== undefined) dbUpdatePayload.is_top_selling = Boolean(formData.is_top_selling);
     if (formData.is_new_post !== undefined || formData.is_new !== undefined) {
       dbUpdatePayload.is_new = Boolean(formData.is_new_post || formData.is_new);
+    }
+    if (formData.post_group_key !== undefined) {
+      dbUpdatePayload.post_group_key = formData.post_group_key
+        ? String(formData.post_group_key).trim()
+        : null;
     }
 
     // Handle sort_order and placement changes (explicit display_placement takes precedence over stale sort_order)

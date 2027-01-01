@@ -4,9 +4,8 @@ import {
   MessageSquareCode, ListOrdered, CreditCard, Video, HandCoins, GraduationCap, 
   Briefcase, Smartphone, WalletCards, Image as ImageIcon, Share2, Truck, 
   KeyRound, X, Check, VolumeX, ShieldCheck, ChevronDown, ChevronRight, Menu, AlertCircle,
-  ExternalLink, CheckCircle2, ShieldAlert, Search, ArrowLeft, Filter, Clock, Landmark, Send, Mail, PanelTop, Globe2, TrendingUp, RefreshCw, Database, Bot
+  ExternalLink, CheckCircle2, ShieldAlert, Search, ArrowLeft, Filter, Clock, Landmark, Send, Mail, PanelTop, Globe2, TrendingUp, RefreshCw, Database
 } from 'lucide-react';
-import AdminAiChat from '../../components/admin/AdminAiChat';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate, Outlet, useLocation, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -134,8 +133,7 @@ const VALID_ADMIN_ROUTES = [
   '/admin/delivery-settings',
   '/admin/social-settings',
   '/admin/api-management',
-  '/admin/sync-logs',
-  '/admin/ai'
+  '/admin/sync-logs'
 ];
 
 function sanitizeAdminActionUrl(rawUrl: string): { targetUrl: string; isFallback: boolean } {
@@ -152,7 +150,6 @@ function sanitizeAdminActionUrl(rawUrl: string): { targetUrl: string; isFallback
     return { targetUrl: cleanUrl, isFallback: false };
   }
 
-  if (pathOnly.startsWith('/admin/ai')) return { targetUrl: '/admin/ai', isFallback: false };
   if (pathOnly.startsWith('/admin/order')) return { targetUrl: '/admin/orders', isFallback: true };
   if (pathOnly.startsWith('/admin/user')) return { targetUrl: '/admin/users', isFallback: true };
   if (pathOnly.startsWith('/admin/product')) return { targetUrl: '/admin/products', isFallback: true };
@@ -293,14 +290,6 @@ export const ADMIN_NAV_GROUPS: AdminMenuGroup[] = [
       { id: 'api_management', label: 'API ক্রেডেনশিয়ালস', icon: KeyRound, route: '/admin/api-management', tagKey: 'SECURITY' },
       { id: 'sync_logs', label: 'সিঙ্ক লগস (Sync Logs)', icon: RefreshCw, route: '/admin/sync-logs', tagKey: 'SYSTEM' }
     ]
-  },
-  {
-    id: 'ai_assistant',
-    title: 'AI',
-    groupIcon: Bot,
-    items: [
-      { id: 'ai_settings', label: 'AI অ্যাসিস্ট্যান্ট', icon: Bot, route: '/admin/ai', tagKey: 'SYSTEM' },
-    ],
   }
 ];
 
@@ -345,7 +334,6 @@ function AdminLayoutInner() {
   // Navigation Drawer & Panel State
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isNotificationPanelOpen, setIsNotificationPanelOpen] = useState(false);
-  const [isAiChatOpen, setIsAiChatOpen] = useState(false);
   const [openedFromDrawer, setOpenedFromDrawer] = useState(false);
   const [drawerSearchTerm, setDrawerSearchTerm] = useState('');
   const [logoFailed, setLogoFailed] = useState(false);
@@ -1286,10 +1274,10 @@ function AdminLayoutInner() {
             </button>
           )}
 
-          {/* GLOBAL CACHE_VERSION SYNC STATUS BADGE (Desktop/tablet only) */}
+          {/* GLOBAL CACHE_VERSION SYNC STATUS BADGE */}
           <Link
             to="/admin/sync-logs"
-            className={`hidden md:flex px-2.5 py-1.5 rounded-[8px] border text-xs font-semibold items-center gap-1.5 transition-colors min-h-[36px] shrink-0 ${
+            className={`px-2.5 py-1.5 rounded-[8px] border text-xs font-semibold flex items-center gap-1.5 transition-colors min-h-[36px] shrink-0 ${
               effectiveCacheVersion !== null
                 ? syncPulse
                   ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700'
@@ -1322,33 +1310,33 @@ function AdminLayoutInner() {
             )}
           </Link>
 
-          {/* FORCE SYNC BUTTON (Calls RPC to bump cache_versions - Desktop/tablet only) */}
-          <div className="hidden md:inline-flex shrink-0">
-            <AdminForceSyncButton
-              actorEmail={user?.email || profile?.email}
-              onSyncSuccess={(newVersion, updatedAt) => {
-                setManualCacheVersion(newVersion);
-                setCacheVersionUpdatedAt(updatedAt || new Date().toISOString());
-                setSyncPulse(true);
-                setTimeout(() => setSyncPulse(false), 1800);
-                showHeaderToast(
-                  `সফল! গ্লোবাল ক্যাশ ভার্সন v${newVersion} এ আপডেট হয়েছে — সকল ইউজার ডিভাইসে নতুন ডেটা লোড হচ্ছে।`,
-                  'success'
-                );
-              }}
-              onSyncError={(errMsg) => {
-                showHeaderToast(errMsg, 'error');
-              }}
-            />
-          </div>
+          {/* FORCE SYNC BUTTON (Calls RPC to bump cache_versions) */}
+          <AdminForceSyncButton
+            actorEmail={user?.email || profile?.email}
+            onSyncSuccess={(newVersion, updatedAt) => {
+              setManualCacheVersion(newVersion);
+              setCacheVersionUpdatedAt(updatedAt || new Date().toISOString());
+              setSyncPulse(true);
+              setTimeout(() => setSyncPulse(false), 1800);
+              showHeaderToast(
+                `সফল! গ্লোবাল ক্যাশ ভার্সন v${newVersion} এ আপডেট হয়েছে — সকল ইউজার ডিভাইসে নতুন ডেটা লোড হচ্ছে।`,
+                'success'
+              );
+            }}
+            onSyncError={(errMsg) => {
+              showHeaderToast(errMsg, 'error');
+            }}
+          />
 
-          <ThemeToggle variant="compact" className="w-[38px] h-[38px] min-w-[38px] min-h-[38px] shrink-0" />
+          <CorbelPalettePicker palette={palette} onChange={setPalette} compact className="hidden xl:inline-flex" />
+
+          <ThemeToggle variant="compact" className="w-9 h-9 min-w-[36px] min-h-[36px]" />
 
           {/* HEADER BELL BUTTON (Opens Notification Panel directly) */}
           <button
             type="button"
             onClick={() => handleOpenNotificationPanel(false)}
-            className={`relative p-2 rounded-[8px] border transition-colors cursor-pointer w-[38px] h-[38px] min-h-[38px] min-w-[38px] flex items-center justify-center shrink-0 ${
+            className={`relative p-2 rounded-[8px] border transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center ${
               bellPulse
                 ? 'bg-orange-100 dark:bg-orange-950/60 text-[#c2410c] dark:text-orange-300 border-orange-300 dark:border-orange-700'
                 : totalUnreadCount > 0
@@ -1362,21 +1350,6 @@ function AdminLayoutInner() {
             {totalUnreadCount > 0 && (
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#c2410c] rounded-full border-2 border-white dark:border-zinc-950" />
             )}
-          </button>
-
-          {/* AI ASSISTANT BUTTON (Opens AI Assistant Panel) */}
-          <button
-            type="button"
-            onClick={() => setIsAiChatOpen(true)}
-            className="relative p-2 rounded-[8px] border transition-all cursor-pointer w-[38px] h-[38px] min-h-[38px] min-w-[38px] flex items-center justify-center shrink-0 bg-orange-50 dark:bg-orange-950/40 text-[#c2410c] dark:text-orange-400 border-orange-200 dark:border-orange-900/60 hover:bg-orange-100 dark:hover:bg-orange-950/60 active:scale-95 shadow-xs"
-            title="অ্যাডমিন এআই অ্যাসিস্ট্যান্ট (AI Assistant)"
-            aria-label="Open AI assistant"
-          >
-            <Bot className="w-4 h-4" strokeWidth={1.75} />
-            <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c2410c]"></span>
-            </span>
           </button>
 
           <div className="hidden md:flex flex-col text-right pl-2.5 border-l border-zinc-200 dark:border-zinc-800">
@@ -1857,24 +1830,6 @@ function AdminLayoutInner() {
           </div>
         </main>
 
-        <AdminAiChat
-          isOpen={isAiChatOpen}
-          onClose={() => setIsAiChatOpen(false)}
-          currentPath={location.pathname}
-        />
-
-        {/* Floating Quick AI Button on Mobile (visible on mobile only, when chat panel is closed) */}
-        {!isAiChatOpen && (
-          <button
-            type="button"
-            onClick={() => setIsAiChatOpen(true)}
-            className="sm:hidden fixed bottom-6 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[#c2410c] to-[#ea580c] text-white shadow-xl hover:shadow-2xl active:scale-95 transition-all border-2 border-white dark:border-zinc-900 cursor-pointer"
-            aria-label="Open AI assistant"
-          >
-            <Bot className="w-5 h-5 animate-pulse" />
-            <span className="text-xs font-bold tracking-tight">AI Assistant</span>
-          </button>
-        )}
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 import { handlePostgrestRead } from './postgrestCache';
 import { handleAiSupportWorkerRequest } from './aiSupportWorker';
-import { handleAdminAiRequest } from './adminAiAssistant';
 import {
   buildRateLimitHeaders,
   checkSharedD1RateLimit,
@@ -35,6 +34,7 @@ import {
   refreshCatalogSnapshotMetaFromKv,
   resetCatalogSnapshotMemoryHint,
   runCatalogScheduledTick,
+  syncSinglePublicSettingToD1,
   type D1DatabaseLike,
   type ExecutionContextLike,
   type KVNamespaceLike,
@@ -84,7 +84,6 @@ export interface Env {
   SIGNUP_IP_RATE_LIMIT_MAX?: string;
   SIGNUP_EMAIL_RATE_LIMIT_MAX?: string;
   SIGNUP_RATE_LIMIT_WINDOW_SEC?: string;
-  ADMIN_AI_ENCRYPTION_KEY?: string;
 }
 
 const DEFAULT_SUPABASE_URL = 'https://tblehqhuofxfaqxdfivh.supabase.co';
@@ -3363,16 +3362,6 @@ export default {
       }
     }
 
-    if (url.pathname.startsWith('/api/admin/ai')) {
-      if (request.method === 'OPTIONS') {
-        return handleCorsPreflight(request);
-      }
-      const adminAiRes = await handleAdminAiRequest(request, url, env, buildCorsHeaders(request));
-      if (adminAiRes) {
-        return adminAiRes;
-      }
-    }
-
     if (url.pathname === '/api/admin/catalog/sync') {
       const corsHeaders = buildCorsHeaders(request);
       if (request.method === 'OPTIONS') {
@@ -3660,6 +3649,47 @@ export default {
       return jsonResponse(
         { success: true, purged, version },
         200,
+        {
+          ...corsHeaders,
+          'Cache-Control': 'no-store',
+        }
+      );
+    }
+
+    if (url.pathname === '/api/admin/catalog/sync-setting') {
+      const corsHeaders = buildCorsHeaders(request);
+      if (request.method === 'OPTIONS') {
+        return handleCorsPreflight(request);
+      }
+      if (request.method !== 'POST') {
+        return jsonResponse({ success: false, error: 'Method not allowed' }, 405, corsHeaders);
+      }
+
+      const supabaseConfig = getSupabaseConfig(env);
+      const auth = await verifyAdminOrSubAdminPermission(request, supabaseConfig, 'manage_products');
+      if (auth.ok === false) {
+        const denied = auth as { ok: false; status: number; error: string };
+        return jsonResponse({ success: false, error: denied.error }, denied.status, corsHeaders);
+      }
+
+      let body: { key?: unknown } = {};
+      try {
+        body = (await request.json()) as { key?: unknown };
+      } catch {
+        return jsonResponse({ success: false, error: 'Invalid JSON body' }, 400, corsHeaders);
+      }
+
+      const settingKey = typeof body?.key === 'string' ? body.key.trim() : '';
+      if (settingKey !== 'site_entry_popup' && settingKey !== 'site_announcement_ticker') {
+        return jsonResponse({ success: false, error: 'Unsupported setting key' }, 400, corsHeaders);
+      }
+
+      const syncResult = await syncSinglePublicSettingToD1(env, supabaseConfig, settingKey, ctx);
+      await purgeCatalogEdgeCacheEntries(url, ctx).catch(() => 0);
+
+      return jsonResponse(
+        syncResult,
+        syncResult.success ? 200 : 502,
         {
           ...corsHeaders,
           'Cache-Control': 'no-store',

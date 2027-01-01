@@ -56,7 +56,6 @@ import {
   type VisualFingerprint,
 } from './src/lib/visualFingerprint.js';
 import { registerAiSupportRoutes } from './server/aiSupportRoutes.js';
-import { registerAdminAiRoutes } from './server/adminAiRoutes.js';
 
 dotenv.config();
 
@@ -1151,13 +1150,6 @@ registerAiSupportRoutes({
   hasServiceRoleKey,
   requireAdminOrSubAdminAuth,
   checkRateLimit,
-});
-
-// Admin AI Assistant routes (/api/admin/ai/*)
-registerAdminAiRoutes({
-  app,
-  supabaseServer,
-  requireAdminAuth,
 });
 
 // -----------------------------------------------------------------------------

@@ -135,6 +135,7 @@ function writeSavedSellingPrice(productId: string | undefined, val: string): voi
 interface BatchItem {
   id: string;
   name: string;
+  slug?: string;
   image_url: string;
   code?: string;
   reseller_price?: number;
@@ -172,6 +173,7 @@ function buildProductSnapshot(
   batchMap.set(dbProduct.id, {
     id: dbProduct.id,
     name: dbProduct.name,
+    slug: dbProduct.slug,
     image_url: hdMainImage,
     code: dbProduct.code,
     ...(canSeeReseller ? { reseller_price: dbProduct.reseller_price } : {}),
@@ -179,12 +181,16 @@ function buildProductSnapshot(
     sort_order: dbProduct.sort_order
   });
 
-  if (cachedAll && cachedAll.length > 0) {
-    cachedAll.forEach((item) => {
+  const embeddedSiblings = Array.isArray(dbProduct.batch_siblings) ? dbProduct.batch_siblings : [];
+  const candidateSiblings = [...embeddedSiblings, ...(cachedAll || [])];
+  if (candidateSiblings.length > 0) {
+    candidateSiblings.forEach((item) => {
+      if (!item?.id || batchMap.has(item.id)) return;
       if (areProductsSameBatch(dbProduct, item)) {
         batchMap.set(item.id, {
           id: item.id,
           name: item.name,
+          slug: item.slug,
           image_url: getHdProductImageUrl(item.image_url),
           code: item.code,
           ...(canSeeReseller ? { reseller_price: item.reseller_price } : {}),
@@ -521,6 +527,24 @@ export default function ProductDetailsPage() {
   const [mainHeroLoaded, setMainHeroLoaded] = useState(false);
   const instantHeroImgRef = useRef<HTMLImageElement | null>(null);
   const mainHeroImgRef = useRef<HTMLImageElement | null>(null);
+  const productTopRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToProductTop = (behavior: ScrollBehavior = 'smooth') => {
+    if (typeof window === 'undefined') return;
+    let node: HTMLElement | null = productTopRef.current?.parentElement || null;
+    while (node && node !== document.body && node !== document.documentElement) {
+      const style = window.getComputedStyle(node);
+      if (style.overflowY === 'auto' || style.overflowY === 'scroll') {
+        node.scrollTo({ top: 0, behavior });
+        if (behavior === 'instant') {
+          node.scrollTop = 0;
+        }
+        break;
+      }
+      node = node.parentElement;
+    }
+    window.scrollTo({ top: 0, behavior });
+  };
 
   const resolvePublicProductDisplayImg = (rawUrl: string, _itemId: string, _idx = 0, thumbWidth?: number) => {
     const hd = getHdProductImageUrl(rawUrl);
@@ -589,9 +613,13 @@ export default function ProductDetailsPage() {
   }, []);
 
   useEffect(() => {
+    let rafId: number | null = null;
     if (routeParam) {
       fetchProductDetails();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToProductTop('smooth');
+      rafId = window.requestAnimationFrame(() => {
+        scrollToProductTop('smooth');
+      });
     }
 
     const handleProductsUpdated = () => {
@@ -601,6 +629,7 @@ export default function ProductDetailsPage() {
     };
     window.addEventListener('bexo_products_updated', handleProductsUpdated);
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener('bexo_products_updated', handleProductsUpdated);
     };
   }, [routeParam]);
@@ -737,6 +766,7 @@ export default function ProductDetailsPage() {
 
         // Fetch sibling variants in the same multi-photo batch or matching SKU (deduplicated & version-cached)
         const rawBatchList: BatchItem[] = await fetchProductBatchSiblings(dbProduct);
+        if (lastAppliedProductIdRef.current !== dbProduct.id) return;
         const batchList: BatchItem[] = isResellerRef.current
           ? rawBatchList
           : rawBatchList.map(({ reseller_price: _omit, ...rest }) => rest);
@@ -1190,7 +1220,10 @@ export default function ProductDetailsPage() {
         schema={isDashboardRoute ? undefined : [productSchemaJson, breadcrumbSchemaJson]}
       />
 
-      <div className="w-full space-y-3 sm:space-y-3.5 font-sans text-zinc-900 dark:text-zinc-200 bg-transparent border-0 p-0">
+      <div
+        ref={productTopRef}
+        className="w-full space-y-3 sm:space-y-3.5 font-sans text-zinc-900 dark:text-zinc-200 bg-transparent border-0 p-0"
+      >
         {favToastMsg && (
           <div className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 bg-zinc-900 text-white px-4 py-3 rounded-xl shadow-lg border border-zinc-700 flex items-center gap-2 text-xs sm:text-sm font-semibold">
             <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" strokeWidth={1.5} />
@@ -1883,7 +1916,7 @@ export default function ProductDetailsPage() {
                           onUnlockClick={handleOpenUnlockFlow}
                           onClick={() => {
                             setActiveImage(imgUrl);
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            scrollToProductTop('smooth');
                           }}
                         />
                         {canViewResellerData && (
@@ -1937,10 +1970,11 @@ export default function ProductDetailsPage() {
                         isDashboardRoute={canViewResellerData}
                         isCurrent={isCurrent}
                         to={buildProductPath(item, isDashboardRoute)}
-                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        onClick={() => scrollToProductTop('smooth')}
                         onUnlockClick={() => {
                           if (canViewResellerData) {
                             navigate(buildProductPath(item, true));
+                            scrollToProductTop('smooth');
                             return;
                           }
                           setUnlockModalProduct({

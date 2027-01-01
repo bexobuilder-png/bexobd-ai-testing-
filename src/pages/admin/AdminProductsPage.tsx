@@ -30,6 +30,7 @@ import {
   toggleProductStatus,
   clearProductQueryCaches,
   fetchNextSerialProductCodeBatch,
+  buildSerialSplitProductPayloads,
 } from '../../lib/productsService';
 import {
   retryFailedProductSync,
@@ -1461,7 +1462,11 @@ export default function AdminProductsPage() {
         ...baseForm
       } = formData;
       const galleryList = Array.from(
-        new Set(formData.gallery.map((u) => String(u || '').trim()).filter(Boolean))
+        new Set(
+          formData.gallery
+            .map((u) => normalizeProductSourceImageUrl(String(u || '').trim()) || String(u || '').trim())
+            .filter(Boolean)
+        )
       );
       let allocatedCodes =
         Array.isArray(previewSerialCodes) &&
@@ -1480,13 +1485,11 @@ export default function AdminProductsPage() {
           allocatedCodes = [];
         }
       }
-      const bulkItems: ProductFormData[] = galleryList.map((imgUrl, idx) => ({
-        ...baseForm,
-        code: allocatedCodes[idx] || (idx === 0 ? baseForm.code : ''),
-        image_url: imgUrl,
-        gallery: [imgUrl],
-        is_new_post: idx === 0 ? Boolean(baseForm.is_new_post ?? true) : false,
-      }));
+      const bulkItems: ProductFormData[] = buildSerialSplitProductPayloads(
+        baseForm,
+        galleryList,
+        allocatedCodes
+      );
       const res = await createBulkProducts(bulkItems);
       setIsSubmitting(false);
       const inserted = res.products || [];

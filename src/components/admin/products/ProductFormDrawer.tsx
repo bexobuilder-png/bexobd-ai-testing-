@@ -2314,7 +2314,7 @@ export default function ProductFormDrawer({
                 </div>
 
                 {/* Multi-Photo Upload Mode Selector (Single Product vs Bulk Serial SKU Split) */}
-                {!initialData && (formData.gallery?.length || 0) > 1 && (
+                {(!initialData?.id || isCloning) && (formData.gallery?.length || 0) > 1 && (
                   <div className="mt-3 p-3.5 bg-white dark:bg-[#111113] border border-orange-200 dark:border-orange-900/50 rounded-[10px] space-y-2.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-bold text-zinc-900 dark:text-zinc-50 text-xs flex items-center gap-1.5 tabular-nums">
@@ -2382,7 +2382,7 @@ export default function ProductFormDrawer({
                       <div className="p-2.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-[11px] text-zinc-700 dark:text-zinc-300 space-y-1">
                         <span className="font-semibold text-zinc-800 dark:text-zinc-200 flex items-center justify-between gap-2 tabular-nums">
                           <span>
-                            অটো +১ সিরিয়াল SKU প্রিভিউ ({toBengaliNumber(previewSerialBatch.length)}টি আলাদা প্রোডাক্ট, প্রতিটিতে ১টি ছবি):
+                            অটো +১ সিরিয়াল SKU প্রিভিউ ({toBengaliNumber(previewSerialBatch.length)}টি আলাদা SKU, একসাথে আপলোড করা সব ছবি নিচে সাজেশন হিসেবে যুক্ত থাকবে):
                           </span>
                           {isLoadingSerialPreview ? (
                             <span className="text-[10px] text-zinc-500 font-normal">যাচাই হচ্ছে...</span>

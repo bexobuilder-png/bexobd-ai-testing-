@@ -2,6 +2,7 @@ import { supabase, isSupabaseConfigured } from './supabase';
 import { queryClient, dedupeInFlight, QUERY_KEYS } from './queryClient';
 import { fetchCloudflareCatalogBanners } from './cloudflareCatalogClient';
 import { getBannerMediaUrl, unwrapMediaProxyUrl } from './imageOptimizer';
+import { sanitizeHref } from './urlSafety';
 import {
   getVersionedCachedDataset,
   getLocalVersionedEntry,
@@ -86,8 +87,11 @@ function sanitizeSliderList(parsed: any[]): SliderItem[] {
         subtitle: s.subtitle || '',
         badge: s.badge || 'BEXO BD',
         image_url: img,
-        link_url: s.link_url || '/dashboard/products',
-        order_index: s.order_index ?? idx + 1,
+        link_url:
+          typeof s.link_url === 'string' && s.link_url.trim()
+            ? sanitizeHref(s.link_url.trim(), '')
+            : '',
+        order_index: Number.isFinite(Number(s.order_index)) ? Number(s.order_index) : idx + 1,
         is_active: s.is_active ?? true,
         created_at: s.created_at || new Date().toISOString(),
       };
@@ -97,11 +101,11 @@ function sanitizeSliderList(parsed: any[]): SliderItem[] {
 
 // Synchronous fast-read for instant 0ms initial render
 export function getCachedSliders(): SliderItem[] {
-  if (memorySlidersCache !== null && memorySlidersCache.length > 0) {
+  if (memorySlidersCache !== null) {
     return memorySlidersCache;
   }
   const versioned = getLocalVersionedEntry<SliderItem[]>('banners');
-  if (versioned && Array.isArray(versioned.data) && versioned.data.length > 0) {
+  if (versioned && Array.isArray(versioned.data)) {
     const sanitized = sanitizeSliderList(versioned.data);
     memorySlidersCache = sanitized;
     return sanitized;
@@ -111,7 +115,7 @@ export function getCachedSliders(): SliderItem[] {
       const stored = localStorage.getItem(SLIDER_CACHE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        if (Array.isArray(parsed)) {
           const sanitized = sanitizeSliderList(parsed);
           memorySlidersCache = sanitized;
           return sanitized;
@@ -154,28 +158,31 @@ function notifySliderUpdate(sliders?: SliderItem[]) {
 /**
  * Fetch sliders ONLY when cache_versions.banners differs from localStorage cache.
  */
-export async function getSliders(): Promise<SliderItem[]> {
+export async function getSliders(forceRefresh = false): Promise<SliderItem[]> {
   if (!isSupabaseConfigured()) {
     return getCachedSliders();
   }
 
-  return dedupeInFlight('fetch_home_sliders', async () => {
+  const shouldForce = forceRefresh === true;
+  const dedupeKey = shouldForce ? 'fetch_home_sliders_force' : 'fetch_home_sliders';
+  return dedupeInFlight(dedupeKey, async () => {
     try {
       const sliders = await getVersionedCachedDataset<SliderItem[]>(
         'banners',
         async () => {
           // Edge-cached public banner snapshot only (zero direct Supabase reads on storefront)
-          const cfBanners = await fetchCloudflareCatalogBanners(false);
-          if (cfBanners && Array.isArray(cfBanners.banners) && cfBanners.banners.length > 0) {
+          const cfBanners = await fetchCloudflareCatalogBanners(shouldForce);
+          if (cfBanners && Array.isArray(cfBanners.banners)) {
             return sanitizeSliderList(cfBanners.banners);
           }
 
-          return memorySlidersCache && memorySlidersCache.length > 0
+          return memorySlidersCache !== null
             ? memorySlidersCache
             : DEFAULT_PROMO_SLIDERS;
         },
         {
-          validate: (arr) => Array.isArray(arr) && arr.length > 0,
+          forceRefresh,
+          validate: (arr) => Array.isArray(arr),
         }
       );
 
@@ -199,16 +206,25 @@ export async function getSliders(): Promise<SliderItem[]> {
  */
 export async function saveAllSliders(sliders: SliderItem[]): Promise<boolean> {
   try {
-    const sanitizedForDb = sliders.map((s, idx) => {
-      let img = unwrapMediaProxyUrl(s.image_url || '');
-      if (img.startsWith('data:image')) {
-        img = idx === 0 ? '/assets/aistudio/slider_1.webp' : '/assets/aistudio/slider_2.webp';
-      }
-      return { ...s, image_url: img };
-    });
+    const sanitizedForDb = sliders
+      .map((s, idx) => {
+        let img = unwrapMediaProxyUrl(s.image_url || '');
+        if (img.startsWith('data:image')) {
+          img = idx % 2 === 0 ? '/assets/aistudio/slider_1.webp' : '/assets/aistudio/slider_2.webp';
+        }
+        return {
+          ...s,
+          image_url: img,
+          link_url:
+            typeof s.link_url === 'string' && s.link_url.trim()
+              ? sanitizeHref(s.link_url.trim(), '')
+              : '',
+          order_index: Number.isFinite(Number(s.order_index)) ? Number(s.order_index) : idx + 1,
+        };
+      })
+      .sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0));
 
     const sanitizedDisplay = sanitizeSliderList(sanitizedForDb);
-    setCachedSliders(sanitizedDisplay);
 
     const payload = JSON.stringify(sanitizedForDb);
     const { error } = await supabase
@@ -226,6 +242,7 @@ export async function saveAllSliders(sliders: SliderItem[]): Promise<boolean> {
       throw error;
     }
 
+    setCachedSliders(sanitizedDisplay);
     await bumpRemoteCacheVersion('banners');
     notifySliderUpdate(sanitizedDisplay);
     return true;

@@ -10,21 +10,33 @@ import {
 } from '../lib/entryPopupService';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { sanitizeHref, safeOpenExternal } from '../lib/urlSafety';
-import { getCategoryMediaUrl } from '../lib/imageOptimizer';
+import { getBannerMediaUrl } from '../lib/imageOptimizer';
 import { useAuth } from '../contexts/AuthContext';
 
 const SESSION_DISMISS_PREFIX = 'bexo_entry_popup_session_';
 const DAY_DISMISS_PREFIX = 'bexo_entry_popup_day_';
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
+function hashDismissString(value: string): string {
+  let hash = 5381;
+  for (let i = 0; i < value.length; i += 1) {
+    hash = ((hash << 5) + hash) ^ value.charCodeAt(i);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 function getPopupDismissKey(config: EntryPopupConfig): string {
   const versionPart = config.updated_at || 'v1';
-  const titlePart = (config.title || config.image_url || 'default').slice(0, 32);
-  return `${versionPart}_${titlePart}`;
+  const sourcePart = `${config.title || ''}|${config.image_url || ''}|${config.display_mode}`;
+  return `${versionPart}_${hashDismissString(sourcePart)}`;
 }
 
 function isDismissedForConfig(config: EntryPopupConfig): boolean {
   if (typeof window === 'undefined') return false;
+  if (config.frequency === 'every_visit') {
+    return false;
+  }
+
   const versionKey = getPopupDismissKey(config);
 
   try {
@@ -39,19 +51,7 @@ function isDismissedForConfig(config: EntryPopupConfig): boolean {
       return false;
     }
 
-    if (sessionStorage.getItem(`${SESSION_DISMISS_PREFIX}${versionKey}`) === '1') {
-      return true;
-    }
-    if (config.frequency === 'every_visit') {
-      const rawDay = localStorage.getItem(`${DAY_DISMISS_PREFIX}${versionKey}`);
-      if (rawDay) {
-        const ts = Number(rawDay);
-        if (!Number.isNaN(ts) && Date.now() - ts < ONE_DAY_MS) {
-          return true;
-        }
-      }
-    }
-    return false;
+    return sessionStorage.getItem(`${SESSION_DISMISS_PREFIX}${versionKey}`) === '1';
   } catch {
     return false;
   }
@@ -59,12 +59,17 @@ function isDismissedForConfig(config: EntryPopupConfig): boolean {
 
 function markDismissedForConfig(config: EntryPopupConfig) {
   if (typeof window === 'undefined') return;
+  if (config.frequency === 'every_visit') {
+    return;
+  }
+
   const versionKey = getPopupDismissKey(config);
 
   try {
-    sessionStorage.setItem(`${SESSION_DISMISS_PREFIX}${versionKey}`, '1');
-    if (config.frequency === 'once_per_day' || config.frequency === 'every_visit') {
+    if (config.frequency === 'once_per_day') {
       localStorage.setItem(`${DAY_DISMISS_PREFIX}${versionKey}`, String(Date.now()));
+    } else {
+      sessionStorage.setItem(`${SESSION_DISMISS_PREFIX}${versionKey}`, '1');
     }
   } catch (e) {
     console.warn('Storage unavailable for popup dismissal:', e);
@@ -114,9 +119,18 @@ export function EntryPopupCard({
     onAction(linkUrl);
   };
 
-  const popupImageUrl = config.image_url?.trim() ? getCategoryMediaUrl(config.image_url.trim()) : '';
+  const rawImageUrl = config.image_url?.trim() || '';
+  const popupImageUrl = rawImageUrl ? getBannerMediaUrl(rawImageUrl, 1000) : '';
+  const [imageFailed, setImageFailed] = useState(false);
 
-  if (isPureSignboard) {
+  useEffect(() => {
+    setImageFailed(false);
+  }, [popupImageUrl]);
+
+  const effectiveShowImage = showImage && Boolean(popupImageUrl) && !imageFailed;
+  const effectivePureSignboard = effectiveShowImage && !showTextSection;
+
+  if (effectivePureSignboard) {
     const signboardImage = (
       <img
         src={popupImageUrl}
@@ -125,6 +139,8 @@ export function EntryPopupCard({
         height={420}
         loading="lazy"
         decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setImageFailed(true)}
         className="w-full h-auto max-h-[calc(100dvh-72px)] object-contain block bg-transparent"
       />
     );
@@ -179,13 +195,13 @@ export function EntryPopupCard({
   return (
     <section
       className={`relative w-full ${
-        showImage ? 'max-w-[400px]' : 'max-w-[360px]'
+        effectiveShowImage ? 'max-w-[400px]' : 'max-w-[360px]'
       } max-h-[calc(100dvh-36px)] overflow-y-auto bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-xl select-none text-left ${
         isPreview ? '' : 'animate-in zoom-in-95 duration-200'
       }`}
       onClick={(e) => e.stopPropagation()}
     >
-      {showImage ? (
+      {effectiveShowImage ? (
         <div className="relative w-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
           <button
             type="button"
@@ -211,6 +227,8 @@ export function EntryPopupCard({
                   height={300}
                   loading="lazy"
                   decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageFailed(true)}
                   className="w-full h-auto max-h-[320px] object-contain bg-white block"
                 />
               </a>
@@ -227,6 +245,8 @@ export function EntryPopupCard({
                   height={300}
                   loading="lazy"
                   decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageFailed(true)}
                   className="w-full h-auto max-h-[320px] object-contain bg-white block"
                 />
               </button>
@@ -239,6 +259,8 @@ export function EntryPopupCard({
               height={300}
               loading="lazy"
               decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setImageFailed(true)}
               className="w-full h-auto max-h-[320px] object-contain bg-white block"
             />
           )}
@@ -246,7 +268,7 @@ export function EntryPopupCard({
       ) : (
         <div className="flex items-center justify-between gap-3 px-[17px] pt-[15px]">
           {config.badge_text.trim() ? (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950/60 text-amber-800 dark:text-amber-400 text-[11px] font-semibold">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-orange-100 dark:bg-orange-950/60 text-[#9a3412] dark:text-orange-300 text-[11px] font-semibold">
               {config.badge_text.trim()}
             </span>
           ) : (
@@ -264,10 +286,19 @@ export function EntryPopupCard({
       )}
 
       {showTextSection && (
-        <div className={`px-[17px] pb-[17px] ${showImage ? 'pt-3.5' : 'pt-2'}`}>
-          <div className="flex justify-center mb-2 bg-white rounded-lg py-1"><img src="/17981166046142459106698131758210_0_r88n.png" alt="BexoBD" className="h-12 w-auto object-contain" /></div>{showImage && config.badge_text.trim() && (
+        <div className={`px-[17px] pb-[17px] ${effectiveShowImage ? 'pt-3.5' : 'pt-2'}`}>
+          {!effectiveShowImage && (
+            <div className="flex justify-center mb-2.5 bg-white rounded-lg py-1.5 px-3">
+              <img
+                src="/17981166046142459106698131758210_0_r88n.png"
+                alt="BexoBD"
+                className="h-10 w-auto object-contain"
+              />
+            </div>
+          )}
+          {effectiveShowImage && config.badge_text.trim() && (
             <div className="flex justify-center mb-2">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/60 text-amber-800 dark:text-amber-400 text-[11px] font-semibold">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-orange-100 dark:bg-orange-950/60 text-[#9a3412] dark:text-orange-300 text-[11px] font-semibold">
                 {config.badge_text.trim()}
               </span>
             </div>
@@ -317,7 +348,7 @@ export function EntryPopupCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
-                  className="w-full min-h-[44px] mt-3.5 py-2.5 px-3.5 rounded-[10px] bg-red-600 hover:bg-blue-700 text-white text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center"
+                  className="w-full min-h-[44px] mt-3.5 py-2.5 px-3.5 rounded-[10px] bg-red-600 hover:bg-red-700 text-white text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center"
                 >
                   {config.button_text.trim()}
                 </a>
@@ -325,7 +356,7 @@ export function EntryPopupCard({
                 <button
                   type="button"
                   onClick={handleImageClick}
-                  className="w-full min-h-[44px] mt-3.5 py-2.5 px-3.5 rounded-[10px] bg-red-600 hover:bg-blue-700 text-white text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center"
+                  className="w-full min-h-[44px] mt-3.5 py-2.5 px-3.5 rounded-[10px] bg-red-600 hover:bg-red-700 text-white text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center"
                 >
                   {config.button_text.trim()}
                 </button>
@@ -334,7 +365,7 @@ export function EntryPopupCard({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full min-h-[44px] mt-3.5 py-2.5 px-3.5 rounded-[10px] bg-red-600 hover:bg-blue-700 text-white text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center"
+                className="w-full min-h-[44px] mt-3.5 py-2.5 px-3.5 rounded-[10px] bg-red-600 hover:bg-red-700 text-white text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center"
               >
                 {config.button_text.trim()}
               </button>
@@ -426,6 +457,7 @@ export default function AnnouncementPopup() {
   const [hasVerifiedFreshConfig, setHasVerifiedFreshConfig] = useState(false);
   const [hasDwelled, setHasDwelled] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [dismissedInVisitKey, setDismissedInVisitKey] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
   // Never open promotional modal immediately on initial page load: require >=10s dwell AND user interaction
@@ -473,13 +505,14 @@ export default function AnnouncementPopup() {
         setIsOpen(false);
         return;
       }
-      if (isDismissedForConfig(nextConfig)) {
+      const currentKey = getPopupDismissKey(nextConfig);
+      if (dismissedInVisitKey === currentKey || isDismissedForConfig(nextConfig)) {
         setIsOpen(false);
         return;
       }
       setIsOpen(true);
     },
-    [isHiddenRoute, authLoading, hasDwelled, hasInteracted]
+    [isHiddenRoute, authLoading, hasDwelled, hasInteracted, dismissedInVisitKey]
   );
 
   useEffect(() => {
@@ -505,6 +538,7 @@ export default function AnnouncementPopup() {
     void refresh(false);
 
     const handleLocalUpdate = () => {
+      setDismissedInVisitKey(null);
       void refresh(true);
     };
     window.addEventListener('bexo_entry_popup_updated', handleLocalUpdate);
@@ -522,6 +556,7 @@ export default function AnnouncementPopup() {
   const handleClose = useCallback(() => {
     setIsOpen(false);
     if (config) {
+      setDismissedInVisitKey(getPopupDismissKey(config));
       markDismissedForConfig(config);
     }
   }, [config]);
@@ -564,7 +599,11 @@ export default function AnnouncementPopup() {
       className="fixed inset-0 z-[100] grid place-items-center p-4 bg-zinc-950/65 animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
-      aria-labelledby={config.title.trim() ? 'announcementTitle' : undefined}
+      aria-labelledby={
+        config.display_mode !== 'image' && config.title.trim()
+          ? 'announcementTitle'
+          : undefined
+      }
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           handleClose();

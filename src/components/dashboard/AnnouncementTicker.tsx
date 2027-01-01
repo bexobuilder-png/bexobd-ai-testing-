@@ -11,7 +11,7 @@ export default function AnnouncementTicker() {
   const queryClient = useQueryClient();
   const { data: config = getCachedAnnouncement() } = useQuery({
     queryKey: QUERY_KEYS.siteAnnouncement,
-    queryFn: getSiteAnnouncement,
+    queryFn: () => getSiteAnnouncement(false),
     placeholderData: () => getCachedAnnouncement(),
   });
   const [isPaused, setIsPaused] = useState(false);

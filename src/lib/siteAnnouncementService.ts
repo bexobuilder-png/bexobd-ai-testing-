@@ -4,6 +4,7 @@ import {
   getBatchedVideoSettingRow,
   upsertVideoSettingInBatchCache,
 } from './videoSettingsBatchService';
+import { syncPublicSettingToEdge } from './entryPopupService';
 
 export interface AnnouncementConfig {
   text: string;
@@ -72,14 +73,16 @@ function notifyAnnouncementUpdate(updated?: AnnouncementConfig) {
 /**
  * Fetch announcement configuration from batched versioned cache
  */
-export async function getSiteAnnouncement(): Promise<AnnouncementConfig> {
-  if (memoryAnnouncementCache !== null) {
+export async function getSiteAnnouncement(forceRefresh = false): Promise<AnnouncementConfig> {
+  const shouldForce = forceRefresh === true;
+  if (!shouldForce && memoryAnnouncementCache !== null) {
     return memoryAnnouncementCache;
   }
 
-  return dedupeInFlight('site_announcement_ticker', async () => {
+  const dedupeKey = shouldForce ? 'site_announcement_ticker_force' : 'site_announcement_ticker';
+  return dedupeInFlight(dedupeKey, async () => {
     try {
-      const data = await getBatchedVideoSettingRow(DB_KEY);
+      const data = await getBatchedVideoSettingRow(DB_KEY, shouldForce);
 
       if (data && data.premium_group_url) {
         try {
@@ -125,8 +128,6 @@ export async function saveSiteAnnouncement(newConfig: Partial<AnnouncementConfig
     updated_at: new Date().toISOString()
   };
 
-  setCachedAnnouncement(updated);
-
   const payload = JSON.stringify(updated);
   const { error } = await supabase
     .from('video_settings')
@@ -143,6 +144,8 @@ export async function saveSiteAnnouncement(newConfig: Partial<AnnouncementConfig
     throw error;
   }
 
+  setCachedAnnouncement(updated);
+
   await upsertVideoSettingInBatchCache({
     id: DB_KEY,
     youtube_url: 'site_announcement',
@@ -150,6 +153,8 @@ export async function saveSiteAnnouncement(newConfig: Partial<AnnouncementConfig
     premium_price: updated.speed_seconds,
     updated_at: updated.updated_at || new Date().toISOString(),
   });
+
+  await syncPublicSettingToEdge(DB_KEY);
 
   notifyAnnouncementUpdate(updated);
   return updated;

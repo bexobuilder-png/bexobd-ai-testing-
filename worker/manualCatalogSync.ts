@@ -88,7 +88,7 @@ export const MANUAL_SYNC_STATUS_KV_KEY = 'catalog/manual_sync_status.json';
 // `reseller_price` stays in D1 strictly for authenticated `/api/catalog/reseller-prices`
 // and is stripped + asserted absent from every public KV snapshot.
 export const MANUAL_SYNC_PRODUCT_COLUMNS =
-  'id, name, slug, code, category_id, image_url, reseller_price, regular_price, stock_status, is_new, is_boosting, is_top_selling, is_verified, unit, rating, sort_order, stock_quantity, sizes, colors, is_active, gallery, description, created_at, updated_at';
+  'id, name, slug, code, category_id, image_url, reseller_price, regular_price, stock_status, is_new, is_boosting, is_top_selling, is_verified, unit, rating, sort_order, stock_quantity, sizes, colors, is_active, gallery, description, post_group_key, created_at, updated_at';
 
 const CATEGORY_COLUMNS = 'id, name, slug, sort_order, is_active, updated_at';
 const CATEGORY_COLUMNS_FALLBACK = 'id, name, slug';
@@ -2258,14 +2258,24 @@ export async function runManualIncrementalCatalogSync(
                 runProdCursor.id
               );
           useProdOverlapOnFirstPage = false;
-          const url =
+          const buildProdUrl = (cols: string) =>
             `${supabaseConfig.url}/rest/v1/products` +
-            `?select=${encodeURIComponent(MANUAL_SYNC_PRODUCT_COLUMNS)}` +
+            `?select=${encodeURIComponent(cols)}` +
             `${orFilter}` +
             `&order=updated_at.asc,id.asc` +
             `&limit=${productPageSize}`;
 
-          const resp = await doFetch(url, { headers });
+          let resp = await doFetch(buildProdUrl(MANUAL_SYNC_PRODUCT_COLUMNS), { headers });
+          if (!resp.ok && resp.status === 400 && MANUAL_SYNC_PRODUCT_COLUMNS.includes('post_group_key')) {
+            const errText = await resp.clone().text().catch(() => '');
+            if (errText.includes('post_group_key')) {
+              const fallbackCols = MANUAL_SYNC_PRODUCT_COLUMNS.split(',')
+                .map((c) => c.trim())
+                .filter((c) => c && c !== 'post_group_key')
+                .join(', ');
+              resp = await doFetch(buildProdUrl(fallbackCols), { headers });
+            }
+          }
           if (!resp.ok) {
             throw new Error(`Supabase products keyset fetch failed (HTTP ${resp.status})`);
           }

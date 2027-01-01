@@ -10,7 +10,7 @@ export default function Slider() {
   const queryClient = useQueryClient();
   const { data: allSlides = [] } = useQuery({
     queryKey: QUERY_KEYS.homeSliders,
-    queryFn: getSliders,
+    queryFn: () => getSliders(false),
     placeholderData: () => getCachedSliders(),
   });
   const slides = useMemo(() => allSlides.filter((s) => s.is_active), [allSlides]);
@@ -33,14 +33,23 @@ export default function Slider() {
 
   // Preloading removed to avoid upfront banner egress; secondary slides use lazy decoding.
 
-  // Auto-play timer for multi-slider carousel
+  // Keep currentSlide within bounds if active slides shrink or are deactivated
+  useEffect(() => {
+    if (slides.length === 0) {
+      if (currentSlide !== 0) setCurrentSlide(0);
+    } else if (currentSlide >= slides.length) {
+      setCurrentSlide(0);
+    }
+  }, [slides.length, currentSlide]);
+
+  // Auto-play timer for multi-slider carousel (resets after manual navigation)
   useEffect(() => {
     if (slides.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, currentSlide]);
 
   const next = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
   const prev = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
@@ -48,6 +57,7 @@ export default function Slider() {
   // Mobile Touch Swipe Handlers
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
+    touchEndX.current = null;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -55,7 +65,11 @@ export default function Slider() {
   };
 
   const handleTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) return;
+    if (touchStartX.current === null || touchEndX.current === null) {
+      touchStartX.current = null;
+      touchEndX.current = null;
+      return;
+    }
     const distance = touchStartX.current - touchEndX.current;
     if (distance > 45) {
       next(); // Swiped Left
@@ -106,28 +120,27 @@ export default function Slider() {
         onTouchEnd={handleTouchEnd}
         className="relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
       >
-        <div className="relative w-full aspect-[21/9] sm:aspect-[8/3] lg:aspect-[21/8] min-h-[145px] max-h-[340px] overflow-hidden cursor-pointer">
+        <div className="relative w-full aspect-[21/9] sm:aspect-[8/3] lg:aspect-[21/8] min-h-[145px] max-h-[340px] overflow-hidden">
           {slides.map((slide, idx) => {
             const isActive = idx === currentSlide;
             const slideDirection = idx < currentSlide ? '-translate-x-8' : 'translate-x-8';
+            const safeLink = slide.link_url ? sanitizeHref(slide.link_url, '') : '';
 
             return (
               <div
                 key={slide.id || idx}
                 aria-hidden={!isActive}
                 onClick={() => {
-                  if (!isActive) return;
-                  if (slide.link_url) {
-                    const safeLink = sanitizeHref(slide.link_url, '');
-                    if (!safeLink) return;
-                    if (/^https?:\/\//i.test(safeLink)) {
-                      safeOpenExternal(safeLink);
-                    } else if (safeLink.startsWith('/')) {
-                      navigate(safeLink);
-                    }
+                  if (!isActive || !safeLink) return;
+                  if (/^https?:\/\//i.test(safeLink)) {
+                    safeOpenExternal(safeLink);
+                  } else if (safeLink.startsWith('/')) {
+                    navigate(safeLink);
                   }
                 }}
                 className={`absolute inset-0 w-full h-full flex items-center select-none overflow-hidden transition-all duration-700 ease-out will-change-[opacity,transform] ${
+                  safeLink && isActive ? 'cursor-pointer' : 'cursor-default'
+                } ${
                   isActive
                     ? 'opacity-100 translate-x-0 z-10 pointer-events-auto'
                     : `opacity-0 ${slideDirection} z-0 pointer-events-none`

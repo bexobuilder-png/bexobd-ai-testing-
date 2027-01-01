@@ -412,13 +412,24 @@ export async function runProductEventSync(
       const chunkIds = ids.slice(i, i + SUPABASE_EVENT_IN_CHUNK_SIZE);
       budget.requestsMade += 1;
       const inList = encodePostgrestInList(chunkIds);
-      const url =
+      const buildEventUrl = (cols: string) =>
         `${supabaseConfig.url}/rest/v1/products` +
-        `?select=${encodeURIComponent(MANUAL_SYNC_PRODUCT_COLUMNS)}` +
+        `?select=${encodeURIComponent(cols)}` +
         `&id=in.(${encodeURIComponent(inList)})`;
 
       try {
-        const resp = await doFetch(url, { headers });
+        let resp = await doFetch(buildEventUrl(MANUAL_SYNC_PRODUCT_COLUMNS), { headers });
+        if (!resp.ok && resp.status === 400 && MANUAL_SYNC_PRODUCT_COLUMNS.includes('post_group_key')) {
+          const errText = await resp.clone().text().catch(() => '');
+          if (errText.includes('post_group_key')) {
+            budget.requestsMade += 1;
+            const fallbackCols = MANUAL_SYNC_PRODUCT_COLUMNS.split(',')
+              .map((c) => c.trim())
+              .filter((c) => c && c !== 'post_group_key')
+              .join(', ');
+            resp = await doFetch(buildEventUrl(fallbackCols), { headers });
+          }
+        }
         if (!resp.ok) {
           const msg = `Supabase product fetch failed (HTTP ${resp.status})`;
           errors.push(msg);

@@ -6,8 +6,10 @@ import {
   validateBulkPricingOptions,
 } from '../src/components/admin/products/adminProductService';
 import {
+  areProductsSameBatch,
   buildAnchoredSlugOrFilters,
   buildCanonicalProductSlug,
+  buildSerialSplitProductPayloads,
   escapePostgrestFilterTerm,
   slugMatchesCategoryNeedle,
 } from '../src/lib/productsService';
@@ -556,6 +558,108 @@ async function run() {
   assert.ok(!hdWebp.includes('_thumb.webp'));
   assert.ok(!hdWebp.includes('w=400'));
   assert.ok(hdWebp.includes('/pt_abc.webp'));
+
+  // 8. Multi-photo serial-SKU split upload payload & post_group_key sibling linking
+  const splitUrls = [
+    'https://cdn.bexobd.com/products/hoodie-1.jpeg',
+    'https://cdn.bexobd.com/products/hoodie-2.jpeg',
+    'https://cdn.bexobd.com/products/hoodie-3.jpeg',
+  ];
+  const splitPayloads = buildSerialSplitProductPayloads(
+    {
+      name: 'Stylish Hoodie',
+      code: '150311',
+      main_category_id: 'men',
+      main_category_name: 'Men',
+      subcategory_id: 'hoodie',
+      subcategory_name: 'Hoodie',
+      description: 'Warm fleece hoodie',
+      reseller_price: 350,
+      regular_price: 470,
+      stock_quantity: 50,
+      stock_status: 'in_stock',
+      image_url: splitUrls[0],
+      gallery: splitUrls,
+      is_active: true,
+      is_new_post: true,
+    },
+    splitUrls,
+    ['150311', '150312', '150313'],
+    { postGroupKey: 'batch_150311_test' }
+  );
+  assert.equal(splitPayloads.length, 3);
+  assert.deepEqual(splitPayloads.map((p) => p.code), ['150311', '150312', '150313']);
+  assert.deepEqual(splitPayloads.map((p) => p.image_url), splitUrls);
+  assert.deepEqual(splitPayloads.map((p) => p.is_new_post), [true, false, false]);
+  for (const item of splitPayloads) {
+    assert.equal(item.post_group_key, 'batch_150311_test');
+    assert.deepEqual(item.gallery, splitUrls);
+  }
+
+  // areProductsSameBatch matches via post_group_key even when gallery is single-image and SKUs differ
+  assert.equal(
+    areProductsSameBatch(
+      { id: 'h-1', code: '150311', image_url: splitUrls[0], gallery: [splitUrls[0]], post_group_key: 'batch_150311_test' },
+      { id: 'h-2', code: '150312', image_url: splitUrls[1], gallery: [splitUrls[1]], post_group_key: 'batch_150311_test' }
+    ),
+    true
+  );
+  // Does NOT match unrelated products
+  assert.equal(
+    areProductsSameBatch(
+      { id: 'h-1', code: '150311', image_url: splitUrls[0], gallery: [splitUrls[0]], post_group_key: 'batch_150311_test' },
+      { id: 'h-9', code: '999999', image_url: 'https://cdn.bexobd.com/products/other.jpeg', gallery: ['https://cdn.bexobd.com/products/other.jpeg'], post_group_key: 'batch_other' }
+    ),
+    false
+  );
+
+  // Existing multi-photo split products (shared gallery, no post_group_key) still match
+  assert.equal(
+    areProductsSameBatch(
+      { id: 'old-1', code: '2001', image_url: splitUrls[0], gallery: splitUrls },
+      { id: 'old-2', code: '2002', image_url: splitUrls[1], gallery: splitUrls }
+    ),
+    true
+  );
+
+  // /api/catalog/posts?filter=new keeps sibling rows sharing post_group_key even when only row 0 has is_new: true
+  const splitRowsForPosts = splitPayloads.map((p, idx) => ({
+    ...p,
+    id: `hoodie-${idx + 1}`,
+    category_id: uuidMenPunjabi,
+    is_new: p.is_new_post,
+    created_at: `2026-01-11T10:00:0${3 - idx}Z`,
+  }));
+  const groupedSplitPosts = filterAndGroupCatalogPosts(
+    splitRowsForPosts,
+    snapshot.categories,
+    snapshot.subcategories,
+    new URL('https://example.com/api/catalog/posts?filter=new&limit=10'),
+    dummySbConfig
+  );
+  assert.equal(groupedSplitPosts.totalCount, 1);
+  assert.equal(groupedSplitPosts.posts[0].images.length, 3);
+  assert.deepEqual(
+    groupedSplitPosts.posts[0].member_products.map((m) => m.id),
+    ['hoodie-1', 'hoodie-2', 'hoodie-3']
+  );
+
+  // /api/catalog/products?post_group_key=... returns strictly matching batch siblings
+  const snapWithGroups: CatalogPublicSnapshot = {
+    ...snapshot,
+    products: [
+      ...sampleRows,
+      ...splitRowsForPosts,
+    ],
+  };
+  const snapGroupRes = filterAndPaginateSnapshotProducts(
+    snapWithGroups,
+    new URL('https://example.com/api/catalog/products?post_group_key=batch_150311_test&limit=60')
+  );
+  assert.deepEqual(
+    snapGroupRes.items.map((i) => i.id),
+    ['hoodie-1', 'hoodie-2', 'hoodie-3']
+  );
 
   console.log('ALL REGRESSION CHECKS PASSED');
 }

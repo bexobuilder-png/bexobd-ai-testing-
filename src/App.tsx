@@ -71,7 +71,6 @@ const NORMALIZE_HTML_ROUTES = new Set([
   '/forgot-password',
   '/reset-password',
   '/admin',
-  '/admin/ai',
   '/sub-admin',
   '/dashboard',
 ]);
@@ -411,7 +410,6 @@ const AdminPassiveIncomePage = lazyWithRetry(() => import('./pages/admin/AdminPa
 const AdminNotificationsSendPage = lazyWithRetry(() => import('./pages/admin/AdminNotificationsSendPage'));
 const AdminSendEmailPage = lazyWithRetry(() => import('./pages/admin/AdminSendEmailPage'));
 const AdminSyncLogsPage = lazyWithRetry(() => import('./pages/admin/AdminSyncLogsPage'));
-const AdminAiSettingsPage = lazyWithRetry(() => import('./pages/admin/AdminAiSettingsPage'));
 
 // Lazy-loaded Sub Admin Panel Pages
 const SubAdminLayout = lazyWithRetry(() => import('./pages/subadmin/SubAdminLayout'));
@@ -516,7 +514,6 @@ const APP_ROUTES_MANIFEST: RouteObject[] = [
           { path: 'send-notifications', element: <AdminNotificationsSendPage /> },
           { path: 'send-email', element: <AdminSendEmailPage /> },
           { path: 'sync-logs', element: <AdminSyncLogsPage /> },
-          { path: 'ai', element: <AdminAiSettingsPage /> },
         ],
       },
     ],
