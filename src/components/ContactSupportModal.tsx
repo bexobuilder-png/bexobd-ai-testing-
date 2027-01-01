@@ -5,6 +5,7 @@ import { getSiteSocialSettings, SiteSocialSettings, DEFAULT_SITE_SETTINGS } from
 import { useAuth } from '../contexts/AuthContext';
 import supportAgentImg from '../assets/images/support_agent_1793311773256.jpg';
 import { safeOpenExternal, safeOpenTel } from '../lib/urlSafety';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface ContactSupportModalProps {
   isOpen: boolean;
@@ -107,14 +108,14 @@ export default function ContactSupportModal({ isOpen, onClose }: ContactSupportM
               </span>
             </div>
 
-            <button
+            <GlassButton
               type="button"
               onClick={onClose}
               className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 flex items-center justify-center transition-colors cursor-pointer"
               aria-label="বন্ধ করুন"
-            >
+             size="sm" material="tinted" tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
 
           {/* Modal Top Content: Title + Support Agent Photo */}
@@ -152,11 +153,11 @@ export default function ContactSupportModal({ isOpen, onClose }: ContactSupportM
           {/* Action Cards Container */}
           <div className="px-5 space-y-3 pb-4">
             {/* 1. AI Assistant Card */}
-            <button
+            <GlassButton
               type="button"
               onClick={handleAiAssistantClick}
               className="w-full bg-white dark:bg-[#1c1a18] hover:border-[#c2410c]/50 border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-4 flex items-center justify-between text-left transition-colors cursor-pointer group"
-            >
+             material="tinted" tint={0.5}>
               <div className="flex items-center gap-3 min-w-0 pr-2">
                 <div className="w-10 h-10 rounded-lg bg-orange-50 dark:bg-orange-500/10 border border-orange-200/80 dark:border-orange-500/20 flex items-center justify-center text-[#c2410c] dark:text-orange-400 shrink-0 group-hover:bg-[#c2410c] group-hover:text-white group-hover:border-[#c2410c] transition-colors">
                   <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
@@ -179,14 +180,14 @@ export default function ContactSupportModal({ isOpen, onClose }: ContactSupportM
               <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 shrink-0 group-hover:bg-[#c2410c] group-hover:text-white transition-colors">
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </div>
-            </button>
+            </GlassButton>
 
             {/* 2. Help Support Card */}
-            <button
+            <GlassButton
               type="button"
               onClick={handleHelpSupportClick}
               className="w-full bg-white dark:bg-[#1c1a18] hover:border-zinc-400 dark:hover:border-zinc-600 border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-4 flex items-center justify-between text-left transition-colors cursor-pointer group"
-            >
+             material="tinted" tint={0.5}>
               <div className="flex items-center gap-3 min-w-0 pr-2">
                 <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-center text-zinc-700 dark:text-zinc-300 shrink-0">
                   <LifeBuoy className="w-4 h-4" strokeWidth={1.5} />
@@ -204,15 +205,15 @@ export default function ContactSupportModal({ isOpen, onClose }: ContactSupportM
               <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 shrink-0 group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900 transition-colors">
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </div>
-            </button>
+            </GlassButton>
 
             {/* 3. WhatsApp Card */}
             {rawWhatsApp && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleWhatsAppClick}
                 className="w-full bg-white dark:bg-[#1c1a18] hover:border-[#059669]/50 border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-4 flex items-center justify-between text-left transition-colors cursor-pointer group"
-              >
+               material="tinted" tint={0.5}>
                 <div className="flex items-center gap-3 min-w-0 pr-2">
                   <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/60 flex items-center justify-center text-[#059669] dark:text-emerald-400 shrink-0 group-hover:bg-[#059669] group-hover:text-white group-hover:border-[#059669] transition-colors">
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -232,7 +233,7 @@ export default function ContactSupportModal({ isOpen, onClose }: ContactSupportM
                 <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 shrink-0 group-hover:bg-[#059669] group-hover:text-white transition-colors">
                   <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                 </div>
-              </button>
+              </GlassButton>
             )}
 
             {/* 4. Live Call Center Status & Direct Calling */}
@@ -252,33 +253,33 @@ export default function ContactSupportModal({ isOpen, onClose }: ContactSupportM
 
               {callPhone ? (
                 <div className="flex items-center gap-2">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={handleDirectCall}
                     title="সরাসরি কল করুন"
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-[#059669] dark:text-emerald-400 hover:bg-emerald-100 text-xs font-medium transition-colors cursor-pointer border border-emerald-200 dark:border-emerald-800"
-                  >
+                   material="tinted" tint={0.5}>
                     <Phone className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>কল</span>
-                  </button>
+                  </GlassButton>
 
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={copyPhoneNumber}
                     title="নম্বর কপি করুন"
                     className="px-2 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs transition-colors cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     {copiedPhone ? <CheckCircle2 className="w-3.5 h-3.5 text-[#059669]" strokeWidth={1.5} /> : <span className="text-[11px] font-medium">কপি</span>}
-                  </button>
+                  </GlassButton>
                 </div>
               ) : (
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleHelpSupportClick}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-medium transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <span>টিকেট খুলুন</span>
-                </button>
+                </GlassButton>
               )}
             </div>
           </div>

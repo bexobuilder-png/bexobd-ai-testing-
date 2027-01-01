@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { MainCategorySection, toBengaliNumber } from '../../../data/categoryCatalog';
 import { getCategoryMediaUrl, getThumbnailProductImageUrl, handleHdImageError } from '../../../lib/imageOptimizer';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 export interface CategoryRailProps {
   categories: MainCategorySection[];
@@ -94,7 +96,7 @@ function CategoryTileCard({
       }`}
     >
       {/* Separate multi-select checkbox (top-left) */}
-      <button
+      <GlassButton
         type="button"
         onClick={(e) => {
           e.stopPropagation();
@@ -107,9 +109,9 @@ function CategoryTileCard({
             ? 'bg-[#104b98] border-[#104b98] text-white'
             : 'bg-white/95 dark:bg-zinc-900/95 border-zinc-300 dark:border-zinc-600 text-transparent hover:border-[#104b98]'
         }`}
-      >
+       material="tinted" tint={0.5}>
         <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
-      </button>
+      </GlassButton>
 
       {/* Active/Inactive status dot (top-right) */}
       {!isUncategorized && (
@@ -299,7 +301,8 @@ export default function CategoryRail({
     <section
       aria-label="ক্যাটাগরি নেভিগেশন"
       className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 sm:p-4 space-y-3"
-    >
+     data-glass-host="">
+      <GlassLayer tint={0.5} swell={false} />
       {/* Rail Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
@@ -320,7 +323,7 @@ export default function CategoryRail({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <button
+          <GlassButton
             type="button"
             onClick={onToggleExpanded}
             className={`min-h-[38px] px-3 rounded-[10px] border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
@@ -328,7 +331,7 @@ export default function CategoryRail({
                 ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
                 : 'bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700'
             }`}
-          >
+           material="tinted" tint={0.5}>
             {expanded ? (
               <>
                 <Rows3 className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -340,16 +343,16 @@ export default function CategoryRail({
                 <span>সব দেখুন</span>
               </>
             )}
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={onOpenCreateMainCat}
             className="min-h-[38px] px-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Plus className="w-3.5 h-3.5" strokeWidth={2} />
             <span>নতুন ক্যাটাগরি</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -403,15 +406,15 @@ export default function CategoryRail({
       ) : (
         /* HORIZONTAL SCROLLABLE RAIL */
         <div className="relative flex items-center gap-1.5">
-          <button
+          <GlassButton
             type="button"
             onClick={() => scrollByAmount(-320)}
             disabled={!canScrollLeft}
             aria-label="বামে স্ক্রল করুন"
             className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shrink-0 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-          >
+           material="tinted" tint={0.5}>
             <ChevronLeft className="w-4 h-4" />
-          </button>
+          </GlassButton>
 
           <div
             ref={scrollRef}
@@ -460,15 +463,15 @@ export default function CategoryRail({
             />
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => scrollByAmount(320)}
             disabled={!canScrollRight}
             aria-label="ডানে স্ক্রল করুন"
             className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shrink-0 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-          >
+           material="tinted" tint={0.5}>
             <ChevronRight className="w-4 h-4" />
-          </button>
+          </GlassButton>
         </div>
       )}
     </section>

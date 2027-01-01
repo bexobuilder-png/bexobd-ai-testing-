@@ -10,6 +10,7 @@ import {
   statusName,
   type ResellerFlowRecord,
 } from '../../lib/userFlow';
+import { GlassButton } from '@/components/liquid-glass';
 
 const PREVIEW_COUNT = 8;
 
@@ -151,14 +152,14 @@ export default function ResellerFlowRecords({ records, newUsersCount, loading }:
                   {activeRecord.district ? ` · ${activeRecord.district}` : ''}
                 </p>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 className="bexo-flow-drawer-close"
                 onClick={closeDrawer}
                 aria-label="Close flow record"
-              >
+               tint={0.5}>
                 <X size={18} />
-              </button>
+              </GlassButton>
             </header>
 
             <div className="bexo-flow-drawer-body">
@@ -170,13 +171,13 @@ export default function ResellerFlowRecords({ records, newUsersCount, loading }:
               </div>
 
               <div className="bexo-flow-drawer-nav">
-                <button type="button" onClick={() => stepRecord(-1)} aria-label="Show previous flow record">
+                <GlassButton type="button" onClick={() => stepRecord(-1)} aria-label="Show previous flow record" tint={0.5}>
                   <ChevronLeft size={15} /> Previous
-                </button>
+                </GlassButton>
                 <span>{activeIndex + 1} of {records.length}</span>
-                <button type="button" onClick={() => stepRecord(1)} aria-label="Show next flow record">
+                <GlassButton type="button" onClick={() => stepRecord(1)} aria-label="Show next flow record" tint={0.5}>
                   Next <ChevronRight size={15} />
-                </button>
+                </GlassButton>
               </div>
 
               <div className="bexo-flow-record-status">
@@ -331,14 +332,14 @@ export default function ResellerFlowRecords({ records, newUsersCount, loading }:
               : `${records.length} ${records.length === 1 ? 'record' : 'records'} · ${formatFlowAmount(newUsersCount)} new ${newUsersCount === 1 ? 'user' : 'users'} · 90 days`}
           </span>
           {!loading && records.length > PREVIEW_COUNT && (
-            <button
+            <GlassButton
               type="button"
               className="bexo-flow-toggle"
               onClick={() => setExpanded((value) => !value)}
               aria-expanded={expanded}
-            >
+             tint={0.5}>
               {expanded ? `Show top ${PREVIEW_COUNT}` : `Show all ${records.length}`}
-            </button>
+            </GlassButton>
           )}
           <Link to="/admin/users" className="bexo-desk-text-link">
             All resellers <ArrowRight size={14} />
@@ -366,13 +367,13 @@ export default function ResellerFlowRecords({ records, newUsersCount, loading }:
       ) : (
         <div className="bexo-flow-grid">
           {visibleRecords.map((record, index) => (
-            <button
+            <GlassButton
               type="button"
               className="bexo-flow-card"
               key={record.userId}
               onClick={() => openRecord(record.userId)}
               aria-label={`Open flow record for ${record.name}: ${record.orderCount} orders and ৳${formatFlowAmount(record.totalSales)} in sales`}
-            >
+             tint={0.5}>
               <span className="bexo-flow-card-visual">
                 <span className="bexo-flow-vinyl" aria-hidden="true" />
                 <span className="bexo-flow-jacket">
@@ -392,7 +393,7 @@ export default function ResellerFlowRecords({ records, newUsersCount, loading }:
                   <span><b>৳{formatFlowAmount(record.totalSales)}</b> sales</span>
                 </span>
               </span>
-            </button>
+            </GlassButton>
           ))}
         </div>
       )}

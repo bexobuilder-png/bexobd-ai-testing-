@@ -4,6 +4,7 @@ import { RefreshCw, WifiOff, ArrowLeft } from 'lucide-react';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import RetroTvStatus from './RetroTvStatus';
 import ThemeToggle from './ThemeToggle';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function OfflineOverlay() {
   const { isOnline, isChecking, checkConnection } = useOnlineStatus();
@@ -50,13 +51,13 @@ export default function OfflineOverlay() {
           </span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <button
+          <GlassButton
             type="button"
             onClick={() => setMinimized(false)}
             className="min-h-[44px] px-3 py-1.5 rounded-[8px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-          >
+           size="lg" material="tinted" tint={0.5}>
             {isBangla ? 'বিস্তারিত' : 'Details'}
-          </button>
+          </GlassButton>
         </div>
       </div>
     );
@@ -126,12 +127,12 @@ export default function OfflineOverlay() {
           )}
 
           <div className="mt-7 w-full max-w-md flex flex-col sm:flex-row gap-3">
-            <button
+            <GlassButton
               type="button"
               onClick={handleRetry}
               disabled={isChecking}
               className="flex-1 min-h-[44px] py-2.5 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-sm rounded-[10px] flex items-center justify-center gap-2 disabled:opacity-60 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] focus-visible:ring-offset-2"
-            >
+             size="lg" material="tinted" tint={0.5}>
               <RefreshCw className={`w-4 h-4 shrink-0 ${isChecking ? 'animate-spin' : ''}`} strokeWidth={1.5} />
               <span>
                 {isChecking
@@ -142,16 +143,16 @@ export default function OfflineOverlay() {
                   ? 'আবার চেষ্টা করুন'
                   : 'Retry Connection'}
               </span>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => setMinimized(true)}
               className="flex-1 min-h-[44px] py-2.5 px-5 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-bold text-sm rounded-[10px] flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104b98]"
-            >
+             size="lg" material="tinted" tint={0.5}>
               <ArrowLeft className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               <span>{isBangla ? 'ক্যাশড পেজ দেখুন' : 'View Cached Page'}</span>
-            </button>
+            </GlassButton>
           </div>
         </div>
       </main>

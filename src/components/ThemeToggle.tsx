@@ -47,6 +47,6 @@ export default function ThemeToggle({
       material="tinted"
       icon={isDark ? <Sun /> : <Moon />}
       className={`w-10 !px-0 bg-white/60 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-200 ${className}`.trim()}
-    />
+     tint={0.5}/>
   );
 }

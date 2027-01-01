@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { MainCategorySection, SubCategoryItem, toBengaliNumber } from '../../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 export interface CategoryStatsSnapshot {
   total: number;
@@ -94,14 +95,14 @@ export default function CategoryActionBar({
           </p>
         </div>
         {canManageCategoryGroups && (
-          <button
+          <GlassButton
             type="button"
             onClick={onOpenGroups}
             className="min-h-[40px] px-3 rounded-[10px] bg-white dark:bg-zinc-900 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <FolderKanban className="w-4 h-4" strokeWidth={1.6} />
             <span>গ্রুপ ({toBengaliNumber(categoryGroupsCount)})</span>
-          </button>
+          </GlassButton>
         )}
       </div>
     );
@@ -135,7 +136,7 @@ export default function CategoryActionBar({
 
         {/* Inline compact stats popover button */}
         <div className="relative">
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               setStatsOpen((v) => !v);
@@ -143,10 +144,10 @@ export default function CategoryActionBar({
               setQuickOpen(false);
             }}
             className="min-h-[34px] px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <BarChart3 className="w-3.5 h-3.5 text-[#c2410c]" strokeWidth={1.6} />
             <span>স্ট্যাটস</span>
-          </button>
+          </GlassButton>
 
           {statsOpen && (
             <div className="absolute left-0 top-10 z-30 w-64 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-700 shadow-lg p-3 space-y-2 text-xs">
@@ -184,7 +185,7 @@ export default function CategoryActionBar({
       <div className="flex flex-wrap items-center gap-1.5">
         {/* Quick Select Dropdown */}
         <div className="relative">
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               setQuickOpen((v) => !v);
@@ -192,14 +193,14 @@ export default function CategoryActionBar({
               setStatsOpen(false);
             }}
             className="min-h-[40px] px-3 rounded-[10px] border border-blue-200 dark:border-blue-900/60 bg-blue-50 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-950/50 text-[#104b98] dark:text-blue-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <CheckSquare className="w-3.5 h-3.5" strokeWidth={1.7} />
             <span>কুইক সিলেক্ট</span>
-          </button>
+          </GlassButton>
 
           {quickOpen && (
             <div className="absolute left-0 sm:right-0 sm:left-auto top-11 z-30 w-64 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-700 shadow-lg py-1.5 text-xs font-medium">
-              <button
+              <GlassButton
                 type="button"
                 disabled={!activeSubCategory}
                 onClick={() => {
@@ -207,10 +208,10 @@ export default function CategoryActionBar({
                   onQuickSelect('current_sub_products');
                 }}
                 className="w-full px-3 py-2 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
-              >
+               tint={0.5}>
                 এই সাব-ক্যাটাগরির সব প্রোডাক্ট
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 disabled={activeMainCategory.subcategories.length === 0}
                 onClick={() => {
@@ -218,10 +219,10 @@ export default function CategoryActionBar({
                   onQuickSelect('all_subs_in_category');
                 }}
                 className="w-full px-3 py-2 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
-              >
+               tint={0.5}>
                 এই ক্যাটাগরির সব সাব-ক্যাটাগরি
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 disabled={!activeSubCategory}
                 onClick={() => {
@@ -229,38 +230,38 @@ export default function CategoryActionBar({
                   onQuickSelect('only_this_sub');
                 }}
                 className="w-full px-3 py-2 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
-              >
+               tint={0.5}>
                 শুধু এই সাব-ক্যাটাগরি
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => onEditMainCat(activeMainCategory)}
           className="min-h-[40px] px-3 rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-        >
+         material="tinted" tint={0.5}>
           <Edit3 className="w-3.5 h-3.5" strokeWidth={1.6} />
           <span>এডিট</span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => onCreateSubCat(activeMainCategory.id)}
           className="min-h-[40px] px-3 rounded-[10px] border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/35 hover:bg-orange-100 dark:hover:bg-orange-950/55 text-[#c2410c] dark:text-orange-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-        >
+         material="tinted" tint={0.5}>
           <FilePlus className="w-3.5 h-3.5" strokeWidth={1.6} />
           <span>সাব-ক্যাটাগরি +</span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           disabled={isTogglingVisibility}
           onClick={() => onToggleVisibility(activeMainCategory)}
           className="min-h-[40px] px-3 rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           title={isVisible ? 'স্টোরফ্রন্ট থেকে লুকান' : 'স্টোরফ্রন্টে দৃশ্যমান করুন'}
-        >
+         material="tinted" tint={0.5}>
           {isVisible ? (
             <>
               <EyeOff className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -272,55 +273,55 @@ export default function CategoryActionBar({
               <span>দৃশ্যমান করুন</span>
             </>
           )}
-        </button>
+        </GlassButton>
 
         <div className="inline-flex items-center rounded-[10px] border border-zinc-200 dark:border-zinc-700 overflow-hidden bg-zinc-50 dark:bg-zinc-900">
-          <button
+          <GlassButton
             type="button"
             disabled={!canMoveUp || isReordering}
             onClick={() => onMoveMainCat(activeMainCategory, 'up')}
             aria-label="ক্যাটাগরি উপরে সরান"
             title="ক্যাটাগরি উপরে/বামে সরান"
             className="min-h-[40px] w-9 inline-flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer disabled:opacity-35"
-          >
+           tint={0.5}>
             <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.7} />
-          </button>
+          </GlassButton>
           <span className="w-px h-5 bg-zinc-200 dark:bg-zinc-700" />
-          <button
+          <GlassButton
             type="button"
             disabled={!canMoveDown || isReordering}
             onClick={() => onMoveMainCat(activeMainCategory, 'down')}
             aria-label="ক্যাটাগরি নিচে সরান"
             title="ক্যাটাগরি নিচে/ডানে সরান"
             className="min-h-[40px] w-9 inline-flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer disabled:opacity-35"
-          >
+           tint={0.5}>
             <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.7} />
-          </button>
+          </GlassButton>
         </div>
 
         {canManageCategoryGroups && (
-          <button
+          <GlassButton
             type="button"
             onClick={onOpenGroups}
             className="min-h-[40px] px-3 rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <FolderKanban className="w-3.5 h-3.5 text-[#c2410c]" strokeWidth={1.6} />
             <span>গ্রুপ</span>
-          </button>
+          </GlassButton>
         )}
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => onDeleteMainCat(activeMainCategory)}
           className="min-h-[40px] px-3 rounded-[10px] border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/55 text-rose-700 dark:text-rose-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-        >
+         material="tinted" tint={0.5}>
           <Trash2 className="w-3.5 h-3.5" strokeWidth={1.6} />
           <span>ডিলিট</span>
-        </button>
+        </GlassButton>
 
         {/* More (⋯) Menu */}
         <div className="relative">
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               setMoreOpen((v) => !v);
@@ -329,50 +330,50 @@ export default function CategoryActionBar({
             }}
             aria-label="আরও অপশন"
             className="min-h-[40px] w-10 rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 inline-flex items-center justify-center cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <MoreHorizontal className="w-4 h-4" strokeWidth={1.7} />
-          </button>
+          </GlassButton>
 
           {moreOpen && (
             <div className="absolute right-0 top-11 z-30 w-56 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-700 shadow-lg py-1.5 text-xs font-medium">
               {activeSubCategory && (
                 <>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       setMoreOpen(false);
                       onEditSubCat(activeSubCategory);
                     }}
                     className="w-full px-3 py-2 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 flex items-center gap-2 cursor-pointer"
-                  >
+                   tint={0.5}>
                     <Edit3 className="w-3.5 h-3.5 text-zinc-500" />
                     <span>সাব-ক্যাটাগরি এডিট / সরান</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       setMoreOpen(false);
                       onDeleteSubCat(activeSubCategory);
                     }}
                     className="w-full px-3 py-2 text-left hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 flex items-center gap-2 cursor-pointer"
-                  >
+                   tint={0.5}>
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>সাব-ক্যাটাগরি ডিলিট</span>
-                  </button>
+                  </GlassButton>
                   <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
                 </>
               )}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setMoreOpen(false);
                   setStatsOpen(true);
                 }}
                 className="w-full px-3 py-2 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 flex items-center gap-2 cursor-pointer"
-              >
+               tint={0.5}>
                 <BarChart3 className="w-3.5 h-3.5 text-[#c2410c]" />
                 <span>ক্যাটাগরি স্ট্যাটস দেখুন</span>
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>

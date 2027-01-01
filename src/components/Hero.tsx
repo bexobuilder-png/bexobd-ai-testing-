@@ -185,7 +185,7 @@ function HeroInner() {
                 size="lg"
                 material="tinted"
                 className="w-full sm:w-auto rounded-[10px] bg-[#c2410c] text-white"
-              >
+               tint={0.5}>
                 <Link
                   to="/register"
                   className="min-h-[46px] flex items-center justify-center gap-2 rounded-[10px] px-6 py-2.5 text-sm sm:text-[15px]"
@@ -200,7 +200,7 @@ function HeroInner() {
                 size="lg"
                 material="tinted"
                 className="w-full sm:w-auto rounded-[10px] bg-white/65 dark:bg-zinc-900/65 text-zinc-900 dark:text-zinc-100"
-              >
+               tint={0.5}>
                 <Link
                   to="/products"
                   className="min-h-[46px] flex items-center justify-center gap-2 rounded-[10px] px-6 py-2.5 text-sm sm:text-[15px]"

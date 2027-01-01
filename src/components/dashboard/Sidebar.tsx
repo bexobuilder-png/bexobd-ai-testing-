@@ -367,7 +367,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
               pull={false}
               className="lg:hidden !h-8 !w-8 !px-0 rounded-[10px] bg-white/65 dark:bg-zinc-800/65 text-zinc-700 dark:text-zinc-200"
               aria-label="Close Navigation Drawer"
-            >
+             tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
             </GlassButton>
           </div>
@@ -412,7 +412,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
                   pull={false}
                   className="!h-auto !max-w-full !gap-1.5 !px-2.5 !py-1 rounded-[8px] bg-white/70 dark:bg-zinc-800/70 text-[11px] font-semibold text-zinc-800 dark:text-zinc-100"
                   title="ব্যালেন্স দেখতে ক্লিক করুন"
-                >
+                 tint={0.5}>
                   <div className="flex items-center gap-1.5 text-[#c2410c] dark:text-orange-400 shrink-0">
                     <Wallet className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span className="whitespace-nowrap tabular-nums">
@@ -595,7 +595,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
                   ? 'bg-orange-50/70 dark:bg-orange-950/25 text-[#c2410c] dark:text-orange-400 font-semibold'
                   : 'bg-white/35 dark:bg-white/5 text-zinc-800 dark:text-zinc-200'}
               `}
-            >
+             tint={0.5}>
               <div className="flex items-center gap-3 min-w-0">
                 <span className="shrink-0">
                   <Coins className={`w-[18px] h-[18px] ${isCurrentlyOnWithdraw ? 'text-[#c2410c]' : 'text-zinc-500 dark:text-zinc-400'}`} strokeWidth={1.5} />
@@ -694,7 +694,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
             material="tinted"
             pull={false}
             className="!h-auto !w-full !justify-between !px-3.5 !py-3 lg:!py-2.5 rounded-none bg-red-50/35 dark:bg-red-950/15 text-left text-[13.5px] lg:text-[13px] font-medium text-red-600 dark:text-red-400"
-          >
+           tint={0.5}>
             <div className="flex items-center gap-3 min-w-0">
               <span className="shrink-0">
                 <LogOut className="w-[18px] h-[18px] text-red-500" strokeWidth={1.5} />
@@ -833,7 +833,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
               size="sm"
               material="tinted"
               className="rounded-xl bg-red-600 text-white hover:bg-red-700"
-            >
+             tint={0.5}>
               হ্যাঁ, লগআউট
             </GlassButton>
           </GlassDialogFooter>
@@ -876,7 +876,7 @@ function NavItem({
           ? 'bg-orange-50/70 dark:bg-orange-950/25 text-[#c2410c] dark:text-orange-400 font-semibold'
           : 'bg-white/35 dark:bg-white/5 text-zinc-800 dark:text-zinc-200 font-medium'
       } ${collapsed ? 'lg:!justify-center lg:!px-2' : ''}`}
-    >
+     tint={0.5}>
       <Link
         to={href}
         onClick={onClick}

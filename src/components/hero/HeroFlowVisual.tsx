@@ -1,5 +1,6 @@
 import { memo, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 function HeroFlowVisualInner() {
   const [isPaused, setIsPaused] = useState(false);
@@ -13,15 +14,15 @@ function HeroFlowVisualInner() {
             <span>ড্রপশিপিং কীভাবে কাজ করে</span>
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => setIsPaused(!isPaused)}
             className="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 flex items-center justify-center hover:border-[#c2410c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] cursor-pointer"
             aria-pressed={isPaused}
             aria-label={isPaused ? 'অ্যানিমেশন চালান' : 'অ্যানিমেশন থামান'}
-          >
+           material="tinted" tint={0.5}>
             {isPaused ? <Play className="w-4 h-4 ml-0.5 stroke-[1.5]" /> : <Pause className="w-4 h-4 stroke-[1.5]" />}
-          </button>
+          </GlassButton>
         </div>
 
         {/* Dynamic SVG Flow Scene */}

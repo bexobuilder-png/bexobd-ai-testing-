@@ -14,6 +14,7 @@ import {
 import { sanitizeExternalUrl } from '../lib/urlSafety';
 import { useAuth } from '../contexts/AuthContext';
 import TurnstileWidget, { isTurnstileConfigured } from './ui/TurnstileWidget';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function Contact({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
   const HeadingTag = headingLevel;
@@ -329,13 +330,13 @@ export default function Contact({ headingLevel = 'h2' }: { headingLevel?: 'h1' |
                   <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-sm mx-auto">
                     ধন্যবাদ। আপনার বার্তাটি আমাদের সিস্টেমে সংরক্ষিত হয়েছে। আমাদের কাস্টমার সাপোর্ট টিম দ্রুত আপনার সাথে যোগাযোগ করবে।
                   </p>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setIsSubmitted(false)}
                     className="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] cursor-pointer"
-                  >
+                   size="lg" material="tinted" tint={0.5}>
                     আরেকটি মেসেজ পাঠান
-                  </button>
+                  </GlassButton>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -433,15 +434,15 @@ export default function Contact({ headingLevel = 'h2' }: { headingLevel?: 'h1' |
                   )}
 
                   {/* Submit Button */}
-                  <button
+                  <GlassButton
                     id="btn-submit-contact-message"
                     type="submit"
                     disabled={isSubmitting || (requiresTurnstile && !turnstileToken)}
                     className="w-full sm:w-auto px-7 py-2.5 min-h-[46px] rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] focus-visible:ring-offset-2"
-                  >
+                   size="lg" material="tinted" tint={0.5}>
                     <span>{isSubmitting ? 'পাঠানো হচ্ছে...' : 'মেসেজ পাঠান'}</span>
                     <ArrowRight className="w-4 h-4 stroke-[1.5]" />
-                  </button>
+                  </GlassButton>
                 </form>
               )}
             </div>

@@ -62,6 +62,7 @@ import {
 } from '../../lib/userFlow';
 import { classifyAdminOrderBucket } from '../../lib/productScopeFilter';
 import '../../styles/admin-dashboard.css';
+import { GlassButton } from '@/components/liquid-glass';
 
 type OrderStatusSummary = {
   all: number;
@@ -486,41 +487,41 @@ export default function AdminDashboardCanvas({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
-            <button
+            <GlassButton
               ref={searchTrigger}
               type="button"
               onClick={openSearch}
               className="cb-btn max-sm:flex-1"
               aria-label="Search pages and orders"
-            >
+             tint={0.5}>
               <Search size={15} aria-hidden="true" />
               <span>Search</span>
               <kbd className="hidden md:inline-block ml-1 rounded-md border border-[var(--cb-line-2)] bg-[var(--cb-well)] px-1.5 py-0.5 text-[10px] font-semibold cb-faint">
                 Ctrl K
               </kbd>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => void loadStats(true)}
               disabled={loading}
               className="cb-btn"
               title="Refresh data"
-            >
+             tint={0.5}>
               <RefreshCw size={15} className={loading ? 'bexo-spinning' : ''} aria-hidden="true" />
               <span className="hidden sm:inline">Refresh</span>
-            </button>
+            </GlassButton>
 
             <Link to="/admin/orders" className="cb-btn">
               <ShoppingBag size={15} aria-hidden="true" />
               <span>Open orders</span>
             </Link>
 
-            <button
+            <GlassButton
               type="button"
               onClick={handleExportClick}
               className="cb-btn cb-btn-ink"
-            >
+             tint={0.5}>
               <motion.span
                 key={String(exported)}
                 initial={{ scale: 0.72 }}
@@ -531,14 +532,14 @@ export default function AdminDashboardCanvas({
                 {exported ? <Check size={15} aria-hidden="true" /> : <Download size={15} aria-hidden="true" />}
               </motion.span>
               <span>{exported ? 'Exported' : 'Export'}</span>
-            </button>
+            </GlassButton>
           </div>
         </motion.div>
 
         {error && (
           <div className="bexo-desk-error" role="alert">
             <span>{error}</span>
-            <button type="button" onClick={() => void loadStats(true)}>Try again</button>
+            <GlassButton type="button" onClick={() => void loadStats(true)} tint={0.5}>Try again</GlassButton>
           </div>
         )}
 
@@ -771,7 +772,7 @@ export default function AdminDashboardCanvas({
                   </motion.div>
 
                   {currentBuckets.map((bucket, i) => (
-                    <button
+                    <GlassButton
                       key={bucket.key}
                       type="button"
                       tabIndex={i === safePinnedIdx ? 0 : -1}
@@ -780,7 +781,7 @@ export default function AdminDashboardCanvas({
                       onBlur={() => setShownIdx(safePinnedIdx)}
                       onKeyDown={handleBarKey(i)}
                       className="relative flex h-full justify-center rounded-[10px] cursor-pointer focus-visible:outline-offset-[-2px]"
-                    >
+                     tint={0.5}>
                       <span className="relative h-full w-[min(32px,68%)] overflow-hidden rounded-full">
                         <motion.span
                           className="cb-hatch absolute inset-0 rounded-full"
@@ -796,7 +797,7 @@ export default function AdminDashboardCanvas({
                       >
                         {granularity === 'day' && range > 7 ? bucket.compactLabel : bucket.label}
                       </span>
-                    </button>
+                    </GlassButton>
                   ))}
 
                   {/* Floating tooltip riding with the active bar */}
@@ -953,7 +954,7 @@ export default function AdminDashboardCanvas({
                 <ul className="m-0 mt-3 grid list-none gap-0.5 p-0">
                   {donutParts.map((part, i) => (
                     <li key={part.label}>
-                      <button
+                      <GlassButton
                         type="button"
                         aria-pressed={donutFocus === i}
                         onPointerEnter={() => setDonutFocus(i)}
@@ -964,11 +965,11 @@ export default function AdminDashboardCanvas({
                         className={`-ml-2 flex w-full items-center gap-2 rounded-[10px] px-2 py-1.5 text-left transition-[background-color,opacity] cursor-pointer hover:bg-[var(--cb-well)] ${
                           donutFocus >= 0 && donutFocus !== i ? 'opacity-40' : ''
                         }`}
-                      >
+                       tint={0.5}>
                         <i className="h-2.5 w-2.5 flex-none rounded-[3px]" style={{ background: part.color }} />
                         <span className="cb-muted flex-1 text-[12.5px]">{part.label}</span>
                         <b className="text-[12.5px] font-semibold tabular-nums">{formatNumber(part.value)}</b>
-                      </button>
+                      </GlassButton>
                     </li>
                   ))}
                 </ul>
@@ -1187,9 +1188,9 @@ export default function AdminDashboardCanvas({
                   aria-label="Search pages, orders, or resellers"
                 />
                 <kbd>ESC</kbd>
-                <button type="button" aria-label="Close search" onClick={() => setSearchOpen(false)}>
+                <GlassButton type="button" aria-label="Close search" onClick={() => setSearchOpen(false)} tint={0.5}>
                   <X size={16} />
-                </button>
+                </GlassButton>
               </div>
               <div className="bexo-desk-search-results">
                 <span className="bexo-desk-search-label">{normalizedSearch ? 'SEARCH RESULTS' : 'QUICK JUMP'}</span>

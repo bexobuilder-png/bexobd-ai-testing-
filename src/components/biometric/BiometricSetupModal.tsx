@@ -2,6 +2,7 @@ import React, { useState, FormEvent, useEffect } from 'react';
 import { Fingerprint, ShieldCheck, Lock, AlertCircle, RefreshCw, X, CheckCircle2, Mail } from 'lucide-react';
 import type { PublicKeyCredentialCreationOptionsJSON } from '@simplewebauthn/browser';
 import { biometricAuthService, BiometricCredential } from '../../lib/biometricAuthService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface BiometricSetupModalProps {
   isOpen: boolean;
@@ -148,13 +149,13 @@ export default function BiometricSetupModal({
             <ShieldCheck className="w-5 h-5 shrink-0" strokeWidth={1.5} />
             <span>পাসকি নিরাপত্তা সেটআপ (WebAuthn Passkey)</span>
           </div>
-          <button
+          <GlassButton
             onClick={handleClose}
             disabled={loading}
             className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-[8px] transition-colors cursor-pointer shrink-0"
-          >
+           tint={0.5}>
             <X className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Modal Content Body */}
@@ -177,7 +178,7 @@ export default function BiometricSetupModal({
               </div>
 
               <div className="grid grid-cols-2 gap-2 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-[10px] border border-zinc-200 dark:border-zinc-800">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setReauthMethod('password');
@@ -188,10 +189,10 @@ export default function BiometricSetupModal({
                       ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-white shadow-xs'
                       : 'text-zinc-600 dark:text-zinc-400'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   পাসওয়ার্ড দিয়ে
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setReauthMethod('otp');
@@ -202,9 +203,9 @@ export default function BiometricSetupModal({
                       ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-white shadow-xs'
                       : 'text-zinc-600 dark:text-zinc-400'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   ইমেইল ওটিপি দিয়ে
-                </button>
+                </GlassButton>
               </div>
 
               <div>
@@ -257,14 +258,14 @@ export default function BiometricSetupModal({
                         required
                       />
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleSendOtp}
                       disabled={otpSending}
                       className="px-3 py-2.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold rounded-[10px] shrink-0 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {otpSending ? 'পাঠাচ্ছে...' : otpSent ? 'পুনরায় কোড' : 'ওটিপি পাঠান'}
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               )}
@@ -277,18 +278,18 @@ export default function BiometricSetupModal({
               )}
 
               <div className="pt-2 sticky bottom-0 bg-white dark:bg-[#111113] pb-1 flex flex-col sm:flex-row gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleClose}
                   className="w-full sm:w-1/2 py-2.5 px-4 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-semibold text-xs sm:text-sm rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল করুন
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={loading}
                   className="w-full sm:w-1/2 py-2.5 px-4 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-semibold text-xs sm:text-sm rounded-[10px] transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   {loading ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -297,7 +298,7 @@ export default function BiometricSetupModal({
                   ) : (
                     <span>পরবর্তী ধাপ (পাসকি)</span>
                   )}
-                </button>
+                </GlassButton>
               </div>
             </form>
           )}
@@ -318,21 +319,21 @@ export default function BiometricSetupModal({
               </div>
 
               <div className="pt-2 sticky bottom-0 bg-white dark:bg-[#111113] pb-1 flex flex-col sm:flex-row gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleClose}
                   className="w-full sm:w-1/2 py-2.5 px-4 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-semibold text-xs sm:text-sm rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল করুন
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={handleStartRegistrationTap}
                   className="w-full sm:w-1/2 py-2.5 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm rounded-[10px] transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <Fingerprint className="w-4 h-4" strokeWidth={1.5} />
                   <span>বায়োমেট্রিক দিয়ে যুক্ত করুন</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           )}
@@ -385,13 +386,13 @@ export default function BiometricSetupModal({
               )}
 
               <div className="sticky bottom-0 bg-white dark:bg-[#111113] pt-1">
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleConfirmSave}
                   className="w-full py-3 px-4 bg-[#059669] hover:bg-emerald-700 text-white font-semibold text-sm rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   সম্পন্ন করুন
-                </button>
+                </GlassButton>
               </div>
             </div>
           )}
@@ -412,24 +413,24 @@ export default function BiometricSetupModal({
               </div>
 
               <div className="sticky bottom-0 bg-white dark:bg-[#111113] pt-1 flex flex-col sm:flex-row gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleClose}
                   className="w-full sm:w-1/2 py-2.5 px-4 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-semibold text-xs sm:text-sm rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বন্ধ করুন
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setErrorMessage('');
                     setStep('reauth');
                   }}
                   className="w-full sm:w-1/2 py-2.5 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm rounded-[10px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <RefreshCw className="w-4 h-4" strokeWidth={1.5} />
                   <span>পুনরায় চেষ্টা করুন</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           )}

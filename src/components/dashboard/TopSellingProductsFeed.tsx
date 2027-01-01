@@ -10,6 +10,7 @@ import { fetchTopSellingProducts, AdminProductItem, DEFAULT_PRODUCTS_PAGE_SIZE }
 import { toBengaliNumber } from '../../data/categoryCatalog';
 import { getThumbnailProductImageUrl, handleHdImageError } from '../../lib/imageOptimizer';
 import { buildProductPath } from '../../lib/productSlug';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface TopSellingProductsFeedProps {
   onAddToCart?: (product: any) => void;
@@ -101,13 +102,13 @@ export default function TopSellingProductsFeed({ onAddToCart }: TopSellingProduc
       {!loading && error && (
         <div className="bg-white dark:bg-[#111113] border border-rose-200 dark:border-rose-900/40 rounded-2xl p-6 text-center">
           <p className="text-sm text-rose-600 dark:text-rose-400 font-medium mb-3">{error}</p>
-          <button
+          <GlassButton
             onClick={() => loadTopSellingProducts(1, false)}
             className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold rounded-[10px] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className="w-4 h-4" strokeWidth={1.5} />
             <span>আবার চেষ্টা করুন</span>
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -216,15 +217,15 @@ export default function TopSellingProductsFeed({ onAddToCart }: TopSellingProduc
 
                       {/* Column 3: পোস্ট */}
                       <td className="py-3.5 sm:py-4 px-4 sm:px-8 text-center align-middle">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleViewProduct(product)}
                           className="px-3.5 sm:px-4 py-1.5 sm:py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm rounded-[8px] inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
                           title="সরাসরি প্রোডাক্টের ইন্টারফেস ওপেন করুন"
-                        >
+                         material="tinted" tint={0.5}>
                           <span>দেখুন</span>
                           <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       </td>
                     </tr>
                   );
@@ -234,7 +235,7 @@ export default function TopSellingProductsFeed({ onAddToCart }: TopSellingProduc
           </div>
           {hasMore && (
             <div className="p-4 flex justify-center border-t border-zinc-100 dark:border-zinc-800">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   const nextPages = page + 1;
@@ -250,9 +251,9 @@ export default function TopSellingProductsFeed({ onAddToCart }: TopSellingProduc
                 }}
                 disabled={loadingMore}
                 className="px-5 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm rounded-[10px] cursor-pointer disabled:opacity-60 transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 {loadingMore ? 'লোড হচ্ছে...' : 'আরও দেখুন'}
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>

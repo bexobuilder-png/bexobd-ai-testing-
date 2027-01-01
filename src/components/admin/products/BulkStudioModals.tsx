@@ -13,6 +13,7 @@ import { AdminProductItem } from '../../../lib/productsService';
 import { toBengaliNumber } from '../../../data/categoryCatalog';
 import { getHdProductImageUrl, getThumbnailProductImageUrl, handleHdImageError } from '../../../lib/imageOptimizer';
 import type { BulkFlagsPatch, BulkPriceMode, BulkPriceTarget } from './adminProductService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export type BulkEditDialogType = 'flags' | 'pricing' | 'stock' | null;
 
@@ -69,13 +70,13 @@ export function BulkFlagsDialog({
               বাল্ক ফ্ল্যাগ আপডেট ({toBengaliNumber(selectedCount)} টি)
             </h3>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" />
-          </button>
+          </GlassButton>
         </div>
 
         <div className="p-5 space-y-3 text-xs">
@@ -92,7 +93,7 @@ export function BulkFlagsDialog({
               <span className="font-semibold text-zinc-800 dark:text-zinc-200">{row.label}</span>
               <div className="flex items-center gap-1 bg-white dark:bg-zinc-950 p-0.5 rounded-lg border border-zinc-200 dark:border-zinc-700">
                 {(['keep', 'on', 'off'] as const).map((opt) => (
-                  <button
+                  <GlassButton
                     key={opt}
                     type="button"
                     onClick={() => row.onChange(opt)}
@@ -105,9 +106,9 @@ export function BulkFlagsDialog({
                           : 'bg-zinc-800 dark:bg-zinc-200 text-white dark:text-zinc-900'
                         : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     {opt === 'keep' ? 'অপরিবর্তিত' : opt === 'on' ? 'চালু' : 'বন্ধ'}
-                  </button>
+                  </GlassButton>
                 ))}
               </div>
             </div>
@@ -115,22 +116,22 @@ export function BulkFlagsDialog({
         </div>
 
         <div className="px-5 py-3.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-end gap-2">
-          <button
+          <GlassButton
             type="button"
             disabled={isSubmitting}
             onClick={onClose}
             className="min-h-[40px] px-4 rounded-[10px] border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer"
-          >
+           tint={0.5}>
             বাতিল
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             disabled={isSubmitting}
             onClick={handleApply}
             className="min-h-[40px] px-4 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
-          >
+           material="tinted" tint={0.5}>
             {isSubmitting ? 'আপডেট হচ্ছে...' : 'প্রয়োগ করুন'}
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>
@@ -204,13 +205,13 @@ export function BulkPricingDialog({
               বাল্ক দাম আপডেট ({toBengaliNumber(selectedCount)} টি)
             </h3>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" />
-          </button>
+          </GlassButton>
         </div>
 
         <div className="p-5 space-y-4 text-xs">
@@ -228,7 +229,7 @@ export function BulkPricingDialog({
                   { id: 'both', label: 'উভয় দাম' },
                 ] as const
               ).map((opt) => (
-                <button
+                <GlassButton
                   key={opt.id}
                   type="button"
                   onClick={() => setTarget(opt.id)}
@@ -237,9 +238,9 @@ export function BulkPricingDialog({
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {opt.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
           </div>
@@ -254,7 +255,7 @@ export function BulkPricingDialog({
                   { id: 'round', label: 'রাউন্ড এন্ডিং' },
                 ] as const
               ).map((opt) => (
-                <button
+                <GlassButton
                   key={opt.id}
                   type="button"
                   onClick={() => handleModeChange(opt.id)}
@@ -263,9 +264,9 @@ export function BulkPricingDialog({
                       ? 'bg-[#104b98] text-white border-[#104b98]'
                       : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {opt.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
           </div>
@@ -295,14 +296,14 @@ export function BulkPricingDialog({
               {mode === 'percent' && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {['-20', '-10', '-5', '+5', '+10', '+15'].map((preset) => (
-                    <button
+                    <GlassButton
                       key={preset}
                       type="button"
                       onClick={() => setValueInput(preset)}
                       className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300 hover:border-[#c2410c] cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {preset}%
-                    </button>
+                    </GlassButton>
                   ))}
                 </div>
               )}
@@ -327,22 +328,22 @@ export function BulkPricingDialog({
         </div>
 
         <div className="px-5 py-3.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-end gap-2">
-          <button
+          <GlassButton
             type="button"
             disabled={isSubmitting}
             onClick={onClose}
             className="min-h-[40px] px-4 rounded-[10px] border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer"
-          >
+           tint={0.5}>
             বাতিল
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             disabled={isSubmitting || Boolean(validationError)}
             onClick={handleApply}
             className="min-h-[40px] px-4 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-          >
+           material="tinted" tint={0.5}>
             {isSubmitting ? 'আপডেট হচ্ছে...' : 'দাম আপডেট করুন'}
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>
@@ -388,13 +389,13 @@ export function BulkStockDialog({
               বাল্ক স্টক আপডেট ({toBengaliNumber(selectedCount)} টি)
             </h3>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" />
-          </button>
+          </GlassButton>
         </div>
 
         <div className="p-5 space-y-4 text-xs">
@@ -402,7 +403,7 @@ export function BulkStockDialog({
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">স্কোপ: {scopeSummary}</p>
           )}
           <div className="grid grid-cols-2 gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={() => setMode('set')}
               className={`min-h-[38px] rounded-[10px] border font-semibold cursor-pointer ${
@@ -410,10 +411,10 @@ export function BulkStockDialog({
                   ? 'bg-[#c2410c] text-white border-[#c2410c]'
                   : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300'
               }`}
-            >
+             material="tinted" tint={0.5}>
               নির্দিষ্ট স্টক সেট
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => setMode('adjust')}
               className={`min-h-[38px] rounded-[10px] border font-semibold cursor-pointer ${
@@ -421,9 +422,9 @@ export function BulkStockDialog({
                   ? 'bg-[#104b98] text-white border-[#104b98]'
                   : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300'
               }`}
-            >
+             material="tinted" tint={0.5}>
               যোগ / বিয়োগ (±)
-            </button>
+            </GlassButton>
           </div>
           <div className="space-y-1.5">
             <label className="font-semibold text-zinc-800 dark:text-zinc-200 block">
@@ -449,22 +450,22 @@ export function BulkStockDialog({
         </div>
 
         <div className="px-5 py-3.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-end gap-2">
-          <button
+          <GlassButton
             type="button"
             disabled={isSubmitting}
             onClick={onClose}
             className="min-h-[40px] px-4 rounded-[10px] border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer"
-          >
+           tint={0.5}>
             বাতিল
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             disabled={isSubmitting || Boolean(stockValidationError)}
             onClick={handleApply}
             className="min-h-[40px] px-4 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-          >
+           material="tinted" tint={0.5}>
             {isSubmitting ? 'আপডেট হচ্ছে...' : 'স্টক আপডেট করুন'}
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>
@@ -492,14 +493,14 @@ export function ProductQuickPreviewDrawer({
       >
         <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
           <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">কুইক প্রিভিউ</h3>
-          <button
+          <GlassButton
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
             aria-label="বন্ধ করুন"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" />
-          </button>
+          </GlassButton>
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
@@ -587,28 +588,28 @@ export function ProductQuickPreviewDrawer({
         </div>
 
         <div className="p-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-2">
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               onClose();
               onEdit(product);
             }}
             className="flex-1 min-h-[42px] px-4 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Edit3 className="w-4 h-4" />
             <span>এডিট করুন</span>
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             onClick={() => {
               onClose();
               onClone(product);
             }}
             className="min-h-[42px] px-4 rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Copy className="w-4 h-4" />
             <span>ক্লোন</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>

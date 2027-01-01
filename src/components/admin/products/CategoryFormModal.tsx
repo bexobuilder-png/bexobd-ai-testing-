@@ -4,6 +4,7 @@ import { MainCategorySection, SubCategoryItem, toBengaliNumber } from '../../../
 import { addMainCategory, addSubCategory, editMainCategory, editSubCategory, CreatedCategoryResult, EditSubCategoryResult } from '../../../lib/catalogHierarchyService';
 import { compressImageToBlob, handleHdImageError } from '../../../lib/imageOptimizer';
 import { uploadToSiteAssets } from '../../../lib/storageService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export type CategoryFormSuccessResult = EditSubCategoryResult | CreatedCategoryResult;
 
@@ -193,12 +194,12 @@ export default function CategoryFormModal({
             </div>
           </div>
 
-          <button
+          <GlassButton
             onClick={onClose}
             className="p-1.5 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* FORM BODY */}
@@ -304,14 +305,14 @@ export default function CategoryFormModal({
                   accept="image/*"
                   className="hidden"
                 />
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className="h-9 px-3 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-semibold rounded-[10px] border border-zinc-200 dark:border-zinc-800 flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   <Upload className="w-3.5 h-3.5 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
                   <span>আপলোড</span>
-                </button>
+                </GlassButton>
               </div>
 
               {imageUrl && (
@@ -339,22 +340,22 @@ export default function CategoryFormModal({
 
           {/* FOOTER */}
           <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-end gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={onClose}
               className="h-9 px-4 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 font-semibold rounded-[10px] cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               বাতিল
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="submit"
               disabled={isSubmitting || !nameBn.trim()}
               className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
-            >
+             material="tinted" tint={0.5}>
               <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>{isSubmitting ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
-            </button>
+            </GlassButton>
           </div>
         </form>
 

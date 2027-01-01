@@ -12,6 +12,7 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { sanitizeHref, safeOpenExternal } from '../lib/urlSafety';
 import { getBannerMediaUrl } from '../lib/imageOptimizer';
 import { useAuth } from '../contexts/AuthContext';
+import { GlassButton } from '@/components/liquid-glass';
 
 const SESSION_DISMISS_PREFIX = 'bexo_entry_popup_session_';
 const DAY_DISMISS_PREFIX = 'bexo_entry_popup_day_';
@@ -152,14 +153,14 @@ export function EntryPopupCard({
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <button
+        <GlassButton
           type="button"
           onClick={onClose}
           aria-label="বন্ধ করুন"
           className="absolute top-2.5 right-2.5 z-20 w-10 h-10 rounded-[10px] flex items-center justify-center bg-zinc-950/85 hover:bg-zinc-900 text-white border border-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
+         material="tinted" tint={0.5}>
           <X className="w-5 h-5" strokeWidth={1.75} />
-        </button>
+        </GlassButton>
 
         {linkUrl ? (
           isExternalLink ? (
@@ -177,13 +178,13 @@ export function EntryPopupCard({
               </span>
             </a>
           ) : (
-            <button
+            <GlassButton
               type="button"
               onClick={handleImageClick}
               className="block w-full p-0 border-0 bg-transparent group relative cursor-pointer text-left"
-            >
+             material="tinted" tint={0.5}>
               {signboardImage}
-            </button>
+            </GlassButton>
           )
         ) : (
           signboardImage
@@ -203,14 +204,14 @@ export function EntryPopupCard({
     >
       {effectiveShowImage ? (
         <div className="relative w-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
-          <button
+          <GlassButton
             type="button"
             onClick={onClose}
             aria-label="বন্ধ করুন"
             className="absolute top-2.5 right-2.5 z-20 w-10 h-10 rounded-[10px] flex items-center justify-center bg-zinc-950/85 hover:bg-zinc-900 text-white border border-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
+           material="tinted" tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.75} />
-          </button>
+          </GlassButton>
           {linkUrl ? (
             isExternalLink ? (
               <a
@@ -233,11 +234,11 @@ export function EntryPopupCard({
                 />
               </a>
             ) : (
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleImageClick}
                 className="block w-full p-0 border-0 bg-transparent cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 <img
                   src={popupImageUrl}
                   alt={config.title || 'Announcement'}
@@ -249,7 +250,7 @@ export function EntryPopupCard({
                   onError={() => setImageFailed(true)}
                   className="w-full h-auto max-h-[320px] object-contain bg-white block"
                 />
-              </button>
+              </GlassButton>
             )
           ) : (
             <img
@@ -274,14 +275,14 @@ export function EntryPopupCard({
           ) : (
             <span />
           )}
-          <button
+          <GlassButton
             type="button"
             onClick={onClose}
             aria-label="বন্ধ করুন"
             className="w-10 h-10 rounded-[10px] flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-5 h-5" strokeWidth={1.75} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -353,22 +354,22 @@ export function EntryPopupCard({
                   {config.button_text.trim()}
                 </a>
               ) : (
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleImageClick}
                   className="w-full min-h-[44px] mt-3.5 py-2.5 px-3.5 rounded-[10px] bg-red-600 hover:bg-red-700 text-white text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center"
-                >
+                 size="lg" material="tinted" tint={0.5}>
                   {config.button_text.trim()}
-                </button>
+                </GlassButton>
               )
             ) : (
-              <button
+              <GlassButton
                 type="button"
                 onClick={onClose}
                 className="w-full min-h-[44px] mt-3.5 py-2.5 px-3.5 rounded-[10px] bg-red-600 hover:bg-red-700 text-white text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center"
-              >
+               size="lg" material="tinted" tint={0.5}>
                 {config.button_text.trim()}
-              </button>
+              </GlassButton>
             ))}
 
           {config.footer_text.trim() && (

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, ArrowRightLeft, FolderInput, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { MainCategorySection, toBengaliNumber } from '../../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface CategoryMoveModalProps {
   isOpen: boolean;
@@ -79,12 +80,12 @@ export default function CategoryMoveModal({
             </div>
           </div>
 
-          <button
+          <GlassButton
             onClick={onClose}
             className="p-1.5 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* BODY */}
@@ -150,15 +151,15 @@ export default function CategoryMoveModal({
 
           {/* FOOTER */}
           <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-end gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={onClose}
               className="h-9 px-4 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 font-semibold rounded-[10px] cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               বাতিল
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="submit"
               disabled={isSubmitting || !selectedMainId}
               className={`h-9 px-5 text-white font-semibold rounded-[10px] transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 ${
@@ -166,7 +167,7 @@ export default function CategoryMoveModal({
                   ? 'bg-rose-600 hover:bg-rose-700'
                   : 'bg-[#c2410c] hover:bg-[#9a3412]'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>
                 {isSubmitting
@@ -175,7 +176,7 @@ export default function CategoryMoveModal({
                   ? 'ট্র্যান্সফার করে ডিলিট করুন'
                   : 'স্থানান্তরিত করুন'}
               </span>
-            </button>
+            </GlassButton>
           </div>
         </form>
 

@@ -37,6 +37,7 @@ import {
 } from '../../lib/productsService';
 import { extractPostImages } from '../../lib/postGrouping';
 import { slugMatchesSegment } from '../../lib/productScopeFilter';
+import { GlassButton, GlassLayer } from '@/components/liquid-glass';
 
 interface ProductFeedProps {
   products: CatalogProduct[];
@@ -310,7 +311,7 @@ export default function ProductFeed({
       {/* 1. TOP DUAL FEED SWITCHER                                             */}
       {/* ===================================================================== */}
       <div className="grid grid-cols-2 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] p-1 gap-1 mt-1">
-        <button
+        <GlassButton
           type="button"
           onClick={() => {
             if (activeFeedMode !== 'new') {
@@ -322,7 +323,7 @@ export default function ProductFeed({
               ? 'bg-[#104b98] text-white'
               : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <span
             className={`w-5 h-5 rounded-md flex items-center justify-center font-bold text-xs shrink-0 ${
               activeFeedMode === 'new'
@@ -333,9 +334,9 @@ export default function ProductFeed({
             f
           </span>
           <span className="truncate">নতুন পোস্ট</span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => {
             if (activeFeedMode !== 'boosting') {
@@ -347,10 +348,10 @@ export default function ProductFeed({
               ? 'bg-[#c2410c] text-white'
               : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <Store className="w-4 h-4 shrink-0" strokeWidth={1.5} />
           <span className="truncate">বুস্টিং পোস্ট</span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* ===================================================================== */}
@@ -358,20 +359,20 @@ export default function ProductFeed({
       {/* ===================================================================== */}
       <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl px-2.5 py-2 sm:px-3 sm:py-2.5">
         <div className="flex items-center gap-1.5">
-          <button
+          <GlassButton
             type="button"
             onClick={() => scrollContainer(catScrollRef, 'left')}
             className="hidden sm:flex w-7 h-7 rounded-[8px] items-center justify-center text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
             aria-label="পূর্ববর্তী ক্যাটাগরি"
-          >
+           size="sm" tint={0.5}>
             <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
 
           <div
             ref={catScrollRef}
             className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 scroll-smooth flex-1"
           >
-            <button
+            <GlassButton
               type="button"
               onClick={() => updateFeedFilterParams('all', 'all')}
               className={`px-3.5 py-1.5 rounded-[8px] text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors border ${
@@ -379,14 +380,14 @@ export default function ProductFeed({
                   ? 'bg-[#c2410c] border-[#c2410c] text-white'
                   : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700'
               }`}
-            >
+             material="tinted" tint={0.5}>
               সব
-            </button>
+            </GlassButton>
 
             {dynamicCategories.map((cat) => {
               const isSelected = selectedCategoryId === cat.id;
               return (
-                <button
+                <GlassButton
                   key={cat.id}
                   type="button"
                   onClick={() => updateFeedFilterParams(cat.id, 'all')}
@@ -395,21 +396,21 @@ export default function ProductFeed({
                       ? 'bg-[#c2410c] border-[#c2410c] text-white'
                       : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {cat.nameBn || cat.name}
-                </button>
+                </GlassButton>
               );
             })}
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => scrollContainer(catScrollRef, 'right')}
             className="hidden sm:flex w-7 h-7 rounded-[8px] items-center justify-center text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
             aria-label="পরবর্তী ক্যাটাগরি"
-          >
+           size="sm" tint={0.5}>
             <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -420,7 +421,7 @@ export default function ProductFeed({
         <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-2 sm:p-2.5">
           <div className="flex items-stretch gap-2">
             {/* 'সব' Subcategory Button */}
-            <button
+            <GlassButton
               type="button"
               onClick={() => updateFeedFilterParams(selectedCategoryId, 'all')}
               className={`w-12 sm:w-14 rounded-[10px] text-xs sm:text-[13px] font-bold shrink-0 flex items-center justify-center cursor-pointer transition-colors border ${
@@ -428,9 +429,9 @@ export default function ProductFeed({
                   ? 'bg-[#c2410c] border-[#c2410c] text-white'
                   : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700'
               }`}
-            >
+             material="tinted" tint={0.5}>
               সব
-            </button>
+            </GlassButton>
 
             <div
               ref={subcatScrollRef}
@@ -469,30 +470,30 @@ export default function ProductFeed({
             </p>
             <div className="mt-5 flex items-center justify-center gap-2.5 flex-wrap">
               {(selectedCategoryId !== 'all' || selectedSubcategoryId !== 'all') && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => updateFeedFilterParams('all', 'all')}
                   className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs sm:text-sm font-semibold rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   সব পোস্ট দেখুন
-                </button>
+                </GlassButton>
               )}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => navigate('/dashboard/products')}
                 className="px-4 py-2 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs sm:text-sm font-semibold rounded-[10px] transition-colors cursor-pointer inline-flex items-center gap-1.5"
-              >
+               material="tinted" tint={0.5}>
                 <span>সকল প্রোডাক্টস</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
               {onRefresh && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={onRefresh}
                   className="px-4 py-2 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs sm:text-sm font-semibold rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   রিফ্রেশ করুন
-                </button>
+                </GlassButton>
               )}
             </div>
           </div>
@@ -520,6 +521,7 @@ export default function ProductFeed({
 
             return (
               <article
+                data-glass-host=""
                 key={product.post_key || product.id}
                 onClick={() => {
                   if (onProductClick) {
@@ -530,6 +532,7 @@ export default function ProductFeed({
                 }}
                 className="reveal bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl overflow-hidden transition-colors cursor-pointer"
               >
+                <GlassLayer tint={0.5} swell={false} />
                 {/* Post Header */}
                 <div className="p-3.5 sm:p-5 pb-3">
                   <div className="flex items-start justify-between gap-2">
@@ -633,40 +636,40 @@ export default function ProductFeed({
 
                   {/* Action Chips Row: [READ MORE] & [IMAGE] */}
                   <div className="flex items-center flex-wrap gap-2">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         openPostModal(product, null);
                       }}
                       className="px-3 py-1.5 bg-[#104b98] hover:bg-[#0d3e7e] text-white rounded-[8px] text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />
                       <span>READ MORE</span>
-                    </button>
+                    </GlassButton>
 
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={(e) => handleDownloadAllImages(product, e)}
                       disabled={downloadingId === product.id || allImages.length === 0}
                       className="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
-                    >
+                     material="tinted" tint={0.5}>
                       <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
                       <span>{downloadingId === product.id ? 'DOWNLOADING...' : 'IMAGE'}</span>
-                    </button>
+                    </GlassButton>
 
                     {extraCount > 0 && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           openPostModal(product, null);
                         }}
                         className="ml-auto px-2.5 py-1.5 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-[11px] font-semibold inline-flex items-center gap-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer tabular-nums"
-                      >
+                       material="tinted" tint={0.5}>
                         <Images className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>মোট {toBengaliNumber(allImages.length)}টি ছবি</span>
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
                 </div>
@@ -731,14 +734,14 @@ export default function ProductFeed({
 
         {hasMore && onLoadMore && !isLoading && (
           <div className="flex justify-center pt-2">
-            <button
+            <GlassButton
               type="button"
               onClick={onLoadMore}
               disabled={isLoadingMore}
               className="px-6 py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-60"
-            >
+             material="tinted" tint={0.5}>
               {isLoadingMore ? 'লোড হচ্ছে...' : 'আরও পোস্ট দেখুন'}
-            </button>
+            </GlassButton>
           </div>
         )}
       </div>
@@ -773,7 +776,7 @@ function SubCategoryTabItem({
   const [imgError, setImgError] = useState(false);
 
   return (
-    <button
+    <GlassButton
       type="button"
       onClick={onSelect}
       className={`w-20 sm:w-24 p-1.5 flex flex-col items-center justify-between shrink-0 rounded-[10px] border transition-colors cursor-pointer group ${
@@ -781,7 +784,7 @@ function SubCategoryTabItem({
           ? 'border-[#c2410c] bg-orange-50/40 dark:bg-orange-950/20'
           : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900'
       }`}
-    >
+     material="tinted" tint={0.5}>
       <div className="w-full h-14 sm:h-16 rounded-lg overflow-hidden flex items-center justify-center bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 relative p-1">
         {sub.image && !imgError ? (
           <img
@@ -813,6 +816,6 @@ function SubCategoryTabItem({
       >
         {sub.name}
       </span>
-    </button>
+    </GlassButton>
   );
 }

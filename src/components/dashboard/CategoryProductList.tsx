@@ -35,6 +35,7 @@ import TypewriterLoader from '../ui/TypewriterLoader';
 import PublicProductImageOverlay from '../ui/PublicProductImageOverlay';
 import LockedPriceTag from '../ui/LockedPriceTag';
 import PriceUnlockModal, { type UnlockTargetProduct } from '../ui/PriceUnlockModal';
+import { GlassButton } from '@/components/liquid-glass';
 
 export type CategoryListSortBy =
   | 'default'
@@ -394,7 +395,7 @@ function ProductListCard({
             mode === 'compact' ? 'mt-1.5 pt-0.5' : 'mt-1.5'
           }`}
         >
-          <button
+          <GlassButton
             type="button"
             onClick={(e) => {
               e.preventDefault();
@@ -404,9 +405,9 @@ function ProductListCard({
             aria-label="ডাউনলোড"
             className="h-8 sm:h-9 w-full bg-gradient-to-b from-[#1d63c4] via-[#104b98] to-[#0b3a75] hover:from-[#2270db] hover:to-[#092f61] border border-[#0b3a75] shadow-[0_2px_0_rgba(11,58,117,0.65),0_3px_8px_rgba(16,75,152,0.22)] active:translate-y-[1px] text-white rounded-[8px] flex items-center justify-center transition-all cursor-pointer touch-manipulation"
             title="ডাউনলোড"
-          >
+           size="sm" material="tinted" tint={0.5}>
             <Download className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
-          </button>
+          </GlassButton>
 
           <div
             role="button"
@@ -683,15 +684,15 @@ export default function CategoryProductList({
       <div className="rounded-2xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 px-3.5 sm:px-5 py-3">
         <div className="flex items-center justify-between gap-2.5 sm:gap-4">
           {!hideBackBtn ? (
-            <button
+            <GlassButton
               type="button"
               onClick={onBack}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-[#c2410c]/50 hover:text-[#c2410c] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
               aria-label="ফিরে যান"
               title="সকল ক্যাটাগরি"
-            >
+             material="tinted" tint={0.5}>
               <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           ) : (
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[#c2410c] flex items-center justify-center shrink-0">
               <Shirt className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} />
@@ -771,7 +772,7 @@ export default function CategoryProductList({
                     : []),
                 ] as { value: CategoryListSortBy; label: string }[]
               ).map((opt) => (
-                <button
+                <GlassButton
                   key={opt.value}
                   type="button"
                   onClick={() => setSortBy(opt.value)}
@@ -780,9 +781,9 @@ export default function CategoryProductList({
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {opt.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
           )}
@@ -796,7 +797,7 @@ export default function CategoryProductList({
             ref={pillsScrollRef}
             className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1"
           >
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 if (onShowAllInCategory) {
@@ -810,16 +811,16 @@ export default function CategoryProductList({
                   ? 'bg-[#c2410c] text-white border-[#c2410c] font-semibold'
                   : 'bg-white dark:bg-[#111113] text-zinc-800 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 font-medium'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <LayoutGrid className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
               <span>সবগুলো</span>
-            </button>
+            </GlassButton>
 
             {subcategories.map((sub) => {
               const isSelected = subcategory?.id === sub.id;
               const pillLabel = sanitizeName(sub.name);
               return (
-                <button
+                <GlassButton
                   key={sub.id}
                   type="button"
                   onClick={() => {
@@ -832,7 +833,7 @@ export default function CategoryProductList({
                       ? 'bg-[#c2410c] text-white border-[#c2410c] font-semibold'
                       : 'bg-white dark:bg-[#111113] text-zinc-800 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 font-medium'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {sub.image && (
                     <img
                       src={getCategoryMediaUrl(sub.image)}
@@ -847,20 +848,20 @@ export default function CategoryProductList({
                     />
                   )}
                   <span>{pillLabel}</span>
-                </button>
+                </GlassButton>
               );
             })}
           </div>
 
           {subcategories.length > 2 && (
-            <button
+            <GlassButton
               type="button"
               onClick={scrollPillsRight}
               className="w-8 h-8 rounded-[10px] bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center shrink-0 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
               aria-label="আরও দেখুন"
-            >
+             size="sm" material="tinted" tint={0.5}>
               <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           )}
         </div>
 
@@ -882,7 +883,7 @@ export default function CategoryProductList({
           </select>
 
           <div className="flex items-center bg-white dark:bg-[#111113] p-0.5 rounded-[10px] border border-zinc-200 dark:border-zinc-800 shrink-0">
-            <button
+            <GlassButton
               type="button"
               onClick={() => setViewMode('compact')}
               className={`p-1.5 rounded-[8px] text-xs transition-colors cursor-pointer ${
@@ -891,10 +892,10 @@ export default function CategoryProductList({
                   : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
               }`}
               title="৩ কলাম গ্রিড"
-            >
+             material="tinted" tint={0.5}>
               <LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.5} />
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-[8px] text-xs transition-colors cursor-pointer ${
@@ -903,9 +904,9 @@ export default function CategoryProductList({
                   : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400'
               }`}
               title="বিস্তারিত গ্রিড"
-            >
+             material="tinted" tint={0.5}>
               <Grid className="w-3.5 h-3.5" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>
@@ -980,13 +981,13 @@ export default function CategoryProductList({
           <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto mb-4">
             এই ক্যাটাগরিতে বর্তমানে কোনো প্রোডাক্ট পাওয়া যায়নি। অন্য ক্যাটাগরি বা সার্চ কীওয়ার্ড চেষ্টা করুন।
           </p>
-          <button
+          <GlassButton
             type="button"
             onClick={onBack}
             className="px-5 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-          >
+           material="tinted" tint={0.5}>
             ← সকল ক্যাটাগরিতে ফিরে যান
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -994,7 +995,7 @@ export default function CategoryProductList({
       {totalPages > 1 && (
         <div className="flex flex-col items-center justify-center gap-2 py-2 sm:py-3">
           <div className="flex items-center justify-center gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={() => handlePageChange(safePage - 1)}
               disabled={safePage <= 1 || isLoading}
@@ -1004,12 +1005,12 @@ export default function CategoryProductList({
                   : 'bg-white dark:bg-[#111113] border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c] text-zinc-900 dark:text-white cursor-pointer'
               }`}
               aria-label="পূর্ববর্তী পৃষ্ঠা"
-            >
+             material="tinted" tint={0.5}>
               <ChevronsLeft className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               <span>পূর্ববর্তী</span>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => handlePageChange(safePage + 1)}
               disabled={safePage >= totalPages || isLoading}
@@ -1019,10 +1020,10 @@ export default function CategoryProductList({
                   : 'bg-[#c2410c] hover:bg-[#9a3412] text-white cursor-pointer'
               }`}
               aria-label="পরবর্তী পৃষ্ঠা"
-            >
+             material="tinted" tint={0.5}>
               <span>পরবর্তী</span>
               <ChevronsRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
 
           <p className="text-xs sm:text-[13px] font-medium text-zinc-600 dark:text-zinc-400 tabular-nums">

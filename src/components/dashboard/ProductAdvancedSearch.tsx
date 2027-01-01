@@ -30,6 +30,7 @@ import {
   scoreVisualMatchBrowser,
   type SerializedClientVisualFingerprint
 } from '../../lib/clientVisualFingerprint';
+import { GlassButton, GlassTabs } from '@/components/liquid-glass';
 
 interface ProductAdvancedSearchProps {
   initialQuery?: string;
@@ -758,61 +759,20 @@ export default function ProductAdvancedSearch({
       {/* Main Unified Search Card (Matches BexoBD Blue/White Visual System) */}
       <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
         {/* Top 3-Tab Strip */}
-        <div
-          role="tablist"
-          aria-label="প্রোডাক্ট সার্চ অপশন"
-          className="grid grid-cols-3 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113]"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'image'}
-            onClick={() => handleTabSwitch('image')}
-            className={`py-3.5 px-2 text-center text-xs sm:text-sm transition-colors relative cursor-pointer ${
-              activeTab === 'image'
-                ? 'text-[#c2410c] dark:text-orange-400 font-semibold'
-                : 'text-zinc-600 dark:text-zinc-400 font-medium hover:text-zinc-900 dark:hover:text-zinc-200'
-            }`}
-          >
-            <span>ছবি দিয়ে সার্চ</span>
-            {activeTab === 'image' && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-4/5 max-w-[140px] bg-[#c2410c] dark:bg-orange-400" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'name'}
-            onClick={() => handleTabSwitch('name')}
-            className={`py-3.5 px-2 text-center text-xs sm:text-sm transition-colors relative cursor-pointer ${
-              activeTab === 'name'
-                ? 'text-[#c2410c] dark:text-orange-400 font-semibold'
-                : 'text-zinc-600 dark:text-zinc-400 font-medium hover:text-zinc-900 dark:hover:text-zinc-200'
-            }`}
-          >
-            <span>নাম দিয়ে সার্চ</span>
-            {activeTab === 'name' && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-4/5 max-w-[140px] bg-[#c2410c] dark:bg-orange-400" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'sku'}
-            onClick={() => handleTabSwitch('sku')}
-            className={`py-3.5 px-2 text-center text-xs sm:text-sm transition-colors relative cursor-pointer ${
-              activeTab === 'sku'
-                ? 'text-[#c2410c] dark:text-orange-400 font-semibold'
-                : 'text-zinc-600 dark:text-zinc-400 font-medium hover:text-zinc-900 dark:hover:text-zinc-200'
-            }`}
-          >
-            <span>SKU দিয়ে সার্চ</span>
-            {activeTab === 'sku' && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-4/5 max-w-[140px] bg-[#c2410c] dark:bg-orange-400" />
-            )}
-          </button>
+        <div className="border-b border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-[#111113]/50 px-2 py-2">
+          <GlassTabs
+            aria-label="প্রোডাক্ট সার্চ অপশন"
+            value={activeTab}
+            onValueChange={handleTabSwitch}
+            size="lg"
+            highlightClassName="bg-[#c2410c]/50"
+            className="w-full justify-between"
+            options={[
+              { value: 'image', label: 'ছবি দিয়ে সার্চ' },
+              { value: 'name', label: 'নাম দিয়ে সার্চ' },
+              { value: 'sku', label: 'SKU দিয়ে সার্চ' },
+            ]}
+          />
         </div>
 
         {/* Form Body */}
@@ -846,14 +806,14 @@ export default function ProductAdvancedSearch({
                         className="w-full px-3 py-2 text-xs rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#c2410c]"
                       />
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleClearImage}
                       className="p-2 text-zinc-500 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400 rounded-lg transition-colors cursor-pointer shrink-0"
                       title="ছবি বাদ দিন"
-                    >
+                     tint={0.5}>
                       <X className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                 ) : (
                   <label
@@ -896,11 +856,11 @@ export default function ProductAdvancedSearch({
                 </p>
               )}
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isSearching}
                 className="w-full py-3 sm:py-3.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] transition-colors cursor-pointer text-sm inline-flex items-center justify-center gap-2 disabled:opacity-60"
-              >
+               material="tinted" tint={0.5}>
                 {isSearching ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -912,7 +872,7 @@ export default function ProductAdvancedSearch({
                     <span>এখনই খুঁজুন</span>
                   </>
                 )}
-              </button>
+              </GlassButton>
             </div>
           )}
 
@@ -937,14 +897,14 @@ export default function ProductAdvancedSearch({
                     className="w-full px-4 py-3 pr-10 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:border-[#c2410c] focus:bg-white dark:focus:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden text-sm transition-colors"
                   />
                   {nameInput && (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setNameInput('')}
                       aria-label="লেখা মুছুন"
                       className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
-                    >
+                     tint={0.5}>
                       <X className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   )}
                 </div>
               </div>
@@ -956,11 +916,11 @@ export default function ProductAdvancedSearch({
                 </p>
               )}
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isSearching}
                 className="w-full py-3 sm:py-3.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] transition-colors cursor-pointer text-sm inline-flex items-center justify-center gap-2 disabled:opacity-60"
-              >
+               material="tinted" tint={0.5}>
                 {isSearching ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -972,7 +932,7 @@ export default function ProductAdvancedSearch({
                     <span>এখনই খুঁজুন</span>
                   </>
                 )}
-              </button>
+              </GlassButton>
             </div>
           )}
 
@@ -997,14 +957,14 @@ export default function ProductAdvancedSearch({
                     className="w-full px-4 py-3 pr-10 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:border-[#c2410c] focus:bg-white dark:focus:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden text-sm transition-colors"
                   />
                   {skuInput && (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setSkuInput('')}
                       aria-label="SKU মুছুন"
                       className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
-                    >
+                     tint={0.5}>
                       <X className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   )}
                 </div>
               </div>
@@ -1016,11 +976,11 @@ export default function ProductAdvancedSearch({
                 </p>
               )}
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isSearching}
                 className="w-full py-3 sm:py-3.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] transition-colors cursor-pointer text-sm inline-flex items-center justify-center gap-2 disabled:opacity-60"
-              >
+               material="tinted" tint={0.5}>
                 {isSearching ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -1032,7 +992,7 @@ export default function ProductAdvancedSearch({
                     <span>এখনই খুঁজুন</span>
                   </>
                 )}
-              </button>
+              </GlassButton>
             </div>
           )}
         </form>
@@ -1099,13 +1059,13 @@ export default function ProductAdvancedSearch({
                   </span>
                 )}
               </h3>
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleResetSearch}
                 className="text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer"
-              >
+               tint={0.5}>
                 নতুন সার্চ করুন
-              </button>
+              </GlassButton>
             </div>
           )}
 
@@ -1238,19 +1198,19 @@ export default function ProductAdvancedSearch({
                       </div>
 
                       <div className="mt-3 pt-2 flex items-center gap-1.5">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
                             handleProductNavigate(product);
                           }}
                           className="flex-1 py-1.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-[#c2410c] hover:text-white dark:hover:bg-[#c2410c] text-zinc-800 dark:text-zinc-200 font-semibold rounded-[8px] text-[11px] transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                        >
+                         material="tinted" tint={0.5}>
                           <span>বিস্তারিত</span>
                           <ArrowRight className="w-3 h-3" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                         {onAddToCart && !isStockOut && (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -1258,9 +1218,9 @@ export default function ProductAdvancedSearch({
                             }}
                             title="কার্টে যোগ করুন"
                             className="p-1.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[8px] transition-colors cursor-pointer shrink-0"
-                          >
+                           material="tinted" tint={0.5}>
                             <ShoppingCart className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         )}
                       </div>
                     </div>
@@ -1272,14 +1232,14 @@ export default function ProductAdvancedSearch({
 
           {!isSearching && hasSearched && hasMoreResults && activeTab !== 'image' && (
             <div className="flex justify-center pt-2">
-              <button
+              <GlassButton
                 type="button"
                 disabled={isLoadingMore}
                 onClick={() => executeSearch(activeTab, activeTab === 'name' ? nameInput : skuInput, searchPage + 1, true)}
                 className="px-6 py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm cursor-pointer disabled:opacity-60 transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 {isLoadingMore ? 'লোড হচ্ছে...' : 'আরও প্রোডাক্ট দেখুন'}
-              </button>
+              </GlassButton>
             </div>
           )}
 

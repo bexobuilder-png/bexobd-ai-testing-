@@ -644,7 +644,7 @@ export default function NotificationBell() {
     const IconComp = visual.icon;
 
     return (
-      <button
+      <GlassButton
         key={notif.id}
         type="button"
         onClick={() => handleOpenNotification(notif)}
@@ -653,7 +653,7 @@ export default function NotificationBell() {
             ? 'bg-orange-50/70 dark:bg-orange-950/20 hover:bg-orange-50 dark:hover:bg-orange-950/30'
             : 'bg-white dark:bg-[#111113] hover:bg-zinc-50 dark:hover:bg-zinc-900'
         }`}
-      >
+       material="tinted" tint={0.5}>
         <div
           className={`w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 mt-0.5 ${visual.iconWrap}`}
         >
@@ -695,7 +695,7 @@ export default function NotificationBell() {
             </span>
           </div>
         </div>
-      </button>
+      </GlassButton>
     );
   };
 
@@ -718,7 +718,7 @@ export default function NotificationBell() {
         size="sm"
         material="tinted"
         pull={false}
-      >
+       tint={0.5}>
         <Bell className="w-[18px] h-[18px] sm:w-5 sm:h-5" strokeWidth={1.5} />
         {unreadCount > 0 && (
           <span className="notif-badge tabular-nums">
@@ -745,11 +745,11 @@ export default function NotificationBell() {
             );
           })()}
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => handleOpenNotification(liveToast)}
             className="flex-1 min-w-0 text-left cursor-pointer"
-          >
+           tint={0.5}>
             <p className="text-xs font-bold text-zinc-900 dark:text-white leading-snug line-clamp-1">
               {liveToast.title}
             </p>
@@ -758,16 +758,16 @@ export default function NotificationBell() {
                 {liveToast.body}
               </p>
             )}
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => setLiveToast(null)}
             className="p-1 rounded-[8px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
             aria-label="বন্ধ করুন"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -809,33 +809,33 @@ export default function NotificationBell() {
                 </p>
               )}
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={handleDismissPushPrompt}
               className="p-1 rounded-[8px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
               aria-label="বন্ধ করুন"
-            >
+             tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
 
           <div className="flex items-center justify-end gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={handleDismissPushPrompt}
               className="px-3 py-1.5 rounded-[10px] text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-            >
+             tint={0.5}>
               এখন না
-            </button>
+            </GlassButton>
             {pushSupported && !showIosInstallHint && pushPermission === 'default' && (
-              <button
+              <GlassButton
                 type="button"
                 disabled={subscribingPush}
                 onClick={() => void handleEnablePush()}
                 className="px-3.5 py-1.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
-              >
+               material="tinted" tint={0.5}>
                 {subscribingPush ? 'চালু হচ্ছে...' : 'চালু করুন'}
-              </button>
+              </GlassButton>
             )}
           </div>
         </div>
@@ -862,15 +862,15 @@ export default function NotificationBell() {
             </div>
 
             {unreadCount > 0 && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => void handleMarkAllRead()}
                 disabled={markingAll}
                 className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer disabled:opacity-50 shrink-0"
-              >
+               tint={0.5}>
                 <CheckCheck className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>সব পঠিত করুন</span>
-              </button>
+              </GlassButton>
             )}
           </div>
 
@@ -945,12 +945,12 @@ export default function NotificationBell() {
               const guide = getBrowserSettingsGuide();
               return (
                 <div className="space-y-2">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => void handleDeniedWarningClick(false)}
                     disabled={checkingPerm}
                     className="w-full text-left text-[11px] text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 flex items-center justify-between gap-2 cursor-pointer group transition-colors disabled:opacity-60"
-                  >
+                   tint={0.5}>
                     <span className="flex items-center gap-1.5 font-semibold min-w-0">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
                       <span className="underline decoration-rose-400/70 underline-offset-2">
@@ -961,7 +961,7 @@ export default function NotificationBell() {
                       <Settings className="w-3 h-3" strokeWidth={1.5} />
                       <span>সেটিংস</span>
                     </span>
-                  </button>
+                  </GlassButton>
 
                   {showDeniedHelp && (
                     <div className="rounded-xl bg-rose-50/90 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-900/70 p-2.5 text-[11px] text-zinc-700 dark:text-zinc-200 space-y-2">
@@ -988,11 +988,11 @@ export default function NotificationBell() {
 
                       <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                         {guide.settingsUrl && (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => handleCopyBrowserSettingsUrl(guide.settingsUrl!)}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-[10px] font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer transition-colors"
-                          >
+                           material="tinted" tint={0.5}>
                             {copiedSettingsUrl ? (
                               <>
                                 <Check className="w-3 h-3 text-emerald-600" strokeWidth={1.5} />
@@ -1004,17 +1004,17 @@ export default function NotificationBell() {
                                 <span>সেটিংস লিংক কপি করুন</span>
                               </>
                             )}
-                          </button>
+                          </GlassButton>
                         )}
-                        <button
+                        <GlassButton
                           type="button"
                           disabled={checkingPerm}
                           onClick={() => void handleDeniedWarningClick(true)}
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-[10px] font-semibold cursor-pointer transition-colors disabled:opacity-60"
-                        >
+                         material="tinted" tint={0.5}>
                           <RefreshCw className={`w-3 h-3 ${checkingPerm ? 'animate-spin' : ''}`} strokeWidth={1.5} />
                           <span>{checkingPerm ? 'যাচাই হচ্ছে...' : 'এলাও করেছি, চেক করুন'}</span>
-                        </button>
+                        </GlassButton>
                       </div>
                     </div>
                   )}
@@ -1025,14 +1025,14 @@ export default function NotificationBell() {
                 <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-300 truncate">
                   ট্যাব বন্ধ থাকলেও আপডেট পেতে পুশ চালু করুন
                 </span>
-                <button
+                <GlassButton
                   type="button"
                   disabled={subscribingPush}
                   onClick={() => void handleEnablePush()}
                   className="px-2.5 py-1 rounded-[8px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-[11px] font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-60"
-                >
+                 material="tinted" tint={0.5}>
                   {subscribingPush ? 'চালু হচ্ছে...' : 'পুশ চালু করুন'}
-                </button>
+                </GlassButton>
               </div>
             ) : hasPushSubscription === true ? (
               <p className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
@@ -1044,14 +1044,14 @@ export default function NotificationBell() {
                 <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400 truncate">
                   ফোনে পুশ চালু করা যায়নি — আবার চেষ্টা করুন
                 </span>
-                <button
+                <GlassButton
                   type="button"
                   disabled={subscribingPush}
                   onClick={() => void handleEnablePush()}
                   className="px-2.5 py-1 rounded-[8px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-[11px] font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-60"
-                >
+                 material="tinted" tint={0.5}>
                   {subscribingPush ? 'চালু হচ্ছে...' : 'আবার চেষ্টা করুন'}
-                </button>
+                </GlassButton>
               </div>
             ) : (
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
@@ -1111,14 +1111,14 @@ export default function NotificationBell() {
                           </p>
                         </div>
                       </div>
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setDetailNotification(null)}
                         className="p-1.5 rounded-[8px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
                         aria-label="বন্ধ করুন"
-                      >
+                       tint={0.5}>
                         <X className="w-4 h-4" strokeWidth={1.5} />
-                      </button>
+                      </GlassButton>
                     </div>
 
                     <div className="px-4 py-4 max-h-[60vh] overflow-y-auto custom-scrollbar">
@@ -1129,25 +1129,25 @@ export default function NotificationBell() {
 
                     <div className="px-4 py-3 border-t border-zinc-200 dark:border-zinc-800 bg-[#fafaf9] dark:bg-zinc-900/60 flex items-center justify-end gap-2">
                       {hasSeparateTarget && detailTargetUrl && (
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => {
                             setDetailNotification(null);
                             navigateToNotificationUrl(detailTargetUrl);
                           }}
                           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold transition-colors cursor-pointer"
-                        >
+                         material="tinted" tint={0.5}>
                           <span>সংশ্লিষ্ট পেজে যান</span>
                           <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       )}
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setDetailNotification(null)}
                         className="px-4 py-2 rounded-[10px] bg-zinc-200/80 dark:bg-zinc-800 hover:bg-zinc-300/80 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
-                      >
+                       material="tinted" tint={0.5}>
                         বন্ধ করুন
-                      </button>
+                      </GlassButton>
                     </div>
                   </>
                 );

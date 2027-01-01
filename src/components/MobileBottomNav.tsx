@@ -285,7 +285,7 @@ export default function MobileBottomNav() {
                 material="tinted"
                 pull={false}
                 className="!h-full !min-h-[48px] !w-full !gap-0 !px-0 !py-1 !flex-col rounded-[10px]"
-              >
+               tint={0.5}>
                 <Link
                   to={item.path}
                   onClick={(e) => {

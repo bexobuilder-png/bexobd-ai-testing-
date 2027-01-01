@@ -37,6 +37,7 @@ import { safeOpenExternal } from '../../lib/urlSafety';
 import { getRevealStaggerDelay } from '../ui/ScrollRevealObserver';
 import { CatalogProduct } from '../../data/categoryCatalog';
 import { emitAddedToCartToast } from '../ui/AddedToCartToastCard';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface ServiceItem {
   id: string;
@@ -348,13 +349,13 @@ export default function ServiceGrid() {
   };
 
   const renderServiceCard = (item: ServiceItem, idx: number) => (
-    <button
+    <GlassButton
       key={item.id}
       type="button"
       onClick={() => handleCardClick(item)}
       style={getRevealStaggerDelay(idx, 4)}
       className="reveal relative flex flex-col items-center justify-center text-center p-2 min-[360px]:p-2.5 sm:p-3 rounded-xl bg-[#fafaf9] dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 hover:bg-white dark:hover:bg-zinc-900 transition-colors cursor-pointer group w-full min-h-[90px] min-[360px]:min-h-[96px] sm:min-h-[102px] lg:min-h-[92px]"
-    >
+     material="tinted" tint={0.5}>
       {item.badge && (
         <span className="absolute -top-1.5 -right-1 bg-[#c2410c] text-white text-[9px] min-[360px]:text-[10px] font-semibold px-1.5 py-0.5 rounded-md z-10">
           {item.badge}
@@ -369,7 +370,7 @@ export default function ServiceGrid() {
         <div>{item.line1}</div>
         {item.line2 && <div>{item.line2}</div>}
       </div>
-    </button>
+    </GlassButton>
   );
 
   return (
@@ -417,13 +418,13 @@ export default function ServiceGrid() {
                   </p>
                 </div>
               </div>
-              <button 
+              <GlassButton 
                 type="button"
                 onClick={() => setActiveModal(null)} 
                 className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 rounded-lg cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="p-3 bg-[#fafaf9] dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-xs flex items-center gap-2 mb-4 text-zinc-700 dark:text-zinc-300">
@@ -549,20 +550,20 @@ export default function ServiceGrid() {
                 </a>
               )}
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setActiveModal(null);
                   navigate('/dashboard/support/tickets');
                 }}
                 className="w-full flex items-center justify-between p-3.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] transition-colors cursor-pointer font-semibold text-sm"
-              >
+               material="tinted" tint={0.5}>
                 <div className="flex items-center gap-2.5">
                   <MessageSquare className="w-5 h-5" strokeWidth={1.5} />
                   <span>সাপোর্ট টিকিট ওপেন করুন (ইন-অ্যাপ লাইভ চ্যাট)</span>
                 </div>
                 <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>
@@ -579,12 +580,12 @@ export default function ServiceGrid() {
                 </div>
                 <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">প্রোডাক্ট অনুসন্ধান</h3>
               </div>
-              <button 
+              <GlassButton 
                 onClick={() => setActiveModal(null)}
                 className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 rounded-lg cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
             <ProductAdvancedSearch
               onAddToCart={handleAddToCartFromSearchModal}
@@ -599,9 +600,9 @@ export default function ServiceGrid() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-xl text-center">
             <div className="flex justify-end">
-              <button onClick={() => setActiveModal(null)} className="p-1.5 text-zinc-400 hover:text-zinc-700 rounded-lg cursor-pointer">
+              <GlassButton onClick={() => setActiveModal(null)} className="p-1.5 text-zinc-400 hover:text-zinc-700 rounded-lg cursor-pointer" tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
             
             <div className="py-4">
@@ -617,12 +618,12 @@ export default function ServiceGrid() {
             </div>
 
             <div className="pt-4">
-              <button 
+              <GlassButton 
                 onClick={() => setActiveModal(null)}
                 className="w-full py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-center cursor-pointer transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 ঠিক আছে
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>
@@ -642,13 +643,13 @@ export default function ServiceGrid() {
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">অথরাইজড ভেন্ডর এবং স্পেশাল অফারসমূহ</p>
                 </div>
               </div>
-              <button 
+              <GlassButton 
                 type="button"
                 onClick={() => setActiveModal(null)} 
                 className="p-2 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 rounded-[10px] bg-zinc-100 dark:bg-zinc-800 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 <X className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="rounded-xl overflow-hidden mb-5 border border-zinc-200 dark:border-zinc-800">
@@ -669,13 +670,13 @@ export default function ServiceGrid() {
               </p>
             </div>
 
-            <button 
+            <GlassButton 
               type="button"
               onClick={() => setActiveModal(null)}
               className="w-full py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs sm:text-sm transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               বন্ধ করুন
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}

@@ -12,6 +12,7 @@ import {
   getStructuralRouteKey,
   saveScrollPosition,
 } from '../../lib/navigationUtils';
+import { GlassButton } from '@/components/liquid-glass';
 
 function getDashboardPageTitle(pathname: string): string {
   const path = pathname.toLowerCase();
@@ -241,13 +242,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <ShieldAlert className="w-5 h-5" strokeWidth={1.5} />
               <h1 className="font-bold text-lg">Restricted Access</h1>
             </div>
-            <button
+            <GlassButton
               onClick={handleLogout}
               className="flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] transition-colors text-sm font-bold cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <LogOut className="w-4 h-4" strokeWidth={1.5} />
               লগআউট
-            </button>
+            </GlassButton>
           </header>
         )}
         

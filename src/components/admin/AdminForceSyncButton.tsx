@@ -68,7 +68,7 @@ export default function AdminForceSyncButton({
           ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
           : 'bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50'
       }`}
-    >
+     tint={0.5}>
       {isSyncing ? (
         <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c2410c] shrink-0" strokeWidth={1.5} />
       ) : justSynced ? (

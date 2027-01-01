@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { checkIsAdmin } from '../lib/authUtils';
 import { LogOut } from 'lucide-react';
 import PasskeyPendingGate from './auth/PasskeyPendingGate';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function ProtectedRoute() {
 
@@ -90,13 +91,13 @@ export default function ProtectedRoute() {
           >
             সাপোর্টে যোগাযোগ করুন
           </Link>
-          <button 
+          <GlassButton 
             onClick={handleLogout}
             className="flex items-center justify-center gap-2 px-6 py-2.5 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-100 font-semibold rounded-[10px] transition-colors cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <LogOut className="w-4 h-4" strokeWidth={1.5} />
             লগআউট
-          </button>
+          </GlassButton>
         </div>
       </div>
     );
@@ -122,13 +123,13 @@ export default function ProtectedRoute() {
           >
             সাপোর্টে যোগাযোগ করুন
           </Link>
-          <button 
+          <GlassButton 
             onClick={handleLogout}
             className="flex items-center justify-center gap-2 px-6 py-2.5 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-100 font-semibold rounded-[10px] transition-colors cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <LogOut className="w-4 h-4" strokeWidth={1.5} />
             লগআউট
-          </button>
+          </GlassButton>
         </div>
       </div>
     );
@@ -140,12 +141,12 @@ export default function ProtectedRoute() {
       {profile?.profile_fetch_error && (
         <div className="bg-amber-50 dark:bg-amber-950 border-b border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-300 text-xs px-3 py-1.5 flex items-center justify-between sticky top-0 z-50">
           <span>ইন্টারনেট দুর্বল বা পুনরায় সংযোগ হচ্ছে। আপনার লোকাল ডেটা সংরক্ষিত আছে।</span>
-          <button
+          <GlassButton
             onClick={() => window.location.reload()}
             className="ml-2 font-semibold underline hover:text-amber-600 dark:hover:text-amber-200 cursor-pointer"
-          >
+           tint={0.5}>
             রিফ্রেশ
-          </button>
+          </GlassButton>
         </div>
       )}
       <Outlet />

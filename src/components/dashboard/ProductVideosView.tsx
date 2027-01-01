@@ -15,6 +15,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import PremiumVideoPaymentModal from './PremiumVideoPaymentModal';
 import { safeOpenExternal } from '../../lib/urlSafety';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function ProductVideosView() {
   const { user, profile } = useAuth();
@@ -145,13 +146,13 @@ export default function ProductVideosView() {
             আমাদের ইউটিউব চ্যানেলে সকল প্রোডাক্টের ভিডিও টিউটোরিয়াল এবং রিভিউ পেয়ে যাবেন।
           </p>
 
-          <button
+          <GlassButton
             onClick={handleOpenYoutube}
             className="w-full sm:w-auto min-w-[170px] px-7 py-2.5 bg-[#e51b23] hover:bg-[#c8161d] text-white rounded-[10px] font-semibold text-sm sm:text-base transition-colors cursor-pointer flex items-center justify-center gap-2"
-          >
+           material="tinted" tint={0.5}>
             <span>ভিডিও দেখুন</span>
             <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Card 2: প্রিমিয়াম ভিডিও */}
@@ -191,35 +192,35 @@ export default function ProductVideosView() {
 
           {/* Conditional Button based on Approval / Pending status */}
           {isApproved ? (
-            <button
+            <GlassButton
               onClick={handlePremiumAction}
               className="w-full sm:w-auto min-w-[170px] px-7 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[10px] font-semibold text-sm sm:text-base transition-colors cursor-pointer flex items-center justify-center gap-2"
-            >
+             material="tinted" tint={0.5}>
               <Gem className="w-4 h-4" strokeWidth={1.5} />
               <span>গ্রুপে যুক্ত হোন</span>
               <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           ) : pendingRequest ? (
             <div className="space-y-2 w-full sm:w-auto">
-              <button
+              <GlassButton
                 onClick={() => showToast('আপনার পেমেন্ট রিকোয়েস্টটি এডমিন ভেরিফাই করছেন। অনুগ্রহ করে একটু অপেক্ষা করুন।')}
                 className="w-full sm:w-auto min-w-[170px] px-7 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-[10px] font-semibold text-sm sm:text-base transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
+               material="tinted" tint={0.5}>
                 <Clock className="w-4 h-4" strokeWidth={1.5} />
                 <span>পেমেন্ট পেন্ডিং রয়েছে</span>
-              </button>
+              </GlassButton>
               <p className="text-[11px] text-amber-700 dark:text-amber-400 tabular-nums">
                 TrxID: <span className="font-mono font-bold">{pendingRequest.trx_id}</span>
               </p>
             </div>
           ) : (
             <div className="space-y-2 w-full sm:w-auto">
-              <button
+              <GlassButton
                 onClick={handlePremiumAction}
                 className="w-full sm:w-auto min-w-[170px] px-7 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold text-sm sm:text-base transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
+               material="tinted" tint={0.5}>
                 <span>কালেক্ট করুন</span>
-              </button>
+              </GlassButton>
               {rejectedRequest && (
                 <p className="text-[11px] text-rose-600 dark:text-rose-400">
                   পূর্ববর্তী রিকোয়েস্টটি বাতিল হয়েছিল। নতুন করে সঠিক তথ্যে আবেদন করুন।

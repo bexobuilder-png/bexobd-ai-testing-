@@ -31,6 +31,7 @@ import {
   DEFAULT_GLOBAL_PAYMENT_SETTINGS
 } from '../../lib/videoPaymentService';
 import { walletLedgerService, type WalletCursor } from '../../lib/walletLedgerService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface AddBalanceModalProps {
   isOpen: boolean;
@@ -271,30 +272,30 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
             </div>
           </div>
 
-          <button
+          <GlassButton
             onClick={onClose}
             className="w-9 h-9 border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-[10px] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="বন্ধ করুন"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Tab Selector */}
         <div className="flex items-center border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-4 pt-2.5 shrink-0">
-          <button
+          <GlassButton
             onClick={() => setActiveTab('form')}
             className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'form'
                 ? 'border-[#c2410c] text-[#c2410c] dark:text-orange-400 bg-white dark:bg-[#09090b] rounded-t-[10px]'
                 : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <Smartphone className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>টাকা যোগ করুন</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             onClick={() => {
               setActiveTab('history');
               loadHistory();
@@ -304,7 +305,7 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                 ? 'border-[#c2410c] text-[#c2410c] dark:text-orange-400 bg-white dark:bg-[#09090b] rounded-t-[10px]'
                 : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>রিকোয়েস্ট হিস্ট্রি</span>
             {pendingCount > 0 && (
@@ -312,7 +313,7 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                 {pendingCount} পেন্ডিং
               </span>
             )}
-          </button>
+          </GlassButton>
         </div>
 
         {/* Modal Scrollable Content */}
@@ -353,7 +354,7 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                     const isMcash = m.name.toLowerCase().includes('mcash') || m.name.includes('এমক্যাশ');
 
                     return (
-                      <button
+                      <GlassButton
                         key={m.id}
                         type="button"
                         onClick={() => setSelectedMethod(m.name)}
@@ -362,7 +363,7 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                             ? 'border-[#c2410c] bg-orange-50/60 dark:bg-orange-950/25'
                             : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-[#111113]'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="flex items-center gap-2.5">
                           {m.image_url ? (
                             <img 
@@ -406,7 +407,7 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                             <CheckCircle2 className="w-4 h-4 text-[#c2410c]" strokeWidth={1.5} />
                           )}
                         </div>
-                      </button>
+                      </GlassButton>
                     );
                   })}
                 </div>
@@ -417,9 +418,9 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                 <div className="p-3 bg-zinc-900 border border-zinc-800 rounded-xl text-center space-y-2">
                   <div className="flex items-center justify-between text-xs font-semibold text-white">
                     <span>পেমেন্ট QR কোড স্ক্যান করুন:</span>
-                    <button onClick={() => setQrModalUrl(null)} className="text-zinc-400 hover:text-white p-1 cursor-pointer">
+                    <GlassButton onClick={() => setQrModalUrl(null)} className="text-zinc-400 hover:text-white p-1 cursor-pointer" tint={0.5}>
                       <X className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                   <div className="bg-white p-3 rounded-lg inline-block">
                     <img src={qrModalUrl} alt="QR Code" className="w-44 h-44 object-contain mx-auto" />
@@ -441,14 +442,14 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                         {activeMethodObj.number}
                       </span>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleCopy(activeMethodObj.number, 'number')}
                       className="flex items-center gap-1 px-3 py-1.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[8px] text-xs font-semibold transition-colors cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {copiedText === 'number' ? <Check className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
                       <span>{copiedText === 'number' ? 'কপি হয়েছে' : 'কপি নাম্বার'}</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 )}
 
@@ -468,15 +469,15 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                     <span className="px-2.5 py-1 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-[8px] font-mono font-bold text-xs text-zinc-900 dark:text-zinc-100 tabular-nums">
                       {profileId}
                     </span>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleCopy(profileId.replace('BEXO-', ''), 'profileId')}
                       className="px-2.5 py-1 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 rounded-[8px] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
                       title="আইডি কপি করুন (শুধু কোড)"
-                    >
+                     material="tinted" tint={0.5}>
                       {copiedText === 'profileId' ? <Check className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
                       <span>{copiedText === 'profileId' ? 'কপি হয়েছে' : 'কপি আইডি'}</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
 
@@ -515,7 +516,7 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                   {/* Quick Chips */}
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {quickAmounts.map(val => (
-                      <button
+                      <GlassButton
                         key={val}
                         type="button"
                         onClick={() => setAmount(String(val))}
@@ -524,9 +525,9 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                             ? 'bg-[#c2410c] text-white border-[#c2410c]'
                             : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         +৳{val}
-                      </button>
+                      </GlassButton>
                     ))}
                   </div>
                 </div>
@@ -583,11 +584,11 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                 </div>
 
                 {/* Submit Action */}
-                <button
+                <GlassButton
                   type="submit"
                   disabled={submitting}
                   className="w-full py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   {submitting ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -599,7 +600,7 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                       <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </>
                   )}
-                </button>
+                </GlassButton>
               </form>
 
             </div>
@@ -612,13 +613,13 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                 <h4 className="font-semibold text-xs text-zinc-700 dark:text-zinc-300">
                   আপনার পূর্বে পাঠানো অ্যাড ব্যালেন্স আবেদনসমূহ:
                 </h4>
-                <button
+                <GlassButton
                   onClick={() => loadHistory(true)}
                   className="text-xs text-[#c2410c] hover:text-[#9a3412] font-semibold flex items-center gap-1 cursor-pointer"
-                >
+                 tint={0.5}>
                   <RefreshCw className={`w-3.5 h-3.5 ${loadingHistory ? 'animate-spin' : ''}`} strokeWidth={1.5} />
                   <span>রিফ্রেশ</span>
-                </button>
+                </GlassButton>
               </div>
 
               {loadingHistory ? (
@@ -633,12 +634,12 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                   <p className="text-[11px] text-zinc-500 mt-0.5">
                     টাকা পাঠাতে &quot;টাকা যোগ করুন&quot; ট্যাবে গিয়ে রিকোয়েস্ট সাবমিট করুন।
                   </p>
-                  <button
+                  <GlassButton
                     onClick={() => setActiveTab('form')}
                     className="mt-3 px-4 py-1.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     নতুন রিকোয়েস্ট পাঠান
-                  </button>
+                  </GlassButton>
                 </div>
               ) : (
                 <div className="space-y-2.5">
@@ -739,14 +740,14 @@ export default function AddBalanceModal({ isOpen, onClose, onSuccess, defaultTab
                   })}
                   {hasMoreHistory && (
                     <div className="flex justify-center pt-2">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleLoadMoreHistory}
                         disabled={loadingMoreHistory}
                         className="px-4 py-2 rounded-[10px] bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
-                      >
+                       material="tinted" tint={0.5}>
                         {loadingMoreHistory ? 'লোড হচ্ছে...' : 'আরও ৫০টি রিকোয়েস্ট লোড করুন (Load more)'}
-                      </button>
+                      </GlassButton>
                     </div>
                   )}
                 </div>

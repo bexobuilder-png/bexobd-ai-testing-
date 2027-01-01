@@ -41,6 +41,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { managerService } from '../../../lib/managerService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface OrderDetailsModalProps {
   order: any;
@@ -435,12 +436,12 @@ export default function OrderDetailsModal({ order, reseller: initialReseller, on
               অর্ডার নং: #{order.order_number} · তারিখ: {new Date(order.created_at || Date.now()).toLocaleString('bn-BD')}
             </p>
           </div>
-          <button
+          <GlassButton
             onClick={onClose}
             className="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-[8px] transition-colors text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Content */}
@@ -477,22 +478,22 @@ export default function OrderDetailsModal({ order, reseller: initialReseller, on
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <button
+                <GlassButton
                   type="button"
                   disabled={verifyingPayment}
                   onClick={() => handleVerifyExternalPayment(true)}
                   className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   {verifyingPayment ? 'প্রসেসিং...' : 'পেমেন্ট অ্যাপ্রুভ করুন'}
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   disabled={verifyingPayment}
                   onClick={() => handleVerifyExternalPayment(false)}
                   className="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল করুন
-                </button>
+                </GlassButton>
               </div>
             </div>
           )}
@@ -789,7 +790,7 @@ export default function OrderDetailsModal({ order, reseller: initialReseller, on
                     }}
                     className="flex-1 h-9 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] px-3 text-xs font-mono text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#c2410c]"
                   />
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       if (trackingId) {
@@ -798,9 +799,9 @@ export default function OrderDetailsModal({ order, reseller: initialReseller, on
                     }}
                     className="h-9 px-3 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-medium whitespace-nowrap cursor-pointer transition-colors"
                     title="ট্র্যাকিং লিংক তৈরি"
-                  >
+                   material="tinted" tint={0.5}>
                     লিংক বানান
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -868,14 +869,14 @@ export default function OrderDetailsModal({ order, reseller: initialReseller, on
                 }}
                 className="flex-1 h-9 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] px-3 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#c2410c]"
               />
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleAddInstruction()}
                 className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
-              >
+               material="tinted" tint={0.5}>
                 <Send className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>যোগ করুন</span>
-              </button>
+              </GlassButton>
             </div>
 
             {/* Timeline Events List */}
@@ -901,14 +902,14 @@ export default function OrderDetailsModal({ order, reseller: initialReseller, on
                       </div>
                       <p className="text-zinc-800 dark:text-zinc-200 font-medium">{evt.text}</p>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleRemoveInstruction(evt.id)}
                       className="p-1 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-[8px] transition-colors cursor-pointer"
                       title="মুছে ফেলুন"
-                    >
+                     tint={0.5}>
                       <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                 ))}
               </div>
@@ -1003,19 +1004,19 @@ export default function OrderDetailsModal({ order, reseller: initialReseller, on
             )}
 
             <div className="pt-3 flex justify-end gap-2 border-t border-zinc-200 dark:border-zinc-800">
-              <button
+              <GlassButton
                 type="button"
                 onClick={onClose}
                 className="h-9 px-4 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-medium transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 বন্ধ করুন
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={handleUpdateStatus}
                 disabled={updating}
                 className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
-              >
+               material="tinted" tint={0.5}>
                 {updating ? (
                   <>
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
@@ -1027,7 +1028,7 @@ export default function OrderDetailsModal({ order, reseller: initialReseller, on
                     <span>সেভ ও আপডেট করুন</span>
                   </>
                 )}
-              </button>
+              </GlassButton>
             </div>
           </div>
 

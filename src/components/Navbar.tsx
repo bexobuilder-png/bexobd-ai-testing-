@@ -93,7 +93,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
                       ? 'bg-orange-50/80 dark:bg-orange-950/45 text-[#c2410c] dark:text-orange-300'
                       : 'bg-white/45 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:text-[#c2410c] dark:hover:text-orange-400'
                   }`}
-                >
+                 tint={0.5}>
                   <Link
                     to={link.path}
                     aria-current={active ? 'page' : undefined}
@@ -120,7 +120,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
                 size="md"
                 material="tinted"
                 className="bg-[#c2410c] text-white"
-              >
+               tint={0.5}>
                 <Link
                   to={profile?.profile_completed ? '/dashboard' : '/complete-profile'}
                   className="inline-flex items-center gap-2 rounded-[10px] whitespace-nowrap shrink-0"
@@ -147,7 +147,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
                   size="md"
                   material="tinted"
                   className="bg-white/60 dark:bg-zinc-900/60 text-zinc-800 dark:text-zinc-200"
-                >
+                 tint={0.5}>
                   <Link to="/login" className="inline-flex items-center gap-1.5 rounded-[10px] whitespace-nowrap shrink-0">
                     <Icon name="user" size={16} />
                     <span>লগইন</span>
@@ -158,7 +158,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
                   size="md"
                   material="tinted"
                   className="bg-[#c2410c] text-white"
-                >
+                 tint={0.5}>
                   <Link to="/register" className="inline-flex items-center gap-1.5 rounded-[10px] whitespace-nowrap shrink-0">
                     <Icon name="user-plus" size={16} />
                     <span>রেজিস্ট্রেশন করুন</span>
@@ -179,7 +179,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
               material="tinted"
               icon={isOpen ? <X /> : <Menu />}
               className="w-10 !px-0 bg-white/60 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300"
-            >
+             tint={0.5}>
             </GlassButton>
           </div>
         </div>
@@ -201,7 +201,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
                         ? 'bg-orange-50/80 dark:bg-orange-950/45 text-[#c2410c] dark:text-orange-300'
                         : 'bg-white/45 dark:bg-white/5 text-zinc-700 dark:text-zinc-300'
                     }`}
-                  >
+                   tint={0.5}>
                     <Link to={link.path} onClick={() => setIsOpen(false)} className="w-full justify-start rounded-[10px]">
                       <Icon name={link.icon} size={18} />
                       <span>{link.name}</span>
@@ -217,7 +217,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
                     size="lg"
                     material="tinted"
                     className="w-full bg-[#c2410c] text-white"
-                  >
+                   tint={0.5}>
                     <Link
                       to={profile?.profile_completed ? '/dashboard' : '/complete-profile'}
                       onClick={() => setIsOpen(false)}
@@ -234,7 +234,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
                       size="lg"
                       material="tinted"
                       className="w-full bg-white/60 dark:bg-zinc-900/60 text-zinc-800 dark:text-zinc-200"
-                    >
+                     tint={0.5}>
                       <Link to="/login" onClick={() => setIsOpen(false)} className="w-full rounded-[10px]">
                         <Icon name="user" size={16} />
                         <span>লগইন</span>
@@ -245,7 +245,7 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
                       size="lg"
                       material="tinted"
                       className="w-full bg-[#c2410c] text-white"
-                    >
+                     tint={0.5}>
                       <Link to="/register" onClick={() => setIsOpen(false)} className="w-full rounded-[10px]">
                         <Icon name="user-plus" size={16} />
                         <span>রেজিস্ট্রেশন করুন</span>

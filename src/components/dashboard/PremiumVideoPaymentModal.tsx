@@ -18,6 +18,7 @@ import {
 } from '../../lib/videoPaymentService';
 import { useAuth } from '../../contexts/AuthContext';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface PremiumVideoPaymentModalProps {
   isOpen: boolean;
@@ -138,13 +139,13 @@ export default function PremiumVideoPaymentModal({
       <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-xl flex flex-col max-h-[92vh]">
         {/* Header */}
         <div className="relative bg-zinc-900 dark:bg-[#09090b] border-b border-zinc-800 text-white p-6 pb-5">
-          <button
+          <GlassButton
             onClick={onClose}
             className="absolute top-4 right-4 text-zinc-400 hover:text-white p-2 rounded-[8px] hover:bg-zinc-800 transition-colors cursor-pointer"
             aria-label="বন্ধ করুন"
-          >
+           tint={0.5}>
             <X className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
           <div className="flex items-center gap-2 mb-2">
             <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#c2410c] text-white">
               VIP Access
@@ -184,7 +185,7 @@ export default function PremiumVideoPaymentModal({
               {methods.map((method) => {
                 const isSelected = selectedMethod?.id === method.id;
                 return (
-                  <button
+                  <GlassButton
                     key={method.id}
                     type="button"
                     onClick={() => {
@@ -196,7 +197,7 @@ export default function PremiumVideoPaymentModal({
                         ? 'border-[#c2410c] bg-orange-50/60 dark:bg-orange-950/30'
                         : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     <div className="flex items-center justify-between mb-1.5">
                       <span className={`text-xs font-bold px-2 py-0.5 rounded-md ${getMethodBadgeColor(method.name)}`}>
                         {method.name}
@@ -206,7 +207,7 @@ export default function PremiumVideoPaymentModal({
                     <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">
                       {method.type}
                     </span>
-                  </button>
+                  </GlassButton>
                 );
               })}
             </div>
@@ -224,7 +225,7 @@ export default function PremiumVideoPaymentModal({
                     {selectedMethod.number}
                   </div>
                 </div>
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleCopyNumber}
                   className={`px-3.5 py-2 rounded-[10px] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
@@ -232,7 +233,7 @@ export default function PremiumVideoPaymentModal({
                       ? 'bg-emerald-600 text-white'
                       : 'bg-[#c2410c] hover:bg-[#9a3412] text-white'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {copied ? (
                     <>
                       <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -244,7 +245,7 @@ export default function PremiumVideoPaymentModal({
                       <span>নাম্বার কপি</span>
                     </>
                   )}
-                </button>
+                </GlassButton>
               </div>
 
               {selectedMethod.instruction && (
@@ -290,19 +291,19 @@ export default function PremiumVideoPaymentModal({
             </div>
 
             <div className="pt-2 flex items-center justify-end gap-3">
-              <button
+              <GlassButton
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
                 className="px-4 py-2.5 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
-              >
+               tint={0.5}>
                 বাতিল করুন
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="submit"
                 disabled={isSubmitting}
                 className="px-6 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
-              >
+               material="tinted" tint={0.5}>
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -314,7 +315,7 @@ export default function PremiumVideoPaymentModal({
                     <span>পেমেন্ট নিশ্চিত করুন</span>
                   </>
                 )}
-              </button>
+              </GlassButton>
             </div>
           </form>
         </div>

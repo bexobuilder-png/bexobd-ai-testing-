@@ -23,6 +23,7 @@ import {
   getSiteSocialSettings,
   type SiteSocialSettings,
 } from '../lib/siteSettingsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface ServiceItem extends ServiceDataItem {
   icon: any;
@@ -117,7 +118,7 @@ export default function Services({ headingLevel = 'h2' }: { headingLevel?: 'h1' 
           {services.map((service) => {
             const ServiceIcon = service.icon;
             return (
-              <button
+              <GlassButton
                 key={service.id}
                 type="button"
                 onClick={() => setSelectedService(service)}
@@ -128,7 +129,7 @@ export default function Services({ headingLevel = 'h2' }: { headingLevel?: 'h1' 
                 }`}
                 aria-haspopup="dialog"
                 aria-label={`${service.title} বিস্তারিত দেখুন`}
-              >
+               material="tinted" tint={0.5}>
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-[10px] bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/20 flex items-center justify-center text-[#c2410c] dark:text-orange-400 shrink-0 group-hover:bg-[#c2410c] group-hover:text-white transition-colors">
                     <ServiceIcon className="w-5 h-5 stroke-[1.5]" />
@@ -141,7 +142,7 @@ export default function Services({ headingLevel = 'h2' }: { headingLevel?: 'h1' 
                 <div className="w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:border-[#c2410c] group-hover:bg-[#c2410c] group-hover:text-white shrink-0 transition-colors ml-2">
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                 </div>
-              </button>
+              </GlassButton>
             );
           })}
         </div>
@@ -169,14 +170,14 @@ export default function Services({ headingLevel = 'h2' }: { headingLevel?: 'h1' 
               >
                 {selectedService.modalTitle}
               </h3>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setSelectedService(null)}
                 className="text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 w-10 h-10 flex items-center justify-center rounded-[10px] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
                 aria-label="বন্ধ করুন"
-              >
+               tint={0.5}>
                 <X className="w-5 h-5 stroke-[1.5]" />
-              </button>
+              </GlassButton>
             </div>
 
             {/* Package Icon */}
@@ -192,13 +193,13 @@ export default function Services({ headingLevel = 'h2' }: { headingLevel?: 'h1' 
             </p>
 
             {/* "বন্ধ করুন" Close Action Button */}
-            <button
+            <GlassButton
               type="button"
               onClick={() => setSelectedService(null)}
               className="w-full min-h-[46px] py-2.5 px-6 rounded-[10px] font-semibold text-white text-sm sm:text-base bg-[#c2410c] hover:bg-[#9a3412] transition-colors cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] focus-visible:ring-offset-2"
-            >
+             size="lg" material="tinted" tint={0.5}>
               বন্ধ করুন
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}

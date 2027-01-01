@@ -6,6 +6,7 @@ import {
 import { MainCategorySection, SubCategoryItem, toBengaliNumber } from '../../../data/categoryCatalog';
 import { getCategoryMediaUrl } from '../../../lib/imageOptimizer';
 import { editMainCategory, editSubCategory } from '../../../lib/catalogHierarchyService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface CategorySidebarProps {
   categoriesHierarchy: MainCategorySection[];
@@ -170,14 +171,14 @@ export default function CategorySidebar({
             </div>
           </div>
 
-          <button
+          <GlassButton
             onClick={onOpenCreateMainCat}
             className="h-7 px-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[8px] text-[11px] font-semibold transition-colors flex items-center gap-1 cursor-pointer"
             title="নতুন মেইন ক্যাটাগরি তৈরি করুন"
-          >
+           size="sm" material="tinted" tint={0.5}>
             <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>নতুন</span>
-          </button>
+          </GlassButton>
         </div>
 
         {/* Search Box */}
@@ -200,14 +201,14 @@ export default function CategorySidebar({
       >
         
         {/* ROW 0: ALL PRODUCTS */}
-        <button
+        <GlassButton
           onClick={() => handleSelect('all')}
           className={`w-full flex items-center justify-between px-2.5 py-2 rounded-[8px] transition-colors text-left cursor-pointer border ${
             selectedCategory === 'all'
               ? 'bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-900/50 text-[#c2410c] dark:text-orange-400 font-semibold'
               : 'border-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-medium'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <div className="flex items-center gap-2 min-w-0">
             <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${
               selectedCategory === 'all'
@@ -225,7 +226,7 @@ export default function CategorySidebar({
           }`}>
             {toBengaliNumber(totalProductsCount)}
           </span>
-        </button>
+        </GlassButton>
 
         {/* MAIN CATEGORIES */}
         {filteredCategories.map((mainCat, mainIdx) => {
@@ -248,28 +249,28 @@ export default function CategorySidebar({
                 {/* Expand Chevron + Category Icon + Name */}
                 <div className="flex-1 flex items-center gap-1 min-w-0">
                   {hasSubs ? (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={(e) => toggleExpand(mainCat.id, e)}
                       aria-label={isExpanded ? 'সাব-ক্যাটাগরি সংকুচিত করুন' : 'সাব-ক্যাটাগরি দেখুন'}
                       aria-expanded={isExpanded}
                       className="p-0.5 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 rounded text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors shrink-0 cursor-pointer"
-                    >
+                     tint={0.5}>
                       {isExpanded ? (
                         <ChevronDown className="w-3.5 h-3.5" strokeWidth={1.5} />
                       ) : (
                         <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                       )}
-                    </button>
+                    </GlassButton>
                   ) : (
                     <span className="w-4 shrink-0" />
                   )}
 
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleSelect(mainCat.id)}
                     className="flex-1 flex items-center gap-1.5 min-w-0 text-left cursor-pointer"
-                  >
+                   tint={0.5}>
                     <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 border ${
                       isMainSelected
                         ? 'bg-orange-100 dark:bg-orange-900/40 border-orange-200 dark:border-orange-900/50 text-[#c2410c] dark:text-orange-400'
@@ -279,7 +280,7 @@ export default function CategorySidebar({
                     </div>
 
                     <span className="truncate">{mainCat.nameBn}</span>
-                  </button>
+                  </GlassButton>
                 </div>
 
                 {/* Right: Badge Count + 3-Dot Options Menu */}
@@ -294,16 +295,16 @@ export default function CategorySidebar({
 
                   {/* Options Menu Button */}
                   <div className="relative">
-                    <button
+                    <GlassButton
                       onClick={(e) => {
                         e.stopPropagation();
                         setActiveMenuId(activeMenuId === mainCat.id ? null : mainCat.id);
                       }}
                       className="p-1 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 rounded-md transition-colors cursor-pointer"
                       title="অপশনসমূহ"
-                    >
+                     tint={0.5}>
                       <MoreVertical className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
 
                     {/* Dropdown Menu */}
                     {activeMenuId === mainCat.id && (
@@ -311,51 +312,51 @@ export default function CategorySidebar({
                         ref={menuRef}
                         className="absolute right-0 top-6 z-30 w-44 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] shadow-sm py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-300"
                       >
-                        <button
+                        <GlassButton
                           onClick={() => { setActiveMenuId(null); onEditMainCat(mainCat); }}
                           className="w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center gap-2 cursor-pointer"
-                        >
+                         tint={0.5}>
                           <Edit3 className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.5} />
                           <span>এডিট / রিনেম</span>
-                        </button>
+                        </GlassButton>
 
-                        <button
+                        <GlassButton
                           onClick={() => { setActiveMenuId(null); onOpenCreateSubCat(mainCat.id); }}
                           className="w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center gap-2 cursor-pointer text-[#c2410c] dark:text-orange-400 font-semibold"
-                        >
+                         tint={0.5}>
                           <FilePlus className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>+ সাব-ক্যাটাগরি যুক্ত</span>
-                        </button>
+                        </GlassButton>
 
                         <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
 
-                        <button
+                        <GlassButton
                           disabled={mainIdx === 0}
                           onClick={() => handleMoveMainCat(mainCat, 'up')}
                           className="w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center gap-2 cursor-pointer disabled:opacity-40"
-                        >
+                         tint={0.5}>
                           <ArrowUp className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.5} />
                           <span>উপরে সরান</span>
-                        </button>
+                        </GlassButton>
 
-                        <button
+                        <GlassButton
                           disabled={mainIdx === categoriesHierarchy.length - 1}
                           onClick={() => handleMoveMainCat(mainCat, 'down')}
                           className="w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center gap-2 cursor-pointer disabled:opacity-40"
-                        >
+                         tint={0.5}>
                           <ArrowDown className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.5} />
                           <span>নিচে সরান</span>
-                        </button>
+                        </GlassButton>
 
                         <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
 
-                        <button
+                        <GlassButton
                           onClick={() => { setActiveMenuId(null); onDeleteMainCat(mainCat); }}
                           className="w-full px-3 py-1.5 text-left hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 font-semibold flex items-center gap-2 cursor-pointer"
-                        >
+                         tint={0.5}>
                           <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                           <span>ক্যাটাগরি ডিলিট</span>
-                        </button>
+                        </GlassButton>
                       </div>
                     )}
                   </div>
@@ -379,11 +380,11 @@ export default function CategorySidebar({
                             : 'border-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-normal'
                         }`}
                       >
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleSelect(mainCat.id, sub.id)}
                           className="flex-1 flex items-center gap-2 min-w-0 text-left cursor-pointer"
-                        >
+                         tint={0.5}>
                           <div className="w-6 h-6 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden shrink-0 flex items-center justify-center">
                             {sub.image ? (
                               <img src={getCategoryMediaUrl(sub.image)} alt="" width={24} height={24} loading="lazy" decoding="async" className="w-full h-full object-cover" />
@@ -392,7 +393,7 @@ export default function CategorySidebar({
                             )}
                           </div>
                           <span className="truncate">{sub.name}</span>
-                        </button>
+                        </GlassButton>
 
                         <div className="flex items-center gap-1 shrink-0">
                           <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums font-semibold ${
@@ -405,56 +406,56 @@ export default function CategorySidebar({
 
                           {/* Subcategory Menu */}
                           <div className="relative">
-                            <button
+                            <GlassButton
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setActiveMenuId(activeMenuId === subMenuKey ? null : subMenuKey);
                               }}
                               className="p-1 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 rounded-md transition-colors cursor-pointer"
-                            >
+                             tint={0.5}>
                               <MoreVertical className="w-3 h-3" strokeWidth={1.5} />
-                            </button>
+                            </GlassButton>
 
                             {activeMenuId === subMenuKey && (
                               <div
                                 ref={menuRef}
                                 className="absolute right-0 top-6 z-30 w-40 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] shadow-sm py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-300"
                               >
-                                <button
+                                <GlassButton
                                   onClick={() => { setActiveMenuId(null); onEditSubCat(sub); }}
                                   className="w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center gap-2 cursor-pointer"
-                                >
+                                 tint={0.5}>
                                   <Edit3 className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.5} />
                                   <span>এডিট সাব-ক্যাটাগরি</span>
-                                </button>
+                                </GlassButton>
 
-                                <button
+                                <GlassButton
                                   disabled={subIdx === 0}
                                   onClick={() => handleMoveSubCat(sub, 'up')}
                                   className="w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center gap-2 cursor-pointer disabled:opacity-40"
-                                >
+                                 tint={0.5}>
                                   <ArrowUp className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.5} />
                                   <span>উপরে সরান</span>
-                                </button>
+                                </GlassButton>
 
-                                <button
+                                <GlassButton
                                   disabled={subIdx === mainCat.subcategories.length - 1}
                                   onClick={() => handleMoveSubCat(sub, 'down')}
                                   className="w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 flex items-center gap-2 cursor-pointer disabled:opacity-40"
-                                >
+                                 tint={0.5}>
                                   <ArrowDown className="w-3.5 h-3.5 text-zinc-500" strokeWidth={1.5} />
                                   <span>নিচে সরান</span>
-                                </button>
+                                </GlassButton>
 
                                 <div className="my-1 border-t border-zinc-100 dark:border-zinc-800" />
 
-                                <button
+                                <GlassButton
                                   onClick={() => { setActiveMenuId(null); onDeleteSubCat(sub); }}
                                   className="w-full px-3 py-1.5 text-left hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 font-semibold flex items-center gap-2 cursor-pointer"
-                                >
+                                 tint={0.5}>
                                   <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                                   <span>ডিলিট</span>
-                                </button>
+                                </GlassButton>
                               </div>
                             )}
                           </div>
@@ -469,14 +470,14 @@ export default function CategorySidebar({
         })}
 
         {/* BOTTOM ROW: UNCATEGORIZED PRODUCTS */}
-        <button
+        <GlassButton
           onClick={() => handleSelect('uncategorized')}
           className={`w-full flex items-center justify-between px-2.5 py-2 rounded-[8px] transition-colors text-left cursor-pointer border mt-3 ${
             selectedCategory === 'uncategorized'
               ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900/50 text-amber-800 dark:text-amber-300 font-semibold'
               : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-medium'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <div className="flex items-center gap-2 min-w-0">
             <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${
               selectedCategory === 'uncategorized'
@@ -494,7 +495,7 @@ export default function CategorySidebar({
           }`}>
             {toBengaliNumber(uncategorizedCount)}
           </span>
-        </button>
+        </GlassButton>
       </div>
 
     </div>

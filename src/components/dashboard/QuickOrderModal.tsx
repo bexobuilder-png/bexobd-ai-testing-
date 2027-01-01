@@ -11,6 +11,7 @@ import {
 import { walletLedgerService, invalidateWalletLedgerCache } from '../../lib/walletLedgerService';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface QuickOrderModalProps {
   product: CatalogProduct | null;
@@ -303,12 +304,12 @@ export default function QuickOrderModal({
               </p>
             </div>
           </div>
-          <button
+          <GlassButton
             onClick={onClose}
             className="p-2 rounded-[10px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Content */}
@@ -525,21 +526,21 @@ export default function QuickOrderModal({
             <div className="flex items-center justify-between p-3 bg-zinc-50 dark:bg-zinc-900 rounded-[10px] border border-zinc-200 dark:border-zinc-800">
               <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">অর্ডার পরিমাণ (Quantity)</span>
               <div className="flex items-center gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   className="w-7 h-7 rounded-[8px] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold text-sm cursor-pointer"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   -
-                </button>
+                </GlassButton>
                 <span className="w-8 text-center text-sm font-bold text-zinc-900 dark:text-zinc-50 tabular-nums">{quantity}</span>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setQuantity(quantity + 1)}
                   className="w-7 h-7 rounded-[8px] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold text-sm cursor-pointer"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   +
-                </button>
+                </GlassButton>
               </div>
             </div>
 
@@ -643,21 +644,21 @@ export default function QuickOrderModal({
 
             {/* Submit */}
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-              <button
+              <GlassButton
                 type="button"
                 onClick={onClose}
                 className="px-5 py-2.5 rounded-[10px] border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-              >
+               tint={0.5}>
                 বাতিল
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="submit"
                 disabled={isSubmitting}
                 className="px-6 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60"
-              >
+               material="tinted" tint={0.5}>
                 <Truck className="w-4 h-4" strokeWidth={1.5} />
                 <span>{isSubmitting ? 'প্রসেসিং...' : 'অর্ডার কনফার্ম করুন'}</span>
-              </button>
+              </GlassButton>
             </div>
           </form>
         )}

@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { MainCategorySection, SubCategoryItem, toBengaliNumber } from '../../../data/categoryCatalog';
 import { getCategoryMediaUrl, handleHdImageError } from '../../../lib/imageOptimizer';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 export interface SubcategoryRailProps {
   mainCategory: MainCategorySection;
@@ -104,7 +106,8 @@ export default function SubcategoryRail({
     <section
       aria-label={`${mainCategory.nameBn || mainCategory.name} সাব-ক্যাটাগরি`}
       className="bg-zinc-50/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 space-y-2.5"
-    >
+     data-glass-host="">
+      <GlassLayer tint={0.5} swell={false} />
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate">
@@ -115,14 +118,14 @@ export default function SubcategoryRail({
           </span>
         </div>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => onOpenCreateSubCat(mainCategory.id)}
           className="min-h-[34px] px-2.5 rounded-lg border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-950/50 text-[#c2410c] dark:text-orange-300 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
-        >
+         material="tinted" tint={0.5}>
           <Plus className="w-3.5 h-3.5" strokeWidth={2} />
           <span>সাব-ক্যাটাগরি</span>
-        </button>
+        </GlassButton>
       </div>
 
       {subs.length === 0 ? (
@@ -131,15 +134,15 @@ export default function SubcategoryRail({
         </p>
       ) : (
         <div className="relative flex items-center gap-1.5">
-          <button
+          <GlassButton
             type="button"
             onClick={() => scrollByAmount(-260)}
             disabled={!canScrollLeft}
             aria-label="সাব-ক্যাটাগরি বামে স্ক্রল করুন"
             className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shrink-0 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-          >
+           size="sm" material="tinted" tint={0.5}>
             <ChevronLeft className="w-4 h-4" />
-          </button>
+          </GlassButton>
 
           <div
             ref={scrollRef}
@@ -183,7 +186,7 @@ export default function SubcategoryRail({
                   }`}
                 >
                   {/* Separate multi-select checkbox */}
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -196,9 +199,9 @@ export default function SubcategoryRail({
                         ? 'bg-[#104b98] border-[#104b98] text-white'
                         : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-300 dark:border-zinc-600 text-transparent hover:border-[#104b98]'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
-                  </button>
+                  </GlassButton>
 
                   {/* Subcategory Thumbnail */}
                   <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden shrink-0 flex items-center justify-center">
@@ -244,15 +247,15 @@ export default function SubcategoryRail({
             })}
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => scrollByAmount(260)}
             disabled={!canScrollRight}
             aria-label="সাব-ক্যাটাগরি ডানে স্ক্রল করুন"
             className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 shrink-0 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-          >
+           size="sm" material="tinted" tint={0.5}>
             <ChevronRight className="w-4 h-4" />
-          </button>
+          </GlassButton>
         </div>
       )}
     </section>

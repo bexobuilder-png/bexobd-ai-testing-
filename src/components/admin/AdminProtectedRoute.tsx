@@ -6,6 +6,7 @@ import { supabase, isSupabaseConfigured, getFriendlyAuthErrorMessage } from '../
 import { checkIsAdmin, checkIsSubAdmin, ADMIN_PRIMARY_EMAIL, isAuthorizedAdminEmail } from '../../lib/authUtils';
 import { ShieldCheck, ShieldAlert, Lock, Mail, Eye, EyeOff, Loader2, LogOut, ArrowRight } from 'lucide-react';
 import PasskeyPendingGate from '../auth/PasskeyPendingGate';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminProtectedRoute() {
   const { session, user, profile, loading, passkeyStatus, signOut } = useAuth();
@@ -163,21 +164,21 @@ export default function AdminProtectedRoute() {
                   onChange={(e) => setAdminPassword(e.target.value)}
                   className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-zinc-900 dark:text-white text-xs sm:text-sm placeholder:text-zinc-400 focus:outline-none focus:border-[#c2410c] transition-colors"
                 />
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3.5 top-3 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
-                >
+                 tint={0.5}>
                   {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.5} /> : <Eye className="w-4 h-4" strokeWidth={1.5} />}
-                </button>
+                </GlassButton>
               </div>
             </div>
 
-            <button
+            <GlassButton
               type="submit"
               disabled={isLoggingIn}
               className="w-full py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
-            >
+             material="tinted" tint={0.5}>
               {isLoggingIn ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -189,7 +190,7 @@ export default function AdminProtectedRoute() {
                   <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                 </>
               )}
-            </button>
+            </GlassButton>
           </form>
 
           <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 text-center">
@@ -256,13 +257,13 @@ export default function AdminProtectedRoute() {
               </Link>
             )}
 
-            <button
+            <GlassButton
               onClick={handleSwitchAccount}
               className="w-full py-2.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 font-semibold rounded-[10px] text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-            >
+             material="tinted" tint={0.5}>
               <LogOut className="w-4 h-4" strokeWidth={1.5} />
               <span>লগআউট করে অ্যাডমিন একাউন্টে লগইন করুন</span>
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>

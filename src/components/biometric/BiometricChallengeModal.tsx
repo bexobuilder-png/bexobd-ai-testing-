@@ -3,6 +3,7 @@ import { Fingerprint, ShieldAlert, AlertCircle, RefreshCw, X, CheckCircle2 } fro
 import type { PublicKeyCredentialRequestOptionsJSON } from '@simplewebauthn/browser';
 import { biometricAuthService } from '../../lib/biometricAuthService';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface BiometricChallengeModalProps {
   isOpen: boolean;
@@ -110,13 +111,13 @@ export default function BiometricChallengeModal({
             <ShieldAlert className="w-5 h-5" strokeWidth={1.5} />
             <span>উত্তোলন সিকিউরিটি ভেরিফিকেশন (Passkey Auth)</span>
           </div>
-          <button
+          <GlassButton
             onClick={onClose}
             disabled={verifying}
             className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-[8px] transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Modal Body */}
@@ -161,20 +162,20 @@ export default function BiometricChallengeModal({
               )}
 
               <div className="pt-2 flex flex-col sm:flex-row gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={onClose}
                   disabled={verifying}
                   className="w-full sm:w-1/3 py-2.5 px-3 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-semibold text-xs rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল করুন
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={handleVerifyBiometrics}
                   disabled={verifying || loadingOpts}
                   className="w-full sm:w-2/3 py-2.5 px-4 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-semibold text-xs sm:text-sm rounded-[10px] transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   {verifying ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -191,7 +192,7 @@ export default function BiometricChallengeModal({
                       <span>পাসকি দিয়ে কনফার্ম করুন</span>
                     </>
                   )}
-                </button>
+                </GlassButton>
               </div>
             </div>
           ) : (

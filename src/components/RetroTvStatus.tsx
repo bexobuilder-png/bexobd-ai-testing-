@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { GlassButton } from '@/components/liquid-glass';
 
 export type TvStatusMode = '404' | 'offline';
 export type TvCabinetTheme = 'classic' | 'orange' | 'navy' | 'crimson';
@@ -145,7 +146,7 @@ export default function RetroTvStatus({
             </div>
 
             <div className="bexo-tv-buttons-div">
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleToggleScreenMode}
                 className="bexo-tv-dial-1"
@@ -159,11 +160,11 @@ export default function RetroTvStatus({
                     ? 'স্ক্রিন সিগন্যাল পরিবর্তন করুন'
                     : 'Switch TV signal pattern'
                 }
-              >
+               tint={0.5}>
                 <span />
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleCycleTheme}
                 className="bexo-tv-dial-2"
@@ -177,7 +178,7 @@ export default function RetroTvStatus({
                     ? 'টিভির রঙ পরিবর্তন করুন'
                     : 'Cycle TV cabinet theme'
                 }
-              />
+               tint={0.5}/>
 
               <div className="bexo-tv-speakers" aria-hidden="true">
                 <div className="bexo-tv-speakers-dots">
@@ -210,7 +211,7 @@ export default function RetroTvStatus({
       {showControls && (
         <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">
           <div className="inline-flex items-center gap-1 p-1 rounded-[8px] bg-zinc-200/80 dark:bg-zinc-800/80">
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 setScreenMode('static');
@@ -223,10 +224,10 @@ export default function RetroTvStatus({
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
-            >
+             material="tinted" tint={0.5}>
               {isBangla ? 'স্ট্যাটিক' : 'Static'}
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => {
                 setScreenMode('smpte');
@@ -239,9 +240,9 @@ export default function RetroTvStatus({
                   ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
-            >
+             material="tinted" tint={0.5}>
               {isBangla ? 'কালার বার' : 'Color Bars'}
-            </button>
+            </GlassButton>
           </div>
 
           <div
@@ -252,7 +253,7 @@ export default function RetroTvStatus({
             {CABINET_THEMES.map((item) => {
               const active = cabinetTheme === item.id;
               return (
-                <button
+                <GlassButton
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectTheme(item.id)}
@@ -265,7 +266,7 @@ export default function RetroTvStatus({
                       ? 'border-zinc-900 dark:border-white scale-110'
                       : 'border-transparent opacity-75 hover:opacity-100'
                   }`}
-                />
+                 tint={0.5}/>
               );
             })}
           </div>

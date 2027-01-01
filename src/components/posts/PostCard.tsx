@@ -22,6 +22,7 @@ import {
   parsePostDescription,
   useHydratedPostProduct,
 } from '../../lib/postMedia';
+import { GlassButton, GlassLayer } from '@/components/liquid-glass';
 
 interface PostCardProps {
   product: CatalogProduct;
@@ -55,14 +56,14 @@ function CollageImageTile({
   }, [resolvedSrc]);
 
   return (
-    <button
+    <GlassButton
       type="button"
       onClick={onClick}
       className={`relative block w-full overflow-hidden rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 cursor-pointer group/tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] ${
         isSingle ? 'min-h-[180px] flex items-center justify-center' : 'aspect-square flex items-center justify-center'
       } ${className}`}
       aria-label={overlayCount > 0 ? `${alt} — আরও ${toBengaliNumber(overlayCount)}টি ছবি দেখুন` : alt}
-    >
+     material="tinted" tint={0.5}>
       {!loaded && (
         <div
           className="absolute inset-0 bg-zinc-200/70 dark:bg-zinc-800/70 animate-pulse"
@@ -97,7 +98,7 @@ function CollageImageTile({
           </span>
         </div>
       )}
-    </button>
+    </GlassButton>
   );
 }
 
@@ -170,10 +171,12 @@ export default function PostCard({
 
   return (
     <article
+      data-glass-host=""
       ref={observeRef as React.RefObject<HTMLElement>}
       onClick={openAt(0)}
       className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl overflow-hidden transition-colors cursor-pointer flex flex-col"
     >
+      <GlassLayer tint={0.5} swell={false} />
       {/* Header */}
       <div className="p-4 sm:p-5 pb-3 space-y-2.5">
         <div className="flex items-start justify-between gap-3">
@@ -263,13 +266,13 @@ export default function PostCard({
               {cleanDescription}
             </p>
             {isDescTruncated && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={openAt(0)}
                 className="text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded"
-              >
+               tint={0.5}>
                 আরও দেখুন
-              </button>
+              </GlassButton>
             )}
           </div>
         ) : isHydrating ? (
@@ -356,7 +359,7 @@ export default function PostCard({
 
         <div className="flex items-center gap-1.5 shrink-0">
           {onToggleFavorite && (
-            <button
+            <GlassButton
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -369,13 +372,13 @@ export default function PostCard({
                   ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400'
                   : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-rose-300 hover:text-rose-600'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} strokeWidth={1.75} />
-            </button>
+            </GlassButton>
           )}
 
           {onAddToCart && (
-            <button
+            <GlassButton
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -384,10 +387,10 @@ export default function PostCard({
               aria-label="কার্টে যোগ করুন"
               title="কার্টে যোগ করুন"
               className="min-h-[38px] px-3 rounded-[9px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
-            >
+             material="tinted" tint={0.5}>
               <ShoppingCart className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
               <span className="hidden sm:inline">কার্টে যোগ</span>
-            </button>
+            </GlassButton>
           )}
 
           <Link

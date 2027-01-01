@@ -38,6 +38,8 @@ import TypewriterLoader from '../ui/TypewriterLoader';
 import PublicProductImageOverlay from '../ui/PublicProductImageOverlay';
 import LockedPriceTag from '../ui/LockedPriceTag';
 import PriceUnlockModal, { type UnlockTargetProduct } from '../ui/PriceUnlockModal';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 interface CategoryProductGridSectionProps {
   allProducts: CatalogProduct[];
@@ -236,7 +238,7 @@ function SearchedProductGridCard({
 
       {isDashboard && imgReady && (
         <div className={`grid ${onToggleFavorite ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5 sm:gap-2 mt-1.5 pt-1`}>
-          <button
+          <GlassButton
             type="button"
             onClick={(e) => {
               e.preventDefault();
@@ -246,9 +248,9 @@ function SearchedProductGridCard({
             aria-label="ডাউনলোড"
             className="h-8 sm:h-9 w-full bg-gradient-to-b from-[#1d63c4] via-[#104b98] to-[#0b3a75] hover:from-[#2270db] hover:to-[#092f61] border border-[#0b3a75] shadow-[0_2px_0_rgba(11,58,117,0.65),0_3px_8px_rgba(16,75,152,0.22)] active:translate-y-[1px] text-white rounded-[8px] flex items-center justify-center transition-all cursor-pointer touch-manipulation"
             title="ডাউনলোড"
-          >
+           size="sm" material="tinted" tint={0.5}>
             <Download className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
-          </button>
+          </GlassButton>
 
           {onToggleFavorite && (
             <div
@@ -749,18 +751,18 @@ export default function CategoryProductGridSection({
           >
             {/* Back to All Groups Button when a group is selected */}
             {activeGroup && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleSelectGroup(null)}
                 className="min-h-[40px] px-3 py-2 rounded-[10px] text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer shrink-0 select-none flex items-center gap-1.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-              >
+               material="tinted" tint={0.5}>
                 <ArrowLeft className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
                 <span>সকল গ্রুপ</span>
-              </button>
+              </GlassButton>
             )}
 
             {/* All Categories Button */}
-            <button
+            <GlassButton
               ref={(el) => { categoryButtonRefs.current['all'] = el; }}
               type="button"
               onClick={() => handleCategoryClick('all')}
@@ -769,16 +771,16 @@ export default function CategoryProductGridSection({
                   ? 'bg-[#c2410c] text-white font-semibold'
                   : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 hover:text-[#c2410c] dark:hover:text-orange-400 font-medium'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <span>{activeGroup ? `${activeGroup.nameBn} - সব` : 'সব ক্যাটাগরি'}</span>
-            </button>
+            </GlassButton>
 
             {/* List of Category Names Consecutively */}
             {scopedCategories.map((category) => {
               const catName = category.nameBn || category.name;
               const isSelected = selectedCategoryId === category.id;
               return (
-                <button
+                <GlassButton
                   key={category.id}
                   ref={(el) => { categoryButtonRefs.current[category.id] = el; }}
                   type="button"
@@ -788,7 +790,7 @@ export default function CategoryProductGridSection({
                       ? 'bg-[#c2410c] text-white font-semibold'
                       : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 hover:text-[#c2410c] dark:hover:text-orange-400 font-medium'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   <span>{catName}</span>
                   {category.subcategories && category.subcategories.length > 0 && (
                     <span
@@ -801,7 +803,7 @@ export default function CategoryProductGridSection({
                       {toBengaliNumber(category.subcategories.length)}
                     </span>
                   )}
-                </button>
+                </GlassButton>
               );
             })}
           </div>
@@ -853,20 +855,21 @@ export default function CategoryProductGridSection({
 
       {/* ACTIVE GROUP HERO BANNER (when user clicked into a specific group) */}
       {activeGroup && (
-        <section className="bg-white dark:bg-[#111113] border border-[#c2410c]/40 rounded-2xl p-4 sm:p-6 space-y-4">
+        <section className="bg-white dark:bg-[#111113] border border-[#c2410c]/40 rounded-2xl p-4 sm:p-6 space-y-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           {(() => {
             const stats = getGroupStats(activeGroup, allCategoriesForGroups);
             return (
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-2 min-w-0">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleSelectGroup(null)}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer"
-                  >
+                   tint={0.5}>
                     <ArrowLeft className="w-3.5 h-3.5" strokeWidth={2} />
                     <span>সকল গ্রুপে ফিরে যান</span>
-                  </button>
+                  </GlassButton>
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white tracking-tight">
                     {activeGroup.nameBn || activeGroup.name}
                   </h2>
@@ -911,7 +914,7 @@ export default function CategoryProductGridSection({
               {visibleCategoryGroups.map((g) => {
                 const isCurrent = g.id === activeGroup.id;
                 return (
-                  <button
+                  <GlassButton
                     key={g.id}
                     type="button"
                     onClick={() => handleSelectGroup(g.id)}
@@ -920,9 +923,9 @@ export default function CategoryProductGridSection({
                         ? 'bg-[#c2410c] text-white border-[#c2410c]'
                         : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/60'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     {g.nameBn || g.name}
-                  </button>
+                  </GlassButton>
                 );
               })}
             </div>
@@ -944,13 +947,13 @@ export default function CategoryProductGridSection({
                 «{searchTerm.trim()}»-এর কাছাকাছি ও অনুরূপ ফলাফল দেখানো হচ্ছে
               </span>
             </span>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setSearchTerm('')}
               className="text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline shrink-0 cursor-pointer"
-            >
+             tint={0.5}>
               রিসেট
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -1016,7 +1019,7 @@ export default function CategoryProductGridSection({
                 {productSearchTotalPages > 1 && (
                   <div className="flex flex-col items-center justify-center gap-2 py-2 sm:py-3">
                     <div className="flex items-center justify-center gap-2">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSearchedProductsPage((p) => Math.max(1, p - 1));
@@ -1029,12 +1032,12 @@ export default function CategoryProductGridSection({
                             : 'bg-white dark:bg-[#111113] border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c] text-zinc-900 dark:text-white cursor-pointer'
                         }`}
                         aria-label="পূর্ববর্তী পৃষ্ঠা"
-                      >
+                       material="tinted" tint={0.5}>
                         <ChevronsLeft className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                         <span>পূর্ববর্তী</span>
-                      </button>
+                      </GlassButton>
 
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => {
                           setSearchedProductsPage((p) => Math.min(productSearchTotalPages, p + 1));
@@ -1047,10 +1050,10 @@ export default function CategoryProductGridSection({
                             : 'bg-[#c2410c] hover:bg-[#9a3412] text-white cursor-pointer'
                         }`}
                         aria-label="পরবর্তী পৃষ্ঠা"
-                      >
+                       material="tinted" tint={0.5}>
                         <span>পরবর্তী</span>
                         <ChevronsRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                      </button>
+                      </GlassButton>
                     </div>
 
                     <p className="text-xs sm:text-[13px] font-medium text-zinc-600 dark:text-zinc-400 tabular-nums">
@@ -1071,7 +1074,7 @@ export default function CategoryProductGridSection({
               কোনো ক্যাটাগরি বা পণ্য পাওয়া যায়নি
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">ভিন্ন নাম বা কীওয়ার্ড দিয়ে খুঁজুন অথবা সব ক্যাটাগরি ব্রাউজ করুন</p>
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 setSearchTerm('');
@@ -1079,9 +1082,9 @@ export default function CategoryProductGridSection({
                 if (activeGroup) handleSelectGroup(null);
               }}
               className="mt-4 px-5 min-h-[40px] bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-            >
+             material="tinted" tint={0.5}>
               সব ক্যাটাগরি দেখুন
-            </button>
+            </GlassButton>
           </div>
         )}
         </>
@@ -1190,11 +1193,11 @@ function CategoryGroupShowcaseCard({
   const stats = getGroupStats(group, allCategories);
 
   return (
-    <button
+    <GlassButton
       type="button"
       onClick={onSelect}
       className="w-full text-left bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c] rounded-2xl p-4 sm:p-5 flex items-center gap-4 min-h-[144px] sm:min-h-[164px] transition-all duration-200 cursor-pointer group select-none shadow-xs hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-    >
+     material="tinted" tint={0.5}>
       <GroupPreviewVisual
         imageUrl={group.imageUrl}
         previewImages={stats.previewImages}
@@ -1238,7 +1241,7 @@ function CategoryGroupShowcaseCard({
           </div>
         </div>
       </div>
-    </button>
+    </GlassButton>
   );
 }
 
@@ -1280,11 +1283,11 @@ function SubCategoryCardItem({
   const countText = sub.countBn || toBengaliNumber(sub.count);
 
   return (
-    <button
+    <GlassButton
       type="button"
       onClick={() => onSelect ? onSelect(sub, categoryNameBn) : undefined}
       className="w-full text-left bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 rounded-xl p-1.5 h-full flex flex-col justify-between relative overflow-hidden transition-colors duration-200 cursor-pointer group select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-    >
+     material="tinted" tint={0.5}>
       <span className="absolute top-1.5 right-1.5 z-10 text-[9.5px] sm:text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 px-1.5 py-0.5 rounded-md leading-none tabular-nums">
         {countText}
       </span>
@@ -1314,6 +1317,6 @@ function SubCategoryCardItem({
           {cleanName}
         </p>
       </div>
-    </button>
+    </GlassButton>
   );
 }

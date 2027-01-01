@@ -113,7 +113,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               title="মেন্যু খুলুন"
               material="tinted"
               icon={<Menu className="!size-5" strokeWidth={1.8} />}
-            />
+             tint={0.5}/>
 
             {/* 2. Brand: BexoBD & Tagline */}
             <Link to="/dashboard" className="brand notranslate" translate="no" title="BexoBD Dashboard">
@@ -140,7 +140,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               onClick={handleBalanceClick}
               title={isBalanceRevealed ? "ব্যালেন্স লুকান" : "ব্যালেন্স দেখুন"}
               material="tinted"
-            >
+             tint={0.5}>
               <svg 
                 viewBox="0 0 64 64" 
                 fill="none" 
@@ -174,7 +174,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               material="tinted"
               pull={false}
               className="profile !h-9 !w-9 !p-0 rounded-full"
-            >
+             tint={0.5}>
               <Link
                 to="/dashboard/settings/profile"
                 aria-label="Profile"
@@ -229,7 +229,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               size="sm"
               material="tinted"
               className="rounded-xl bg-red-600 text-white hover:bg-red-700"
-            >
+             tint={0.5}>
               হ্যাঁ, লগআউট
             </GlassButton>
           </GlassDialogFooter>

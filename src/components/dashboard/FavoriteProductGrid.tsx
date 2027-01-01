@@ -19,6 +19,8 @@ import { filterAndRankProducts } from '../../lib/smartSearch';
 import FavoriteHeartCheckbox from '../ui/FavoriteHeartCheckbox';
 import NeonSearchBar from '../ui/NeonSearchBar';
 import { getRevealStaggerDelay } from '../ui/ScrollRevealObserver';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 interface FavoriteProductGridProps {
   products: CatalogProduct[];
@@ -101,7 +103,7 @@ export default function FavoriteProductGrid({
   }, [filteredProducts, currentPage]);
 
   const handleQuickAddToCart = (
-    e: React.MouseEvent<HTMLButtonElement>,
+    e: React.MouseEvent<HTMLElement>,
     product: CatalogProduct,
     isStockOut: boolean
   ) => {
@@ -135,7 +137,8 @@ export default function FavoriteProductGrid({
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* 1. Top Header Banner */}
-      <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] px-4 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+      <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] px-4 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5" data-glass-host="">
+        <GlassLayer tint={0.5} swell={false} />
         <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
           <div className="w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/50 flex items-center justify-center shrink-0">
             <Heart className="w-6 h-6 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
@@ -210,13 +213,13 @@ export default function FavoriteProductGrid({
             {error}
           </p>
           {onRetry && (
-            <button
+            <GlassButton
               type="button"
               onClick={onRetry}
               className="mt-5 min-h-[42px] px-6 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs sm:text-sm font-semibold rounded-[10px] transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               আবার চেষ্টা করুন
-            </button>
+            </GlassButton>
           )}
         </div>
       ) : products.length === 0 ? (
@@ -230,13 +233,13 @@ export default function FavoriteProductGrid({
           <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 max-w-md mx-auto leading-relaxed">
             আপনি এখনো কোনো প্রোডাক্ট ফেভারিট লিস্টে যুক্ত করেননি। যেকোনো প্রোডাক্টের হার্ট (♥) আইকনে চাপ দিলে সেটি সাথে সাথে এখানে সংরক্ষিত হয়ে যাবে।
           </p>
-          <button
+          <GlassButton
             type="button"
             onClick={() => navigate('/dashboard/products')}
             className="mt-5 min-h-[42px] px-6 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs sm:text-sm font-semibold rounded-[10px] transition-colors cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             সকল প্রোডাক্ট দেখুন
-          </button>
+          </GlassButton>
         </div>
       ) : filteredProducts.length === 0 ? (
         <div className="bg-white dark:bg-[#111113] rounded-2xl p-8 sm:p-12 text-center border border-zinc-200 dark:border-zinc-800 space-y-3">
@@ -249,13 +252,13 @@ export default function FavoriteProductGrid({
               অনুগ্রহ করে সঠিক প্রোডাক্টের নাম, ক্যাটাগরি বা কোড লিখে আবার খুঁজুন।
             </p>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => setSearchQuery('')}
             className="min-h-[40px] px-5 py-2 rounded-[10px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 font-semibold text-xs cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-          >
+           material="tinted" tint={0.5}>
             সব ফেভারিট দেখান
-          </button>
+          </GlassButton>
         </div>
       ) : (
         <>
@@ -281,7 +284,8 @@ export default function FavoriteProductGrid({
                   key={product.id}
                   style={getRevealStaggerDelay(idx, 6)}
                   className="reveal bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-2 flex flex-col justify-between transition-colors group"
-                >
+                 data-glass-host="">
+                  <GlassLayer tint={0.5} swell={false} />
                   <div>
                     {/* Product Image + Floating Top-Right Red Heart Button */}
                     <div className="relative w-full rounded-xl bg-zinc-50 dark:bg-zinc-900 overflow-hidden mb-2 border border-zinc-100 dark:border-zinc-800">
@@ -346,7 +350,7 @@ export default function FavoriteProductGrid({
 
                   {/* Bottom Action Row */}
                   <div className="flex items-center gap-1.5 pt-0.5">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={(e) => {
                         e.preventDefault();
@@ -356,11 +360,11 @@ export default function FavoriteProductGrid({
                       title="এইচডি ছবি ডাউনলোড করুন"
                       aria-label="ছবি ডাউনলোড করুন"
                       className="w-9 min-w-[36px] min-h-[38px] rounded-[10px] bg-gradient-to-b from-[#1d63c4] via-[#104b98] to-[#0b3a75] hover:from-[#2270db] hover:to-[#092f61] border border-[#0b3a75] shadow-[0_2px_0_rgba(11,58,117,0.65),0_3px_8px_rgba(16,75,152,0.22)] active:translate-y-[1px] text-white flex items-center justify-center shrink-0 transition-all cursor-pointer touch-manipulation"
-                    >
+                     material="tinted" tint={0.5}>
                       <Download className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
-                    </button>
+                    </GlassButton>
 
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={(e) => handleQuickAddToCart(e, product, isStockOut)}
                       className={`flex-1 min-h-[38px] px-2 py-2 rounded-[10px] font-semibold text-[11px] sm:text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap truncate ${
@@ -370,7 +374,7 @@ export default function FavoriteProductGrid({
                           ? 'bg-zinc-700 hover:bg-zinc-800 text-white'
                           : 'bg-[#c2410c] hover:bg-[#9a3412] text-white'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       {isJustAdded ? (
                         <>
                           <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
@@ -384,7 +388,7 @@ export default function FavoriteProductGrid({
                           <span className="truncate">কার্টে যোগ করুন</span>
                         </>
                       )}
-                    </button>
+                    </GlassButton>
                   </div>
                 </article>
               );
@@ -394,25 +398,25 @@ export default function FavoriteProductGrid({
           {/* 3. Centered Pagination Card Box */}
           <div className="bg-white dark:bg-[#111113] rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 flex flex-col items-center justify-center gap-2.5">
             <div className="flex items-center justify-center gap-3">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage <= 1}
                 className="min-h-[40px] min-w-[104px] px-4 py-2 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:bg-zinc-100 disabled:text-zinc-400 dark:disabled:bg-zinc-900 dark:disabled:text-zinc-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
-              >
+               material="tinted" tint={0.5}>
                 <ChevronsLeft className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                 <span>Prev</span>
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage >= totalPages}
                 className="min-h-[40px] min-w-[104px] px-4 py-2 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] disabled:bg-zinc-100 disabled:text-zinc-400 dark:disabled:bg-zinc-900 dark:disabled:text-zinc-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
-              >
+               material="tinted" tint={0.5}>
                 <span>Next</span>
                 <ChevronsRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <p className="text-xs sm:text-sm font-bold text-zinc-800 dark:text-zinc-200 tabular-nums">

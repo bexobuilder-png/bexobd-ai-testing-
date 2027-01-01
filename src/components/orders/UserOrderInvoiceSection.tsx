@@ -27,6 +27,7 @@ import {
   updateResellerOrderDetails,
   type ResellerOrderLike,
 } from '../../lib/resellerOrderActionsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface UserOrderInvoiceSectionProps {
   order: ResellerOrderLike & {
@@ -274,19 +275,19 @@ export default function UserOrderInvoiceSection({
                 <span className="text-sm sm:text-base font-bold text-zinc-900 dark:text-white tracking-tight font-mono tabular-nums">
                   ORDER ID: {order.orderNumber}
                 </span>
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleCopyOrderId}
                   className="inline-flex items-center justify-center p-1 rounded-md text-violet-600 dark:text-violet-400 hover:bg-violet-50 dark:hover:bg-violet-950/50 transition-colors cursor-pointer"
                   title="অর্ডার আইডি কপি করুন"
                   aria-label="অর্ডার আইডি কপি করুন"
-                >
+                 tint={0.5}>
                   {copiedId ? (
                     <Check className="w-4 h-4 text-emerald-600" strokeWidth={2} />
                   ) : (
                     <Copy className="w-4 h-4" strokeWidth={1.8} />
                   )}
-                </button>
+                </GlassButton>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
@@ -313,23 +314,23 @@ export default function UserOrderInvoiceSection({
 
             {isModifiable && (
               <>
-                <button
+                <GlassButton
                   type="button"
                   onClick={openEditModal}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-violet-500 dark:border-violet-600 bg-white dark:bg-zinc-900 text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <Pencil className="w-3.5 h-3.5" strokeWidth={1.8} />
                   <span>এডিট করুন</span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => onRequestCancel(order)}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-rose-300 dark:border-rose-700 bg-white dark:bg-zinc-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <Trash2 className="w-3.5 h-3.5" strokeWidth={1.8} />
                   <span>ক্যানসেল করুন</span>
-                </button>
+                </GlassButton>
               </>
             )}
           </div>
@@ -458,15 +459,15 @@ export default function UserOrderInvoiceSection({
       {isEditOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-150">
           <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-lg w-full max-w-md p-5 sm:p-6 relative text-left">
-            <button
+            <GlassButton
               type="button"
               onClick={() => setIsEditOpen(false)}
               disabled={isSavingEdit}
               className="absolute right-3.5 top-3.5 p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               aria-label="বন্ধ করুন"
-            >
+             tint={0.5}>
               <X className="w-5 h-5" strokeWidth={1.6} />
-            </button>
+            </GlassButton>
 
             <div className="flex items-start gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 flex items-center justify-center shrink-0">
@@ -566,19 +567,19 @@ export default function UserOrderInvoiceSection({
               </div>
 
               <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setIsEditOpen(false)}
                   disabled={isSavingEdit}
                   className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={isSavingEdit}
                   className="px-5 py-2 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-                >
+                 material="tinted" tint={0.5}>
                   {isSavingEdit ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={2} />
@@ -590,7 +591,7 @@ export default function UserOrderInvoiceSection({
                       <span>আপডেট সেভ করুন</span>
                     </>
                   )}
-                </button>
+                </GlassButton>
               </div>
             </form>
           </div>

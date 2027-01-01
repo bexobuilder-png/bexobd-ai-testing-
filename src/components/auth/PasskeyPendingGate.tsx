@@ -15,6 +15,7 @@ import {
 import type { PublicKeyCredentialRequestOptionsJSON } from '@simplewebauthn/browser';
 import { useAuth } from '../../contexts/AuthContext';
 import { biometricAuthService, isPasskeyGateRequired } from '../../lib/biometricAuthService';
+import { GlassButton } from '@/components/liquid-glass';
 
 type GateMode = 'passkey' | 'backup_code' | 'lost_device';
 
@@ -250,12 +251,12 @@ export default function PasskeyPendingGate() {
 
         {gateActive && mode === 'passkey' && (
           <div className="space-y-3">
-            <button
+            <GlassButton
               type="button"
               onClick={handlePasskeyVerify}
               disabled={busy || loadingOptions}
               className="w-full py-3 px-4 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-semibold text-sm rounded-[10px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               {busy ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -272,10 +273,10 @@ export default function PasskeyPendingGate() {
                   <span>পাসকি দিয়ে যাচাই করুন</span>
                 </>
               )}
-            </button>
+            </GlassButton>
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setErrorMsg('');
@@ -283,10 +284,10 @@ export default function PasskeyPendingGate() {
                   setMode('backup_code');
                 }}
                 className="text-[#c2410c] dark:text-orange-400 font-semibold hover:underline cursor-pointer"
-              >
+               tint={0.5}>
                 ব্যাকআপ কোড ব্যবহার করুন
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setErrorMsg('');
@@ -294,9 +295,9 @@ export default function PasskeyPendingGate() {
                   setMode('lost_device');
                 }}
                 className="text-zinc-600 dark:text-zinc-400 font-semibold hover:underline cursor-pointer"
-              >
+               tint={0.5}>
                 ডিভাইস হারিয়েছে?
-              </button>
+              </GlassButton>
             </div>
           </div>
         )}
@@ -317,35 +318,35 @@ export default function PasskeyPendingGate() {
               />
             </div>
 
-            <button
+            <GlassButton
               type="submit"
               disabled={busy || !backupCode.trim()}
               className="w-full py-2.5 px-4 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-semibold text-sm rounded-[10px] cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               {busy ? 'যাচাই হচ্ছে...' : 'ব্যাকআপ কোড যাচাই করুন'}
-            </button>
+            </GlassButton>
 
             <div className="flex items-center justify-between text-xs pt-1">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setErrorMsg('');
                   setMode('passkey');
                 }}
                 className="text-zinc-600 dark:text-zinc-400 font-semibold hover:underline cursor-pointer"
-              >
+               tint={0.5}>
                 ← পাসকিতে ফিরে যান
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setErrorMsg('');
                   setMode('lost_device');
                 }}
                 className="text-[#c2410c] dark:text-orange-400 font-semibold hover:underline cursor-pointer"
-              >
+               tint={0.5}>
                 লস্ট-ডিভাইস রিকভারি
-              </button>
+              </GlassButton>
             </div>
           </form>
         )}
@@ -387,50 +388,50 @@ export default function PasskeyPendingGate() {
                   required
                 />
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleSendRecoveryOtp}
                 disabled={otpSending}
                 className="px-3 py-2.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold rounded-[10px] shrink-0 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 {otpSending ? 'পাঠানো হচ্ছে...' : otpSent ? 'পুনরায় কোড' : 'ওটিপি পাঠান'}
-              </button>
+              </GlassButton>
             </div>
 
-            <button
+            <GlassButton
               type="submit"
               disabled={busy}
               className="w-full py-2.5 px-4 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 text-white font-semibold text-sm rounded-[10px] cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               {busy
                 ? 'প্রসেস হচ্ছে...'
                 : coolingElapsed
                 ? 'পাসকি রিসেট সম্পন্ন করুন'
                 : '২৪ ঘণ্টার রিকভারি শুরু করুন'}
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 setErrorMsg('');
                 setMode('passkey');
               }}
               className="w-full text-center text-xs font-semibold text-zinc-500 hover:underline cursor-pointer"
-            >
+             tint={0.5}>
               ← পাসকিতে ফিরে যান
-            </button>
+            </GlassButton>
           </form>
         )}
 
         <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800">
-          <button
+          <GlassButton
             type="button"
             onClick={() => void signOut()}
             className="w-full py-2.5 px-4 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
-          >
+           material="tinted" tint={0.5}>
             <LogOut className="w-4 h-4" strokeWidth={1.5} />
             <span>সাইন-আউট করুন</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>

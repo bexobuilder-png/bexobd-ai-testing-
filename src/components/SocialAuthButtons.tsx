@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase, isSupabaseConfigured, getFriendlyAuthErrorMessage } from '../lib/supabase';
 import { useAuth, ensureUserProfile } from '../contexts/AuthContext';
 import { queryClient, QUERY_KEYS } from '../lib/queryClient';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface SocialAuthButtonsProps {
   mode: 'login' | 'register';
@@ -274,13 +275,13 @@ export default function SocialAuthButtons({
     <div className="w-full">
       <div className={isGrid ? "grid grid-cols-1 sm:grid-cols-2 gap-2.5" : "space-y-2.5"}>
         {/* Google Button */}
-        <button
+        <GlassButton
           type="button"
           id={`social-${mode}-google-btn`}
           disabled={disabled || !!socialLoading}
           onClick={() => handleOAuthSignIn('google')}
           className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-[10px] font-medium text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-        >
+         material="tinted" tint={0.5}>
           {socialLoading === 'google' ? (
             <div className="w-4 h-4 border-2 border-zinc-400 border-t-transparent rounded-full animate-spin shrink-0" />
           ) : (
@@ -308,16 +309,16 @@ export default function SocialAuthButtons({
               ? 'কানেক্ট হচ্ছে...'
               : 'Google দিয়ে লগইন'}
           </span>
-        </button>
+        </GlassButton>
 
         {/* Facebook Button */}
-        <button
+        <GlassButton
           type="button"
           id={`social-${mode}-facebook-btn`}
           disabled={disabled || !!socialLoading}
           onClick={() => handleOAuthSignIn('facebook')}
           className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-[10px] font-medium text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-        >
+         material="tinted" tint={0.5}>
           {socialLoading === 'facebook' ? (
             <div className="w-4 h-4 border-2 border-[#1877F2] border-t-transparent rounded-full animate-spin shrink-0" />
           ) : (
@@ -332,7 +333,7 @@ export default function SocialAuthButtons({
               ? 'কানেক্ট হচ্ছে...'
               : 'Facebook দিয়ে লগইন'}
           </span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* Divider */}

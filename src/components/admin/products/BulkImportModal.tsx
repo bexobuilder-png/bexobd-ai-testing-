@@ -33,6 +33,7 @@ import {
   BulkImportMode,
   parseBulkImportInput,
 } from '../../../lib/bulkImportParser';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface BulkImportModalProps {
   isOpen: boolean;
@@ -362,14 +363,14 @@ export default function BulkImportModal({
             </div>
           </div>
 
-          <button
+          <GlassButton
             type="button"
             disabled={isImporting}
             onClick={onClose}
             className="p-1.5 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer disabled:opacity-40 transition-colors"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Body */}
@@ -382,14 +383,14 @@ export default function BulkImportModal({
                   <History className="w-3.5 h-3.5 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
                   সংরক্ষিত ইমপোর্ট জব (Resume / Safe Retry)
                 </span>
-                <button
+                <GlassButton
                   type="button"
                   disabled={isImporting}
                   onClick={() => void refreshRecentJobs()}
                   className="text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
-                >
+                 tint={0.5}>
                   রিফ্রেশ
-                </button>
+                </GlassButton>
               </div>
               <div className="divide-y divide-zinc-200 dark:divide-zinc-800 max-h-40 overflow-y-auto">
                 {recentJobs.map((job) => {
@@ -430,15 +431,15 @@ export default function BulkImportModal({
                         </div>
                       </div>
                       {canResume && (
-                        <button
+                        <GlassButton
                           type="button"
                           disabled={isImporting}
                           onClick={() => void handleResumeJob(job)}
                           className="h-7 px-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-[6px] text-[11px] font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50 shrink-0"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <Play className="w-3 h-3" strokeWidth={1.75} />
                           <span>{resumingJobId === job.id ? 'চলছে...' : 'Resume করুন'}</span>
-                        </button>
+                        </GlassButton>
                       )}
                     </div>
                   );
@@ -519,17 +520,17 @@ export default function BulkImportModal({
                 onChange={handleFileChange}
                 className="hidden"
               />
-              <button
+              <GlassButton
                 type="button"
                 disabled={isImporting}
                 onClick={() => fileInputRef.current?.click()}
                 className="h-8 px-3 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-semibold rounded-[8px] border border-zinc-200 dark:border-zinc-800 flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 <Upload className="w-3.5 h-3.5 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
                 <span>CSV / JSON ফাইল আপলোড</span>
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 type="button"
                 disabled={isImporting}
                 onClick={() => {
@@ -540,9 +541,9 @@ export default function BulkImportModal({
                   setFailedBatches([]);
                 }}
                 className="h-8 px-3 bg-white dark:bg-[#111113] hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 font-semibold rounded-[8px] border border-zinc-200 dark:border-zinc-800 cursor-pointer disabled:opacity-50 transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 স্যাম্পল CSV দিন
-              </button>
+              </GlassButton>
             </div>
 
             {importMode === 'update' && (
@@ -605,7 +606,7 @@ export default function BulkImportModal({
 
                 <div className="flex items-center gap-1">
                   {(['all', 'valid', 'error'] as const).map((tab) => (
-                    <button
+                    <GlassButton
                       key={tab}
                       type="button"
                       onClick={() => setPreviewFilter(tab)}
@@ -614,9 +615,9 @@ export default function BulkImportModal({
                           ? 'bg-[#c2410c] text-white'
                           : 'bg-white dark:bg-[#111113] text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       {tab === 'all' ? 'সব' : tab === 'valid' ? 'বৈধ' : 'ত্রুটি'}
-                    </button>
+                    </GlassButton>
                   ))}
                 </div>
               </div>
@@ -806,15 +807,15 @@ export default function BulkImportModal({
                   </div>
                 </div>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 disabled={retryingD1Sync}
                 onClick={handleRetryD1Sync}
                 className="h-8 px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 <RotateCcw className={`w-3.5 h-3.5 ${retryingD1Sync ? 'animate-spin' : ''}`} strokeWidth={1.5} />
                 <span>{retryingD1Sync ? 'রিট্রাই হচ্ছে...' : 'Retry Failed Sync'}</span>
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>
@@ -823,33 +824,33 @@ export default function BulkImportModal({
         <div className="px-5 py-3.5 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div>
             {failedBatches.length > 0 && (
-              <button
+              <GlassButton
                 type="button"
                 disabled={isImporting}
                 onClick={handleRetryFailed}
                 className="h-8 px-3.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-[8px] text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>ব্যর্থ ব্যাচ রিট্রাই করুন ({toBengaliNumber(failedBatches.length)})</span>
-              </button>
+              </GlassButton>
             )}
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <GlassButton
               type="button"
               disabled={isImporting}
               onClick={onClose}
               className="h-9 px-4 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 font-semibold rounded-[10px] text-xs cursor-pointer disabled:opacity-50 transition-colors"
-            >
+             material="tinted" tint={0.5}>
               বন্ধ করুন
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               disabled={isImporting || parsedResult.validRows.length === 0 || Boolean(currentParseErr)}
               onClick={handleStartImport}
               className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs cursor-pointer disabled:opacity-50 flex items-center gap-1.5 transition-colors tabular-nums"
-            >
+             material="tinted" tint={0.5}>
               <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>
                 {isImporting
@@ -858,7 +859,7 @@ export default function BulkImportModal({
                       importMode === 'update' ? 'Update' : 'Skip'
                     })`}
               </span>
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>

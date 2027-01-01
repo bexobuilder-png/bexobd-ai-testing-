@@ -26,6 +26,7 @@ import {
 } from '../../../lib/categoryGroupService';
 import { compressImageToBlob, getCategoryMediaUrl } from '../../../lib/imageOptimizer';
 import { uploadToSiteAssets } from '../../../lib/storageService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface CategoryGroupsModalProps {
   isOpen: boolean;
@@ -256,14 +257,14 @@ export default function CategoryGroupsModal({
             </div>
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={onClose}
             className="p-2 rounded-[10px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
             aria-label="বন্ধ করুন"
-          >
+           tint={0.5}>
             <X className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* Error banner */}
@@ -282,14 +283,14 @@ export default function CategoryGroupsModal({
               <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
                 তৈরি করা গ্রুপ ({toBengaliNumber(draftGroups.length)})
               </span>
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleAddNewGroup}
                 className="h-8 px-3 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[8px] text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>নতুন গ্রুপ</span>
-              </button>
+              </GlassButton>
             </div>
 
             <div className="flex-1 overflow-y-auto p-2.5 space-y-2">
@@ -348,25 +349,25 @@ export default function CategoryGroupsModal({
                           className="flex items-center gap-0.5"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <button
+                          <GlassButton
                             type="button"
                             disabled={idx === 0}
                             onClick={() => handleMoveGroup(idx, 'up')}
                             className="p-1 rounded hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-500 disabled:opacity-30 cursor-pointer"
                             title="উপরে সরান"
-                          >
+                           tint={0.5}>
                             <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             disabled={idx === draftGroups.length - 1}
                             onClick={() => handleMoveGroup(idx, 'down')}
                             className="p-1 rounded hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-500 disabled:opacity-30 cursor-pointer"
                             title="নিচে সরান"
-                          >
+                           tint={0.5}>
                             <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             onClick={() => {
                               setDraftGroups((prev) =>
@@ -378,21 +379,21 @@ export default function CategoryGroupsModal({
                             }}
                             className="p-1 rounded hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-500 cursor-pointer"
                             title={group.isActive ? 'লুকান' : 'সক্রিয় করুন'}
-                          >
+                           tint={0.5}>
                             {group.isActive ? (
                               <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />
                             ) : (
                               <EyeOff className="w-3.5 h-3.5" strokeWidth={1.5} />
                             )}
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             onClick={() => handleDeleteGroup(group.id)}
                             className="p-1 rounded hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-500 cursor-pointer"
                             title="ডিলিট করুন"
-                          >
+                           tint={0.5}>
                             <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         </div>
                       </div>
                     </div>
@@ -417,14 +418,14 @@ export default function CategoryGroupsModal({
                     “নতুন গ্রুপ” বাটনে ক্লিক করে গ্যাজেট আইটেম বা ফ্যাশন আইটেমের মতো আলাদা গ্রুপ তৈরি করুন এবং পছন্দমতো ক্যাটাগরিগুলো যুক্ত করুন।
                   </p>
                 </div>
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleAddNewGroup}
                   className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   <Plus className="w-4 h-4" strokeWidth={1.75} />
                   <span>নতুন গ্রুপ তৈরি করুন</span>
-                </button>
+                </GlassButton>
               </div>
             ) : (
               <>
@@ -483,13 +484,13 @@ export default function CategoryGroupsModal({
                         <span>গ্রুপের কভার ছবি (আপলোড বা লিংক)</span>
                       </label>
                       {selectedGroup.imageUrl && (
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => updateSelectedGroup({ imageUrl: '' })}
                           className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
-                        >
+                         tint={0.5}>
                           ছবি সরান
-                        </button>
+                        </GlassButton>
                       )}
                     </div>
 
@@ -511,12 +512,12 @@ export default function CategoryGroupsModal({
                         onChange={(e) => void handleCoverImageUpload(e)}
                         className="hidden"
                       />
-                      <button
+                      <GlassButton
                         type="button"
                         disabled={uploadingImage}
                         onClick={() => fileInputRef.current?.click()}
                         className="h-10 px-4 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-100 rounded-[10px] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60"
-                      >
+                       material="tinted" tint={0.5}>
                         {uploadingImage ? (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin text-[#c2410c]" strokeWidth={1.75} />
@@ -528,7 +529,7 @@ export default function CategoryGroupsModal({
                             <span>ছবি আপলোড</span>
                           </>
                         )}
-                      </button>
+                      </GlassButton>
                     </div>
 
                     {previewImgFailed && selectedGroup.imageUrl && (
@@ -602,21 +603,21 @@ export default function CategoryGroupsModal({
                       </span>
                     </div>
                     <div className="flex items-center gap-2 text-[11px]">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleSelectAllFiltered}
                         className="font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer"
-                      >
+                       tint={0.5}>
                         সব নির্বাচন
-                      </button>
+                      </GlassButton>
                       <span className="text-zinc-300 dark:text-zinc-700">|</span>
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleClearSelectedCategories}
                         className="font-semibold text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 hover:underline cursor-pointer"
-                      >
+                       tint={0.5}>
                         মুছুন
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
 
@@ -645,7 +646,7 @@ export default function CategoryGroupsModal({
                         const thumb = cat.subcategories.find((s) => s.image)?.image || '';
 
                         return (
-                          <button
+                          <GlassButton
                             key={cat.id}
                             type="button"
                             onClick={() => handleToggleCategory(cat.id)}
@@ -654,7 +655,7 @@ export default function CategoryGroupsModal({
                                 ? 'bg-orange-50 dark:bg-orange-950/30 border-[#c2410c] text-zinc-900 dark:text-zinc-100'
                                 : 'bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-800 dark:text-zinc-200'
                             }`}
-                          >
+                           material="tinted" tint={0.5}>
                             <span
                               className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                                 checked
@@ -693,7 +694,7 @@ export default function CategoryGroupsModal({
                                 </div>
                               )}
                             </div>
-                          </button>
+                          </GlassButton>
                         );
                       })
                     )}
@@ -712,20 +713,20 @@ export default function CategoryGroupsModal({
               : `মোট ${toBengaliNumber(activeGroupsCount)}টি সক্রিয় গ্রুপ প্রোডাক্ট ড্যাশবোর্ডে বড় কার্ড আকারে দেখাবে।`}
           </p>
           <div className="flex items-center gap-2 ml-auto">
-            <button
+            <GlassButton
               type="button"
               onClick={onClose}
               disabled={saving}
               className="h-9 px-4 rounded-[10px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer disabled:opacity-50"
-            >
+             material="tinted" tint={0.5}>
               বাতিল
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => void handleSaveAll()}
               disabled={saving}
               className="h-9 px-5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-            >
+             material="tinted" tint={0.5}>
               <Save className="w-4 h-4" strokeWidth={1.5} />
               <span>
                 {saving
@@ -734,7 +735,7 @@ export default function CategoryGroupsModal({
                   ? 'পরিবর্তন সেভ করুন'
                   : 'সেভ করুন'}
               </span>
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>

@@ -26,6 +26,7 @@ import { uploadToSiteAssets } from '../../../lib/storageService';
 import { extractSizesFromDescription } from '../../../lib/extractSizesFromDescription';
 import { getProductPostImages } from '../../../lib/postMedia';
 import { checkDuplicateProductCode } from './adminProductService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export interface CreatedCategorySelection {
   nonce: number;
@@ -1572,13 +1573,13 @@ export default function ProductFormDrawer({
                 ড্রাফট সংরক্ষিত
               </span>
             )}
-            <button
+            <GlassButton
               type="button"
               onClick={handleCloseAttempt}
               className="p-1.5 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-            >
+             tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -1587,7 +1588,7 @@ export default function ProductFormDrawer({
           {sectionNavItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
-              <button
+              <GlassButton
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
@@ -1596,9 +1597,9 @@ export default function ProductFormDrawer({
                     ? 'bg-[#c2410c] text-white border-[#c2410c]'
                     : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:border-orange-300 dark:hover:border-orange-800 hover:text-[#c2410c] dark:hover:text-orange-400'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 {item.label}
-              </button>
+              </GlassButton>
             );
           })}
         </div>
@@ -1621,20 +1622,20 @@ export default function ProductFormDrawer({
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={handleRestoreDraft}
                     className="h-7 px-2.5 rounded-[7px] bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold cursor-pointer transition-colors"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     রিস্টোর করুন
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={handleDiscardDraft}
                     className="h-7 px-2.5 rounded-[7px] bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-[11px] font-semibold cursor-pointer transition-colors"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     বাদ দিন
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             )}
@@ -1647,14 +1648,14 @@ export default function ProductFormDrawer({
                 <span>{detailsError} (তথ্য সুরক্ষার জন্য সেভ বন্ধ রাখা হয়েছে)</span>
               </div>
               {onRetryLoadDetails && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={onRetryLoadDetails}
                   className="h-8 px-3 rounded-[8px] bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>পুনরায় লোড করুন</span>
-                </button>
+                </GlassButton>
               )}
             </div>
           )}
@@ -1745,14 +1746,14 @@ export default function ProductFormDrawer({
                   {isCheckingCode && (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c2410c] absolute right-24 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
                   )}
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={handleGenerateCode}
                     className="h-9 px-3 bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-900/40 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/50 font-semibold rounded-[10px] text-[11px] whitespace-nowrap transition-colors cursor-pointer shrink-0"
                     title="স্বয়ংক্রিয় সিরিয়াল কোড তৈরি করুন"
-                  >
+                   material="tinted" tint={0.5}>
                     অটো কোড
-                  </button>
+                  </GlassButton>
                 </div>
 
                 {fieldErrors.code ? (
@@ -1762,27 +1763,27 @@ export default function ProductFormDrawer({
                       <span>{fieldErrors.code}</span>
                     </div>
                     {codeCheckError && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleRetryCodeCheck}
                         disabled={isCheckingCode}
                         className="px-2 py-0.5 rounded-md border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-[11px] hover:bg-rose-100 cursor-pointer disabled:opacity-50"
-                      >
+                       material="tinted" tint={0.5}>
                         পুনরায় যাচাই করুন
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
                 ) : codeCheckError ? (
                   <div className="flex flex-wrap items-center gap-2 text-[11px] text-rose-600 dark:text-rose-400 font-semibold mt-1">
                     <span>{codeCheckError}</span>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleRetryCodeCheck}
                       disabled={isCheckingCode}
                       className="px-2 py-0.5 rounded-md border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 cursor-pointer disabled:opacity-50"
-                    >
+                     material="tinted" tint={0.5}>
                       পুনরায় যাচাই করুন
-                    </button>
+                    </GlassButton>
                   </div>
                 ) : codeDuplicateWarning ? (
                   <p className="text-[11px] text-rose-600 dark:text-rose-400 font-semibold mt-1">{codeDuplicateWarning}</p>
@@ -1799,17 +1800,17 @@ export default function ProductFormDrawer({
 
                 <div className="flex items-center gap-2 flex-wrap">
                   {autoExtractSize && manualSizeOverride && formData.description.trim() && (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleResyncSizesFromDescription}
                       className="h-7 px-2.5 rounded-[8px] bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-900/40 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/50 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-                    >
+                     size="sm" material="tinted" tint={0.5}>
                       <RefreshCw className="w-3 h-3" strokeWidth={1.5} />
                       <span>ডেসক্রিপশন থেকে পুনরায় সাইজ নিন</span>
-                    </button>
+                    </GlassButton>
                   )}
 
-                  <button
+                  <GlassButton
                     type="button"
                     role="switch"
                     aria-checked={autoExtractSize}
@@ -1819,7 +1820,7 @@ export default function ProductFormDrawer({
                         ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/50 text-emerald-800 dark:text-emerald-300'
                         : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800'
                     }`}
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     <Sparkles className={`w-3.5 h-3.5 ${autoExtractSize ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-400'}`} strokeWidth={1.5} />
                     <span>অটো সাইজ (বিবরণ থেকে):</span>
                     <span
@@ -1834,7 +1835,7 @@ export default function ProductFormDrawer({
                       />
                     </span>
                     <span>{autoExtractSize ? 'ON' : 'OFF'}</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -1946,14 +1947,14 @@ export default function ProductFormDrawer({
               </div>
 
               {onOpenCreateCategoryShortcut && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={onOpenCreateCategoryShortcut}
                   className="h-8 px-3 bg-orange-50 dark:bg-orange-950/30 text-[#c2410c] dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-900/40 border border-orange-200 dark:border-orange-900/50 font-semibold rounded-[8px] text-[11px] transition-colors flex items-center gap-1 cursor-pointer"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>+ নতুন ক্যাটাগরি তৈরি করুন</span>
-                </button>
+                </GlassButton>
               )}
             </div>
 
@@ -1982,13 +1983,13 @@ export default function ProductFormDrawer({
               </div>
 
               {formData.main_category_id && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleResetCategory}
                   className="text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 font-semibold cursor-pointer underline"
-                >
+                 tint={0.5}>
                   রিসেট
-                </button>
+                </GlassButton>
               )}
             </div>
 
@@ -2020,7 +2021,7 @@ export default function ProductFormDrawer({
                   {categoriesHierarchy.map(mainCat => {
                     const isSelected = formData.main_category_id === mainCat.id;
                     return (
-                      <button
+                      <GlassButton
                         key={mainCat.id}
                         type="button"
                         onClick={() => handleSelectCategoryTree(mainCat.id)}
@@ -2029,14 +2030,14 @@ export default function ProductFormDrawer({
                             ? 'bg-[#c2410c] text-white font-semibold border-[#c2410c]' 
                             : 'bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <span>{mainCat.nameBn}</span>
                         <span className={`text-[10px] px-2 py-0.5 rounded-md font-mono tabular-nums font-semibold ${
                           isSelected ? 'bg-white/20 text-white' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
                         }`}>
                           {toBengaliNumber(mainCat.totalCount)}
                         </span>
-                      </button>
+                      </GlassButton>
                     );
                   })}
                 </div>
@@ -2063,7 +2064,7 @@ export default function ProductFormDrawer({
                     {currentSubcategories.map(sub => {
                       const isSelected = formData.subcategory_id === sub.id || formData.subcategory_id === sub.slug;
                       return (
-                        <button
+                        <GlassButton
                           key={sub.id}
                           type="button"
                           onClick={() => handleSelectCategoryTree(formData.main_category_id, sub.id)}
@@ -2072,14 +2073,14 @@ export default function ProductFormDrawer({
                               ? 'bg-[#c2410c] text-white font-semibold border-[#c2410c]' 
                               : 'bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium'
                           }`}
-                        >
+                         material="tinted" tint={0.5}>
                           <span>{sub.name}</span>
                           <span className={`text-[10px] px-2 py-0.5 rounded-md font-mono tabular-nums font-semibold ${
                             isSelected ? 'bg-white/20 text-white' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
                           }`}>
                             {toBengaliNumber(sub.count)}
                           </span>
-                        </button>
+                        </GlassButton>
                       );
                     })}
                   </div>
@@ -2157,13 +2158,13 @@ export default function ProductFormDrawer({
                   }}
                   className="flex-1 h-9 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] px-3 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#c2410c]"
                 />
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleAddImageUrl}
                   className="h-9 px-4 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white font-semibold rounded-[10px] cursor-pointer whitespace-nowrap transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   যোগ করুন
-                </button>
+                </GlassButton>
               </div>
               {imageUrlError && (
                 <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1">
@@ -2263,49 +2264,49 @@ export default function ProductFormDrawer({
                         {/* Always-accessible mobile & keyboard controls */}
                         <div className="flex items-center justify-between gap-1 p-1.5 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/60">
                           <div className="flex items-center gap-0.5">
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => handleMoveImage(idx, idx - 1)}
                               disabled={idx === 0}
                               aria-label={`ছবি ${idx + 1} বামে সরান`}
                               title="বামে সরান"
                               className="w-7 h-7 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer transition-colors"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               <ChevronLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
-                            </button>
-                            <button
+                            </GlassButton>
+                            <GlassButton
                               type="button"
                               onClick={() => handleMoveImage(idx, idx + 1)}
                               disabled={idx >= total - 1}
                               aria-label={`ছবি ${idx + 1} ডানে সরান`}
                               title="ডানে সরান"
                               className="w-7 h-7 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer transition-colors"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                            </button>
+                            </GlassButton>
                           </div>
 
                           <div className="flex items-center gap-0.5">
                             {!isCover && (
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={() => handleSetCover(img)}
                                 aria-label={`ছবি ${idx + 1} কভার ছবি করুন`}
                                 title="কভার করুন"
                                 className="w-7 h-7 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30 flex items-center justify-center cursor-pointer transition-colors"
-                              >
+                               size="sm" material="tinted" tint={0.5}>
                                 <Star className="w-3.5 h-3.5" strokeWidth={1.75} />
-                              </button>
+                              </GlassButton>
                             )}
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => handleRemoveImage(idx)}
                               aria-label={`ছবি ${idx + 1} মুছে ফেলুন`}
                               title="ডিলিট"
                               className="w-7 h-7 rounded-md bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
-                            </button>
+                            </GlassButton>
                           </div>
                         </div>
                       </div>
@@ -2582,7 +2583,7 @@ export default function ProductFormDrawer({
                 ].map(u => {
                   const isSelected = (formData.unit || '').toLowerCase() === u.value.toLowerCase() || (formData.unit || '').toLowerCase() === u.labelBn.toLowerCase();
                   return (
-                    <button
+                    <GlassButton
                       key={u.value}
                       type="button"
                       onClick={() => {
@@ -2594,9 +2595,9 @@ export default function ProductFormDrawer({
                           ? 'bg-[#c2410c] text-white border-[#c2410c]' 
                           : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-orange-50 dark:hover:bg-orange-950/30 hover:text-[#c2410c] dark:hover:text-orange-400'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       {isSelected ? `✓ ${u.labelBn}` : `+ ${u.labelBn}`}
-                    </button>
+                    </GlassButton>
                   );
                 })}
               </div>
@@ -2658,17 +2659,17 @@ export default function ProductFormDrawer({
                   </label>
                   <div className="flex items-center gap-1.5">
                     {formData.description.trim() && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={handleResyncSizesFromDescription}
                         className="px-2 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-900/40 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/50 text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                         title="বিবরণ বক্স থেকে সাইজ অটোমেটিক বসিয়ে নিন"
-                      >
+                       material="tinted" tint={0.5}>
                         <RefreshCw className="w-2.5 h-2.5" strokeWidth={1.5} />
                         <span>বিবরণ থেকে নিন</span>
-                      </button>
+                      </GlassButton>
                     )}
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleToggleAutoExtractSize}
                       className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border transition-colors cursor-pointer ${
@@ -2676,9 +2677,9 @@ export default function ProductFormDrawer({
                           ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/50'
                           : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       অটো সাইজ: {autoExtractSize ? 'ON' : 'OFF'}
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
 
@@ -2710,14 +2711,14 @@ export default function ProductFormDrawer({
                         className="inline-flex items-center gap-1 px-2 py-0.5 bg-orange-50 dark:bg-orange-950/30 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/50 rounded-md text-xs font-semibold"
                       >
                         <span>{sz}</span>
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleRemoveSize(sz)}
                           className="hover:text-rose-600 hover:bg-orange-100 dark:hover:bg-orange-900/50 p-0.5 rounded transition-colors cursor-pointer"
                           title={`${sz} সাইজটি কেটে ফেলুন`}
-                        >
+                         tint={0.5}>
                           <X className="w-3 h-3" strokeWidth={1.75} />
-                        </button>
+                        </GlassButton>
                       </span>
                     ))
                   ) : (
@@ -2731,7 +2732,7 @@ export default function ProductFormDrawer({
                   {COMMON_SIZES.map(sz => {
                     const isAdded = formData.sizes?.includes(sz);
                     return (
-                      <button
+                      <GlassButton
                         key={sz}
                         type="button"
                         onClick={() => handleToggleQuickSize(sz)}
@@ -2740,9 +2741,9 @@ export default function ProductFormDrawer({
                             ? 'bg-[#c2410c] text-white border-[#c2410c]' 
                             : 'bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-orange-50 dark:hover:bg-orange-950/30 hover:text-[#c2410c] dark:hover:text-orange-400'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         {isAdded ? `✓ ${sz}` : `+ ${sz}`}
-                      </button>
+                      </GlassButton>
                     );
                   })}
                 </div>
@@ -2784,14 +2785,14 @@ export default function ProductFormDrawer({
                         className="inline-flex items-center gap-1 px-2 py-0.5 bg-blue-50 dark:bg-blue-950/30 text-[#104b98] dark:text-blue-400 border border-blue-200 dark:border-blue-900/50 rounded-md text-xs font-semibold"
                       >
                         <span>{clr}</span>
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleRemoveColor(clr)}
                           className="hover:text-rose-600 hover:bg-blue-100 dark:hover:bg-blue-900/50 p-0.5 rounded transition-colors cursor-pointer"
                           title={`${clr} কালারটি মুছে ফেলুন`}
-                        >
+                         tint={0.5}>
                           <X className="w-3 h-3" strokeWidth={1.75} />
-                        </button>
+                        </GlassButton>
                       </span>
                     ))
                   ) : (
@@ -2805,7 +2806,7 @@ export default function ProductFormDrawer({
                   {COMMON_COLORS.map(clr => {
                     const isAdded = (formData.colors || []).some(c => c.toLowerCase() === clr.toLowerCase());
                     return (
-                      <button
+                      <GlassButton
                         key={clr}
                         type="button"
                         onClick={() => handleToggleQuickColor(clr)}
@@ -2814,9 +2815,9 @@ export default function ProductFormDrawer({
                             ? 'bg-[#104b98] text-white border-[#104b98]'
                             : 'bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-blue-50 dark:hover:bg-blue-950/30 hover:text-[#104b98] dark:hover:text-blue-400'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         {isAdded ? `✓ ${clr}` : `+ ${clr}`}
-                      </button>
+                      </GlassButton>
                     );
                   })}
                 </div>
@@ -2932,7 +2933,7 @@ export default function ProductFormDrawer({
 
               <div className={`grid grid-cols-1 ${initialData ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'} gap-2.5`}>
                 {initialData && (
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       markUnsaved('placement');
@@ -2943,7 +2944,7 @@ export default function ProductFormDrawer({
                         ? 'border-zinc-900 dark:border-zinc-100 bg-zinc-50 dark:bg-zinc-900'
                         : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-zinc-300 dark:hover:border-zinc-700'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     <div className={`w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0 ${
                       formData.display_placement === 'keep'
                         ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900'
@@ -2957,10 +2958,10 @@ export default function ProductFormDrawer({
                         আগের পজিশন ({initialData.sort_order ?? 0}) অপরিবর্তিত থাকবে
                       </span>
                     </div>
-                  </button>
+                  </GlassButton>
                 )}
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     markUnsaved('placement');
@@ -2975,7 +2976,7 @@ export default function ProductFormDrawer({
                       ? 'border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/20'
                       : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-emerald-300 dark:hover:border-emerald-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   <div className={`w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0 ${
                     formData.display_placement === 'top'
                       ? 'bg-emerald-600 text-white'
@@ -2991,9 +2992,9 @@ export default function ProductFormDrawer({
                       ক্যাটালগের একদম শুরুতে (১ নম্বরে) প্রদর্শিত হবে
                     </span>
                   </div>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     markUnsaved('placement');
@@ -3008,7 +3009,7 @@ export default function ProductFormDrawer({
                       ? 'border-[#c2410c] bg-orange-50/70 dark:bg-orange-950/20'
                       : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-orange-300 dark:hover:border-orange-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   <div className={`w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0 ${
                     formData.display_placement === 'bottom'
                       ? 'bg-[#c2410c] text-white'
@@ -3024,9 +3025,9 @@ export default function ProductFormDrawer({
                       সব প্রোডাক্টের একদম শেষে যুক্ত হবে
                     </span>
                   </div>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     markUnsaved('placement');
@@ -3041,7 +3042,7 @@ export default function ProductFormDrawer({
                       ? 'border-[#104b98] bg-blue-50/70 dark:bg-blue-950/20'
                       : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] hover:border-blue-300 dark:hover:border-blue-800'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   <div className={`w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0 ${
                     formData.display_placement === 'custom'
                       ? 'bg-[#104b98] text-white'
@@ -3055,7 +3056,7 @@ export default function ProductFormDrawer({
                       নিজে নির্দিষ্ট প্রায়োরিটি নম্বর সেট করুন
                     </span>
                   </div>
-                </button>
+                </GlassButton>
               </div>
 
               {formData.display_placement === 'custom' && (
@@ -3110,7 +3111,7 @@ export default function ProductFormDrawer({
                   const isFilled = starNum <= currentRating;
                   const isExact = starNum === currentRating;
                   return (
-                    <button
+                    <GlassButton
                       key={starNum}
                       type="button"
                       onClick={() => {
@@ -3125,7 +3126,7 @@ export default function ProductFormDrawer({
                           : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] text-zinc-600 dark:text-zinc-400 hover:border-amber-300'
                       }`}
                       title={`${toBengaliNumber(starNum)} স্টার রেটিং দিন`}
-                    >
+                     material="tinted" tint={0.5}>
                       <Star
                         className={`w-4 h-4 transition-colors ${
                           isFilled ? 'text-amber-500 fill-amber-400' : 'text-zinc-300 dark:text-zinc-600'
@@ -3133,7 +3134,7 @@ export default function ProductFormDrawer({
                         strokeWidth={1.5}
                       />
                       <span>{toBengaliNumber(starNum)} স্টার</span>
-                    </button>
+                    </GlassButton>
                   );
                 })}
               </div>
@@ -3359,15 +3360,15 @@ export default function ProductFormDrawer({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <button
+            <GlassButton
               type="button"
               onClick={handleCloseAttempt}
               className="h-9 px-4 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 font-semibold rounded-[10px] cursor-pointer transition-colors"
-            >
+             material="tinted" tint={0.5}>
               বাতিল
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="submit"
               form="product-form"
               disabled={
@@ -3379,7 +3380,7 @@ export default function ProductFormDrawer({
                 (Boolean(initialData) && isLoadingDetails)
               }
               className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-2"
-            >
+             material="tinted" tint={0.5}>
               {isSubmitting ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -3407,7 +3408,7 @@ export default function ProductFormDrawer({
                   </span>
                 </>
               )}
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -3422,20 +3423,20 @@ export default function ProductFormDrawer({
               আপনি কিছু তথ্য পরিবর্তন করেছেন যা এখনো সেভ করেননি। বের হয়ে গেলে এই পরিবর্তনগুলো মুছে যাবে।
             </p>
             <div className="flex justify-end gap-2 pt-2">
-              <button
+              <GlassButton
                 onClick={() => setShowUnsavedWarning(false)}
                 className="h-9 px-4 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 font-semibold rounded-[10px] text-xs cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 ফিরে যান
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 onClick={() => {
                   onClose();
                 }}
                 className="h-9 px-4 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-[10px] text-xs cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 হ্যাঁ, বের হন
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

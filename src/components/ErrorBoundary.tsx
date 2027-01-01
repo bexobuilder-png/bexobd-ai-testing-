@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import RetroTvStatus from './RetroTvStatus';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface Props {
   children: ReactNode;
@@ -88,13 +89,13 @@ export class ErrorBoundary extends Component<Props, State> {
                 : 'পেজটি লোড করার সময় একটি ত্রুটি ধরা পড়েছে। অনুগ্রহ করে পুনরায় লোড করুন।'}
             </p>
             <div className="flex flex-col sm:flex-row gap-2.5 w-full max-w-sm">
-              <button
+              <GlassButton
                 type="button"
                 onClick={this.handleReset}
                 className="flex-1 min-h-[44px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] focus-visible:ring-offset-2"
-              >
+               size="lg" material="tinted" tint={0.5}>
                 পুনরায় লোড করুন
-              </button>
+              </GlassButton>
               <a
                 href="/"
                 className="flex-1 min-h-[44px] inline-flex items-center justify-center bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-semibold py-2.5 px-4 rounded-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104b98]"

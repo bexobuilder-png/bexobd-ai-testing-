@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getSliders, getCachedSliders } from '../../lib/sliderService';
 import { QUERY_KEYS } from '../../lib/queryClient';
 import { safeOpenExternal, sanitizeHref } from '../../lib/urlSafety';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function Slider() {
   const queryClient = useQueryClient();
@@ -202,7 +203,7 @@ export default function Slider() {
 
         {slides.length > 1 && (
           <>
-            <button
+            <GlassButton
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -210,10 +211,10 @@ export default function Slider() {
               }}
               className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-[10px] bg-black/55 hover:bg-black/75 text-white items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-10"
               aria-label="Previous Slide"
-            >
+             material="tinted" tint={0.5}>
               <ChevronLeft className="w-5 h-5" strokeWidth={1.5} />
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -221,9 +222,9 @@ export default function Slider() {
               }}
               className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-[10px] bg-black/55 hover:bg-black/75 text-white items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-10"
               aria-label="Next Slide"
-            >
+             material="tinted" tint={0.5}>
               <ChevronRight className="w-5 h-5" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </>
         )}
       </div>
@@ -231,7 +232,7 @@ export default function Slider() {
       {slides.length > 1 && (
         <div className="flex items-center justify-center gap-1.5 mt-2 sm:mt-2.5">
           {slides.map((_, dotIdx) => (
-            <button
+            <GlassButton
               key={dotIdx}
               type="button"
               onClick={() => setCurrentSlide(dotIdx)}
@@ -241,7 +242,7 @@ export default function Slider() {
                   : 'w-1 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700 hover:bg-zinc-400'
               }`}
               aria-label={`Go to slide ${dotIdx + 1}`}
-            />
+             material="tinted" tint={0.5}/>
           ))}
         </div>
       )}

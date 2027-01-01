@@ -6,6 +6,7 @@ import {
   getCachedAnnouncement,
 } from '../../lib/siteAnnouncementService';
 import { QUERY_KEYS } from '../../lib/queryClient';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AnnouncementTicker() {
   const queryClient = useQueryClient();
@@ -75,12 +76,12 @@ export default function AnnouncementTicker() {
         </div>
 
         {/* Right Pause/Play Control Button */}
-        <button
+        <GlassButton
           type="button"
           onClick={() => setIsPaused(!isPaused)}
           className="ml-2 p-1 rounded-[8px] bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors shrink-0 z-10 hidden sm:flex items-center gap-1 text-[10px] font-semibold px-2 border border-zinc-700 cursor-pointer"
           title={isPaused ? 'লেখা চালু করুন' : 'লেখা সাময়িক থামান'}
-        >
+         material="tinted" tint={0.5}>
           {isPaused ? (
             <>
               <Play className="w-3 h-3" strokeWidth={1.5} />
@@ -92,7 +93,7 @@ export default function AnnouncementTicker() {
               <span>পজ</span>
             </>
           )}
-        </button>
+        </GlassButton>
       </div>
     </div>
   );

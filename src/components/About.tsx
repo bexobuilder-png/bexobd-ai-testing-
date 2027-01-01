@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Play } from 'lucide-react';
 import { getBatchedVideoSettingRow } from '../lib/videoSettingsBatchService';
 import { getCategoryMediaUrl } from '../lib/imageOptimizer';
+import { GlassButton } from '@/components/liquid-glass';
 
 function getYoutubeVideoId(url: string): string {
   if (!url) return '';
@@ -112,16 +113,16 @@ export default function About({ headingLevel = 'h2' }: { headingLevel?: 'h1' | '
                 </picture>
                 {/* Play Button Overlay (only shown when a real video URL is configured) */}
                 {embedUrl && (
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setIsPlaying(true)}
                     className="absolute inset-0 bg-zinc-950/20 dark:bg-zinc-950/40 flex items-center justify-center cursor-pointer group-hover:bg-zinc-950/30 transition-colors z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     aria-label="পরিচিতি ভিডিও দেখুন"
-                  >
+                   material="tinted" tint={0.5}>
                     <span className="w-14 h-14 sm:w-16 sm:h-16 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-2xl flex items-center justify-center shadow-lg transition-colors">
                       <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white translate-x-0.5" />
                     </span>
-                  </button>
+                  </GlassButton>
                 )}
               </>
             )}

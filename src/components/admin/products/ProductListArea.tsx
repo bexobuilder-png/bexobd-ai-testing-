@@ -38,6 +38,7 @@ import { MainCategorySection, toBengaliNumber } from '../../../data/categoryCata
 import { getUuidCategoryMap } from '../../../lib/catalogHierarchyService';
 import { slugMatchesSegment } from '../../../lib/productScopeFilter';
 import type { BulkEditDialogType } from './BulkStudioModals';
+import { GlassButton } from '@/components/liquid-glass';
 
 export type AdminStudioSortOption =
   | 'placement'
@@ -628,22 +629,22 @@ export default function ProductListArea({
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             {onClearSubcategoryScope && activeMainCat && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={onClearSubcategoryScope}
                 className="min-h-[34px] px-3 rounded-lg bg-white dark:bg-zinc-900 border border-amber-300 dark:border-amber-700 text-xs font-semibold cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 {activeMainCat.nameBn || activeMainCat.name} দেখুন
-              </button>
+              </GlassButton>
             )}
             {onResetToAllScope && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={onResetToAllScope}
                 className="min-h-[34px] px-3 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 সব ক্যাটাগরি দেখুন
-              </button>
+              </GlassButton>
             )}
           </div>
         </div>
@@ -660,14 +661,14 @@ export default function ProductListArea({
             <span>প্রোডাক্ট লোড করতে সমস্যা: {fetchError}</span>
           </div>
           {onRetryFetch && (
-            <button
+            <GlassButton
               type="button"
               onClick={onRetryFetch}
               className="min-h-[36px] px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <RefreshCw className="w-3.5 h-3.5" />
               <span>আবার চেষ্টা করুন</span>
-            </button>
+            </GlassButton>
           )}
         </div>
       )}
@@ -690,14 +691,14 @@ export default function ProductListArea({
                 className="w-full h-10 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-[10px] pl-9 pr-8 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:border-[#c2410c]"
               />
               {searchQuery && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setSearchQuery('')}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                   aria-label="সার্চ মুছুন"
-                >
+                 tint={0.5}>
                   <X className="w-3.5 h-3.5" />
-                </button>
+                </GlassButton>
               )}
             </div>
 
@@ -741,14 +742,14 @@ export default function ProductListArea({
             </div>
 
             {onApplyDefaultOrderToCategory && selectedCategory !== 'uncategorized' && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={onApplyDefaultOrderToCategory}
                 className="min-h-[40px] px-3 rounded-[10px] border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-950/50 text-[#c2410c] dark:text-orange-300 text-[11px] font-semibold cursor-pointer"
                 title="এই ক্যাটাগরির জন্য নির্বাচিত ক্রমটি ডিফল্ট হিসেবে সংরক্ষণ করুন (localStorage)"
-              >
+               material="tinted" tint={0.5}>
                 সব সাব-ক্যাটাগরিতে এই ক্রম প্রয়োগ করুন
-              </button>
+              </GlassButton>
             )}
 
             <label className="min-h-[40px] flex items-center gap-1.5 px-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-[10px] cursor-pointer text-zinc-700 dark:text-zinc-300 font-semibold">
@@ -763,7 +764,7 @@ export default function ProductListArea({
 
             {/* Table / Grid toggle (persisted) */}
             <div className="flex items-center gap-0.5 border border-zinc-200 dark:border-zinc-700 rounded-[10px] p-0.5 bg-zinc-100 dark:bg-zinc-900">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={`h-9 w-9 flex items-center justify-center rounded-[8px] transition-colors cursor-pointer ${
@@ -773,10 +774,10 @@ export default function ProductListArea({
                 }`}
                 title="টেবিল ভিউ"
                 aria-label="টেবিল ভিউ"
-              >
+               material="tinted" tint={0.5}>
                 <List className="w-4 h-4" strokeWidth={1.6} />
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={() => setViewMode('grid')}
                 className={`h-9 w-9 flex items-center justify-center rounded-[8px] transition-colors cursor-pointer ${
@@ -786,9 +787,9 @@ export default function ProductListArea({
                 }`}
                 title="গ্রিড ভিউ"
                 aria-label="গ্রিড ভিউ"
-              >
+               material="tinted" tint={0.5}>
                 <LayoutGrid className="w-4 h-4" strokeWidth={1.6} />
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>
@@ -804,7 +805,7 @@ export default function ProductListArea({
                 { id: 'inactive', label: 'নিষ্ক্রিয়' },
               ] as const
             ).map((opt) => (
-              <button
+              <GlassButton
                 key={opt.id}
                 type="button"
                 onClick={() => setStatusFilter(opt.id)}
@@ -813,9 +814,9 @@ export default function ProductListArea({
                     ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
                     : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-zinc-400'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 {opt.label}
-              </button>
+              </GlassButton>
             ))}
 
             <span className="w-px h-5 bg-zinc-200 dark:bg-zinc-700 mx-0.5 hidden sm:inline-block" />
@@ -831,7 +832,7 @@ export default function ProductListArea({
             ).map((chip) => {
               const active = quickFilter === chip.id;
               return (
-                <button
+                <GlassButton
                   key={chip.id}
                   type="button"
                   onClick={() => setQuickFilter(active ? 'all' : chip.id)}
@@ -840,9 +841,9 @@ export default function ProductListArea({
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-[#c2410c]/60'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {chip.label}
-                </button>
+                </GlassButton>
               );
             })}
           </div>
@@ -850,7 +851,7 @@ export default function ProductListArea({
           <div className="flex flex-wrap items-center gap-2">
             {/* One-click Select All In Scope */}
             {(effectiveScopeCount > 0 || processedProducts.length > 0) && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleOneClickSelectAllScope}
                 disabled={selectingAllScope || bulkActionProcessing}
@@ -859,7 +860,7 @@ export default function ProductListArea({
                     ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900'
                     : 'bg-orange-50 dark:bg-orange-950/35 text-[#c2410c] dark:text-orange-300 border-orange-200 dark:border-orange-900/60'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 {selectingAllScope ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : isEntireScopeSelected ? (
@@ -872,7 +873,7 @@ export default function ProductListArea({
                     ? `সিলেকশন বাতিল (${toBengaliNumber(selectedProductIds.length)})`
                     : `সব সিলেক্ট (${toBengaliNumber(effectiveScopeCount)})`}
                 </span>
-              </button>
+              </GlassButton>
             )}
 
             <span className="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
@@ -887,13 +888,13 @@ export default function ProductListArea({
             <span>
               ড্র্যাগ করে ম্যানুয়াল অর্ডার সাজাতে চাইলে ক্রম পরিবর্তন করে <strong>ম্যানুয়াল (উপরে/নিচে)</strong> নির্বাচন করুন।
             </span>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setSortOption('placement')}
               className="text-[#c2410c] dark:text-orange-400 font-semibold underline cursor-pointer"
-            >
+             tint={0.5}>
               ম্যানুয়ালে ফিরুন
-            </button>
+            </GlassButton>
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-orange-50/60 dark:bg-orange-950/20 border border-orange-200/60 dark:border-orange-900/40 text-[11px] text-zinc-700 dark:text-zinc-300">
@@ -916,20 +917,20 @@ export default function ProductListArea({
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            <button
+            <GlassButton
               type="button"
               onClick={() => onNormalizeSkus('duplicates_only')}
               className="min-h-[34px] px-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-[8px] text-[11px] cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               ডুপ্লিকেট সিরিয়াল করুন
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => onNormalizeSkus('all_fresh')}
               className="min-h-[34px] px-3 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-semibold rounded-[8px] text-[11px] cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               সব নতুন সিরিয়াল
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -952,30 +953,30 @@ export default function ProductListArea({
                 >
                   <span>{chip.label}</span>
                   {onRemoveScopeChip && (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => onRemoveScopeChip(chip)}
                       className="hover:bg-white/25 rounded-full p-0.5 cursor-pointer"
                       aria-label={`${chip.label} সরান`}
-                    >
+                     tint={0.5}>
                       <X className="w-3 h-3" />
-                    </button>
+                    </GlassButton>
                   )}
                 </span>
               ))}
 
               {scopeChips.length > 1 && onClearAllScopeChips && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={onClearAllScopeChips}
                   className="text-[11px] underline text-orange-100 hover:text-white cursor-pointer"
-                >
+                 tint={0.5}>
                   স্কোপ ক্লিয়ার
-                </button>
+                </GlassButton>
               )}
             </div>
 
-            <button
+            <GlassButton
               type="button"
               disabled={bulkActionProcessing}
               onClick={() => {
@@ -985,118 +986,118 @@ export default function ProductListArea({
               className="p-1 text-orange-100 hover:text-white cursor-pointer disabled:opacity-60"
               title="সিলেকশন ক্লিয়ার করুন"
               aria-label="সিলেকশন ক্লিয়ার করুন"
-            >
+             tint={0.5}>
               <X className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
 
           {selectedProductIds.length > 0 && (
             <div className="flex items-center gap-1.5 flex-wrap">
-              <button
+              <GlassButton
                 type="button"
                 disabled={bulkActionProcessing}
                 onClick={() => onBulkMove(selectedProductIds)}
                 className="min-h-[36px] px-3 bg-white text-zinc-900 hover:bg-orange-50 font-semibold rounded-[8px] text-[11px] inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-              >
+               material="tinted" tint={0.5}>
                 <FolderInput className="w-3.5 h-3.5 text-[#c2410c]" />
                 <span>ক্যাটাগরিতে সরান</span>
-              </button>
+              </GlassButton>
 
               {onOpenBulkDialog && (
                 <>
-                  <button
+                  <GlassButton
                     type="button"
                     disabled={bulkActionProcessing}
                     onClick={() => onOpenBulkDialog('pricing')}
                     className="min-h-[36px] px-3 bg-white/95 text-zinc-900 hover:bg-orange-50 font-semibold rounded-[8px] text-[11px] inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     <DollarSign className="w-3.5 h-3.5 text-[#c2410c]" />
                     <span>দাম এডিট (±%)</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     disabled={bulkActionProcessing}
                     onClick={() => onOpenBulkDialog('stock')}
                     className="min-h-[36px] px-3 bg-white/95 text-zinc-900 hover:bg-orange-50 font-semibold rounded-[8px] text-[11px] inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     <Boxes className="w-3.5 h-3.5 text-[#c2410c]" />
                     <span>স্টক</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     disabled={bulkActionProcessing}
                     onClick={() => onOpenBulkDialog('flags')}
                     className="min-h-[36px] px-3 bg-[#104b98] hover:bg-blue-800 text-white font-semibold rounded-[8px] text-[11px] inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>ফ্ল্যাগ</span>
-                  </button>
+                  </GlassButton>
                 </>
               )}
 
               {onBulkMovePlacement && (
                 <>
-                  <button
+                  <GlassButton
                     type="button"
                     disabled={bulkActionProcessing}
                     onClick={() => onBulkMovePlacement(selectedProductIds, 'top')}
                     className="min-h-[36px] px-3 bg-emerald-600 hover:bg-emerald-700 font-semibold text-white rounded-[8px] text-[11px] inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     <ArrowUpToLine className="w-3.5 h-3.5" />
                     <span>প্রথমে নিন</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     disabled={bulkActionProcessing}
                     onClick={() => onBulkMovePlacement(selectedProductIds, 'bottom')}
                     className="min-h-[36px] px-3 bg-amber-700 hover:bg-amber-800 font-semibold text-white rounded-[8px] text-[11px] inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-                  >
+                   material="tinted" tint={0.5}>
                     <ArrowDownToLine className="w-3.5 h-3.5" />
                     <span>শেষে নিন</span>
-                  </button>
+                  </GlassButton>
                 </>
               )}
 
               {onBulkSyncSizes && (
-                <button
+                <GlassButton
                   type="button"
                   disabled={bulkActionProcessing}
                   onClick={() => onBulkSyncSizes(selectedProductIds)}
                   className="min-h-[36px] px-3 bg-indigo-700 hover:bg-indigo-800 font-semibold text-white rounded-[8px] text-[11px] inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-                >
+                 material="tinted" tint={0.5}>
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>অটো-সাইজ</span>
-                </button>
+                </GlassButton>
               )}
 
-              <button
+              <GlassButton
                 type="button"
                 disabled={bulkActionProcessing}
                 onClick={() => onBulkStatusUpdate(selectedProductIds, true)}
                 className="min-h-[36px] px-3 bg-emerald-700 hover:bg-emerald-800 font-semibold text-white rounded-[8px] text-[11px] cursor-pointer disabled:opacity-60"
-              >
+               material="tinted" tint={0.5}>
                 সক্রিয়
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 type="button"
                 disabled={bulkActionProcessing}
                 onClick={() => onBulkStatusUpdate(selectedProductIds, false)}
                 className="min-h-[36px] px-3 bg-zinc-800 hover:bg-zinc-900 font-semibold text-white rounded-[8px] text-[11px] cursor-pointer disabled:opacity-60"
-              >
+               material="tinted" tint={0.5}>
                 নিষ্ক্রিয়
-              </button>
+              </GlassButton>
 
               {canBulkDelete && (
-                <button
+                <GlassButton
                   type="button"
                   disabled={bulkActionProcessing}
                   onClick={() => onBulkDelete(selectedProductIds)}
                   className="min-h-[36px] px-3 bg-rose-700 hover:bg-rose-800 font-semibold text-white rounded-[8px] text-[11px] inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-                >
+                 material="tinted" tint={0.5}>
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>ডিলিট</span>
-                </button>
+                </GlassButton>
               )}
             </div>
           )}
@@ -1142,32 +1143,32 @@ export default function ProductListArea({
           </div>
           <div className="flex items-center justify-center gap-2 flex-wrap">
             {unresolvedSubcategoryError && onResetToAllScope && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={onResetToAllScope}
                 className="min-h-[40px] px-4 rounded-[10px] border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer"
-              >
+               tint={0.5}>
                 সব ক্যাটাগরিতে ফিরুন
-              </button>
+              </GlassButton>
             )}
             {quickFilter !== 'all' && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setQuickFilter('all')}
                 className="min-h-[40px] px-4 rounded-[10px] border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer"
-              >
+               tint={0.5}>
                 ফিল্টার মুছুন
-              </button>
+              </GlassButton>
             )}
             {!unresolvedSubcategoryError && (
-              <button
+              <GlassButton
                 type="button"
                 onClick={onOpenAddModal}
                 className="min-h-[40px] px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] inline-flex items-center gap-1.5 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 <Plus className="w-4 h-4" />
                 <span>নতুন প্রোডাক্ট</span>
-              </button>
+              </GlassButton>
             )}
           </div>
         </div>
@@ -1266,14 +1267,14 @@ export default function ProductListArea({
                           <span className="font-bold text-[#c2410c] font-mono tabular-nums">
                             ৳{toBengaliNumber(item.reseller_price)}
                           </span>
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => onOpenEditModal(item)}
                             className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg cursor-pointer"
                             title="এডিট"
-                          >
+                           tint={0.5}>
                             <Edit3 className="w-3.5 h-3.5" />
-                          </button>
+                          </GlassButton>
                         </div>
                       </div>
                     ))}
@@ -1393,26 +1394,26 @@ export default function ProductListArea({
 
                   <div className="flex items-center gap-1">
                     {onQuickPreview && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => onQuickPreview(p)}
                         className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 cursor-pointer"
                         title="কুইক প্রিভিউ"
-                      >
+                       tint={0.5}>
                         <Eye className="w-3.5 h-3.5" />
-                      </button>
+                      </GlassButton>
                     )}
                     {onCloneProduct && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => onCloneProduct(p)}
                         className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 cursor-pointer"
                         title="ক্লোন করুন"
-                      >
+                       tint={0.5}>
                         <CopyPlus className="w-3.5 h-3.5" />
-                      </button>
+                      </GlassButton>
                     )}
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => onToggleStatus(p)}
                       className={`px-2 py-1.5 rounded-lg text-[10px] font-semibold border cursor-pointer ${
@@ -1420,9 +1421,9 @@ export default function ProductListArea({
                           ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/50'
                           : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 border-zinc-200 dark:border-zinc-700'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       {p.is_active ? 'On' : 'Off'}
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               </div>
@@ -1492,7 +1493,7 @@ export default function ProductListArea({
                             onBlur={() => void handleInlineSave(p)}
                             className="w-20 h-8 px-2 rounded-md border border-[#c2410c] bg-white dark:bg-zinc-950 font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none"
                           />
-                          <button
+                          <GlassButton
                             type="button"
                             onMouseDown={(e) => {
                               e.preventDefault();
@@ -1500,15 +1501,15 @@ export default function ProductListArea({
                             }}
                             className="p-1 rounded bg-[#c2410c] text-white cursor-pointer"
                             aria-label="সেভ করুন"
-                          >
+                           material="tinted" tint={0.5}>
                             <Check className="w-3 h-3" />
-                          </button>
+                          </GlassButton>
                         </div>
                       );
                     }
 
                     return (
-                      <button
+                      <GlassButton
                         type="button"
                         disabled={!onInlineUpdate || isSaving}
                         onClick={() =>
@@ -1520,7 +1521,7 @@ export default function ProductListArea({
                         }
                         className={`inline-flex items-center gap-1 px-1.5 py-1 rounded-md border border-transparent hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer disabled:cursor-default tabular-nums font-mono ${className}`}
                         title={onInlineUpdate ? 'ক্লিক করে সরাসরি এডিট করুন' : undefined}
-                      >
+                       tint={0.5}>
                         {isSaving ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
                         ) : (
@@ -1529,7 +1530,7 @@ export default function ProductListArea({
                             {toBengaliNumber(value)}
                           </span>
                         )}
-                      </button>
+                      </GlassButton>
                     );
                   };
 
@@ -1604,13 +1605,13 @@ export default function ProductListArea({
                             )}
                           </div>
                           <div className="min-w-0">
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => onOpenEditModal(p)}
                               className="font-bold text-zinc-900 dark:text-zinc-50 hover:text-[#c2410c] dark:hover:text-orange-400 text-xs truncate max-w-[230px] block text-left cursor-pointer"
-                            >
+                             tint={0.5}>
                               {p.name}
-                            </button>
+                            </GlassButton>
                             <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate max-w-[220px]">
                               {p.main_category_name || p.category_name || 'অশ্রেণীভুক্ত'}
                               {p.subcategory_name ? ` › ${p.subcategory_name}` : ''}
@@ -1620,15 +1621,15 @@ export default function ProductListArea({
                       </td>
 
                       <td className="py-2.5 px-3">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => copyText(p.code || p.id, p.code ? 'SKU' : 'ID')}
                           className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#c2410c] cursor-pointer"
                           title="SKU কপি করুন"
-                        >
+                         tint={0.5}>
                           <span>#{p.code || 'N/A'}</span>
                           <Copy className="w-3 h-3 opacity-60" />
-                        </button>
+                        </GlassButton>
                       </td>
 
                       <td className="py-2.5 px-3">
@@ -1672,7 +1673,7 @@ export default function ProductListArea({
                       </td>
 
                       <td className="py-2.5 px-3">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => onToggleStatus(p)}
                           className={`min-h-[30px] px-2.5 text-[10px] font-semibold rounded-lg border cursor-pointer ${
@@ -1680,69 +1681,69 @@ export default function ProductListArea({
                               ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/50'
                               : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700'
                           }`}
-                        >
+                         material="tinted" tint={0.5}>
                           {p.is_active ? 'Active' : 'Inactive'}
-                        </button>
+                        </GlassButton>
                       </td>
 
                       <td className="py-2.5 px-3 text-right">
                         <div className="flex items-center justify-end gap-1">
                           {onQuickPreview && (
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => onQuickPreview(p)}
                               className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded-lg border border-zinc-200 dark:border-zinc-800 cursor-pointer"
                               title="কুইক প্রিভিউ"
-                            >
+                             tint={0.5}>
                               <Eye className="w-3.5 h-3.5" />
-                            </button>
+                            </GlassButton>
                           )}
                           {onCloneProduct && (
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => onCloneProduct(p)}
                               className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded-lg border border-zinc-200 dark:border-zinc-800 cursor-pointer"
                               title="ক্লোন করুন"
-                            >
+                             tint={0.5}>
                               <CopyPlus className="w-3.5 h-3.5" />
-                            </button>
+                            </GlassButton>
                           )}
                           {onMovePlacement && (
                             <>
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={() => onMovePlacement(p, 'top')}
                                 className="p-2 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 rounded-lg border border-emerald-200 dark:border-emerald-900/50 cursor-pointer"
                                 title="সবার প্রথমে নিন"
-                              >
+                               tint={0.5}>
                                 <ArrowUpToLine className="w-3.5 h-3.5" />
-                              </button>
-                              <button
+                              </GlassButton>
+                              <GlassButton
                                 type="button"
                                 onClick={() => onMovePlacement(p, 'bottom')}
                                 className="p-2 hover:bg-orange-50 dark:hover:bg-orange-950/40 text-[#c2410c] dark:text-orange-400 rounded-lg border border-orange-200 dark:border-orange-900/50 cursor-pointer"
                                 title="সবার শেষে নিন"
-                              >
+                               tint={0.5}>
                                 <ArrowDownToLine className="w-3.5 h-3.5" />
-                              </button>
+                              </GlassButton>
                             </>
                           )}
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => onOpenEditModal(p)}
                             className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-lg border border-zinc-200 dark:border-zinc-800 cursor-pointer"
                             title="এডিট"
-                          >
+                           tint={0.5}>
                             <Edit3 className="w-3.5 h-3.5" />
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             onClick={() => onDeleteProduct(p)}
                             className="p-2 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-lg border border-rose-200 dark:border-rose-900/50 cursor-pointer"
                             title="ডিলিট"
-                          >
+                           tint={0.5}>
                             <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          </GlassButton>
                         </div>
                       </td>
                     </tr>
@@ -1779,45 +1780,45 @@ export default function ProductListArea({
             টি
           </span>
           <div className="flex items-center gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={() => onPageChange(Math.max(1, currentPage - 1))}
               disabled={currentPage <= 1 || loadingMore}
               className="min-h-[38px] px-3 rounded-[9px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
-            >
+             material="tinted" tint={0.5}>
               <ChevronLeft className="w-4 h-4" />
               <span>আগের পৃষ্ঠা</span>
-            </button>
+            </GlassButton>
             <span className="px-2.5 py-1.5 rounded-[8px] bg-orange-50 dark:bg-orange-950/35 border border-orange-200 dark:border-orange-900/60 text-[#c2410c] dark:text-orange-300 font-semibold tabular-nums">
               পৃষ্ঠা {toBengaliNumber(currentPage)} / {toBengaliNumber(totalPages)}
             </span>
-            <button
+            <GlassButton
               type="button"
               onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage >= totalPages || loadingMore}
               className="min-h-[38px] px-3 rounded-[9px] border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
-            >
+             material="tinted" tint={0.5}>
               <span>পরের পৃষ্ঠা</span>
               <ChevronRight className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
 
       {!loading && !onPageChange && hasMore && onLoadMore && (
         <div className="flex justify-center pt-2">
-          <button
+          <GlassButton
             type="button"
             onClick={onLoadMore}
             disabled={loadingMore}
             className="min-h-[42px] px-5 bg-white dark:bg-[#111113] hover:bg-orange-50 dark:hover:bg-orange-950/30 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/50 rounded-[10px] font-semibold text-xs cursor-pointer disabled:opacity-50 tabular-nums"
-          >
+           material="tinted" tint={0.5}>
             {loadingMore
               ? 'আরো লোড হচ্ছে...'
               : `আরো প্রোডাক্ট দেখুন (${toBengaliNumber(products.length)} / ${toBengaliNumber(
                   totalProductsCount || products.length
                 )})`}
-          </button>
+          </GlassButton>
         </div>
       )}
     </div>
