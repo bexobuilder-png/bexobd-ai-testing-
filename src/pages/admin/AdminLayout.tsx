@@ -20,6 +20,7 @@ import { AdminPreferencesProvider, useAdminPreferences } from '../../contexts/Ad
 import { useTheme } from '../../contexts/ThemeContext';
 import ThemeToggle from '../../components/ThemeToggle';
 import AdminForceSyncButton from '../../components/admin/AdminForceSyncButton';
+import { GlassButton } from '../../components/liquid-glass';
 import { CorbelMesh, CorbelPalettePicker, useCorbelPalette } from '../../components/ui/corbel-primitives';
 import { useRealtimeCache } from '../../lib/realtimeCache';
 import { queryClient, QUERY_KEYS, ADMIN_STATIC_STALE_TIME_MS } from '../../lib/queryClient';
@@ -1001,13 +1002,16 @@ function AdminLayoutInner() {
               className={groupIdx > 0 ? 'pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80' : ''}
             >
               {/* Collapsible Section Header */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleToggleGroup(group.id)}
-                className={`w-full flex items-center justify-between px-2 py-1.5 rounded-[8px] transition-colors cursor-pointer min-h-[36px] text-left ${
+                size="sm"
+                material="tinted"
+                pull={false}
+                className={`!h-auto !min-h-[36px] !w-full !justify-between !px-2 !py-1.5 rounded-[8px] text-left ${
                   isGroupExpanded
-                    ? 'text-zinc-900 dark:text-zinc-100 font-semibold'
-                    : 'text-zinc-500 dark:text-zinc-400 font-medium hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50'
+                    ? 'bg-white/35 dark:bg-white/5 text-zinc-900 dark:text-zinc-100 font-semibold'
+                    : 'bg-white/20 dark:bg-white/[0.03] text-zinc-500 dark:text-zinc-400 font-medium'
                 }`}
                 aria-expanded={isGroupExpanded}
               >
@@ -1032,7 +1036,7 @@ function AdminLayoutInner() {
                     }`}
                   />
                 </div>
-              </button>
+              </GlassButton>
 
               {/* Accordion Group Items Container */}
               <div
@@ -1058,13 +1062,16 @@ function AdminLayoutInner() {
                     return (
                       <div key={item.id} className="space-y-0.5">
                         {hasChildren ? (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => {
                               setExpandedItemId(prev => prev === item.id ? null : item.id);
                             }}
                             aria-expanded={isSubOpen}
-                            className={navItemClass}
+                            size="sm"
+                            material="tinted"
+                            pull={false}
+                            className={`${navItemClass} !h-auto !min-h-[38px] !px-2.5 !py-1.5`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <ItemIcon
@@ -1087,32 +1094,40 @@ function AdminLayoutInner() {
                                 }`}
                               />
                             </div>
-                          </button>
+                          </GlassButton>
                         ) : (
-                          <Link
-                            to={item.route}
-                            onClick={() => {
-                              if (isMobileView) setIsDrawerOpen(false);
-                            }}
-                            className={navItemClass}
+                          <GlassButton
+                            asChild
+                            size="sm"
+                            material="tinted"
+                            pull={false}
+                            className={`${navItemClass} !h-auto !min-h-[38px] !px-2.5 !py-1.5`}
                           >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <ItemIcon
-                                className={`w-4 h-4 shrink-0 ${
-                                  isItemActive ? 'text-[#c2410c] dark:text-orange-400' : 'text-zinc-400 dark:text-zinc-500'
-                                }`}
-                              />
-                              <span className="truncate leading-normal">{item.label}</span>
-                            </div>
+                            <Link
+                              to={item.route}
+                              onClick={() => {
+                                if (isMobileView) setIsDrawerOpen(false);
+                              }}
+                              className="!flex !h-auto !min-h-[38px] !w-full !items-center !justify-between !px-2.5 !py-1.5 rounded-[8px]"
+                            >
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <ItemIcon
+                                  className={`w-4 h-4 shrink-0 ${
+                                    isItemActive ? 'text-[#c2410c] dark:text-orange-400' : 'text-zinc-400 dark:text-zinc-500'
+                                  }`}
+                                />
+                                <span className="truncate leading-normal">{item.label}</span>
+                              </div>
 
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              {itemUnread > 0 && (
-                                <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold tabular-nums bg-[#c2410c] text-white">
-                                  {toBengaliNum(itemUnread)}
-                                </span>
-                              )}
-                            </div>
-                          </Link>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                {itemUnread > 0 && (
+                                  <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold tabular-nums bg-[#c2410c] text-white">
+                                    {toBengaliNum(itemUnread)}
+                                  </span>
+                                )}
+                              </div>
+                            </Link>
+                          </GlassButton>
                         )}
 
                         {/* Sub-items Level 2 */}
@@ -1129,20 +1144,28 @@ function AdminLayoutInner() {
                                   (child.route === item.route && location.pathname === item.route && !location.search);
 
                                 return (
-                                  <Link
+                                  <GlassButton
                                     key={child.id}
-                                    to={child.route}
-                                    onClick={() => {
-                                      if (isMobileView) setIsDrawerOpen(false);
-                                    }}
-                                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-[8px] text-[11px] transition-colors text-left cursor-pointer min-h-[34px] ${
+                                    asChild
+                                    size="sm"
+                                    material="tinted"
+                                    pull={false}
+                                    className={`!h-auto !min-h-[34px] !w-full !justify-between !px-2.5 !py-1.5 rounded-[8px] text-[11px] text-left ${
                                       isChildActive
                                         ? 'admin-nav-item-active bg-[#c2410c]/10 text-[#c2410c] dark:text-orange-400 font-semibold'
-                                        : 'text-zinc-600 dark:text-zinc-400 font-medium hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 hover:text-zinc-900 dark:hover:text-zinc-200'
+                                        : 'bg-white/20 dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400 font-medium'
                                     }`}
                                   >
-                                    <span className="truncate leading-snug">{child.label}</span>
-                                  </Link>
+                                    <Link
+                                      to={child.route}
+                                      onClick={() => {
+                                        if (isMobileView) setIsDrawerOpen(false);
+                                      }}
+                                      className="!flex !h-auto !min-h-[34px] !w-full !items-center !justify-between !px-2.5 !py-1.5 rounded-[8px]"
+                                    >
+                                      <span className="truncate leading-snug">{child.label}</span>
+                                    </Link>
+                                  </GlassButton>
                                 );
                               })}
                             </div>
@@ -1176,12 +1199,14 @@ function AdminLayoutInner() {
       <header className="h-14 bg-white dark:bg-[#111113] border-b border-zinc-200 dark:border-zinc-800 px-3 sm:px-5 flex items-center justify-between shrink-0 sticky top-0 z-40">
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
           {/* MOBILE DRAWER TOGGLE BUTTON */}
-          <button
+          <GlassButton
             type="button"
             onClick={() => setIsDrawerOpen(!isDrawerOpen)}
-            className="lg:hidden relative p-2 rounded-[8px] bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer flex items-center justify-center min-h-[40px] min-w-[40px]"
+            className="lg:hidden relative !h-10 !w-10 !px-0 rounded-[8px] bg-zinc-50/70 dark:bg-zinc-900/70 text-zinc-700 dark:text-zinc-200"
             title="অ্যাডমিন নেভিগেশন ড্রয়ার"
             aria-label="Toggle Navigation Drawer"
+            material="tinted"
+            pull={false}
           >
             <Menu className="w-5 h-5" strokeWidth={1.5} />
             {totalUnreadCount > 0 && (
@@ -1189,7 +1214,7 @@ function AdminLayoutInner() {
                 {toBengaliNum(totalUnreadCount > 99 ? '99+' : totalUnreadCount)}
               </span>
             )}
-          </button>
+          </GlassButton>
 
           {/* Logo & Admin Title */}
           <Link to="/admin" className="flex items-center gap-2.5 group shrink-0">
@@ -1244,34 +1269,40 @@ function AdminLayoutInner() {
         {/* Right Header Section */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {isAudioBlocked && (
-            <button
+            <GlassButton
               type="button"
               onClick={unlockAudio}
-              className="px-2.5 py-1.5 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60 rounded-[8px] text-[11px] font-semibold flex items-center gap-1.5 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors cursor-pointer min-h-[36px]"
+              size="sm"
+              material="tinted"
+              pull={false}
+              className="!h-9 rounded-[8px] bg-amber-50/75 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300"
               title="সাউন্ড সক্রিয় করুন"
             >
               <VolumeX className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" strokeWidth={1.5} />
               <span className="hidden sm:inline">সাউন্ড চালু করুন</span>
-            </button>
+            </GlassButton>
           )}
 
           {/* DEV-ONLY SUPABASE REQUEST COUNTER */}
           {import.meta.env.DEV && devReqStats && (
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 resetDevSupabaseRequestStats();
                 setDevIdleSeconds(0);
               }}
               title={`Dev Supabase Request Counter — Last caller: ${devReqStats.lastCaller || 'none'} (click to reset)`}
-              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300 tabular-nums cursor-pointer min-h-[36px]"
+              size="sm"
+              material="tinted"
+              pull={false}
+              className="hidden sm:flex !h-9 rounded-[8px] bg-zinc-100/75 dark:bg-zinc-900/75 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300 tabular-nums"
             >
               <span>Req: {devReqStats.totalRequests}</span>
               <span className="text-zinc-400">·</span>
               <span className={devIdleSeconds >= 5 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}>
                 Idle: {devIdleSeconds}s
               </span>
-            </button>
+            </GlassButton>
           )}
 
           {/* GLOBAL CACHE_VERSION SYNC STATUS BADGE */}
@@ -1333,10 +1364,13 @@ function AdminLayoutInner() {
           <ThemeToggle variant="compact" className="w-9 h-9 min-w-[36px] min-h-[36px]" />
 
           {/* HEADER BELL BUTTON (Opens Notification Panel directly) */}
-          <button
+          <GlassButton
             type="button"
             onClick={() => handleOpenNotificationPanel(false)}
-            className={`relative p-2 rounded-[8px] border transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center ${
+            size="sm"
+            material="tinted"
+            pull={false}
+            className={`relative !h-9 !w-9 !px-0 rounded-[8px] ${
               bellPulse
                 ? 'bg-orange-100 dark:bg-orange-950/60 text-[#c2410c] dark:text-orange-300 border-orange-300 dark:border-orange-700'
                 : totalUnreadCount > 0
@@ -1350,7 +1384,7 @@ function AdminLayoutInner() {
             {totalUnreadCount > 0 && (
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#c2410c] rounded-full border-2 border-white dark:border-zinc-950" />
             )}
-          </button>
+          </GlassButton>
 
           <div className="hidden md:flex flex-col text-right pl-2.5 border-l border-zinc-200 dark:border-zinc-800">
             <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate max-w-[140px]">
@@ -1359,15 +1393,18 @@ function AdminLayoutInner() {
             <span className="text-[10px] text-[#c2410c] dark:text-orange-400 font-semibold leading-none">Super Admin</span>
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={handleLogout}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer min-h-[36px]"
+            size="sm"
+            material="tinted"
+            pull={false}
+            className="!h-9 rounded-[8px] bg-rose-50/75 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400"
             title="লগআউট"
           >
             <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span className="hidden sm:inline">লগআউট</span>
-          </button>
+          </GlassButton>
         </div>
       </header>
 

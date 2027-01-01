@@ -14,6 +14,7 @@ import {
   loadCategoriesFromSupabase,
 } from '../lib/catalogHierarchyService';
 import { toBengaliNumber } from '../data/categoryCatalog';
+import { GlassButton } from './liquid-glass';
 import {
   getCachedSiteSocialSettings,
   getDeliveryChargesSummary,
@@ -179,21 +180,35 @@ function HeroInner() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1 w-full max-w-md sm:max-w-none mx-auto lg:mx-0">
-              <Link
-                to="/register"
-                className="min-h-[46px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold px-6 py-2.5 rounded-[10px] text-sm sm:text-[15px] flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] focus-visible:ring-offset-2"
+              <GlassButton
+                asChild
+                size="lg"
+                material="tinted"
+                className="w-full sm:w-auto rounded-[10px] bg-[#c2410c] text-white"
               >
-                <Icon name="user-plus" size={17} />
-                <span>রেজিস্ট্রেশন করুন</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </Link>
-              <Link
-                to="/products"
-                className="min-h-[46px] bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 hover:border-[#c2410c] text-zinc-900 dark:text-zinc-100 font-semibold px-6 py-2.5 rounded-[10px] text-sm sm:text-[15px] flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] focus-visible:ring-offset-2"
+                <Link
+                  to="/register"
+                  className="min-h-[46px] flex items-center justify-center gap-2 rounded-[10px] px-6 py-2.5 text-sm sm:text-[15px]"
+                >
+                  <Icon name="user-plus" size={17} />
+                  <span>রেজিস্ট্রেশন করুন</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </Link>
+              </GlassButton>
+              <GlassButton
+                asChild
+                size="lg"
+                material="tinted"
+                className="w-full sm:w-auto rounded-[10px] bg-white/65 dark:bg-zinc-900/65 text-zinc-900 dark:text-zinc-100"
               >
-                <Icon name="products" size={17} />
-                <span>পণ্যসমূহ দেখুন</span>
-              </Link>
+                <Link
+                  to="/products"
+                  className="min-h-[46px] flex items-center justify-center gap-2 rounded-[10px] px-6 py-2.5 text-sm sm:text-[15px]"
+                >
+                  <Icon name="products" size={17} />
+                  <span>পণ্যসমূহ দেখুন</span>
+                </Link>
+              </GlassButton>
             </div>
 
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">

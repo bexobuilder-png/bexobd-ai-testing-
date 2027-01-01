@@ -1,5 +1,6 @@
 import React, { useId, useRef } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { GlassButton } from '../liquid-glass';
 
 export interface NeonSearchBarProps {
   value: string;
@@ -81,7 +82,7 @@ export default function NeonSearchBar({
           />
 
           {value && (
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 onChange('');
@@ -89,24 +90,30 @@ export default function NeonSearchBar({
               }}
               aria-label="অনুসন্ধান মুছে ফেলুন"
               title="মুছে ফেলুন"
-              className="shrink-0 w-8 h-8 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center transition-colors cursor-pointer"
+              size="sm"
+              material="tinted"
+              pull={false}
+              className="!h-8 !w-8 !px-0 rounded-lg bg-white/45 dark:bg-zinc-800/45 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
             >
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           )}
 
-          <button
+          <GlassButton
             type="button"
             onClick={handleFilterButtonClick}
             aria-label={onFilterClick ? filterTitle : value ? 'অনুসন্ধান রিসেট করুন' : 'অনুসন্ধান ফোকাস করুন'}
             aria-pressed={onFilterClick ? filterActive : undefined}
             title={onFilterClick ? filterTitle : value ? 'অনুসন্ধান রিসেট করুন' : 'অনুসন্ধান করুন'}
-            className={`filter-icon shrink-0 cursor-pointer ${
+            size="sm"
+            material="tinted"
+            pull={false}
+            className={`filter-icon !h-8 !w-8 !px-0 rounded-lg bg-white/45 dark:bg-zinc-800/45 ${
               filterActive ? '!border-[#c2410c] !text-[#c2410c] !bg-orange-50 dark:!bg-orange-950/30' : ''
             }`}
           >
             <SlidersHorizontal className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       </form>
     </div>

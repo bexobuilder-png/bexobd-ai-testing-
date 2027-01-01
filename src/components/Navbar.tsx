@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, LayoutDashboard, Loader2 } from 'lucide-react';
 import { memo, useState } from 'react';
+import { GlassButton } from '@/components/liquid-glass';
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../contexts/AuthContext';
 import Icon from './ui/Icon';
@@ -82,21 +83,29 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
-                <Link
+                <GlassButton
                   key={link.path}
-                  to={link.path}
-                  className={`inline-flex items-center min-h-[44px] px-1.5 font-medium text-sm xl:text-[15px] whitespace-nowrap shrink-0 transition-colors relative rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] ${
+                  asChild
+                  size="md"
+                  material="tinted"
+                  className={`${
                     active
-                      ? 'text-[#c2410c] dark:text-orange-400 font-semibold'
-                      : 'text-zinc-700 dark:text-zinc-300 hover:text-[#c2410c] dark:hover:text-orange-400'
+                      ? 'bg-orange-50/80 dark:bg-orange-950/45 text-[#c2410c] dark:text-orange-300'
+                      : 'bg-white/45 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:text-[#c2410c] dark:hover:text-orange-400'
                   }`}
                 >
-                  <Icon name={link.icon} size={16} className="mr-1.5 shrink-0" />
-                  <span>{link.name}</span>
-                  {active && (
-                    <span className="absolute bottom-1.5 left-1.5 right-1.5 h-0.5 bg-[#c2410c] dark:bg-orange-400 rounded-sm" />
-                  )}
-                </Link>
+                  <Link
+                    to={link.path}
+                    aria-current={active ? 'page' : undefined}
+                    className="relative inline-flex items-center gap-1.5 rounded-lg px-3 font-medium text-sm xl:text-[15px] whitespace-nowrap shrink-0"
+                  >
+                    <Icon name={link.icon} size={16} className="shrink-0" />
+                    <span>{link.name}</span>
+                    {active && (
+                      <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#c2410c] dark:bg-orange-400 rounded-sm" />
+                    )}
+                  </Link>
+                </GlassButton>
               );
             })}
           </div>
@@ -106,55 +115,72 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
             <ThemeToggle variant="compact" />
 
             {session ? (
-              <Link
-                to={profile?.profile_completed ? '/dashboard' : '/complete-profile'}
-                className="inline-flex items-center gap-2 min-h-[42px] whitespace-nowrap shrink-0 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold px-4.5 py-2 rounded-[10px] text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
+              <GlassButton
+                asChild
+                size="md"
+                material="tinted"
+                className="bg-[#c2410c] text-white"
               >
-                {profile?.avatar_url ? (
-                  <img
-                    src={profile.avatar_url}
-                    width={20}
-                    height={20}
-                    alt={profile.personal_name || 'User Profile'}
-                    className="w-5 h-5 rounded-md object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                ) : (
-                  <LayoutDashboard className="w-4 h-4 shrink-0" />
-                )}
-                <span>{profile?.profile_completed ? 'ড্যাশবোর্ড' : 'প্রোফাইল সম্পূর্ণ করুন'}</span>
-              </Link>
+                <Link
+                  to={profile?.profile_completed ? '/dashboard' : '/complete-profile'}
+                  className="inline-flex items-center gap-2 rounded-[10px] whitespace-nowrap shrink-0"
+                >
+                  {profile?.avatar_url ? (
+                    <img
+                      src={profile.avatar_url}
+                      width={20}
+                      height={20}
+                      alt={profile.personal_name || 'User Profile'}
+                      className="w-5 h-5 rounded-md object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <LayoutDashboard className="w-4 h-4 shrink-0" />
+                  )}
+                  <span>{profile?.profile_completed ? 'ড্যাশবোর্ড' : 'প্রোফাইল সম্পূর্ণ করুন'}</span>
+                </Link>
+              </GlassButton>
             ) : (
               <>
-                <Link
-                  to="/login"
-                  className="inline-flex items-center gap-1.5 min-h-[42px] whitespace-nowrap shrink-0 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 text-zinc-800 dark:text-zinc-200 font-medium px-4 py-2 rounded-[10px] text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
+                <GlassButton
+                  asChild
+                  size="md"
+                  material="tinted"
+                  className="bg-white/60 dark:bg-zinc-900/60 text-zinc-800 dark:text-zinc-200"
                 >
-                  <Icon name="user" size={16} />
-                  <span>লগইন</span>
-                </Link>
-                <Link
-                  to="/register"
-                  className="inline-flex items-center gap-1.5 min-h-[42px] whitespace-nowrap shrink-0 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold px-4.5 py-2 rounded-[10px] text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
+                  <Link to="/login" className="inline-flex items-center gap-1.5 rounded-[10px] whitespace-nowrap shrink-0">
+                    <Icon name="user" size={16} />
+                    <span>লগইন</span>
+                  </Link>
+                </GlassButton>
+                <GlassButton
+                  asChild
+                  size="md"
+                  material="tinted"
+                  className="bg-[#c2410c] text-white"
                 >
-                  <Icon name="user-plus" size={16} />
-                  <span>রেজিস্ট্রেশন করুন</span>
-                </Link>
+                  <Link to="/register" className="inline-flex items-center gap-1.5 rounded-[10px] whitespace-nowrap shrink-0">
+                    <Icon name="user-plus" size={16} />
+                    <span>রেজিস্ট্রেশন করুন</span>
+                  </Link>
+                </GlassButton>
               </>
             )}
           </div>
 
           {/* Mobile menu button */}
           <div className="lg:hidden flex items-center gap-2 shrink-0">
-            <button
+            <GlassButton
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[10px] text-zinc-700 dark:text-zinc-300 hover:text-[#c2410c] dark:hover:text-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] p-1 transition-colors cursor-pointer"
               aria-label={isOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
               aria-expanded={isOpen}
+              size="md"
+              material="tinted"
+              icon={isOpen ? <X /> : <Menu />}
+              className="w-10 !px-0 bg-white/60 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300"
             >
-              {isOpen ? <X className="h-6 w-6 stroke-[1.5]" /> : <Menu className="h-6 w-6 stroke-[1.5]" />}
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -165,50 +191,66 @@ function NavbarInner({ isLoading = false }: NavbarProps) {
               {navLinks.map((link) => {
                 const active = isActive(link.path);
                 return (
-                  <Link
+                  <GlassButton
                     key={link.path}
-                    to={link.path}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-2 min-h-[44px] px-3 py-2 text-base font-medium rounded-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] ${
+                    asChild
+                    size="lg"
+                    material="tinted"
+                    className={`w-full justify-start ${
                       active
-                        ? 'text-[#c2410c] dark:text-orange-400 bg-orange-50 dark:bg-zinc-900 font-semibold'
-                        : 'text-zinc-700 dark:text-zinc-300 hover:text-[#c2410c] dark:hover:text-orange-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
+                        ? 'bg-orange-50/80 dark:bg-orange-950/45 text-[#c2410c] dark:text-orange-300'
+                        : 'bg-white/45 dark:bg-white/5 text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
-                    <Icon name={link.icon} size={18} />
-                    <span>{link.name}</span>
-                  </Link>
+                    <Link to={link.path} onClick={() => setIsOpen(false)} className="w-full justify-start rounded-[10px]">
+                      <Icon name={link.icon} size={18} />
+                      <span>{link.name}</span>
+                    </Link>
+                  </GlassButton>
                 );
               })}
 
               <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800">
                 {session ? (
-                  <Link
-                    to={profile?.profile_completed ? '/dashboard' : '/complete-profile'}
-                    onClick={() => setIsOpen(false)}
-                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
+                  <GlassButton
+                    asChild
+                    size="lg"
+                    material="tinted"
+                    className="w-full bg-[#c2410c] text-white"
                   >
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span>{profile?.profile_completed ? 'ড্যাশবোর্ড' : 'প্রোফাইল সম্পূর্ণ করুন'}</span>
-                  </Link>
+                    <Link
+                      to={profile?.profile_completed ? '/dashboard' : '/complete-profile'}
+                      onClick={() => setIsOpen(false)}
+                      className="w-full rounded-[10px]"
+                    >
+                      <LayoutDashboard className="w-4 h-4" />
+                      <span>{profile?.profile_completed ? 'ড্যাশবোর্ড' : 'প্রোফাইল সম্পূর্ণ করুন'}</span>
+                    </Link>
+                  </GlassButton>
                 ) : (
                   <div className="grid grid-cols-2 gap-2">
-                    <Link
-                      to="/login"
-                      onClick={() => setIsOpen(false)}
-                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 rounded-[10px] font-medium text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
+                    <GlassButton
+                      asChild
+                      size="lg"
+                      material="tinted"
+                      className="w-full bg-white/60 dark:bg-zinc-900/60 text-zinc-800 dark:text-zinc-200"
                     >
-                      <Icon name="user" size={16} />
-                      <span>লগইন</span>
-                    </Link>
-                    <Link
-                      to="/register"
-                      onClick={() => setIsOpen(false)}
-                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
+                      <Link to="/login" onClick={() => setIsOpen(false)} className="w-full rounded-[10px]">
+                        <Icon name="user" size={16} />
+                        <span>লগইন</span>
+                      </Link>
+                    </GlassButton>
+                    <GlassButton
+                      asChild
+                      size="lg"
+                      material="tinted"
+                      className="w-full bg-[#c2410c] text-white"
                     >
-                      <Icon name="user-plus" size={16} />
-                      <span>রেজিস্ট্রেশন করুন</span>
-                    </Link>
+                      <Link to="/register" onClick={() => setIsOpen(false)} className="w-full rounded-[10px]">
+                        <Icon name="user-plus" size={16} />
+                        <span>রেজিস্ট্রেশন করুন</span>
+                      </Link>
+                    </GlassButton>
                   </div>
                 )}
               </div>

@@ -48,6 +48,7 @@ import {
   syncWebPushSubscription,
 } from '../../lib/webPushService';
 import { isAuthorizedAdminEmail } from '../../lib/authUtils';
+import { GlassButton } from '../liquid-glass';
 
 const MAX_ITEMS = 30;
 
@@ -706,7 +707,7 @@ export default function NotificationBell() {
       </div>
 
       {/* Bell Icon Trigger Button */}
-      <button
+      <GlassButton
         type="button"
         onClick={handleBellToggle}
         className={`notif-btn ${unreadCount > 0 ? 'has-unread' : ''}`}
@@ -714,6 +715,9 @@ export default function NotificationBell() {
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         title="নোটিফিকেশন"
+        size="sm"
+        material="tinted"
+        pull={false}
       >
         <Bell className="w-[18px] h-[18px] sm:w-5 sm:h-5" strokeWidth={1.5} />
         {unreadCount > 0 && (
@@ -721,7 +725,7 @@ export default function NotificationBell() {
             {unreadCount > 99 ? '৯৯+' : toBengaliNumber(unreadCount)}
           </span>
         )}
-      </button>
+      </GlassButton>
 
       {/* Live Foreground Toast (ONLY shown when tab is visible) */}
       {liveToast && !isOpen && (

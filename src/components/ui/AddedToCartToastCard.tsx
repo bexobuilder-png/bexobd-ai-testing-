@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCart, X } from 'lucide-react';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton, GlassCard } from '../liquid-glass';
 
 export interface AddedToCartEventDetail {
   name: string;
@@ -78,8 +79,10 @@ export default function AddedToCartToastCard() {
   if (!toastItem) return null;
 
   return (
-    <div
-      className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+4.75rem)] lg:bottom-6 right-3 sm:right-6 z-[95] w-[calc(100vw-24px)] max-w-[380px] bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-md p-3.5"
+    <GlassCard
+      material="tinted"
+      surface="hybrid"
+      className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+4.75rem)] lg:bottom-6 right-3 sm:right-6 z-[95] w-[calc(100vw-24px)] max-w-[380px] bg-white/75 dark:bg-[#111113]/80 border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl p-3.5"
       role="status"
       aria-live="polite"
     >
@@ -93,14 +96,17 @@ export default function AddedToCartToastCard() {
             <span className="text-sm font-semibold text-zinc-900 dark:text-white leading-tight">
               কার্টে যুক্ত হয়েছে
             </span>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setToastItem(null)}
               aria-label="নোটিফিকেশন বন্ধ করুন"
-              className="w-7 h-7 -mt-1 -mr-1 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+              size="sm"
+              material="tinted"
+              pull={false}
+              className="!h-7 !w-7 !px-0 -mt-1 -mr-1 rounded-lg bg-white/30 dark:bg-white/5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
             >
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
 
           <p className="text-xs text-zinc-600 dark:text-zinc-400 truncate mt-0.5">
@@ -115,19 +121,22 @@ export default function AddedToCartToastCard() {
                 : ''}
             </span>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 setToastItem(null);
                 navigate('/dashboard/cart');
               }}
-              className="px-3 py-1.5 rounded-[10px] text-xs font-semibold text-white bg-[#c2410c] hover:bg-[#9a3412] transition-colors cursor-pointer whitespace-nowrap"
+              size="sm"
+              material="tinted"
+              pull={false}
+              className="!h-8 !px-3 rounded-[10px] text-xs font-semibold text-white bg-[#c2410c] hover:bg-[#9a3412]"
             >
               কার্ট দেখুন
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>
-    </div>
+    </GlassCard>
   );
 }

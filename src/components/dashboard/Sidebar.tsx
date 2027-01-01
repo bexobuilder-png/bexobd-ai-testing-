@@ -34,6 +34,16 @@ import { getSiteSocialSettings, DEFAULT_SITE_SETTINGS } from '../../lib/siteSett
 import { QUERY_KEYS } from '../../lib/queryClient';
 import { sanitizeExternalUrl } from '../../lib/urlSafety';
 import ThemeToggle from '../ThemeToggle';
+import { GlassButton } from '../liquid-glass';
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogIcon,
+  GlassDialogTitle,
+} from '../liquid-glass/glass-dialog';
 
 interface SidebarProps {
   open: boolean;
@@ -349,14 +359,17 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
             )}
 
             {/* Mobile Close Button (X) */}
-            <button 
+            <GlassButton
               type="button"
               onClick={() => setOpen(false)}
-              className="lg:hidden w-8 h-8 rounded-[10px] bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              size="sm"
+              material="tinted"
+              pull={false}
+              className="lg:hidden !h-8 !w-8 !px-0 rounded-[10px] bg-white/65 dark:bg-zinc-800/65 text-zinc-700 dark:text-zinc-200"
               aria-label="Close Navigation Drawer"
             >
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
 
           {/* User Profile Summary */}
@@ -384,7 +397,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
 
               {/* Balance Reveal Button */}
               <div className="mt-1.5">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     const next = !showBalance;
@@ -394,7 +407,10 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
                       void refetchSidebarBalance();
                     }
                   }}
-                  className="inline-flex items-center justify-between gap-1.5 px-2.5 py-1 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 rounded-[8px] transition-colors text-[11px] font-semibold text-zinc-800 dark:text-zinc-100 cursor-pointer max-w-full"
+                  size="sm"
+                  material="tinted"
+                  pull={false}
+                  className="!h-auto !max-w-full !gap-1.5 !px-2.5 !py-1 rounded-[8px] bg-white/70 dark:bg-zinc-800/70 text-[11px] font-semibold text-zinc-800 dark:text-zinc-100"
                   title="ব্যালেন্স দেখতে ক্লিক করুন"
                 >
                   <div className="flex items-center gap-1.5 text-[#c2410c] dark:text-orange-400 shrink-0">
@@ -408,7 +424,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
                     </span>
                   </div>
                   <ChevronRight className="w-3 h-3 text-zinc-400 shrink-0" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -567,14 +583,17 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
 
           {/* 13. টাকা উত্তোলন */}
           <div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setIsWithdrawOpen(prev => !prev)}
+              size="sm"
+              material="tinted"
+              pull={false}
               className={`
-                w-full flex items-center justify-between px-3.5 py-2.5 sm:py-3 lg:py-2.5 text-left text-[13.5px] lg:text-[13px] font-medium transition-colors group cursor-pointer
+                !h-auto !w-full !justify-between !px-3.5 !py-2.5 sm:!py-3 lg:!py-2.5 rounded-none text-left text-[13.5px] lg:text-[13px] font-medium group
                 ${isCurrentlyOnWithdraw 
-                  ? 'bg-orange-50/70 dark:bg-orange-950/25 text-[#c2410c] dark:text-orange-400 font-semibold' 
-                  : 'text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}
+                  ? 'bg-orange-50/70 dark:bg-orange-950/25 text-[#c2410c] dark:text-orange-400 font-semibold'
+                  : 'bg-white/35 dark:bg-white/5 text-zinc-800 dark:text-zinc-200'}
               `}
             >
               <div className="flex items-center gap-3 min-w-0">
@@ -593,7 +612,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
                 `} 
                 strokeWidth={1.5}
               />
-            </button>
+            </GlassButton>
 
             {isWithdrawOpen && !collapsed && (
               <div className="bg-[#fafaf9] dark:bg-zinc-900/40 pl-9 pr-3 py-1 space-y-0.5 border-l border-zinc-200 dark:border-zinc-700 ml-4">
@@ -668,10 +687,13 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
             }
           />
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => setShowLogoutModal(true)}
-            className="w-full flex items-center justify-between px-3.5 py-3 sm:py-3 lg:py-2.5 text-left text-[13.5px] lg:text-[13px] font-medium text-red-600 dark:text-red-400 hover:bg-red-50/70 dark:hover:bg-red-950/30 transition-colors group cursor-pointer"
+            size="sm"
+            material="tinted"
+            pull={false}
+            className="!h-auto !w-full !justify-between !px-3.5 !py-3 lg:!py-2.5 rounded-none bg-red-50/35 dark:bg-red-950/15 text-left text-[13.5px] lg:text-[13px] font-medium text-red-600 dark:text-red-400"
           >
             <div className="flex items-center gap-3 min-w-0">
               <span className="shrink-0">
@@ -682,7 +704,7 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
               </span>
             </div>
             <ChevronRight className={`w-3.5 h-3.5 text-red-300 group-hover:text-red-500 ${collapsed ? 'lg:hidden' : ''}`} strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
 
         {/* ======================================================== */}
@@ -791,40 +813,32 @@ export default function Sidebar({ open, setOpen, collapsed = false }: SidebarPro
       {/* ======================================================== */}
       {/* 3. LOGOUT CONFIRMATION MODAL                             */}
       {/* ======================================================== */}
-      {showLogoutModal && (
-        <div className="fixed inset-0 bg-black/50 z-[100] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-sm p-6 shadow-xl">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 rounded-xl flex items-center justify-center shrink-0">
-                <LogOut className="w-5 h-5 text-red-600 dark:text-red-400" strokeWidth={1.5} />
-              </div>
-              <div>
-                <h3 className="font-semibold text-base sm:text-lg text-zinc-900 dark:text-zinc-100">লগআউট নিশ্চিত করুন</h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">আপনি কি লগআউট করতে চান?</p>
-              </div>
-            </div>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-5 leading-relaxed">
-              লগআউট করলে বর্তমান সেশন বন্ধ হবে এবং পুনরায় অ্যাকাউন্ট ব্যবহার করতে লগইন করতে হবে।
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setShowLogoutModal(false)}
-                className="w-full py-2.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 font-semibold rounded-[10px] text-xs cursor-pointer transition-colors"
-              >
-                বাতিল (Cancel)
-              </button>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-[10px] text-xs cursor-pointer transition-colors"
-              >
-                হ্যাঁ, লগআউট
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <GlassDialog open={showLogoutModal} onOpenChange={setShowLogoutModal}>
+        <GlassDialogContent className="max-w-sm">
+          <GlassDialogIcon className="bg-red-500/10 text-red-600 dark:text-red-400">
+            <LogOut className="h-5 w-5" strokeWidth={1.5} />
+          </GlassDialogIcon>
+          <GlassDialogTitle>লগআউট নিশ্চিত করুন</GlassDialogTitle>
+          <GlassDialogDescription>আপনি কি লগআউট করতে চান?</GlassDialogDescription>
+          <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            লগআউট করলে বর্তমান সেশন বন্ধ হবে এবং পুনরায় অ্যাকাউন্ট ব্যবহার করতে লগইন করতে হবে।
+          </p>
+          <GlassDialogFooter>
+            <GlassDialogClose variant="quiet" onClick={() => setShowLogoutModal(false)} className="rounded-xl">
+              বাতিল (Cancel)
+            </GlassDialogClose>
+            <GlassButton
+              type="button"
+              onClick={handleLogout}
+              size="sm"
+              material="tinted"
+              className="rounded-xl bg-red-600 text-white hover:bg-red-700"
+            >
+              হ্যাঁ, লগআউট
+            </GlassButton>
+          </GlassDialogFooter>
+        </GlassDialogContent>
+      </GlassDialog>
     </>
   );
 }
@@ -852,17 +866,22 @@ function NavItem({
   badgeColor?: string;
 }) {
   return (
-    <Link
-      to={href}
-      onClick={onClick}
-      className={`
-        relative flex items-center justify-between px-3.5 py-2.5 sm:py-3 lg:py-2.5 text-left text-[13.5px] lg:text-[13px] transition-colors group cursor-pointer
-        ${isActive 
-          ? 'bg-orange-50/70 dark:bg-orange-950/25 text-[#c2410c] dark:text-orange-400 font-semibold' 
-          : 'text-zinc-800 dark:text-zinc-200 font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}
-        ${collapsed ? 'lg:justify-center lg:px-2' : ''}
-      `}
+    <GlassButton
+      asChild
+      size="sm"
+      material="tinted"
+      pull={false}
+      className={`!h-auto !w-full !justify-between !px-3.5 !py-2.5 sm:!py-3 lg:!py-2.5 rounded-none text-left text-[13.5px] lg:text-[13px] ${
+        isActive
+          ? 'bg-orange-50/70 dark:bg-orange-950/25 text-[#c2410c] dark:text-orange-400 font-semibold'
+          : 'bg-white/35 dark:bg-white/5 text-zinc-800 dark:text-zinc-200 font-medium'
+      } ${collapsed ? 'lg:!justify-center lg:!px-2' : ''}`}
     >
+      <Link
+        to={href}
+        onClick={onClick}
+        className="!flex !h-auto !w-full !items-center !justify-between !px-3.5 !py-2.5 sm:!py-3 lg:!py-2.5 rounded-none"
+      >
       {isActive && (
         <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 bg-[#c2410c]" />
       )}
@@ -891,6 +910,7 @@ function NavItem({
           />
         )}
       </div>
-    </Link>
+      </Link>
+    </GlassButton>
   );
 }

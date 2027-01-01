@@ -1,3 +1,58 @@
+'use client'
+
+// GlassActionButton — a button for one async action, whose arrow is a separate glass droplet.
+// Press it and the droplet melts into the body (the kit's one gooey effect) and stays merged
+// while the action runs and after it succeeds:
+//
+//   idle      [ Deploy ]  ( → )      the arrow floats apart as a droplet
+//   pending   [ Deploying     ◌ ]    merged; a spinner turns where the arrow was
+//   success   [ Deployed      ✓ ]    still merged; a check draws itself in, and the glass
+//                                    swells, stretching the label with it. It
+//                                    stays swollen until the label is in, waits, then lets go
+//
+//   <GlassActionButton
+//     material="tinted"
+//     className="bg-neutral-900 text-white"
+//     pendingLabel="Deploying"
+//     successLabel="Deployed"
+//     onAction={deploy}            // return the promise: pending lasts until it settles
+//   >
+//     Deploy
+//   </GlassActionButton>
+//
+// If the action throws, the droplet splits off again, `errorLabel` takes the label's place until the next press and `onActionError` is called.
+// `resetAfter` (ms) splits it off again after a success; by default it stays merged.
+// Change `resetKey` to split it off yourself ("Start over"): the button stays mounted, so
+// the droplet springs out and the label morphs back instead of snapping.
+// A label that is plain text changes letter by letter, each coming out of a blur and the dark;
+// any other label rises in as one piece.
+//
+// `sweep` is for the one action that turns the whole page (Publish, Pay, Sign in): when it
+// succeeds a wave of colour gathers where it will leave from (the top of the screen, unless
+// `from` says otherwise), drawing the page a little towards it, and crosses the screen with the
+// next page behind it. It is `sweepPage` of glass-sweep.ts, called from the button, which is left
+// as it is, live, all the while:
+//
+//   <GlassActionButton
+//     pendingLabel="Publishing"
+//     successLabel="Published"
+//     onAction={publish}                                   // what the page waits on
+//     sweep={{ change: () => router.push('/published') }}  // what turns it; `from` and `colors` too
+//   >
+//     Publish
+//   </GlassActionButton>
+//
+// After glimm's "Publish" demo (glimm.dev, MIT, Noman Ijaz), the one captioned "Click Publish":
+// its button calls the page effect with the button's middle (`at`; here it is where the band
+// comes from, as `sweepFrom` gives it), the request (`work`) and the route change (`change`), and shows "Publishing" and a spinner meanwhile. That effect is the one
+// glass-sweep.ts is ported from, so nothing of it is written again here: this file hands the
+// sweep its own action as the work, and lands its success inside the change.
+//
+// The button itself is UI SDK's: it refuses a press while the action runs, says it is busy and
+// keeps the focus. The droplet, the labels, the success and what is announced are the kit's.
+// Needs @ui-sdk/core and @ui-sdk/react.
+// Without WebGL2 it is a plain button with a divider. COPY VERBATIM. MIT.
+
 import { Button } from '@ui-sdk/react/button'
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'

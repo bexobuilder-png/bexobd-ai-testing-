@@ -47,6 +47,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminProtectedRoute from './components/admin/AdminProtectedRoute';
 import SubAdminProtectedRoute from './components/admin/SubAdminProtectedRoute';
 import ErrorBoundary from './components/ErrorBoundary';
+import { GlassSurfaceProvider } from '@/components/liquid-glass';
 
 const CHUNK_RELOAD_STATE_KEY = 'bexo_chunk_reload_state';
 const CHUNK_ROUTE_SNAPSHOT_KEY = 'bexo_chunk_reload_route_snapshot';
@@ -1204,19 +1205,21 @@ export default function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <AuthProvider>
-            <BrowserRouter>
-              <CacheProvider>
-                <RouteDiagnosticListener />
-                <ScrollToTop />
-                <ScrollRevealObserver />
-                <AppRoutes />
-                <MobileBottomNav />
-                <AnnouncementPopup />
-                <OfflineOverlay />
-              </CacheProvider>
-            </BrowserRouter>
-          </AuthProvider>
+          <GlassSurfaceProvider surface="hybrid">
+            <AuthProvider>
+              <BrowserRouter>
+                <CacheProvider>
+                  <RouteDiagnosticListener />
+                  <ScrollToTop />
+                  <ScrollRevealObserver />
+                  <AppRoutes />
+                  <MobileBottomNav />
+                  <AnnouncementPopup />
+                  <OfflineOverlay />
+                </CacheProvider>
+              </BrowserRouter>
+            </AuthProvider>
+          </GlassSurfaceProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </ErrorBoundary>

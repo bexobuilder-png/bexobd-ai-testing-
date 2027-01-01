@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../contexts/AuthContext';
 import ContactSupportModal from './ContactSupportModal';
 import { QUERY_KEYS } from '../lib/queryClient';
+import { GlassButton } from './liquid-glass';
 
 import { fetchUserTickets } from '../lib/supportTicketService';
 
@@ -277,41 +278,49 @@ export default function MobileBottomNav() {
             const Icon = item.icon;
             
             return (
-              <Link
+              <GlassButton
                 key={item.label}
-                to={item.path}
-                onClick={(e) => {
-                  if (item.isModal) {
-                    e.preventDefault();
-                    setIsContactModalOpen(true);
-                  }
-                }}
-                className={`group relative flex flex-col items-center justify-center h-full min-h-[48px] py-1 transition-colors duration-150 select-none cursor-pointer rounded-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] ${
-                  active 
-                    ? 'text-[#c2410c] dark:text-orange-400' 
-                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white'
-                }`}
-                aria-label={item.label}
+                asChild
+                size="sm"
+                material="tinted"
+                pull={false}
+                className="!h-full !min-h-[48px] !w-full !gap-0 !px-0 !py-1 !flex-col rounded-[10px]"
               >
-                <div className={`relative px-3.5 py-1 rounded-[10px] flex items-center justify-center transition-colors duration-150 ${
-                  active 
-                    ? 'bg-orange-50 dark:bg-zinc-800 text-[#c2410c] dark:text-orange-400' 
-                    : 'bg-transparent text-zinc-600 dark:text-zinc-300 group-hover:text-zinc-900'
-                }`}>
-                  <Icon active={active} />
-                  {item.path.includes('/support') && unreadCount > 0 && (
-                    <span className="absolute top-0.5 right-1.5 w-2 h-2 rounded-full bg-[#c2410c]" />
-                  )}
-                </div>
+                <Link
+                  to={item.path}
+                  onClick={(e) => {
+                    if (item.isModal) {
+                      e.preventDefault();
+                      setIsContactModalOpen(true);
+                    }
+                  }}
+                  className={`group relative !flex !h-full !min-h-[48px] !w-full !flex-col !items-center !justify-center !gap-0 rounded-[10px] py-1 transition-colors duration-150 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] ${
+                    active
+                      ? 'text-[#c2410c] dark:text-orange-400'
+                      : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white'
+                  }`}
+                  aria-label={item.label}
+                >
+                  <div className={`relative px-3.5 py-1 rounded-[10px] flex items-center justify-center transition-colors duration-150 ${
+                    active
+                      ? 'bg-orange-50 dark:bg-zinc-800 text-[#c2410c] dark:text-orange-400'
+                      : 'bg-transparent text-zinc-600 dark:text-zinc-300 group-hover:text-zinc-900'
+                  }`}>
+                    <Icon active={active} />
+                    {item.path.includes('/support') && unreadCount > 0 && (
+                      <span className="absolute top-0.5 right-1.5 w-2 h-2 rounded-full bg-[#c2410c]" />
+                    )}
+                  </div>
 
-                <span className={`text-[10px] min-[360px]:text-[11px] leading-tight mt-0.5 tracking-tight transition-colors duration-150 ${
-                  active 
-                    ? 'font-semibold text-[#c2410c] dark:text-orange-400' 
-                    : 'font-medium text-zinc-600 dark:text-zinc-300'
-                }`}>
-                  {item.label}
-                </span>
-              </Link>
+                  <span className={`text-[10px] min-[360px]:text-[11px] leading-tight mt-0.5 tracking-tight transition-colors duration-150 ${
+                    active
+                      ? 'font-semibold text-[#c2410c] dark:text-orange-400'
+                      : 'font-medium text-zinc-600 dark:text-zinc-300'
+                  }`}>
+                    {item.label}
+                  </span>
+                </Link>
+              </GlassButton>
             );
           })}
         </div>

@@ -24,6 +24,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import ThemeToggle from '../../components/ThemeToggle';
+import { GlassButton } from '../../components/liquid-glass';
 import { CorbelMesh, CorbelPalettePicker, useCorbelPalette } from '../../components/ui/corbel-primitives';
 import { checkIsAdmin } from '../../lib/authUtils';
 import { supabase } from '../../lib/supabase';
@@ -363,13 +364,16 @@ export default function SubAdminLayout() {
               key={group.id}
               className={groupIdx > 0 ? 'pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80' : ''}
             >
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setExpandedGroupId((prev) => (prev === group.id ? null : group.id))}
-                className={`w-full flex items-center justify-between px-2 py-1.5 rounded-[8px] transition-colors cursor-pointer min-h-[36px] text-left ${
+                size="sm"
+                material="tinted"
+                pull={false}
+                className={`!h-auto !min-h-[36px] !w-full !justify-between !px-2 !py-1.5 rounded-[8px] text-left ${
                   isGroupExpanded
-                    ? 'text-zinc-900 dark:text-zinc-100 font-semibold'
-                    : 'text-zinc-500 dark:text-zinc-400 font-medium hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50'
+                    ? 'bg-white/35 dark:bg-white/5 text-zinc-900 dark:text-zinc-100 font-semibold'
+                    : 'bg-white/20 dark:bg-white/[0.03] text-zinc-500 dark:text-zinc-400 font-medium'
                 }`}
                 aria-expanded={isGroupExpanded}
               >
@@ -386,7 +390,7 @@ export default function SubAdminLayout() {
                     isGroupExpanded ? 'rotate-180 text-[#104b98] dark:text-blue-400' : 'text-zinc-400'
                   }`}
                 />
-              </button>
+              </GlassButton>
 
               <div
                 className={`grid transition-all duration-150 ease-out ${
@@ -410,13 +414,16 @@ export default function SubAdminLayout() {
                     return (
                       <div key={item.id} className="space-y-0.5">
                         {hasChildren ? (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => {
                               setExpandedItemId((prev) => (prev === item.id ? null : item.id));
                             }}
                             aria-expanded={isSubOpen}
-                            className={navItemClass}
+                            size="sm"
+                            material="tinted"
+                            pull={false}
+                            className={`${navItemClass} !h-auto !min-h-[38px] !px-2.5 !py-1.5`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <ItemIcon
@@ -431,24 +438,32 @@ export default function SubAdminLayout() {
                                 isSubOpen ? 'rotate-180 text-[#104b98] dark:text-blue-400' : ''
                               }`}
                             />
-                          </button>
+                          </GlassButton>
                         ) : (
-                          <Link
-                            to={item.route}
-                            onClick={() => {
-                              if (isMobileView) setIsDrawerOpen(false);
-                            }}
-                            className={navItemClass}
+                          <GlassButton
+                            asChild
+                            size="sm"
+                            material="tinted"
+                            pull={false}
+                            className={`${navItemClass} !h-auto !min-h-[38px] !px-2.5 !py-1.5`}
                           >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <ItemIcon
-                                className={`w-4 h-4 shrink-0 ${
-                                  isItemActive ? 'text-[#104b98] dark:text-blue-400' : 'text-zinc-400 dark:text-zinc-500'
-                                }`}
-                              />
-                              <span className="truncate leading-normal">{item.label}</span>
-                            </div>
-                          </Link>
+                            <Link
+                              to={item.route}
+                              onClick={() => {
+                                if (isMobileView) setIsDrawerOpen(false);
+                              }}
+                              className="!flex !h-auto !min-h-[38px] !w-full !items-center !justify-between !px-2.5 !py-1.5 rounded-[8px]"
+                            >
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <ItemIcon
+                                  className={`w-4 h-4 shrink-0 ${
+                                    isItemActive ? 'text-[#104b98] dark:text-blue-400' : 'text-zinc-400 dark:text-zinc-500'
+                                  }`}
+                                />
+                                <span className="truncate leading-normal">{item.label}</span>
+                              </div>
+                            </Link>
+                          </GlassButton>
                         )}
 
                         {hasChildren && (
@@ -464,20 +479,28 @@ export default function SubAdminLayout() {
                                   (child.route === item.route && location.pathname === item.route && !location.search);
 
                                 return (
-                                  <Link
+                                  <GlassButton
                                     key={child.id}
-                                    to={child.route}
-                                    onClick={() => {
-                                      if (isMobileView) setIsDrawerOpen(false);
-                                    }}
-                                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-[8px] text-[11px] transition-colors text-left cursor-pointer min-h-[34px] ${
+                                    asChild
+                                    size="sm"
+                                    material="tinted"
+                                    pull={false}
+                                    className={`!h-auto !min-h-[34px] !w-full !justify-between !px-2.5 !py-1.5 rounded-[8px] text-[11px] text-left ${
                                       isChildActive
                                         ? 'admin-nav-item-active bg-[#104b98]/10 text-[#104b98] dark:text-blue-400 font-semibold'
-                                        : 'text-zinc-600 dark:text-zinc-400 font-medium hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 hover:text-zinc-900 dark:hover:text-zinc-200'
+                                        : 'bg-white/20 dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400 font-medium'
                                     }`}
                                   >
-                                    <span className="truncate leading-snug">{child.label}</span>
-                                  </Link>
+                                    <Link
+                                      to={child.route}
+                                      onClick={() => {
+                                        if (isMobileView) setIsDrawerOpen(false);
+                                      }}
+                                      className="!flex !h-auto !min-h-[34px] !w-full !items-center !justify-between !px-2.5 !py-1.5 rounded-[8px]"
+                                    >
+                                      <span className="truncate leading-snug">{child.label}</span>
+                                    </Link>
+                                  </GlassButton>
                                 );
                               })}
                             </div>
@@ -511,14 +534,17 @@ export default function SubAdminLayout() {
       {/* STICKY HEADER */}
       <header className="h-14 bg-white dark:bg-[#111113] border-b border-zinc-200 dark:border-zinc-800 px-3 sm:px-5 flex items-center justify-between shrink-0 sticky top-0 z-40">
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
-          <button
+          <GlassButton
             type="button"
             onClick={() => setIsDrawerOpen(!isDrawerOpen)}
-            className="lg:hidden p-2 rounded-[8px] bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer flex items-center justify-center min-h-[40px] min-w-[40px]"
+            size="sm"
+            material="tinted"
+            pull={false}
+            className="lg:hidden !h-10 !w-10 !px-0 rounded-[8px] bg-zinc-50/70 dark:bg-zinc-900/70 text-zinc-700 dark:text-zinc-200"
             aria-label="Toggle Navigation Drawer"
           >
             <Menu className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
 
           <Link to="/sub-admin" className="flex items-center gap-2.5 group shrink-0">
             {logoFailed ? (
@@ -592,15 +618,18 @@ export default function SubAdminLayout() {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer min-h-[36px]"
-            title="লগআউট"
-          >
+            <GlassButton
+              type="button"
+              onClick={handleLogout}
+              size="sm"
+              material="tinted"
+              pull={false}
+              className="!h-9 rounded-[8px] bg-rose-50/75 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400"
+              title="লগআউট"
+            >
             <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span className="hidden sm:inline">লগআউট</span>
-          </button>
+            </GlassButton>
         </div>
       </header>
 

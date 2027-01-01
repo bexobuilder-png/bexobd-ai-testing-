@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { RefreshCw, CheckCircle2, Zap } from 'lucide-react';
 import { invalidateGlobalAppConfigCache } from '../../lib/syncLogService';
+import { GlassButton } from '../liquid-glass';
 
 interface AdminForceSyncButtonProps {
   actorEmail?: string | null;
@@ -52,14 +53,17 @@ export default function AdminForceSyncButton({
   };
 
   return (
-    <button
+    <GlassButton
       type="button"
       onClick={handleForceSync}
       disabled={isSyncing}
       aria-busy={isSyncing}
       aria-label="Force Sync Global Cache"
       title="সকল কানেক্টেড ডিভাইসের ক্যাশ ইনভ্যালিডেট করে সাথে সাথে নতুন ডেটা লোড করুন"
-      className={`px-2.5 sm:px-3 py-1.5 rounded-[8px] border text-xs font-semibold flex items-center gap-1.5 transition-colors min-h-[36px] shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+      size="sm"
+      material="tinted"
+      pull={false}
+      className={`!h-9 rounded-[8px] text-xs font-semibold ${
         justSynced
           ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
           : 'bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50'
@@ -75,6 +79,6 @@ export default function AdminForceSyncButton({
       <span className="hidden sm:inline whitespace-nowrap">
         {isSyncing ? 'সিঙ্ক হচ্ছে...' : justSynced ? 'সিঙ্ক সম্পন্ন' : 'Force Sync'}
       </span>
-    </button>
+    </GlassButton>
   );
 }
