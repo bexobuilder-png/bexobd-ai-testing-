@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PlayCircle, Plus, Trash2, Loader2, AlertCircle, CheckCircle2, Video } from 'lucide-react';
 import { getLearningVideos, addLearningVideo, deleteLearningVideo, LearningVideo } from '../../lib/learningVideoService';
+import { GlassButton } from '@/components/liquid-glass';
 
 // Helper to extract embed url from standard youtube url or shorts
 const getEmbedUrl = (url: string) => {
@@ -136,14 +137,14 @@ export default function AdminLearningVideosPage() {
             </div>
           </div>
           <div className="flex justify-end pt-1">
-            <button
+            <GlassButton
               type="submit"
               disabled={isSubmitting || !newTitle.trim() || !newUrl.trim()}
               className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
-            >
+             material="tinted" tint={0.5}>
               {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} /> : <Plus className="w-4 h-4" strokeWidth={1.5} />}
               <span>যুক্ত করুন</span>
-            </button>
+            </GlassButton>
           </div>
         </form>
       </div>
@@ -193,13 +194,13 @@ export default function AdminLearningVideosPage() {
                       <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 leading-snug">{video.title}</h3>
                       <p className="text-[11px] text-zinc-500 mt-1 tabular-nums">যুক্ত করা হয়েছে: {new Date(video.created_at).toLocaleDateString()}</p>
                     </div>
-                    <button
+                    <GlassButton
                       onClick={() => setDeleteTargetId(video.id)}
                       className="p-1.5 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-900/60 rounded-[8px] transition-colors cursor-pointer shrink-0"
                       title="মুছে ফেলুন"
-                    >
+                     material="tinted" tint={0.5}>
                       <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               ))}
@@ -217,22 +218,22 @@ export default function AdminLearningVideosPage() {
             <div className="p-5 space-y-4">
               <p className="text-xs text-zinc-600 dark:text-zinc-400">আপনি কি সত্যিই এই লার্নিং ভিডিওটি মুছে ফেলতে চান?</p>
               <div className="flex gap-2.5">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setDeleteTargetId(null)}
                   disabled={deleting}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={handleDelete}
                   disabled={deleting}
                   className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {deleting ? 'মুছছে...' : 'হ্যাঁ, মুছে ফেলুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

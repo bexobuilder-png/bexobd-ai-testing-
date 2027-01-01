@@ -44,6 +44,7 @@ import SupportImageLightbox from '../components/support/SupportImageLightbox';
 import SEO from '../components/SEO';
 import { compressImageToBlob } from '../lib/imageOptimizer';
 import { uploadToSiteAssets } from '../lib/storageService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function SupportTicketDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -407,20 +408,20 @@ export default function SupportTicketDetailPage() {
           </div>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
-            <button
+            <GlassButton
               onClick={() => navigate('/dashboard/support/tickets?view=list')}
               className="w-full sm:w-auto px-5 py-2.5 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold rounded-[10px] text-xs sm:text-sm transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               আমার টিকেটে ফিরুন
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               onClick={() => navigate('/dashboard/support/tickets?view=create')}
               className="w-full sm:w-auto px-5 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-            >
+             material="tinted" tint={0.5}>
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               <span>নতুন টিকেট খুলুন</span>
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>
@@ -444,9 +445,9 @@ export default function SupportTicketDetailPage() {
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] bg-emerald-600 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-[10px] shadow-lg flex items-center gap-2 animate-in fade-in slide-in-from-top-3 duration-200">
           <Check className="w-4 h-4" strokeWidth={2} />
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="ml-2 hover:opacity-80 cursor-pointer">
+          <GlassButton onClick={() => setToastMessage(null)} className="ml-2 hover:opacity-80 cursor-pointer" tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -454,14 +455,14 @@ export default function SupportTicketDetailPage() {
       <header className="px-3.5 sm:px-6 py-3 bg-white dark:bg-[#111113] border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           {/* Back button */}
-          <button
+          <GlassButton
             onClick={handleBack}
             className="p-2 sm:p-2.5 rounded-[10px] bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
             title="পিছনে যান"
             aria-label="Back button"
-          >
+           material="tinted" tint={0.5}>
             <ArrowLeft className="w-5 h-5" strokeWidth={1.75} />
-          </button>
+          </GlassButton>
 
           {/* Support Agent Avatar */}
           <div className="relative shrink-0">
@@ -503,41 +504,41 @@ export default function SupportTicketDetailPage() {
 
           {/* Dropdown Menu "⋮" */}
           <div className="relative" ref={menuRef}>
-            <button
+            <GlassButton
               onClick={() => setShowMenu(!showMenu)}
               className="p-2 sm:p-2.5 rounded-[10px] bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               title="মেনু"
               aria-label="More ticket options"
-            >
+             material="tinted" tint={0.5}>
               <MoreVertical className="w-5 h-5" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
 
             {showMenu && (
               <div className="absolute right-0 top-full mt-2 w-60 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-lg p-1.5 z-50 text-xs font-medium animate-in fade-in zoom-in-95 duration-150">
-                <button
+                <GlassButton
                   onClick={handleCopyTicketId}
                   className="w-full flex items-center gap-2.5 p-2.5 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer text-left font-semibold"
-                >
+                 tint={0.5}>
                   <Copy className="w-4 h-4 text-zinc-400" strokeWidth={1.5} />
                   <span>{copiedId ? 'টিকেট আইডি কপি হয়েছে' : 'টিকেট আইডি কপি করুন'}</span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   onClick={() => {
                     setShowTimeline(!showTimeline);
                     setShowMenu(false);
                   }}
                   className="w-full flex items-center gap-2.5 p-2.5 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer text-left font-semibold"
-                >
+                 tint={0.5}>
                   <Clock className="w-4 h-4 text-[#104b98] dark:text-sky-400" strokeWidth={1.5} />
                   <span>{showTimeline ? 'টাইমলাইন হাইড করুন' : 'টাইমলাইন দেখুন'}</span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   onClick={handleToggleResolve}
                   disabled={isUpdatingStatus}
                   className="w-full flex items-center gap-2.5 p-2.5 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer text-left font-semibold"
-                >
+                 tint={0.5}>
                   {ticket.status === 'resolved' || ticket.status === 'closed' ? (
                     <>
                       <RotateCcw className="w-4 h-4 text-[#c2410c]" strokeWidth={1.5} />
@@ -549,17 +550,17 @@ export default function SupportTicketDetailPage() {
                       <span>সমাধান হিসেবে চিহ্নিত করুন</span>
                     </>
                   )}
-                </button>
+                </GlassButton>
 
                 {ticket.status !== 'closed' && (
-                  <button
+                  <GlassButton
                     onClick={handleCloseTicket}
                     disabled={isUpdatingStatus}
                     className="w-full flex items-center gap-2.5 p-2.5 rounded-[8px] hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 cursor-pointer text-left font-semibold"
-                  >
+                   tint={0.5}>
                     <X className="w-4 h-4 text-rose-500" strokeWidth={1.5} />
                     <span>টিকেট বন্ধ করুন (Close Ticket)</span>
-                  </button>
+                  </GlassButton>
                 )}
 
                 {siteSettings.call_center_phone.trim() && (
@@ -755,13 +756,13 @@ export default function SupportTicketDetailPage() {
             </span>
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={handleRemovePendingAttachment}
             className="p-1 rounded-[8px] text-zinc-400 hover:text-rose-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -772,16 +773,16 @@ export default function SupportTicketDetailPage() {
             <AlertCircle className="w-4 h-4 shrink-0 text-[#e51b23]" strokeWidth={1.5} />
             <span className="truncate">{sendError || attachmentError}</span>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               setSendError(null);
               setAttachmentError(null);
             }}
             className="p-1 text-rose-500 hover:text-rose-700 cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -817,11 +818,11 @@ export default function SupportTicketDetailPage() {
             className="flex-1 px-3.5 py-2.5 sm:py-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs sm:text-sm text-zinc-900 dark:text-zinc-50 placeholder:text-zinc-400 focus:outline-none focus:border-[#c2410c] focus:bg-white dark:focus:bg-zinc-950"
           />
 
-          <button
+          <GlassButton
             type="submit"
             disabled={isSending || (!replyText.trim() && !pendingAttachment)}
             className="px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0 inline-flex items-center gap-1.5"
-          >
+           material="tinted" tint={0.5}>
             {isSending ? (
               <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
             ) : (
@@ -830,7 +831,7 @@ export default function SupportTicketDetailPage() {
                 <span className="hidden sm:inline">পাঠান</span>
               </>
             )}
-          </button>
+          </GlassButton>
         </form>
       </footer>
 

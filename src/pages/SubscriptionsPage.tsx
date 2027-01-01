@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { getCourseRequests, getVipVideoRequests, PremiumVideoRequest } from '../lib/videoPaymentService';
 import { safeNavigateBack } from '../lib/navigationUtils';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function SubscriptionsPage() {
   const navigate = useNavigate();
@@ -56,12 +57,12 @@ export default function SubscriptionsPage() {
       <div className="max-w-4xl mx-auto py-6 sm:py-10 px-4">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
-          <button
+          <GlassButton
             onClick={() => safeNavigateBack(navigate, '/dashboard')}
             className="p-2 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white flex items-center gap-3">
               <Crown className="w-7 h-7 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
@@ -115,13 +116,13 @@ export default function SubscriptionsPage() {
                   </div>
                 </div>
 
-                <button 
+                <GlassButton 
                   onClick={() => navigate(isCourse(sub.payment_method) ? '/dashboard/sales-guideline' : '/dashboard/learning-videos')}
                   className="w-full py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-[10px] text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   সার্ভিসটি দেখুন
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
             ))}
           </div>
@@ -135,18 +136,18 @@ export default function SubscriptionsPage() {
               আমাদের প্রিমিয়াম কোর্স বা ভিডিও গ্রুপের এক্সেস নিতে কোর্স সেকশন বা লার্নিং ভিডিও পেজে ভিজিট করুন।
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button 
+              <GlassButton 
                 onClick={() => navigate('/dashboard/sales-guideline')}
                 className="px-6 py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-[10px] text-sm transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 কোর্স দেখুন
-              </button>
-              <button 
+              </GlassButton>
+              <GlassButton 
                 onClick={() => navigate('/dashboard/learning-videos')}
                 className="px-6 py-3 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold rounded-[10px] text-sm transition-colors cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 লার্নিং ভিডিও
-              </button>
+              </GlassButton>
             </div>
           </div>
         )}

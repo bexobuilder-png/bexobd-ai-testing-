@@ -29,6 +29,7 @@ import {
   X,
   MessageSquare,
 } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function SupportTicketsListPage() {
   const { profile, user } = useAuth();
@@ -270,14 +271,14 @@ export default function SupportTicketsListPage() {
               <CheckCircle2 className="w-5 h-5 shrink-0" strokeWidth={1.5} />
               <span>{successToast}</span>
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setSuccessToast(null)}
               className="p-1 rounded-[8px] hover:bg-white/15 transition-colors cursor-pointer"
               aria-label="বার্তা বন্ধ করুন"
-            >
+             tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -298,7 +299,7 @@ export default function SupportTicketsListPage() {
             activeTab === 'list' && selectedTicket ? 'hidden lg:grid' : 'grid'
           }`}
         >
-          <button
+          <GlassButton
             type="button"
             onClick={() => handleSwitchTab('create')}
             className={`min-h-[42px] px-3 sm:px-4 py-2 rounded-[10px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
@@ -306,12 +307,12 @@ export default function SupportTicketsListPage() {
                 ? 'bg-[#104b98] text-white'
                 : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <PlusCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             <span className="truncate">Create New Ticket</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => handleSwitchTab('list')}
             className={`min-h-[42px] px-3 sm:px-4 py-2 rounded-[10px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
@@ -319,7 +320,7 @@ export default function SupportTicketsListPage() {
                 ? 'bg-[#c2410c] text-white'
                 : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <Inbox className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             <span className="truncate">আমার টিকেট ও রিপ্লাই</span>
             <span
@@ -336,7 +337,7 @@ export default function SupportTicketsListPage() {
                 {toBengaliNumber(unreadCount)} নতুন
               </span>
             )}
-          </button>
+          </GlassButton>
         </div>
 
         {/* Tab 1: Create New Ticket Form */}
@@ -398,14 +399,14 @@ export default function SupportTicketsListPage() {
                       বাম পাশের তালিকা থেকে যেকোনো একটি টিকেটে ক্লিক করে আপনার পাঠানো মেসেজ এবং সাপোর্ট টিমের রিপ্লাই দেখুন।
                     </p>
                   </div>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleSwitchTab('create')}
                     className="px-5 py-2.5 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2"
-                  >
+                   material="tinted" tint={0.5}>
                     <PlusCircle className="w-4 h-4" strokeWidth={1.5} />
                     <span>নতুন টিকেট তৈরি করুন</span>
-                  </button>
+                  </GlassButton>
                 </div>
               )}
             </div>
@@ -417,14 +418,14 @@ export default function SupportTicketsListPage() {
       {isFaqOpen && (
         <div className="fixed inset-0 z-[95] bg-black/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
           <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl relative my-auto">
-            <button
+            <GlassButton
               type="button"
               onClick={() => setIsFaqOpen(false)}
               aria-label="FAQ বন্ধ করুন"
               className="sticky top-3 float-right mr-3 z-20 w-9 h-9 rounded-[8px] bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-200 hover:bg-zinc-100 flex items-center justify-center cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
             <SupportFaqSection
               callCenterPhone={siteSettings.call_center_phone}
               callCenterPhoneSecondary={siteSettings.call_center_phone_secondary}

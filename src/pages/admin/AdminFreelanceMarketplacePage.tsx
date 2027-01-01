@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { Briefcase, Plus, Search, CheckCircle2, XCircle, Trash2, Loader2, AlertCircle, Clock, RefreshCw } from 'lucide-react';
 import { getFreelanceServices, addFreelanceService, deleteFreelanceService, getFreelanceOrders, updateFreelanceOrderStatus, FreelanceService, FreelanceOrder } from '../../lib/freelanceService';
 import { getThumbnailProductImageUrl } from '../../lib/imageOptimizer';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminFreelanceMarketplacePage() {
   const [searchParams] = useSearchParams();
@@ -169,47 +170,47 @@ export default function AdminFreelanceMarketplacePage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <GlassButton
             onClick={loadData}
             disabled={loading}
             className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
           {activeTab === 'posts' && (
-            <button
+            <GlassButton
               onClick={() => setShowAddForm(!showAddForm)}
               className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               {showAddForm ? 'বাতিল' : <><Plus className="w-4 h-4" strokeWidth={1.5} /> <span>নতুন পোস্ট</span></>}
-            </button>
+            </GlassButton>
           )}
         </div>
       </div>
 
       {/* TABS */}
       <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-1.5 flex items-center gap-1.5">
-        <button
+        <GlassButton
           onClick={() => setActiveTab('orders')}
           className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer tabular-nums ${
             activeTab === 'orders'
               ? 'bg-[#c2410c] text-white'
               : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
           }`}
-        >
+         material="tinted" tint={0.5}>
           সার্ভিস অর্ডার ({orders.filter(o => o.status === 'pending').length} Pending)
-        </button>
-        <button
+        </GlassButton>
+        <GlassButton
           onClick={() => setActiveTab('posts')}
           className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer ${
             activeTab === 'posts'
               ? 'bg-[#c2410c] text-white'
               : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
           }`}
-        >
+         material="tinted" tint={0.5}>
           সার্ভিস পোস্ট
-        </button>
+        </GlassButton>
       </div>
 
       {loading ? (
@@ -260,9 +261,9 @@ export default function AdminFreelanceMarketplacePage() {
                   <textarea required value={newDesc} onChange={e => setNewDesc(e.target.value)} rows={4} className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] p-3 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#c2410c]" placeholder="সার্ভিসের বর্ণনা..."></textarea>
                 </div>
                 <div className="flex justify-end">
-                  <button type="submit" disabled={isSubmitting} className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs disabled:opacity-50 cursor-pointer transition-colors">
+                  <GlassButton type="submit" disabled={isSubmitting} className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs disabled:opacity-50 cursor-pointer transition-colors" material="tinted" tint={0.5}>
                     {isSubmitting ? 'পোস্ট হচ্ছে...' : 'পোস্ট করুন'}
-                  </button>
+                  </GlassButton>
                 </div>
               </form>
             </div>
@@ -278,13 +279,13 @@ export default function AdminFreelanceMarketplacePage() {
                 <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm">কোনো সার্ভিস পোস্ট নেই</h3>
                 <p className="text-xs text-zinc-500 mt-1">নতুন সার্ভিস যোগ করতে উপরে "নতুন পোস্ট" বাটনে ক্লিক করুন</p>
               </div>
-              <button
+              <GlassButton
                 onClick={() => setShowAddForm(true)}
                 className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 <Plus className="w-4 h-4" strokeWidth={1.5} />
                 <span>নতুন পোস্ট তৈরি করুন</span>
-              </button>
+              </GlassButton>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -292,9 +293,9 @@ export default function AdminFreelanceMarketplacePage() {
                 <div key={s.id} className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden group">
                   <div className="aspect-video w-full bg-zinc-100 dark:bg-zinc-900 relative">
                     <img src={getThumbnailProductImageUrl(s.image_url, 400)} alt={s.title} width={400} height={225} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                    <button onClick={() => handleDeletePost(s.id, s.title)} className="absolute top-2.5 right-2.5 p-1.5 bg-rose-600 text-white rounded-[8px] opacity-0 group-hover:opacity-100 transition-opacity hover:bg-rose-700 cursor-pointer">
+                    <GlassButton onClick={() => handleDeletePost(s.id, s.title)} className="absolute top-2.5 right-2.5 p-1.5 bg-rose-600 text-white rounded-[8px] opacity-0 group-hover:opacity-100 transition-opacity hover:bg-rose-700 cursor-pointer" material="tinted" tint={0.5}>
                       <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                   <div className="p-4 space-y-2">
                     <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 text-xs line-clamp-2">{s.title}</h3>
@@ -362,12 +363,12 @@ export default function AdminFreelanceMarketplacePage() {
                       <td className="py-3 px-4 text-right">
                         {order.status === 'pending' && (
                           <div className="flex items-center justify-end gap-1.5">
-                            <button onClick={() => handleApproveOrder(order.id)} className="h-7 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] font-semibold text-[11px] cursor-pointer transition-colors" title="Approve">
+                            <GlassButton onClick={() => handleApproveOrder(order.id)} className="h-7 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] font-semibold text-[11px] cursor-pointer transition-colors" title="Approve" size="sm" material="tinted" tint={0.5}>
                               অনুমোদন
-                            </button>
-                            <button onClick={() => handleRejectOrder(order.id, order.service_title)} className="h-7 px-2.5 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 rounded-[8px] font-semibold text-[11px] cursor-pointer transition-colors" title="Reject">
+                            </GlassButton>
+                            <GlassButton onClick={() => handleRejectOrder(order.id, order.service_title)} className="h-7 px-2.5 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 rounded-[8px] font-semibold text-[11px] cursor-pointer transition-colors" title="Reject" size="sm" material="tinted" tint={0.5}>
                               বাতিল
-                            </button>
+                            </GlassButton>
                           </div>
                         )}
                       </td>
@@ -392,22 +393,22 @@ export default function AdminFreelanceMarketplacePage() {
             <div className="p-5 space-y-4">
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">{confirmModal.label}</p>
               <div className="flex gap-2.5">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setConfirmModal(null)}
                   disabled={confirmProcessing}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   ফিরে যান
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={executeConfirmModal}
                   disabled={confirmProcessing}
                   className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {confirmProcessing ? 'প্রসেস হচ্ছে...' : 'হ্যাঁ, নিশ্চিত করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

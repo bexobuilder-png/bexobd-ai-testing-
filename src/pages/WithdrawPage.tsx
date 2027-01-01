@@ -59,6 +59,7 @@ import {
   getWithdrawalPolicySummary,
   type SiteSocialSettings
 } from '../lib/siteSettingsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 function normalizeWithdrawalStatus(rawStatus: unknown): PayoutHistoryItem['status'] {
   const s = String(rawStatus || 'pending').trim().toLowerCase();
@@ -962,13 +963,13 @@ export default function WithdrawPage() {
               <AlertCircle className="w-4 h-4 text-[#e51b23] shrink-0" />
               <span>{errorMsg}</span>
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setErrorMsg('')}
               className="text-xs font-semibold text-[#e51b23] hover:underline cursor-pointer shrink-0"
-            >
+             tint={0.5}>
               বন্ধ
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -987,15 +988,15 @@ export default function WithdrawPage() {
                   {settings.withdraw.subtitle1 || 'আপনার সুবিধামত পেমেন্ট মাধ্যম নির্বাচন করুন'}
                 </p>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => void loadData(true)}
                 disabled={loadingBalance}
                 className="p-2 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 cursor-pointer shrink-0 transition-colors"
                 title="রিফ্রেশ করুন"
-              >
+               material="tinted" tint={0.5}>
                 <RefreshCw className={`w-4 h-4 ${loadingBalance ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             {/* Wallet Balance Card */}
@@ -1018,13 +1019,13 @@ export default function WithdrawPage() {
                   </p>
                 </div>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setShowBalance((prev) => !prev)}
                 className="px-3 py-1.5 rounded-[8px] bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-[11px] font-semibold text-white whitespace-nowrap transition-colors cursor-pointer shrink-0"
-              >
+               material="tinted" tint={0.5}>
                 {showBalance ? 'লুকান' : 'দেখুন'}
-              </button>
+              </GlassButton>
             </div>
 
             {/* Payment Method Section */}
@@ -1055,7 +1056,7 @@ export default function WithdrawPage() {
                     const count = accountCountsByMethod.get(method.key.toLowerCase()) || 0;
                     const isSelected = selectedMethod.toLowerCase() === method.key.toLowerCase();
                     return (
-                      <button
+                      <GlassButton
                         key={method.key}
                         type="button"
                         role="radio"
@@ -1066,7 +1067,7 @@ export default function WithdrawPage() {
                             ? 'bg-orange-50/70 dark:bg-orange-950/25 border-[#c2410c] text-zinc-900 dark:text-zinc-50'
                             : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-white dark:hover:bg-zinc-900/80'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         <div className="flex items-center gap-2.5 min-w-0">
                           <SharedMethodEmblem
                             method={method.key}
@@ -1098,7 +1099,7 @@ export default function WithdrawPage() {
                           }`}
                           strokeWidth={1.5}
                         />
-                      </button>
+                      </GlassButton>
                     );
                   })}
                 </div>
@@ -1141,25 +1142,25 @@ export default function WithdrawPage() {
           <div className="bg-white dark:bg-[#111113] rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
             <div className="px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setScreen(1)}
                   className="p-1.5 -ml-1 rounded-[10px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer shrink-0"
                   aria-label="পেছনে যান"
-                >
+                 tint={0.5}>
                   <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
                 <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50 truncate">
                   {activeMethodMeta.headerTitle}
                 </h2>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setScreen(1)}
                 className="text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline shrink-0 cursor-pointer"
-              >
+               tint={0.5}>
                 সকল মাধ্যম
-              </button>
+              </GlassButton>
             </div>
 
             <WithdrawStepper currentStage={1} />
@@ -1217,7 +1218,7 @@ export default function WithdrawPage() {
                     {accountsForSelectedMethod.map((acc, idx) => {
                       const isChecked = acc.id === selectedAccountId;
                       return (
-                        <button
+                        <GlassButton
                           key={acc.id}
                           type="button"
                           role="radio"
@@ -1231,7 +1232,7 @@ export default function WithdrawPage() {
                               ? 'bg-orange-50/70 dark:bg-orange-950/25 border-[#c2410c] text-zinc-900 dark:text-zinc-50'
                               : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
                           }`}
-                        >
+                         material="tinted" tint={0.5}>
                           <div className="flex items-center gap-3 min-w-0">
                             <span
                               className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
@@ -1272,31 +1273,31 @@ export default function WithdrawPage() {
                             </div>
                           </div>
                           <ChevronRight className={`w-4 h-4 shrink-0 ${isChecked ? 'text-[#c2410c]' : 'text-zinc-400'}`} strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       );
                     })}
                   </div>
                 )}
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 disabled={!selectedAccount}
                 onClick={handleNextFromAccounts}
                 className="w-full py-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
-              >
+               material="tinted" tint={0.5}>
                 পরবর্তী ধাপ
-              </button>
+              </GlassButton>
 
               <div className="flex items-center justify-between pt-1">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setScreen(1)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
-                >
+                 tint={0.5}>
                   <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>পূর্ববর্তী ধাপ</span>
-                </button>
+                </GlassButton>
                 <Link
                   to={`/dashboard/ad-account?method=${encodeURIComponent(activeMethodMeta.key)}`}
                   className="text-xs font-semibold text-[#c2410c] dark:text-orange-400 hover:underline"
@@ -1314,14 +1315,14 @@ export default function WithdrawPage() {
         {screen === 3 && selectedAccount && (
           <div className="bg-white dark:bg-[#111113] rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
             <div className="px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-2.5">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setScreen(2)}
                 className="p-1.5 -ml-1 rounded-[10px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer"
                 aria-label="পেছনে যান"
-              >
+               tint={0.5}>
                 <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
               <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
                 {activeMethodMeta.headerTitle}
               </h2>
@@ -1331,11 +1332,11 @@ export default function WithdrawPage() {
 
             <form onSubmit={handleNextFromAmount} className="p-4 sm:p-5 space-y-4">
               {/* Selected Account Preview */}
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setScreen(2)}
                 className="w-full text-left p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 flex items-center justify-between gap-2 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 <div className="flex items-center gap-3 min-w-0">
                   <SharedMethodEmblem
                     method={activeMethodMeta.key}
@@ -1358,7 +1359,7 @@ export default function WithdrawPage() {
                 <span className="text-xs font-semibold text-[#c2410c] dark:text-orange-400 shrink-0">
                   পরিবর্তন →
                 </span>
-              </button>
+              </GlassButton>
 
               {/* Amount Input */}
               <div className="space-y-2">
@@ -1401,7 +1402,7 @@ export default function WithdrawPage() {
                       preset < minWithdrawLimit ||
                       (Boolean(maxWithdrawLimit) && preset > (maxWithdrawLimit || 0));
                     return (
-                      <button
+                      <GlassButton
                         key={preset}
                         type="button"
                         disabled={disabled}
@@ -1414,9 +1415,9 @@ export default function WithdrawPage() {
                             ? 'bg-[#c2410c] text-white border-[#c2410c]'
                             : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         ৳{preset.toLocaleString('en-US')}
-                      </button>
+                      </GlassButton>
                     );
                   })}
                 </div>
@@ -1434,7 +1435,7 @@ export default function WithdrawPage() {
               </div>
 
               <div className="space-y-2.5 pt-1">
-                <button
+                <GlassButton
                   type="submit"
                   disabled={
                     !numericAmount ||
@@ -1443,18 +1444,18 @@ export default function WithdrawPage() {
                     numericAmount > availableBalance
                   }
                   className="w-full py-3 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
-                >
+                 material="tinted" tint={0.5}>
                   <Send className="w-4 h-4" strokeWidth={1.5} />
                   <span>পরবর্তী ধাপ (নিরাপত্তা যাচাই)</span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setScreen(2)}
                   className="w-full py-2.5 rounded-[10px] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                >
+                 tint={0.5}>
                   অন্য একাউন্ট পরিবর্তন করুন
-                </button>
+                </GlassButton>
               </div>
             </form>
           </div>
@@ -1466,7 +1467,7 @@ export default function WithdrawPage() {
         {screen === 4 && selectedAccount && (
           <div className="bg-white dark:bg-[#111113] rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
             <div className="px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-2.5">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setErrorMsg('');
@@ -1474,9 +1475,9 @@ export default function WithdrawPage() {
                 }}
                 className="p-1.5 -ml-1 rounded-[10px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer"
                 aria-label="পেছনে যান"
-              >
+               tint={0.5}>
                 <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
               <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
                 {activeMethodMeta.headerTitle}
               </h2>
@@ -1531,7 +1532,7 @@ export default function WithdrawPage() {
         {screen === 5 && selectedAccount && (
           <div className="bg-white dark:bg-[#111113] rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
             <div className="px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-2.5">
-              <button
+              <GlassButton
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => {
@@ -1541,9 +1542,9 @@ export default function WithdrawPage() {
                 }}
                 className="p-1.5 -ml-1 rounded-[10px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer"
                 aria-label="পেছনে যান"
-              >
+               tint={0.5}>
                 <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
               <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
                 {activeMethodMeta.headerTitle}
               </h2>
@@ -1665,7 +1666,7 @@ export default function WithdrawPage() {
                   <span className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
                 </div>
 
-                <button
+                <GlassButton
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => {
@@ -1674,10 +1675,10 @@ export default function WithdrawPage() {
                     setScreen(4);
                   }}
                   className="w-full py-2.5 rounded-[10px] border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                >
+                 tint={0.5}>
                   <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
                   <span>পূর্ববর্তী ধাপে ফিরে যান</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -1689,14 +1690,14 @@ export default function WithdrawPage() {
         {screen === 6 && receipt && (
           <div className="bg-white dark:bg-[#111113] rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
             <div className="px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-2.5">
-              <button
+              <GlassButton
                 type="button"
                 onClick={resetToHomeScreen}
                 className="p-1.5 -ml-1 rounded-[10px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 cursor-pointer"
                 aria-label="পেছনে যান"
-              >
+               tint={0.5}>
                 <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
               <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
                 উত্তোলনের রসিদ
               </h2>
@@ -1819,13 +1820,13 @@ export default function WithdrawPage() {
                   <span>উত্তোলনের হিস্টরি দেখুন</span>
                 </Link>
 
-                <button
+                <GlassButton
                   type="button"
                   onClick={resetToHomeScreen}
                   className="w-full py-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
-                >
+                 tint={0.5}>
                   আরেকটি উত্তোলন করুন
-                </button>
+                </GlassButton>
               </div>
 
               <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 pt-1">

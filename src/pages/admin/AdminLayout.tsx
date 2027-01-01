@@ -1014,7 +1014,7 @@ function AdminLayoutInner() {
                     : 'bg-white/20 dark:bg-white/[0.03] text-zinc-500 dark:text-zinc-400 font-medium'
                 }`}
                 aria-expanded={isGroupExpanded}
-              >
+               tint={0.5}>
                 <div className="flex items-center gap-2 min-w-0">
                   <GroupIcon
                     className={`w-3.5 h-3.5 shrink-0 ${
@@ -1072,7 +1072,7 @@ function AdminLayoutInner() {
                             material="tinted"
                             pull={false}
                             className={`${navItemClass} !h-auto !min-h-[38px] !px-2.5 !py-1.5`}
-                          >
+                           tint={0.5}>
                             <div className="flex items-center gap-2.5 min-w-0">
                               <ItemIcon
                                 className={`w-4 h-4 shrink-0 ${
@@ -1102,7 +1102,7 @@ function AdminLayoutInner() {
                             material="tinted"
                             pull={false}
                             className={`${navItemClass} !h-auto !min-h-[38px] !px-2.5 !py-1.5`}
-                          >
+                           tint={0.5}>
                             <Link
                               to={item.route}
                               onClick={() => {
@@ -1155,7 +1155,7 @@ function AdminLayoutInner() {
                                         ? 'admin-nav-item-active bg-[#c2410c]/10 text-[#c2410c] dark:text-orange-400 font-semibold'
                                         : 'bg-white/20 dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400 font-medium'
                                     }`}
-                                  >
+                                   tint={0.5}>
                                     <Link
                                       to={child.route}
                                       onClick={() => {
@@ -1207,7 +1207,7 @@ function AdminLayoutInner() {
             aria-label="Toggle Navigation Drawer"
             material="tinted"
             pull={false}
-          >
+           tint={0.5}>
             <Menu className="w-5 h-5" strokeWidth={1.5} />
             {totalUnreadCount > 0 && (
               <span className="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-md bg-[#c2410c] text-white text-[10px] font-semibold tabular-nums border border-white dark:border-zinc-950">
@@ -1277,7 +1277,7 @@ function AdminLayoutInner() {
               pull={false}
               className="!h-9 rounded-[8px] bg-amber-50/75 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300"
               title="সাউন্ড সক্রিয় করুন"
-            >
+             tint={0.5}>
               <VolumeX className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" strokeWidth={1.5} />
               <span className="hidden sm:inline">সাউন্ড চালু করুন</span>
             </GlassButton>
@@ -1296,7 +1296,7 @@ function AdminLayoutInner() {
               material="tinted"
               pull={false}
               className="hidden sm:flex !h-9 rounded-[8px] bg-zinc-100/75 dark:bg-zinc-900/75 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300 tabular-nums"
-            >
+             tint={0.5}>
               <span>Req: {devReqStats.totalRequests}</span>
               <span className="text-zinc-400">·</span>
               <span className={devIdleSeconds >= 5 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}>
@@ -1379,7 +1379,7 @@ function AdminLayoutInner() {
             }`}
             title="নোটিফিকেশন সেন্টার"
             aria-label="Open Notifications"
-          >
+           tint={0.5}>
             <Bell className="w-4 h-4" strokeWidth={1.5} />
             {totalUnreadCount > 0 && (
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#c2410c] rounded-full border-2 border-white dark:border-zinc-950" />
@@ -1401,7 +1401,7 @@ function AdminLayoutInner() {
             pull={false}
             className="!h-9 rounded-[8px] bg-rose-50/75 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400"
             title="লগআউট"
-          >
+           tint={0.5}>
             <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span className="hidden sm:inline">লগআউট</span>
           </GlassButton>
@@ -1429,16 +1429,16 @@ function AdminLayoutInner() {
                 </div>
                 <p className="text-[11px] text-zinc-600 dark:text-zinc-400 truncate mt-0.5">{toast.body}</p>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setToasts(prev => prev.filter(t => t.id !== toast.id));
                 }}
                 className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
           );
         })}
@@ -1484,25 +1484,25 @@ function AdminLayoutInner() {
                   <img src="/assets/aistudio/bexo_logo_exact.png" onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/logo.png'; }} alt="Logo" className="w-7 h-7 object-contain rounded-[6px]" />
                   <h3 className="font-bold text-xs text-zinc-900 dark:text-zinc-100">অ্যাডমিন নেভিগেশন</h3>
                 </div>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
                   className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
                   aria-label="Close Drawer"
-                >
+                 tint={0.5}>
                   <X className="w-5 h-5" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
 
               {/* Drawer Scrollable Content */}
               <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5">
 
                 {/* PINNED NOTIFICATIONS ROW AT THE VERY TOP */}
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleOpenNotificationPanel(true)}
                   className="w-full flex items-center justify-between p-2.5 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 hover:bg-orange-50/40 dark:hover:bg-orange-950/20 transition-colors cursor-pointer min-h-[46px]"
-                >
+                 size="lg" material="tinted" tint={0.5}>
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-8 h-8 rounded-[8px] bg-[#c2410c] text-white flex items-center justify-center shrink-0">
                       <Bell className="w-4 h-4" strokeWidth={1.5} />
@@ -1523,7 +1523,7 @@ function AdminLayoutInner() {
                     )}
                     <ChevronRight className="w-4 h-4 text-zinc-400" strokeWidth={1.5} />
                   </div>
-                </button>
+                </GlassButton>
 
                 {/* SEARCH BOX IN DRAWER */}
                 <div className="relative">
@@ -1536,13 +1536,13 @@ function AdminLayoutInner() {
                     className="w-full pl-9 pr-8 py-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#c2410c] transition-colors min-h-[38px]"
                   />
                   {drawerSearchTerm && (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setDrawerSearchTerm('')}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
-                    >
+                     tint={0.5}>
                       <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   )}
                 </div>
 
@@ -1557,14 +1557,14 @@ function AdminLayoutInner() {
                   <span className="text-[11px] font-semibold cb-faint">থিম প্যালেট</span>
                   <CorbelPalettePicker palette={palette} onChange={setPalette} compact />
                 </div>
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleLogout}
                   className="w-full flex items-center justify-center gap-2 py-2.5 bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/50 rounded-[10px] font-semibold text-xs border border-rose-200 dark:border-rose-900/60 transition-colors cursor-pointer min-h-[40px]"
-                >
+                 material="tinted" tint={0.5}>
                   <LogOut className="w-4 h-4" strokeWidth={1.5} />
                   <span>লগআউট করুন</span>
-                </button>
+                </GlassButton>
               </div>
 
             </div>
@@ -1576,11 +1576,11 @@ function AdminLayoutInner() {
           <div className="p-3.5 space-y-3 flex-1 overflow-y-auto" ref={navContainerRef}>
 
             {/* PINNED NOTIFICATIONS ROW AT THE VERY TOP OF SIDEBAR */}
-            <button
+            <GlassButton
               type="button"
               onClick={() => handleOpenNotificationPanel(false)}
               className="w-full flex items-center justify-between p-2.5 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c]/50 hover:bg-orange-50/40 dark:hover:bg-orange-950/20 transition-colors cursor-pointer min-h-[46px]"
-            >
+             size="lg" material="tinted" tint={0.5}>
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-8 h-8 rounded-[8px] bg-[#c2410c] text-white flex items-center justify-center shrink-0">
                   <Bell className="w-4 h-4" strokeWidth={1.5} />
@@ -1601,7 +1601,7 @@ function AdminLayoutInner() {
                 )}
                 <ChevronRight className="w-4 h-4 text-zinc-400" strokeWidth={1.5} />
               </div>
-            </button>
+            </GlassButton>
 
             {/* SEARCH BOX IN SIDEBAR */}
             <div className="relative">
@@ -1614,13 +1614,13 @@ function AdminLayoutInner() {
                 className="w-full pl-9 pr-8 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-[#c2410c] transition-colors min-h-[38px]"
               />
               {drawerSearchTerm && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setDrawerSearchTerm('')}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
-                >
+                 tint={0.5}>
                   <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               )}
             </div>
 
@@ -1653,17 +1653,17 @@ function AdminLayoutInner() {
               <div className="p-3.5 bg-zinc-900 dark:bg-zinc-950 text-white border-b border-zinc-800 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {openedFromDrawer ? (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => {
                         setIsNotificationPanelOpen(false);
                         setIsDrawerOpen(true);
                       }}
                       className="p-1.5 rounded-[8px] bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center gap-1 text-xs font-semibold transition-colors cursor-pointer mr-1"
-                    >
+                     material="tinted" tint={0.5}>
                       <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
                       <span>মেনু</span>
-                    </button>
+                    </GlassButton>
                   ) : (
                     <div className="w-8 h-8 rounded-[8px] bg-[#c2410c] text-white flex items-center justify-center shrink-0">
                       <Bell className="w-4 h-4" strokeWidth={1.5} />
@@ -1681,20 +1681,20 @@ function AdminLayoutInner() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={handleMarkAllAsRead}
                     className="text-[11px] font-semibold text-orange-400 hover:text-orange-300 cursor-pointer bg-zinc-800 px-2.5 py-1.5 rounded-[8px] border border-zinc-700"
-                  >
+                   material="tinted" tint={0.5}>
                     সব পঠিত করুন
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => setIsNotificationPanelOpen(false)}
                     className="p-1.5 rounded-[8px] text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
-                  >
+                   tint={0.5}>
                     <X className="w-5 h-5" strokeWidth={1.5} />
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -1720,14 +1720,14 @@ function AdminLayoutInner() {
                     <span className="text-zinc-700 dark:text-zinc-300 font-medium leading-snug">
                       ট্যাব বন্ধ থাকলেও অর্ডার ও সাপোর্ট অ্যালার্ট পেতে পুশ চালু করুন।
                     </span>
-                    <button
+                    <GlassButton
                       type="button"
                       disabled={subscribingAdminPush}
                       onClick={() => void handleEnableAdminPush()}
                       className="px-2.5 py-1 rounded-[8px] bg-[#104b98] hover:bg-[#0d3d7d] text-white font-semibold shrink-0 cursor-pointer disabled:opacity-60"
-                    >
+                     material="tinted" tint={0.5}>
                       {subscribingAdminPush ? 'চালু হচ্ছে...' : 'পুশ চালু করুন'}
-                    </button>
+                    </GlassButton>
                   </div>
                 ) : hasAdminPushSubscription === true ? (
                   <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
@@ -1739,14 +1739,14 @@ function AdminLayoutInner() {
                     <span className="text-amber-700 dark:text-amber-400 font-medium leading-snug">
                       ফোনে অ্যাডমিন পুশ চালু করা যায়নি — আবার চেষ্টা করুন
                     </span>
-                    <button
+                    <GlassButton
                       type="button"
                       disabled={subscribingAdminPush}
                       onClick={() => void handleEnableAdminPush()}
                       className="px-2.5 py-1 rounded-[8px] bg-[#104b98] hover:bg-[#0d3d7d] text-white font-semibold shrink-0 cursor-pointer disabled:opacity-60"
-                    >
+                     material="tinted" tint={0.5}>
                       {subscribingAdminPush ? 'চালু হচ্ছে...' : 'আবার চেষ্টা করুন'}
-                    </button>
+                    </GlassButton>
                   </div>
                 ) : (
                   <p className="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
@@ -1769,7 +1769,7 @@ function AdminLayoutInner() {
                   { tag: 'SERVICE', label: 'সার্ভিস' },
                   { tag: 'SECURITY', label: 'সিকিউরিটি' }
                 ].map(chip => (
-                  <button
+                  <GlassButton
                     key={chip.tag}
                     type="button"
                     onClick={() => setActiveTagFilter(chip.tag)}
@@ -1778,9 +1778,9 @@ function AdminLayoutInner() {
                         ? 'bg-[#c2410c] text-white font-semibold'
                         : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     {chip.label}
-                  </button>
+                  </GlassButton>
                 ))}
               </div>
 
@@ -1830,7 +1830,7 @@ function AdminLayoutInner() {
                     {/* Load More Button */}
                     {hasMore && (
                       <div className="p-4 text-center bg-white dark:bg-[#111113] border-t border-zinc-200 dark:border-zinc-800">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => {
                             const next = page + 1;
@@ -1838,9 +1838,9 @@ function AdminLayoutInner() {
                             fetchNotifications(true, next);
                           }}
                           className="w-full py-2 px-4 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-[#c2410c] dark:text-orange-400 font-semibold text-xs rounded-[10px] border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer min-h-[38px]"
-                        >
+                         material="tinted" tint={0.5}>
                           আরও পুরোনো নোটিফিকেশন লোড করুন...
-                        </button>
+                        </GlassButton>
                       </div>
                     )}
                   </>

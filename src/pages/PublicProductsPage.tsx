@@ -39,6 +39,8 @@ import {
   type SiteSocialSettings,
 } from '../lib/siteSettingsService';
 import { useAuth } from '../contexts/AuthContext';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 const VALID_PUBLIC_SORTS: CategoryListSortBy[] = [
   'default',
@@ -579,7 +581,7 @@ export default function PublicProductsPage() {
                   { value: 'most_ordered', label: 'সর্বাধিক বিক্রি' },
                 ] as { value: CategoryListSortBy; label: string }[]
               ).map((opt) => (
-                <button
+                <GlassButton
                   key={opt.value}
                   type="button"
                   onClick={() => handlePublicSortChange(opt.value)}
@@ -588,9 +590,9 @@ export default function PublicProductsPage() {
                       ? 'bg-[#c2410c] text-white border-[#c2410c]'
                       : 'bg-zinc-50 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:border-zinc-400'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {opt.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
           )}
@@ -601,13 +603,13 @@ export default function PublicProductsPage() {
           <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded-2xl p-4 text-red-700 dark:text-red-300 text-xs sm:text-sm flex items-center gap-3">
             <span className="font-semibold">তথ্য লোড ত্রুটি:</span>
             <span>{fetchError}</span>
-            <button 
+            <GlassButton 
               type="button"
               onClick={loadPaginatedProducts}
               className="ml-auto bg-red-100 hover:bg-red-200 dark:bg-red-900/40 dark:hover:bg-red-900/60 text-red-800 dark:text-red-200 px-3.5 py-2 min-h-[44px] rounded-[10px] text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-            >
+             size="lg" material="tinted" tint={0.5}>
               আবার চেষ্টা করুন
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -647,13 +649,13 @@ export default function PublicProductsPage() {
               <div className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
                 অনুসন্ধানের ফলাফল: <span className="font-bold text-[#c2410c] dark:text-orange-400">&quot;{debouncedSearch}&quot;</span> (<span className="tabular-nums">{toBengaliNumber(listTotalCount)}</span> টি পণ্য পাওয়া গেছে)
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleClearPublicSearch}
                 className="min-h-[44px] px-3 inline-flex items-center text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#c2410c] dark:hover:text-orange-400 font-semibold underline cursor-pointer rounded-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]"
-              >
+               size="lg" tint={0.5}>
                 অনুসন্ধান মুছুন
-              </button>
+              </GlassButton>
             </div>
 
             <CategoryProductList
@@ -759,7 +761,8 @@ export default function PublicProductsPage() {
         )}
 
         {/* Wholesale Reselling & Dropshipping Catalog Guide */}
-        <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 space-y-6">
+        <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 space-y-6" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="space-y-2.5">
             <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">
               বাংলাদেশে হোলসেল ড্রপশিপিং ও রিসেলিং পণ্য ক্যাটালগ

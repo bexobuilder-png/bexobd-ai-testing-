@@ -27,6 +27,7 @@ import {
   fetchCanonicalAdminOrderCounts,
   type AdminOrderTabKey,
 } from '../../lib/adminOrderScope';
+import { GlassButton } from '@/components/liquid-glass';
 
 type TabStatusKey = AdminOrderTabKey;
 
@@ -462,7 +463,7 @@ export default function AdminOrdersPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
+          <GlassButton
             type="button"
             onClick={() => {
               const count = exportOrdersToCsv(filteredOrders, profilesMap, `bexobd-orders-${activeTab}`);
@@ -473,19 +474,19 @@ export default function AdminOrdersPage() {
             }}
             disabled={loading || filteredOrders.length === 0}
             className="px-3.5 py-2 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50 min-h-[38px]"
-          >
+           material="tinted" tint={0.5}>
             <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>CSV এক্সপোর্ট</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             onClick={() => fetchOrders(0, false)}
             disabled={loading}
             className="px-3.5 py-2 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50 min-h-[38px]"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -529,12 +530,12 @@ export default function AdminOrdersPage() {
             <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             <span>{error}</span>
           </div>
-          <button
+          <GlassButton
             onClick={() => fetchOrders(0, false)}
             className="px-3 py-1.5 bg-white dark:bg-zinc-900 border border-rose-200 dark:border-rose-800 rounded-[8px] font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100/60 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             পুনরায় চেষ্টা করুন
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -557,7 +558,7 @@ export default function AdminOrdersPage() {
             const isActive = activeTab === tab.id;
             const count = tabCounts[tab.id];
             return (
-              <button
+              <GlassButton
                 key={tab.id}
                 onClick={() => {
                   setActiveTab(tab.id);
@@ -576,14 +577,14 @@ export default function AdminOrdersPage() {
                     ? 'bg-[#c2410c] text-white font-semibold'
                     : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 <span>{tab.label}</span>
                 <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums ${
                   isActive ? 'bg-black/20 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                 }`}>
                   {toBengaliNumber(count)}
                 </span>
-              </button>
+              </GlassButton>
             );
           })}
         </div>
@@ -622,12 +623,12 @@ export default function AdminOrdersPage() {
                 <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2.5">
                   <div className="flex items-center gap-1.5">
                     <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100 text-sm">#{order.order_number}</span>
-                    <button
+                    <GlassButton
                       onClick={() => copyToClipboard(order.order_number, `m-num-${order.id}`)}
                       className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-0.5 cursor-pointer"
-                    >
+                     tint={0.5}>
                       {copiedId === `m-num-${order.id}` ? <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
-                    </button>
+                    </GlassButton>
                   </div>
                   <div className="flex flex-col items-end gap-1">
                     {renderStatusBadge(order.order_status, order.delivery_status)}
@@ -709,7 +710,7 @@ export default function AdminOrdersPage() {
                     <option value="Returned">রিটার্ন</option>
                   </select>
 
-                  <button
+                  <GlassButton
                     onClick={() => {
                       setSelectedOrder(order);
                       setIsModalOpen(true);
@@ -720,10 +721,10 @@ export default function AdminOrdersPage() {
                       });
                     }}
                     className="px-3 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-[10px] text-xs font-semibold flex items-center gap-1 shrink-0 min-h-[36px] cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     <Eye className="w-3.5 h-3.5 text-[#c2410c]" strokeWidth={1.5} />
                     <span>বিস্তারিত</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             );
@@ -781,12 +782,12 @@ export default function AdminOrdersPage() {
                       <td className="py-3 px-4 align-top">
                         <div className="flex items-center gap-1.5 font-mono font-semibold text-zinc-900 dark:text-zinc-100">
                           <span>#{order.order_number}</span>
-                          <button
+                          <GlassButton
                             onClick={() => copyToClipboard(order.order_number, `d-num-${order.id}`)}
                             className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
-                          >
+                           tint={0.5}>
                             {copiedId === `d-num-${order.id}` ? <Check className="w-3 h-3 text-emerald-600" strokeWidth={1.5} /> : <Copy className="w-3 h-3" strokeWidth={1.5} />}
-                          </button>
+                          </GlassButton>
                         </div>
                         <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono mt-0.5 tabular-nums">
                           {new Date(order.created_at).toLocaleDateString('bn-BD', { day: '2-digit', month: 'short' })}
@@ -864,7 +865,7 @@ export default function AdminOrdersPage() {
                             <option value="Returned">রিটার্ন</option>
                           </select>
 
-                          <button
+                          <GlassButton
                             onClick={() => {
                               setSelectedOrder(order);
                               setIsModalOpen(true);
@@ -875,10 +876,10 @@ export default function AdminOrdersPage() {
                               });
                             }}
                             className="w-full px-2.5 py-1 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-[8px] text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
-                          >
+                           material="tinted" tint={0.5}>
                             <Eye className="w-3 h-3 text-[#c2410c]" strokeWidth={1.5} />
                             <span>বিস্তারিত</span>
-                          </button>
+                          </GlassButton>
                         </div>
                       </td>
                     </tr>
@@ -893,12 +894,12 @@ export default function AdminOrdersPage() {
       {/* Load More Pagination */}
       {hasMore && !loading && (
         <div className="flex justify-center pt-2">
-          <button
+          <GlassButton
             type="button"
             onClick={() => fetchOrders(page + 1, true)}
             disabled={loadingMore}
             className="px-5 py-2.5 bg-white dark:bg-[#111113] hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             {loadingMore ? (
               <>
                 <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c2410c]" strokeWidth={1.5} />
@@ -907,7 +908,7 @@ export default function AdminOrdersPage() {
             ) : (
               <span>আরও {toBengaliNumber(ORDERS_PAGE_SIZE)}টি অর্ডার লোড করুন</span>
             )}
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -915,13 +916,13 @@ export default function AdminOrdersPage() {
       {statusModalState.isOpen && statusModalState.order && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/50 p-4">
           <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-sm w-full max-w-lg p-5 relative text-left">
-            <button
+            <GlassButton
               type="button"
               onClick={() => setStatusModalState({ isOpen: false, order: null, targetStatus: 'Pending', adminNote: '', isSaving: false, modalError: '' })}
               className="absolute right-4 top-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 cursor-pointer"
-            >
+             tint={0.5}>
               <X className="w-5 h-5" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
 
             <div className="flex items-center gap-3 mb-4">
               <div className="w-9 h-9 rounded-[8px] bg-orange-50 dark:bg-orange-950/40 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/60 flex items-center justify-center shrink-0">
@@ -975,21 +976,21 @@ export default function AdminOrdersPage() {
               </div>
 
               <div className="pt-2 flex justify-end gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setStatusModalState({ isOpen: false, order: null, targetStatus: 'Pending', adminNote: '', isSaving: false, modalError: '' })}
                   className="px-4 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 rounded-[10px] text-xs font-semibold cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={handleSaveStatusModal}
                   disabled={statusModalState.isSaving}
                   className="px-4 py-2 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold disabled:opacity-50 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   {statusModalState.isSaving ? 'সংরক্ষণ হচ্ছে...' : 'সেভ করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

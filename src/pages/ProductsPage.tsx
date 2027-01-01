@@ -32,6 +32,7 @@ import {
   toggleFavoriteProductInDb
 } from '../lib/favoriteProductsService';
 import { emitAddedToCartToast } from '../components/ui/AddedToCartToastCard';
+import { GlassButton } from '@/components/liquid-glass';
 
 const VALID_LIST_SORTS: CategoryListSortBy[] = [
   'default',
@@ -879,12 +880,12 @@ export default function ProductsPage() {
               কাস্টমাইজ প্রিন্ট সার্ভিসটি সাময়িকভাবে স্থগিত রয়েছে। বর্তমানে ক্যাটালগের অন্যান্য সক্রিয় প্রোডাক্ট থেকে অর্ডার করতে পারবেন।
             </p>
 
-            <button
+            <GlassButton
               onClick={() => safeNavigateBack(navigate, '/dashboard/products')}
               className="mt-6 px-5 py-2.5 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-[10px] transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               পেছনে ফিরে যান
-            </button>
+            </GlassButton>
           </div>
         </div>
       );

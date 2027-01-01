@@ -14,6 +14,7 @@ import {
   type DeliveryChargeSettings,
   type DeliveryZoneType
 } from '../../lib/deliveryChargeService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminDeliverySettingsPage() {
   const [settings, setSettings] = useState<DeliveryChargeSettings>(INITIAL_DELIVERY_CHARGE_SETTINGS);
@@ -221,15 +222,15 @@ export default function AdminDeliverySettingsPage() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => handleSaveSettings()}
           disabled={saving || loading}
           className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 shrink-0"
-        >
+         material="tinted" tint={0.5}>
           <Save className="w-4 h-4" strokeWidth={1.5} />
           <span>{saving ? 'সেভ হচ্ছে...' : 'সেভ করুন'}</span>
-        </button>
+        </GlassButton>
       </div>
 
       {loading ? (
@@ -355,14 +356,14 @@ export default function AdminDeliverySettingsPage() {
             <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
               <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-50">২. জেলা ও থানা ভিত্তিক কাস্টম ওভাররাইড</h2>
               {customOverrideCount > 0 && (
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleResetAllCustomOverrides}
                   className="h-8 px-3 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 rounded-[8px] text-xs font-semibold flex items-center gap-1 cursor-pointer tabular-nums"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>রিসেট ({toBengaliNumber(customOverrideCount)})</span>
-                </button>
+                </GlassButton>
               )}
             </div>
 
@@ -472,20 +473,20 @@ export default function AdminDeliverySettingsPage() {
                 <span>আপনার কিছু পরিবর্তন অসংরক্ষিত রয়েছে!</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <button
+                <GlassButton
                   type="button"
                   onClick={loadSettingsFromDb}
                   className="h-9 px-4 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   রিসেট
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={saving}
                   className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   {saving ? 'সংরক্ষণ হচ্ছে...' : 'পরিবর্তন সেভ করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           )}

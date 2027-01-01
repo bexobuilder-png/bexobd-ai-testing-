@@ -28,6 +28,7 @@ import {
   type AddAccountMethodCategory
 } from '../../lib/addAccountOptionsService';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 const ICON_OPTIONS = [
   { value: 'bkash', label: 'bKash (বিকাশ)' },
@@ -412,34 +413,34 @@ export default function AdminAddAccountOptionsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
+          <GlassButton
             type="button"
             onClick={() => loadSettings(true)}
             disabled={loading || saving}
             className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => setShowRestoreConfirm(true)}
             disabled={saving}
             className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>ডিফল্ট যুক্ত করুন</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={openAddModal}
             className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Plus className="w-4 h-4" strokeWidth={1.5} />
             <span>নতুন মাধ্যম যোগ করুন</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -453,14 +454,14 @@ export default function AdminAddAccountOptionsPage() {
             <Sliders className="w-4 h-4 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
             <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">গ্লোবাল অ্যাড অ্যাকাউন্ট নীতিমালা</h2>
           </div>
-          <button
+          <GlassButton
             type="submit"
             disabled={saving}
             className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-          >
+           material="tinted" tint={0.5}>
             <Save className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>{saving ? 'সেভ হচ্ছে...' : 'নীতিমালা সেভ করুন'}</span>
-          </button>
+          </GlassButton>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -538,7 +539,7 @@ export default function AdminAddAccountOptionsPage() {
             { id: 'disabled', label: `বন্ধ (${toBengaliNumber(settings.methods.length - enabledCount)})` },
             { id: 'bank', label: 'ব্যাংক' }
           ].map(t => (
-            <button
+            <GlassButton
               key={t.id}
               type="button"
               onClick={() => setFilterTab(t.id as any)}
@@ -547,9 +548,9 @@ export default function AdminAddAccountOptionsPage() {
                   ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-800'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 border border-transparent'
               }`}
-            >
+             size="sm" material="tinted" tint={0.5}>
               {t.label}
-            </button>
+            </GlassButton>
           ))}
         </div>
       </div>
@@ -596,7 +597,7 @@ export default function AdminAddAccountOptionsPage() {
                     </div>
                   </div>
 
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleToggleMethodField(m.id, 'is_enabled')}
                     className={`px-2 py-1 rounded-md text-[11px] font-semibold border cursor-pointer shrink-0 inline-flex items-center gap-1 ${
@@ -604,15 +605,15 @@ export default function AdminAddAccountOptionsPage() {
                         ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60'
                         : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     {m.is_enabled ? <Eye className="w-3 h-3" strokeWidth={1.5} /> : <EyeOff className="w-3 h-3" strokeWidth={1.5} />}
                     <span>{m.is_enabled ? 'সক্রিয়' : 'বন্ধ'}</span>
-                  </button>
+                  </GlassButton>
                 </div>
 
                 {/* Visibility Controls */}
                 <div className="grid grid-cols-2 gap-2 text-[11px]">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleToggleMethodField(m.id, 'allow_add_account')}
                     className={`px-2.5 py-1.5 rounded-[8px] border font-semibold text-left cursor-pointer transition-colors ${
@@ -620,11 +621,11 @@ export default function AdminAddAccountOptionsPage() {
                         ? 'bg-blue-50/70 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/60 text-[#104b98] dark:text-blue-400'
                         : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-500'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     অ্যাড অ্যাকাউন্ট: {m.allow_add_account ? 'চালু' : 'বন্ধ'}
-                  </button>
+                  </GlassButton>
 
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleToggleMethodField(m.id, 'show_in_withdraw')}
                     className={`px-2.5 py-1.5 rounded-[8px] border font-semibold text-left cursor-pointer transition-colors ${
@@ -632,9 +633,9 @@ export default function AdminAddAccountOptionsPage() {
                         ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-400'
                         : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-500'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     উইথড্র পেজ: {m.show_in_withdraw ? 'চালু' : 'বন্ধ'}
-                  </button>
+                  </GlassButton>
                 </div>
 
                 {/* Rule Summary */}
@@ -665,43 +666,43 @@ export default function AdminAddAccountOptionsPage() {
               {/* Footer Actions */}
               <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-zinc-200 dark:border-zinc-800">
                 <div className="flex items-center gap-1">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => handleMoveOrder(m.id, 'up')}
                     disabled={idx === 0 || filterTab !== 'all'}
                     className="p-1.5 rounded-[8px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 disabled:opacity-35 cursor-pointer"
                     title="উপরে নিন"
-                  >
+                   material="tinted" tint={0.5}>
                     <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => handleMoveOrder(m.id, 'down')}
                     disabled={idx === filteredMethods.length - 1 || filterTab !== 'all'}
                     className="p-1.5 rounded-[8px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 disabled:opacity-35 cursor-pointer"
                     title="নিচে নিন"
-                  >
+                   material="tinted" tint={0.5}>
                     <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  </button>
+                  </GlassButton>
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => openEditModal(m)}
                     className="h-8 px-3 rounded-[8px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     <Pencil className="w-3 h-3" strokeWidth={1.5} />
                     <span>কনফিগার</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => setDeleteTarget(m)}
                     className="p-1.5 rounded-[8px] border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 cursor-pointer"
                     title="মুছে ফেলুন"
-                  >
+                   material="tinted" tint={0.5}>
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             </div>
@@ -726,13 +727,13 @@ export default function AdminAddAccountOptionsPage() {
                   {editingMethodId ? `${methodDraft.name_bn} অপশন কনফিগারেশন` : 'নতুন পেমেন্ট মাধ্যম যোগ করুন'}
                 </h3>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setModalOpen(false)}
                 className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
@@ -742,14 +743,14 @@ export default function AdminAddAccountOptionsPage() {
                   <div className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">কুইক প্রিসেট (১ ক্লিকে সেট করুন):</div>
                   <div className="flex flex-wrap gap-1.5">
                     {QUICK_METHOD_PRESETS.map(p => (
-                      <button
+                      <GlassButton
                         key={p.key}
                         type="button"
                         onClick={() => applyPresetToDraft(p)}
                         className="px-2.5 py-1 rounded-[8px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-orange-50 dark:hover:bg-orange-950/40 hover:border-orange-300 dark:hover:border-orange-900/60 text-zinc-700 dark:text-zinc-200 text-[11px] font-semibold cursor-pointer transition-colors"
-                      >
+                       material="tinted" tint={0.5}>
                         + {p.name_bn} ({p.name_en})
-                      </button>
+                      </GlassButton>
                     ))}
                   </div>
                 </div>
@@ -1119,20 +1120,20 @@ export default function AdminAddAccountOptionsPage() {
                 </div>
 
                 <div className="flex justify-end gap-2 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setModalOpen(false)}
                     className="h-9 px-4 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] font-semibold cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     বাতিল
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="submit"
                     disabled={saving}
                     className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     {saving ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন'}
-                  </button>
+                  </GlassButton>
                 </div>
               </form>
             </div>
@@ -1152,20 +1153,20 @@ export default function AdminAddAccountOptionsPage() {
                 আপনি কি নিশ্চিত যে <strong>{deleteTarget.name_bn}</strong> ({deleteTarget.key}) অপশনটি তালিকা থেকে মুছে ফেলতে চান?
               </p>
               <div className="flex gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setDeleteTarget(null)}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={handleConfirmDelete}
                   className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   হ্যাঁ, মুছে ফেলুন
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -1184,20 +1185,20 @@ export default function AdminAddAccountOptionsPage() {
                 এটি মুছে ফেলা ডিফল্ট মাধ্যমগুলো (বিকাশ, নগদ, রকেট, এমক্যাশ, সেলফিন, উপায়, ব্যাংক) পুনরায় যুক্ত করবে। আপনার কাস্টম মাধ্যমগুলো অপরিবর্তিত থাকবে।
               </p>
               <div className="flex gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowRestoreConfirm(false)}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={handleRestoreMissingDefaults}
                   className="flex-1 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   যুক্ত করুন
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

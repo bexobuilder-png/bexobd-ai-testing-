@@ -35,6 +35,7 @@ import {
 } from '../../lib/apiKeyService';
 import { supabase } from '../../lib/supabase';
 import { getThumbnailProductImageUrl } from '../../lib/imageOptimizer';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface LiveCatalogProduct {
   id: string;
@@ -425,29 +426,29 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
+            <GlassButton
               type="button"
               onClick={loadKeys}
               disabled={loading}
               className="px-3.5 h-9 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 border border-zinc-200 dark:border-zinc-800 disabled:opacity-50 cursor-pointer whitespace-nowrap"
-            >
+             material="tinted" tint={0.5}>
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
               <span>রিফ্রেশ</span>
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => setIsCreateModalOpen(true)}
               className="px-4 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
+             material="tinted" tint={0.5}>
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               <span>নতুন কী তৈরি করুন</span>
-            </button>
+            </GlassButton>
           </div>
         </div>
 
         {/* Navigation Tabs */}
         <div className="flex flex-wrap items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-[10px] border border-zinc-200 dark:border-zinc-800 w-fit max-w-full">
-          <button
+          <GlassButton
             type="button"
             onClick={() => setActiveTab('keys')}
             className={`px-3 h-8 rounded-[8px] text-xs font-semibold tabular-nums transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
@@ -455,11 +456,11 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                 ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-700'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
-          >
+           size="sm" material="tinted" tint={0.5}>
             <KeyRound className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>অনুমোদিত ওয়েবসাইট ও কী ({keys.length})</span>
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             onClick={() => setActiveTab('catalog')}
             className={`px-3 h-8 rounded-[8px] text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
@@ -467,11 +468,11 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                 ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-700'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
-          >
+           size="sm" material="tinted" tint={0.5}>
             <Store className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>লাইভ ক্যাটালগ ও ডাটা প্রিভিউ</span>
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             onClick={() => setActiveTab('docs')}
             className={`px-3 h-8 rounded-[8px] text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
@@ -479,10 +480,10 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                 ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-700'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
-          >
+           size="sm" material="tinted" tint={0.5}>
             <Code2 className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>Bazar Bari Ai ইন্টিগ্রেশন গাইড</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -507,13 +508,13 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
             <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" strokeWidth={1.5} />
             <span className="font-medium">{errorMessage}</span>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => setErrorMessage('')}
             className="text-rose-500 hover:text-rose-700 dark:hover:text-rose-200 cursor-pointer font-semibold"
-          >
+           tint={0.5}>
             ✕
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -589,13 +590,13 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
               <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto mb-4">
                 আপনার নিজস্ব বাহ্যিক ওয়েবসাইটকে (যেমন Bazar Bari Ai) BexoBD-এর সাথে সংযুক্ত করতে উপরের "নতুন কী তৈরি করুন" বাটনে ক্লিক করুন।
               </p>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setIsCreateModalOpen(true)}
                 className="px-4 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 <Plus className="w-4 h-4" strokeWidth={1.5} /> প্রথম কী তৈরি করুন
-              </button>
+              </GlassButton>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -633,7 +634,7 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                         </span>
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleToggleStatus(key)}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors border ${
@@ -641,10 +642,10 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                               ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60 hover:bg-emerald-100 dark:hover:bg-emerald-950/50'
                               : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-900/60 hover:bg-rose-100 dark:hover:bg-rose-950/50'
                           }`}
-                        >
+                         material="tinted" tint={0.5}>
                           <Power className="w-3 h-3" strokeWidth={1.5} />
                           {key.is_active ? 'সক্রিয় (Active)' : 'নিষ্ক্রিয় (Disabled)'}
-                        </button>
+                        </GlassButton>
                       </td>
                       <td className="py-3 px-4 text-xs text-zinc-500 dark:text-zinc-400">
                         {key.allowed_origins && key.allowed_origins.length > 0 ? (
@@ -668,7 +669,7 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                       </td>
                       <td className="py-3 px-4 text-right whitespace-nowrap">
                         <div className="flex items-center justify-end gap-1.5">
-                          <button
+                          <GlassButton
                             type="button"
                             title="কী রোটেট করুন (Rotate Key)"
                             onClick={() => {
@@ -676,10 +677,10 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                               setActionType('rotate');
                             }}
                             className="p-1.5 hover:bg-amber-50 dark:hover:bg-amber-950/30 text-amber-600 dark:text-amber-400 rounded-[8px] transition-colors cursor-pointer"
-                          >
+                           tint={0.5}>
                             <RotateCcw className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             title="কী বাতিল ও রিমুভ করুন (Revoke Key)"
                             onClick={() => {
@@ -687,9 +688,9 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                               setActionType('revoke');
                             }}
                             className="p-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 rounded-[8px] transition-colors cursor-pointer"
-                          >
+                           tint={0.5}>
                             <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         </div>
                       </td>
                     </tr>
@@ -720,15 +721,15 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
               </div>
 
               <div className="flex items-center gap-2.5 shrink-0">
-                <button
+                <GlassButton
                   type="button"
                   onClick={loadLiveCatalog}
                   disabled={catalogLoading}
                   className="px-3.5 h-9 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 border border-zinc-200 dark:border-zinc-800 disabled:opacity-50 cursor-pointer whitespace-nowrap"
-                >
+                 material="tinted" tint={0.5}>
                   <RefreshCw className={`w-3.5 h-3.5 ${catalogLoading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
                   <span>ক্যাটালগ রিফ্রেশ</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
 
@@ -850,13 +851,13 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                             {p.gallery?.length ? `${p.gallery.length} টি ছবি` : '১ টি ছবি'}
                           </td>
                           <td className="py-3 px-4 text-right whitespace-nowrap">
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => setSelectedProductDetails(p)}
                               className="px-3 h-7 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               JSON ও ছবি দেখুন
-                            </button>
+                            </GlassButton>
                           </td>
                         </tr>
                       );
@@ -876,13 +877,13 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                     <Package className="w-4 h-4 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
                     <span>প্রোডাক্ট API এক্সপোর্ট প্রিভিউ</span>
                   </h3>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setSelectedProductDetails(null)}
                     className="p-1.5 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 cursor-pointer transition-colors"
-                  >
+                   tint={0.5}>
                     ✕
-                  </button>
+                  </GlassButton>
                 </div>
 
                 <div className="p-5 overflow-y-auto space-y-4">
@@ -946,13 +947,13 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                 </div>
 
                 <div className="px-5 py-3 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 flex justify-end">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setSelectedProductDetails(null)}
                     className="px-4 h-9 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     বন্ধ করুন
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             </div>
@@ -1010,7 +1011,7 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
             <div className="px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 {(['nodejs', 'php', 'python', 'curl'] as const).map(lang => (
-                  <button
+                  <GlassButton
                     key={lang}
                     type="button"
                     onClick={() => setDocLang(lang)}
@@ -1019,13 +1020,13 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                         ? 'bg-[#c2410c] text-white'
                         : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'
                     }`}
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     {lang === 'nodejs' ? 'Node.js / Express' : lang}
-                  </button>
+                  </GlassButton>
                 ))}
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   navigator.clipboard.writeText(getSampleSnippet(docLang));
@@ -1033,10 +1034,10 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                   setTimeout(() => setCopiedDoc(false), 2000);
                 }}
                 className="h-8 px-3 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 rounded-[8px] text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 {copiedDoc ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
                 <span>{copiedDoc ? 'কপি হয়েছে' : 'কোড কপি করুন'}</span>
-              </button>
+              </GlassButton>
             </div>
 
             <pre className="p-5 bg-zinc-950 text-xs font-mono text-zinc-200 overflow-x-auto leading-relaxed">
@@ -1120,20 +1121,20 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
                   className="h-9 px-4 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={submitting}
                   className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-bold transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   {submitting ? 'তৈরি হচ্ছে...' : 'API কী তৈরি করুন'}
-                </button>
+                </GlassButton>
               </div>
             </form>
           </div>
@@ -1172,25 +1173,25 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
                   <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 break-all select-all flex-1">
                     {revealedKey}
                   </span>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={handleCopyKey}
                     className="h-8 px-3 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[8px] text-xs font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     {copiedKey ? <Check className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
                     <span>{copiedKey ? 'কপি হয়েছে' : 'কপি করুন'}</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
               <div className="pt-1">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setRevealedKey(null)}
                   className="w-full h-9 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded-[10px] text-xs font-bold transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   আমি কী-টি সংরক্ষণ করেছি (বন্ধ করুন)
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -1224,25 +1225,25 @@ curl -X POST "${originUrl}/api/v1/catalog/products/sync" \\
               </p>
 
               <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setActionKeyId(null);
                     setActionType(null);
                   }}
                   className="h-9 px-4 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={handleConfirmAction}
                   className={`h-9 px-5 text-white rounded-[10px] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     actionType === 'revoke' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-amber-600 hover:bg-amber-700'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {actionType === 'revoke' ? 'স্থায়ীভাবে বাতিল করুন' : 'নতুন কী তৈরি ও রোটেট করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

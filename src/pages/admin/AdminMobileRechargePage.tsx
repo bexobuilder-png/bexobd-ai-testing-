@@ -35,6 +35,7 @@ import {
   RequestStatus 
 } from '../../lib/rechargeService';
 import { TableSkeleton } from '../../components/ui/Skeleton';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminMobileRechargePage() {
   const [searchParams] = useSearchParams();
@@ -215,14 +216,14 @@ export default function AdminMobileRechargePage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <GlassButton
             onClick={loadAllData}
             disabled={loading}
             className="h-9 flex items-center gap-2 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-semibold rounded-[10px] transition-colors cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#c2410c] dark:text-orange-400' : ''}`} strokeWidth={1.5} />
             রিফ্রেশ ডাটা
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -237,9 +238,9 @@ export default function AdminMobileRechargePage() {
             {feedback.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} /> : <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />}
             <span>{feedback.message}</span>
           </div>
-          <button onClick={() => setFeedback(null)} className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer">
+          <GlassButton onClick={() => setFeedback(null)} className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer" tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -312,14 +313,14 @@ export default function AdminMobileRechargePage() {
         {/* Navigation Tabs (Mobile Recharge vs WiFi Bill) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-4">
           <div className="flex items-center gap-2">
-            <button
+            <GlassButton
               onClick={() => setActiveTab('recharge')}
               className={`h-9 flex items-center gap-2 px-3.5 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer border ${
                 activeTab === 'recharge'
                   ? 'bg-[#c2410c] text-white border-[#c2410c]'
                   : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 border-zinc-200 dark:border-zinc-800'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <Smartphone className="w-4 h-4" strokeWidth={1.5} />
               <span className="tabular-nums">মোবাইল রিচার্জ ({recharges.length})</span>
               {pendingRecharges.length > 0 && (
@@ -329,16 +330,16 @@ export default function AdminMobileRechargePage() {
                   {pendingRecharges.length}
                 </span>
               )}
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               onClick={() => setActiveTab('wifi')}
               className={`h-9 flex items-center gap-2 px-3.5 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer border ${
                 activeTab === 'wifi'
                   ? 'bg-[#104b98] text-white border-[#104b98]'
                   : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 border-zinc-200 dark:border-zinc-800'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <Wifi className="w-4 h-4" strokeWidth={1.5} />
               <span className="tabular-nums">ওয়াইফাই বিল পে ({wifiBills.length})</span>
               {pendingWifi.length > 0 && (
@@ -348,7 +349,7 @@ export default function AdminMobileRechargePage() {
                   {pendingWifi.length}
                 </span>
               )}
-            </button>
+            </GlassButton>
           </div>
 
           {/* Search & Status Filters */}
@@ -435,13 +436,13 @@ export default function AdminMobileRechargePage() {
                                 <span className="font-mono tabular-nums font-bold text-sm text-[#c2410c] dark:text-orange-400">
                                   {item.recipientNumber}
                                 </span>
-                                <button
+                                <GlassButton
                                   onClick={() => copyToClipboard(item.recipientNumber)}
                                   className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                                   title="কপি নম্বর"
-                                >
+                                 tint={0.5}>
                                   {copiedText === item.recipientNumber ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
-                                </button>
+                                </GlassButton>
                               </div>
                             </td>
 
@@ -506,20 +507,20 @@ export default function AdminMobileRechargePage() {
                             <td className="p-3.5 text-right">
                               {item.status === 'pending' ? (
                                 <div className="flex items-center justify-end gap-1.5">
-                                  <button
+                                  <GlassButton
                                     onClick={() => handleOpenActionModal(item, 'approve')}
                                     className="h-8 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] font-semibold text-xs transition-colors cursor-pointer flex items-center gap-1"
-                                  >
+                                   size="sm" material="tinted" tint={0.5}>
                                     <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
                                     অনুমোদন
-                                  </button>
-                                  <button
+                                  </GlassButton>
+                                  <GlassButton
                                     onClick={() => handleOpenActionModal(item, 'reject')}
                                     className="h-8 px-3 bg-white dark:bg-[#111113] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50 rounded-[8px] font-semibold text-xs transition-colors cursor-pointer flex items-center gap-1"
-                                  >
+                                   size="sm" material="tinted" tint={0.5}>
                                     <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                                     বাতিল
-                                  </button>
+                                  </GlassButton>
                                 </div>
                               ) : (
                                 <span className="text-[11px] text-zinc-400 italic">সম্পন্ন হয়েছে</span>
@@ -573,13 +574,13 @@ export default function AdminMobileRechargePage() {
                               <div className="font-semibold text-[#104b98] dark:text-blue-400">{item.ispName}</div>
                               <div className="flex items-center gap-1.5 mt-0.5">
                                 <span className="font-mono font-semibold text-zinc-800 dark:text-zinc-200 tabular-nums">ID: {item.customerId}</span>
-                                <button
+                                <GlassButton
                                   onClick={() => copyToClipboard(item.customerId)}
                                   className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                                   title="কপি আইডি"
-                                >
+                                 tint={0.5}>
                                   {copiedText === item.customerId ? <Check className="w-3 h-3 text-emerald-600" strokeWidth={1.5} /> : <Copy className="w-3 h-3" strokeWidth={1.5} />}
-                                </button>
+                                </GlassButton>
                               </div>
                             </td>
 
@@ -645,20 +646,20 @@ export default function AdminMobileRechargePage() {
                             <td className="p-3.5 text-right">
                               {item.status === 'pending' ? (
                                 <div className="flex items-center justify-end gap-1.5">
-                                  <button
+                                  <GlassButton
                                     onClick={() => handleOpenActionModal(item, 'approve')}
                                     className="h-8 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] font-semibold text-xs transition-colors cursor-pointer inline-flex items-center gap-1"
-                                  >
+                                   size="sm" material="tinted" tint={0.5}>
                                     <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
                                     অনুমোদন
-                                  </button>
-                                  <button
+                                  </GlassButton>
+                                  <GlassButton
                                     onClick={() => handleOpenActionModal(item, 'reject')}
                                     className="h-8 px-2.5 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 rounded-[8px] font-semibold text-xs transition-colors cursor-pointer inline-flex items-center gap-1"
-                                  >
+                                   size="sm" material="tinted" tint={0.5}>
                                     <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                                     বাতিল
-                                  </button>
+                                  </GlassButton>
                                 </div>
                               ) : (
                                 <span className="text-[11px] text-zinc-400 italic">সম্পন্ন হয়েছে</span>
@@ -795,25 +796,25 @@ export default function AdminMobileRechargePage() {
 
               {/* Modal Actions */}
               <div className="flex items-center gap-2.5 pt-1">
-                <button
+                <GlassButton
                   onClick={() => {
                     setSelectedRequest(null);
                     setActionType(null);
                     setModalError(null);
                   }}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 font-semibold rounded-[10px] text-xs transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   onClick={handleConfirmAction}
                   disabled={processing || (actionType === 'reject' && !adminNote.trim())}
                   className={`flex-1 h-9 text-white font-semibold rounded-[10px] text-xs transition-colors cursor-pointer disabled:opacity-50 ${
                     actionType === 'approve' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {processing ? 'প্রসেসিং...' : actionType === 'approve' ? 'অনুমোদন নিশ্চিত করুন' : 'বাতিল ও রিফান্ড করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

@@ -20,6 +20,7 @@ import {
 } from '../lib/siteSettingsService';
 import { sanitizeExternalUrl, sanitizeHref } from '../lib/urlSafety';
 import { triggerPushPromptOpportunity } from '../lib/webPushService';
+import { GlassLayer } from '@/components/liquid-glass';
 
 function SupportBotIllustration({ className = '' }: { className?: string }) {
   return (
@@ -192,7 +193,8 @@ export default function SupportCenterPage() {
 
       <div className="max-w-3xl mx-auto space-y-3 font-sans">
         {/* Top Support Center Header */}
-        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 px-4 py-3.5 sm:px-5 sm:py-4">
+        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 px-4 py-3.5 sm:px-5 sm:py-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-center gap-3 sm:gap-5">
             <div className="w-[78px] sm:w-[96px] shrink-0 flex items-center justify-center">
               <SupportBotIllustration className="w-full h-auto" />
@@ -214,7 +216,8 @@ export default function SupportCenterPage() {
         </section>
 
         {/* Support Hours Card */}
-        <section className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4">
+        <section className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-3.5 sm:p-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-start gap-3">
             <span className="w-10 h-10 rounded-[8px] bg-[#104b98] text-white flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5" strokeWidth={1.5} />
@@ -243,7 +246,8 @@ export default function SupportCenterPage() {
         </section>
 
         {/* AI Chatbot Assistant Highlight Card (New Option in Logged-In Support Box) */}
-        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3.5 sm:p-4">
+        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3.5 sm:p-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <span className="w-10 h-10 rounded-[8px] bg-[#c2410c] text-white flex items-center justify-center shrink-0">
@@ -423,7 +427,8 @@ export default function SupportCenterPage() {
         </div>
 
         {/* Support Ticket Highlight Card */}
-        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3.5 sm:p-4">
+        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3.5 sm:p-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <TicketSupportIcon className="w-11 h-10 sm:w-12 sm:h-11 shrink-0" />
@@ -448,7 +453,8 @@ export default function SupportCenterPage() {
         </section>
 
         {/* Live Chat Highlight Card */}
-        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3.5 sm:p-4">
+        <section className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3.5 sm:p-4" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <LiveChatBubblesIcon className="w-11 h-10 sm:w-12 sm:h-11 shrink-0" />

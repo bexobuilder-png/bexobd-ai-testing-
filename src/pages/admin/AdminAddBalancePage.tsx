@@ -28,6 +28,7 @@ import {
   rejectAddBalanceRequest, 
   AddBalanceRequest 
 } from '../../lib/addBalanceService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminAddBalancePage() {
   const [searchParams] = useSearchParams();
@@ -188,13 +189,13 @@ export default function AdminAddBalancePage() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           onClick={loadRequests}
           className="h-9 flex items-center justify-center gap-2 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-medium transition-colors border border-zinc-200 dark:border-zinc-800 cursor-pointer shrink-0"
-        >
+         material="tinted" tint={0.5}>
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
           <span>রিফ্রেশ ডেটা</span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* Metric Cards */}
@@ -296,18 +297,18 @@ export default function AdminAddBalancePage() {
                       <td className="py-3 px-4 text-right">
                         {isPending && (
                           <div className="flex items-center justify-end gap-1.5">
-                            <button
+                            <GlassButton
                               onClick={() => openActionModal(req, 'approve')}
                               className="h-7 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] font-medium text-xs cursor-pointer transition-colors"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               অনুমোদন
-                            </button>
-                            <button
+                            </GlassButton>
+                            <GlassButton
                               onClick={() => openActionModal(req, 'reject')}
                               className="h-7 px-2.5 bg-white dark:bg-[#111113] hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 rounded-[8px] font-medium text-xs cursor-pointer transition-colors"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               বাতিল
-                            </button>
+                            </GlassButton>
                           </div>
                         )}
                       </td>
@@ -358,19 +359,19 @@ export default function AdminAddBalancePage() {
             )}
 
             <div className="flex gap-2 pt-2">
-              <button
+              <GlassButton
                 onClick={closeActionModal}
                 className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-medium cursor-pointer transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 বাতিল
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 onClick={handleConfirmAction}
                 disabled={processing}
                 className="flex-1 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-medium cursor-pointer disabled:opacity-50 transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 {processing ? 'প্রসেস হচ্ছে...' : 'কনফার্ম করুন'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

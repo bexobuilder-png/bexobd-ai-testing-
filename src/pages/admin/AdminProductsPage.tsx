@@ -118,6 +118,7 @@ import {
 } from '../../lib/imageOptimizer';
 import { isRealtimeSyncPaused } from '../../lib/versionedCache';
 import { useSubAdminPermissions } from '../subadmin/SubAdminLayout';
+import { GlassButton } from '@/components/liquid-glass';
 
 type CategoryProductCounts = Awaited<ReturnType<typeof fetchCategoryProductCounts>>;
 type AdminStatusFilter = 'all' | 'active' | 'inactive';
@@ -2076,21 +2077,21 @@ export default function AdminProductsPage() {
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <button
+            <GlassButton
               type="button"
               disabled={retryingD1Sync}
               onClick={handleRetryPendingD1Sync}
               className="min-h-[36px] px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold cursor-pointer disabled:opacity-60"
-            >
+             material="tinted" tint={0.5}>
               {retryingD1Sync ? 'রিট্রাই হচ্ছে...' : 'Retry Sync'}
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => setPendingD1SyncFailure(null)}
               className="p-1.5 rounded-lg hover:bg-amber-200/50 cursor-pointer"
-            >
+             tint={0.5}>
               <X className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -2123,49 +2124,49 @@ export default function AdminProductsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
+          <GlassButton
             type="button"
             onClick={handleRefresh}
             disabled={refreshing || isFetchingPageOne}
             className="min-h-[40px] px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing || isFetchingPageOne ? 'animate-spin text-[#c2410c]' : ''}`} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
 
           {canManageCategoryGroups && (
-            <button
+            <GlassButton
               type="button"
               onClick={() => setIsCategoryGroupsOpen(true)}
               className="min-h-[40px] px-3.5 bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-950/50 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/60 rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <FolderKanban className="w-3.5 h-3.5" />
               <span>
                 গ্রুপ
                 {categoryGroups.length > 0 ? ` (${toBengaliNumber(categoryGroups.length)})` : ''}
               </span>
-            </button>
+            </GlassButton>
           )}
 
           {canBulkImport && (
-            <button
+            <GlassButton
               type="button"
               onClick={() => setIsBulkImportOpen(true)}
               className="min-h-[40px] px-3.5 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <Upload className="w-3.5 h-3.5 text-orange-400 dark:text-[#c2410c]" />
               <span>বাল্ক ইমপোর্ট</span>
-            </button>
+            </GlassButton>
           )}
 
-          <button
+          <GlassButton
             type="button"
             onClick={handleOpenAddProduct}
             className="min-h-[40px] px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Plus className="w-4 h-4" />
             <span>নতুন প্রোডাক্ট</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -2180,7 +2181,7 @@ export default function AdminProductsPage() {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   const idsText = bulkResultReport.report.failedItems.map((f) => f.id).join('\n');
@@ -2189,17 +2190,17 @@ export default function AdminProductsPage() {
                     .then(() => showToast('ব্যর্থ আইডিগুলো কপি করা হয়েছে।'));
                 }}
                 className="min-h-[34px] px-3 rounded-lg bg-white dark:bg-zinc-900 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-semibold inline-flex items-center gap-1 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 <Copy className="w-3.5 h-3.5" />
                 <span>ব্যর্থ আইডি কপি করুন</span>
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={() => setBulkResultReport(null)}
                 className="p-1.5 text-rose-600 rounded-lg hover:bg-rose-100 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" />
-              </button>
+              </GlassButton>
             </div>
           </div>
           <div className="max-h-36 overflow-y-auto rounded-lg bg-white/80 dark:bg-zinc-950/60 border border-rose-200/70 divide-y divide-rose-100 dark:divide-rose-900/40">
@@ -2219,7 +2220,7 @@ export default function AdminProductsPage() {
         className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl px-3.5 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs"
       >
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-          <button
+          <GlassButton
             type="button"
             onClick={() => handleSelectCategory('all')}
             className={`min-h-[32px] px-2.5 rounded-lg font-semibold transition-colors cursor-pointer ${
@@ -2227,23 +2228,23 @@ export default function AdminProductsPage() {
                 ? 'bg-[#c2410c] text-white'
                 : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800'
             }`}
-          >
+           material="tinted" tint={0.5}>
             সব ক্যাটাগরি
-          </button>
+          </GlassButton>
 
           {selectedCategory === 'uncategorized' && (
             <>
               <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
               <span className="inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-lg bg-[#c2410c] text-white font-semibold">
                 <span>অশ্রেণীভুক্ত</span>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleSelectCategory('all')}
                   aria-label="অশ্রেণীভুক্ত ক্লিয়ার করুন"
                   className="hover:bg-white/20 rounded p-0.5 cursor-pointer"
-                >
+                 tint={0.5}>
                   <X className="w-3 h-3" />
-                </button>
+                </GlassButton>
               </span>
             </>
           )}
@@ -2258,21 +2259,21 @@ export default function AdminProductsPage() {
                     : 'bg-orange-50 dark:bg-orange-950/35 text-[#c2410c] dark:text-orange-300 border border-orange-200 dark:border-orange-900/60'
                 }`}
               >
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleSelectCategory(selectedCategory)}
                   className="cursor-pointer truncate max-w-[180px]"
-                >
+                 tint={0.5}>
                   {activeMainCategory?.nameBn || activeMainCategory?.name || selectedCategory}
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={() => handleSelectCategory('all')}
                   aria-label="মূল ক্যাটাগরি ক্লিয়ার করুন"
                   className="hover:bg-black/10 rounded p-0.5 cursor-pointer"
-                >
+                 tint={0.5}>
                   <X className="w-3 h-3" />
-                </button>
+                </GlassButton>
               </span>
             </>
           )}
@@ -2284,14 +2285,14 @@ export default function AdminProductsPage() {
                 <span className="truncate max-w-[180px]">
                   {activeSubCategory?.name || selectedSubcategory}
                 </span>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleSelectCategory(selectedCategory)}
                   aria-label="সাব-ক্যাটাগরি ক্লিয়ার করুন"
                   className="hover:bg-white/20 rounded p-0.5 cursor-pointer"
-                >
+                 tint={0.5}>
                   <X className="w-3 h-3" />
-                </button>
+                </GlassButton>
               </span>
             </>
           )}
@@ -2668,15 +2669,15 @@ export default function AdminProductsPage() {
               </div>
             </div>
             <div className="flex items-center justify-end gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-              <button
+              <GlassButton
                 type="button"
                 disabled={confirmProcessing}
                 onClick={() => setConfirmModal(null)}
                 className="min-h-[38px] px-4 rounded-[10px] text-xs font-semibold bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 বাতিল
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 disabled={confirmProcessing}
                 onClick={async () => {
@@ -2693,11 +2694,11 @@ export default function AdminProductsPage() {
                     ? 'bg-[#c2410c] hover:bg-[#9a3412]'
                     : 'bg-rose-600 hover:bg-rose-700'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 {confirmProcessing
                   ? confirmModal.processingLabel || 'প্রসেস হচ্ছে...'
                   : confirmModal.confirmLabel || 'ডিলিট করুন'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

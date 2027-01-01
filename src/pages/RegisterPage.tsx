@@ -32,6 +32,7 @@ import {
   buildRegistrationWhatsappSupportUrl,
   type SiteSocialSettings
 } from '../lib/siteSettingsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface RegistrationIpStatus {
   registrationEnabled: boolean;
@@ -642,7 +643,7 @@ export default function RegisterPage() {
           {/* ================= VIEW 1: OTP VERIFICATION ================= */}
           {otpSent ? (
             <div className="relative">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => {
                   setOtpSent(false);
@@ -652,9 +653,9 @@ export default function RegisterPage() {
                 className="absolute -top-2 -right-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 w-9 h-9 flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 title="ইমেইল পরিবর্তন করুন"
                 aria-label="ইমেইল পরিবর্তন করুন"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4 stroke-[1.5]" />
-              </button>
+              </GlassButton>
 
               <div className="w-full flex justify-center mb-2.5 select-none">
                 <img 
@@ -727,14 +728,14 @@ export default function RegisterPage() {
                       OTP পুনরায় পাঠাতে <span className="text-[#c2410c] font-semibold tabular-nums">{formatTimer(resendCooldown)}</span> অপেক্ষা করুন
                     </span>
                   ) : (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleResendOtp}
                       disabled={isResending || (requiresTurnstile && !turnstileToken)}
                       className="text-[#c2410c] font-semibold hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
+                     tint={0.5}>
                       {isResending ? 'OTP পাঠানো হচ্ছে...' : 'কোড পাননি? পুনরায় OTP পাঠান'}
-                    </button>
+                    </GlassButton>
                   )}
                 </div>
 
@@ -752,11 +753,11 @@ export default function RegisterPage() {
                 )}
 
                 {/* Verify Button */}
-                <button
+                <GlassButton
                   type="submit"
                   disabled={isVerifyingOtp || otpDigits.join('').length < 6}
                   className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] py-3 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer text-sm sm:text-base"
-                >
+                 material="tinted" tint={0.5}>
                   {isVerifyingOtp ? (
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   ) : (
@@ -765,7 +766,7 @@ export default function RegisterPage() {
                       <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                     </>
                   )}
-                </button>
+                </GlassButton>
               </form>
 
               {/* Escalated WhatsApp Support (only after repeated failures or hard block) */}
@@ -859,14 +860,14 @@ export default function RegisterPage() {
                       <span>লগইন করুন</span>
                     </Link>
                   </div>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={handleRecoverUnverifiedSignup}
                     disabled={isResending || isIpLimitBlocked || (requiresTurnstile && !turnstileToken)}
                     className="mt-2 w-full py-1.5 px-2 bg-amber-100/80 hover:bg-amber-200/80 dark:bg-amber-900/40 dark:hover:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-300/80 dark:border-amber-700/60 rounded-[8px] text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
+                   material="tinted" tint={0.5}>
                     {isResending ? 'OTP পাঠানো হচ্ছে...' : 'ভেরিফিকেশন বাকি থাকলে নতুন OTP পাঠান'}
-                  </button>
+                  </GlassButton>
                 </div>
               )}
 
@@ -916,11 +917,11 @@ export default function RegisterPage() {
                 )}
 
                 {/* Submit Button */}
-                <button
+                <GlassButton
                   type="submit"
                   disabled={isLoading || isIpLimitBlocked || (requiresTurnstile && !turnstileToken)}
                   className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] py-2.5 sm:py-3 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer text-sm sm:text-base"
-                >
+                 material="tinted" tint={0.5}>
                   {isLoading ? (
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   ) : (
@@ -929,7 +930,7 @@ export default function RegisterPage() {
                       <ArrowRight className="w-4 h-4 stroke-[1.5]" />
                     </>
                   )}
-                </button>
+                </GlassButton>
               </form>
 
               {/* Money & Fee Clarity Notice */}

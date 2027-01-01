@@ -14,6 +14,7 @@ import {
   type SiteSocialSettings,
 } from '../lib/siteSettingsService';
 import { notifyPasswordChanged } from '../lib/passwordEmailNotify';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate();
@@ -250,14 +251,14 @@ export default function ResetPasswordPage() {
                     aria-label="নতুন পাসওয়ার্ড"
                     required
                   />
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? 'নতুন পাসওয়ার্ড লুকান' : 'নতুন পাসওয়ার্ড দেখুন'}
                     className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-zinc-600 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded-lg"
-                  >
+                   tint={0.5}>
                     {showPassword ? <EyeOff className="w-4 h-4 stroke-[1.5]" /> : <Eye className="w-4 h-4 stroke-[1.5]" />}
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -278,22 +279,22 @@ export default function ResetPasswordPage() {
                     aria-label="পাসওয়ার্ড নিশ্চিত করুন"
                     required
                   />
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={showConfirmPassword ? 'কনফার্ম পাসওয়ার্ড লুকান' : 'কনফার্ম পাসওয়ার্ড দেখুন'}
                     className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-zinc-600 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] rounded-lg"
-                  >
+                   tint={0.5}>
                     {showConfirmPassword ? <EyeOff className="w-4 h-4 stroke-[1.5]" /> : <Eye className="w-4 h-4 stroke-[1.5]" />}
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isLoading}
                 className="w-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] py-3 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer mt-2"
-              >
+               material="tinted" tint={0.5}>
                 {isLoading ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 ) : (
@@ -302,7 +303,7 @@ export default function ResetPasswordPage() {
                     <ArrowRight className="w-4.5 h-4.5 stroke-[1.5]" />
                   </>
                 )}
-              </button>
+              </GlassButton>
             </form>
           </div>
         )}

@@ -42,6 +42,7 @@ import {
   updateEcommerceRequest,
   deleteEcommerceRequest
 } from '../../lib/ecommerceWebsiteService';
+import { GlassButton } from '@/components/liquid-glass';
 
 type AdminTab = 'requests' | 'packages' | 'settings';
 type RequestFilter = 'all' | 'order' | 'inquiry' | 'pending' | 'approved' | 'rejected';
@@ -460,23 +461,23 @@ export default function AdminEcommerceWebsitePage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <GlassButton
             type="button"
             onClick={() => loadAllData(true)}
             disabled={loading}
             className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
             onClick={openNewPackageForm}
             className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Plus className="w-4 h-4" strokeWidth={1.5} />
             <span>নতুন প্যাকেজ</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -517,7 +518,7 @@ export default function AdminEcommerceWebsitePage() {
 
       {/* NAVIGATION TABS */}
       <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-1.5 flex flex-wrap items-center gap-1.5">
-        <button
+        <GlassButton
           type="button"
           onClick={() => setActiveTab('requests')}
           className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 tabular-nums ${
@@ -525,12 +526,12 @@ export default function AdminEcommerceWebsitePage() {
               ? 'bg-[#c2410c] text-white'
               : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <ShoppingCart className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>অর্ডার ও কথা বলার অনুরোধ ({toBn(stats.pendingCount)} Pending)</span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => setActiveTab('packages')}
           className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 tabular-nums ${
@@ -538,12 +539,12 @@ export default function AdminEcommerceWebsitePage() {
               ? 'bg-[#c2410c] text-white'
               : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <Package className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>ওয়েবসাইট প্যাকেজ ({toBn(packages.length)})</span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => setActiveTab('settings')}
           className={`h-9 px-3.5 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
@@ -551,10 +552,10 @@ export default function AdminEcommerceWebsitePage() {
               ? 'bg-[#c2410c] text-white'
               : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <Settings className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>পেজ ও যোগাযোগ সেটিংস</span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* TAB CONTENT */}
@@ -582,7 +583,7 @@ export default function AdminEcommerceWebsitePage() {
                   { id: 'rejected', label: 'বাতিল' }
                 ] as { id: RequestFilter; label: string }[]
               ).map((f) => (
-                <button
+                <GlassButton
                   key={f.id}
                   type="button"
                   onClick={() => setReqFilter(f.id)}
@@ -591,9 +592,9 @@ export default function AdminEcommerceWebsitePage() {
                       ? 'bg-orange-50 dark:bg-orange-950/40 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/60'
                       : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-transparent'
                   }`}
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   {f.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
 
@@ -733,22 +734,22 @@ export default function AdminEcommerceWebsitePage() {
                           <td className="py-3 px-4 text-right whitespace-nowrap">
                             <div className="flex items-center justify-end gap-1.5">
                               {req.status === 'pending' && (
-                                <button
+                                <GlassButton
                                   type="button"
                                   onClick={() => handleQuickStatus(req, 'approved')}
                                   className="h-7 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] font-semibold text-[11px] cursor-pointer transition-colors"
-                                >
+                                 size="sm" material="tinted" tint={0.5}>
                                   অনুমোদন
-                                </button>
+                                </GlassButton>
                               )}
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={() => openManageRequestModal(req)}
                                 className="h-7 px-2.5 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[8px] font-semibold text-[11px] cursor-pointer transition-colors"
-                              >
+                               size="sm" material="tinted" tint={0.5}>
                                 ম্যানেজ/রিপ্লাই
-                              </button>
-                              <button
+                              </GlassButton>
+                              <GlassButton
                                 type="button"
                                 onClick={() =>
                                   setConfirmDelete({
@@ -759,9 +760,9 @@ export default function AdminEcommerceWebsitePage() {
                                 }
                                 className="p-1.5 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 rounded-[8px] cursor-pointer transition-colors"
                                 title="মুছে ফেলুন"
-                              >
+                               material="tinted" tint={0.5}>
                                 <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                              </button>
+                              </GlassButton>
                             </div>
                           </td>
                         </tr>
@@ -784,13 +785,13 @@ export default function AdminEcommerceWebsitePage() {
                 <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
                   {editingPkgId ? 'প্যাকেজ সম্পাদনা করুন' : 'নতুন ওয়েবসাইট প্যাকেজ আপলোড করুন'}
                 </h2>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowPkgForm(false)}
                   className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                >
+                 tint={0.5}>
                   <X className="w-4 h-4" strokeWidth={1.5} />
-                </button>
+                </GlassButton>
               </div>
 
               <form onSubmit={handleSavePackage} className="space-y-4 text-xs">
@@ -1028,21 +1029,21 @@ export default function AdminEcommerceWebsitePage() {
                   </div>
 
                   <div className="flex gap-2">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setShowPkgForm(false)}
                       className="h-9 px-4 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold rounded-[10px] cursor-pointer transition-colors"
-                    >
+                     material="tinted" tint={0.5}>
                       বাতিল
-                    </button>
-                    <button
+                    </GlassButton>
+                    <GlassButton
                       type="submit"
                       disabled={savingPkg}
                       className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-                    >
+                     material="tinted" tint={0.5}>
                       {savingPkg ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} /> : <Save className="w-4 h-4" strokeWidth={1.5} />}
                       <span>{editingPkgId ? 'আপডেট করুন' : 'প্যাকেজ প্রকাশ করুন'}</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               </form>
@@ -1062,15 +1063,15 @@ export default function AdminEcommerceWebsitePage() {
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={openNewPackageForm}
                   className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   <Plus className="w-4 h-4" strokeWidth={1.5} />
                   <span>প্রথম প্যাকেজ তৈরি করুন</span>
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={async () => {
                     try {
@@ -1082,10 +1083,10 @@ export default function AdminEcommerceWebsitePage() {
                     }
                   }}
                   className="h-9 px-4 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-950/60 text-[#104b98] dark:text-blue-400 border border-blue-200 dark:border-blue-900/50 rounded-[10px] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   <Sparkles className="w-4 h-4" strokeWidth={1.5} />
                   <span>৩টি ডিফল্ট প্যাকেজ যুক্ত করুন</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           ) : (
@@ -1124,7 +1125,7 @@ export default function AdminEcommerceWebsitePage() {
                           <span className="ml-2 text-xs text-zinc-400 line-through font-mono tabular-nums">৳{toBn(pkg.original_price)}</span>
                         )}
                       </div>
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleTogglePackageActive(pkg)}
                         className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border cursor-pointer ${
@@ -1132,9 +1133,9 @@ export default function AdminEcommerceWebsitePage() {
                             ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/50'
                             : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         {pkg.is_active ? 'Active' : 'Hidden'}
-                      </button>
+                      </GlassButton>
                     </div>
 
                     <ul className="space-y-1.5 flex-1 text-xs text-zinc-700 dark:text-zinc-300">
@@ -1148,35 +1149,35 @@ export default function AdminEcommerceWebsitePage() {
 
                     <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleMovePackage(idx, -1)}
                           disabled={idx === 0}
                           className="h-7 w-7 flex items-center justify-center rounded-[8px] bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 disabled:opacity-30 cursor-pointer transition-colors"
                           title="উপরে নিন"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </button>
-                        <button
+                        </GlassButton>
+                        <GlassButton
                           type="button"
                           onClick={() => handleMovePackage(idx, 1)}
                           disabled={idx === packages.length - 1}
                           className="h-7 w-7 flex items-center justify-center rounded-[8px] bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 disabled:opacity-30 cursor-pointer transition-colors"
                           title="নিচে নিন"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       </div>
 
                       <div className="flex items-center gap-1.5">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => openEditPackageForm(pkg)}
                           className="h-7 px-2.5 rounded-[8px] bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100 dark:hover:bg-orange-950/60 border border-orange-200 dark:border-orange-900/50 text-[#c2410c] dark:text-orange-400 text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} /> এডিট
-                        </button>
-                        <button
+                        </GlassButton>
+                        <GlassButton
                           type="button"
                           onClick={() =>
                             setConfirmDelete({
@@ -1187,9 +1188,9 @@ export default function AdminEcommerceWebsitePage() {
                           }
                           className="h-7 w-7 flex items-center justify-center rounded-[8px] bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 cursor-pointer transition-colors"
                           title="মুছে ফেলুন"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       </div>
                     </div>
                   </div>
@@ -1322,7 +1323,7 @@ export default function AdminEcommerceWebsitePage() {
               errorLabel="Deploy failed — retry"
               onAction={handleDeployPageSettings}
               onActionError={handleDeployPageSettingsError}
-            >
+             tint={0.5}>
               Deploy
             </GlassActionButton>
           </div>
@@ -1340,13 +1341,13 @@ export default function AdminEcommerceWebsitePage() {
                   {editingRequest.user_name} ({editingRequest.user_phone})
                 </p>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setEditingRequest(null)}
                 className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <form onSubmit={handleSaveRequestUpdate} className="p-5 space-y-3.5 text-xs">
@@ -1375,20 +1376,20 @@ export default function AdminEcommerceWebsitePage() {
               </div>
 
               <div className="flex gap-2 pt-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setEditingRequest(null)}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold rounded-[10px] cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={updatingRequest}
                   className="flex-1 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] cursor-pointer disabled:opacity-50 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {updatingRequest ? 'আপডেট হচ্ছে...' : 'সংরক্ষণ করুন'}
-                </button>
+                </GlassButton>
               </div>
             </form>
           </div>
@@ -1405,22 +1406,22 @@ export default function AdminEcommerceWebsitePage() {
             <div className="p-5 space-y-4">
               <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">{confirmDelete.label}</p>
               <div className="flex gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setConfirmDelete(null)}
                   disabled={deleting}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   ফিরে যান
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={executeConfirmDelete}
                   disabled={deleting}
                   className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {deleting ? 'মুছছে...' : 'হ্যাঁ, মুছে ফেলুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

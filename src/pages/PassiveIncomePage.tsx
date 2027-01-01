@@ -32,6 +32,8 @@ import {
   KeyRound
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { GlassButton } from '@/components/liquid-glass';
+import { GlassLayer } from '@/components/liquid-glass';
 
 type AccordionKey = 'what' | 'how' | 'seller-code' | 'commission' | 'policy';
 
@@ -124,7 +126,8 @@ export default function PassiveIncomePage() {
       <div className="max-w-3xl mx-auto space-y-3.5 sm:space-y-4 pb-20">
 
         {/* 1. HERO BANNER CARD */}
-        <section className="relative overflow-hidden rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+        <section className="relative overflow-hidden rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="grid grid-cols-12 items-center gap-2 sm:gap-5">
             <div className="col-span-7 sm:col-span-7 space-y-1.5 sm:space-y-2 z-10">
               <h1 className="text-2xl min-[400px]:text-[28px] sm:text-4xl font-bold text-[#104b98] dark:text-zinc-50 tracking-tight leading-none">
@@ -169,18 +172,19 @@ export default function PassiveIncomePage() {
 
         {/* 2. PRIMARY CTA BUTTON: "প্যাসিভ ইনকাম শুরু করুন »" */}
         <div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => navigate('/dashboard/passive-income/dashboard')}
             className="w-full py-3.5 sm:py-4 px-6 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-base sm:text-lg active:scale-[0.99] transition-colors duration-150 flex items-center justify-center gap-2.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Rocket className="w-5 h-5 shrink-0" strokeWidth={1.5} />
             <span>প্যাসিভ ইনকাম শুরু করুন »</span>
-          </button>
+          </GlassButton>
         </div>
 
         {/* 3. VISIBLE SELLER CODE BOX */}
-        <section className="rounded-xl bg-zinc-900 dark:bg-[#111113] p-3.5 sm:p-4 text-white border border-zinc-800">
+        <section className="rounded-xl bg-zinc-900 dark:bg-[#111113] p-3.5 sm:p-4 text-white border border-zinc-800" data-glass-host="">
+          <GlassLayer tint={0.5} swell={false} />
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
               <h2 className="text-xs sm:text-sm font-bold flex items-center gap-1.5">
@@ -199,14 +203,14 @@ export default function PassiveIncomePage() {
                 <span className="font-mono tabular-nums text-base sm:text-lg font-bold tracking-widest text-amber-300">
                   {activeReferralCode}
                 </span>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleCopyCode(activeReferralCode)}
                   className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
-                >
+                 material="tinted" tint={0.5}>
                   {copiedCode ? <Check className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
                   <span>{copiedCode ? 'কপি হয়েছে' : 'কপি'}</span>
-                </button>
+                </GlassButton>
               </div>
             ) : (
               <div className="bg-zinc-800/80 px-3 py-2 rounded-[10px] border border-zinc-700 space-y-1.5 min-w-[215px] shrink-0">
@@ -299,14 +303,14 @@ export default function PassiveIncomePage() {
                         {activeReferralCode}
                       </p>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => handleCopyCode(activeReferralCode)}
                       className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
-                    >
+                     material="tinted" tint={0.5}>
                       {copiedCode ? <Check className="w-3.5 h-3.5" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />}
                       <span>{copiedCode ? 'কপি হয়েছে' : 'কপি'}</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 ) : (
                   <div className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2.5">
@@ -471,7 +475,7 @@ function AccordionCard({
 }) {
   return (
     <div className="rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 overflow-hidden transition-colors">
-      <button
+      <GlassButton
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
@@ -480,7 +484,7 @@ function AccordionCard({
             ? 'bg-zinc-50 dark:bg-zinc-900'
             : 'bg-white hover:bg-zinc-50 dark:bg-[#111113] dark:hover:bg-zinc-900/60'
         }`}
-      >
+       material="tinted" tint={0.5}>
         <div className="flex items-center gap-2.5 min-w-0">
           <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] flex items-center justify-center shrink-0 ${iconBg}`}>
             {icon}
@@ -497,7 +501,7 @@ function AccordionCard({
         >
           <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
         </span>
-      </button>
+      </GlassButton>
 
       <AnimatePresence initial={false}>
         {isOpen && (

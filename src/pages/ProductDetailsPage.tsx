@@ -66,6 +66,7 @@ import {
   INITIAL_DELIVERY_CHARGE_SETTINGS,
   type DeliveryChargeSettings
 } from '../lib/deliveryChargeService';
+import { GlassButton } from '@/components/liquid-glass';
 
 function sanitizeProductText(raw?: string | null): string {
   return String(raw || '')
@@ -429,13 +430,13 @@ function DetailsThumbMedia({
           {mediaContent}
         </Link>
       ) : (
-        <button
+        <GlassButton
           type="button"
           onClick={onClick}
           className={`w-full bg-transparent cursor-pointer border-0 p-0 group/link block ${!imgReady ? 'h-full' : ''}`}
-        >
+         material="tinted" tint={0.5}>
           {mediaContent}
-        </button>
+        </GlassButton>
       )}
       {!isDashboardRoute && src && imgReady && (
         <PublicProductImageOverlay size="sm" onUnlockClick={onUnlockClick} />
@@ -1303,16 +1304,16 @@ export default function ProductDetailsPage() {
             {/* Row of Action Buttons (Unlocked Reseller/Logged-in User) */}
             {canViewResellerData && (
               <div className="grid grid-cols-2 gap-2.5">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => handleDownloadSpecificImage(activeImage || (product as any).image_url, product.name)}
                   aria-label="ডাউনলোড"
                   title="ডাউনলোড"
                   className="w-full min-h-[44px] py-2.5 px-3 bg-gradient-to-b from-[#1d63c4] via-[#104b98] to-[#0b3a75] hover:from-[#2270db] hover:to-[#092f61] text-white border border-[#0b3a75] shadow-[0_2px_0_rgba(11,58,117,0.7),0_4px_10px_rgba(16,75,152,0.28)] active:translate-y-[1px] rounded-[10px] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer touch-manipulation"
-                >
+                 size="lg" material="tinted" tint={0.5}>
                   <Download className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
                   <span className="whitespace-nowrap">ডাউনলোড</span>
-                </button>
+                </GlassButton>
 
                 <div
                   role="button"
@@ -1487,12 +1488,12 @@ export default function ProductDetailsPage() {
                       {availableSizes.map((size: string) => {
                         const isSelected = selectedSize === size;
                         return (
-                          <button
+                          <GlassButton
                             key={size}
                             type="button"
                             onClick={() => setSelectedSize(size)}
                             className="flex items-center gap-2 cursor-pointer select-none group text-left"
-                          >
+                           tint={0.5}>
                             <div 
                               className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
                                 isSelected 
@@ -1507,7 +1508,7 @@ export default function ProductDetailsPage() {
                             <span className={`text-xs sm:text-sm transition-colors ${isSelected ? 'font-bold text-zinc-900 dark:text-white' : 'font-medium text-zinc-500 dark:text-zinc-300'}`}>
                               {size}
                             </span>
-                          </button>
+                          </GlassButton>
                         );
                       })}
                     </div>
@@ -1528,12 +1529,12 @@ export default function ProductDetailsPage() {
                       {availableColors.map((color: string) => {
                         const isSelected = selectedColor === color;
                         return (
-                          <button
+                          <GlassButton
                             key={color}
                             type="button"
                             onClick={() => setSelectedColor(color)}
                             className="flex items-center gap-2 cursor-pointer select-none group text-left"
-                          >
+                           tint={0.5}>
                             <div
                               className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors shrink-0 ${
                                 isSelected
@@ -1548,7 +1549,7 @@ export default function ProductDetailsPage() {
                             <span className={`text-xs sm:text-sm transition-colors ${isSelected ? 'font-bold text-zinc-900 dark:text-white' : 'font-medium text-zinc-500 dark:text-zinc-300'}`}>
                               {color}
                             </span>
-                          </button>
+                          </GlassButton>
                         );
                       })}
                     </div>
@@ -1564,14 +1565,14 @@ export default function ProductDetailsPage() {
                   পরিমান/{(product as any).unit || 'পিস'}
                 </span>
                 <div className="w-36 flex items-center border border-zinc-200 dark:border-zinc-700 rounded-[10px] bg-zinc-50 dark:bg-zinc-900 overflow-hidden">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="w-11 h-11 flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 hover:bg-[#c2410c] hover:text-white text-zinc-800 dark:text-zinc-200 font-bold text-base transition-colors select-none cursor-pointer border-r border-zinc-200 dark:border-zinc-700 shrink-0"
                     aria-label="Decrease quantity"
-                  >
+                   size="lg" material="tinted" tint={0.5}>
                     -
-                  </button>
+                  </GlassButton>
                   <input
                     type="number"
                     min="1"
@@ -1580,14 +1581,14 @@ export default function ProductDetailsPage() {
                     onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
                     className="w-full min-h-[44px] bg-transparent px-2 py-1.5 text-xs sm:text-sm text-center font-bold tabular-nums text-zinc-900 dark:text-white focus:outline-hidden"
                   />
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setQuantity(quantity + 1)}
                     className="w-11 h-11 flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 hover:bg-[#c2410c] hover:text-white text-zinc-800 dark:text-zinc-200 font-bold text-base transition-colors select-none cursor-pointer border-l border-zinc-200 dark:border-zinc-700 shrink-0"
                     aria-label="Increase quantity"
-                  >
+                   size="lg" material="tinted" tint={0.5}>
                     +
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -1756,18 +1757,18 @@ export default function ProductDetailsPage() {
                 </div>
               )}
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleAddToOrderList}
                 className="w-full sm:w-auto py-2.5 px-7 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 cursor-pointer transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 <ShoppingBag className="w-5 h-5 shrink-0" strokeWidth={1.5} />
                 <span>
                   {showResellerControls
                     ? 'অর্ডার তালিকায় অ্যাড করুন'
                     : 'অর্ডার করতে লগইন করুন'}
                 </span>
-              </button>
+              </GlassButton>
             </div>
           </div>
 
@@ -1820,7 +1821,7 @@ export default function ProductDetailsPage() {
           {/* Copy Button (Unlocked Reseller/Logged-in User) */}
           {showResellerControls && (
             <div className="pt-3">
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleCopyDescription}
                 className={`min-h-[44px] py-2.5 px-5 rounded-[10px] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors ${
@@ -1828,10 +1829,10 @@ export default function ProductDetailsPage() {
                     ? 'bg-[#059669] text-white border border-[#059669]'
                     : 'bg-blue-50 dark:bg-sky-950/50 hover:bg-[#104b98] hover:text-white text-[#104b98] dark:text-sky-300 border border-[#104b98]/30 hover:border-[#104b98]'
                 }`}
-              >
+               size="lg" material="tinted" tint={0.5}>
                 {copied ? <Check className="w-4 h-4 shrink-0" strokeWidth={1.5} /> : <Copy className="w-4 h-4 shrink-0" strokeWidth={1.5} />}
                 <span>{copied ? 'কপি হয়েছে' : 'বিবরণ কপি করুন'}</span>
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>
@@ -1921,15 +1922,15 @@ export default function ProductDetailsPage() {
                         />
                         {canViewResellerData && (
                           <div className="w-full pt-2 flex justify-center">
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => handleDownloadSpecificImage(imgUrl, product.name)}
                               aria-label="ছবি ডাউনলোড করুন"
                               title="ছবি ডাউনলোড করুন"
                               className="w-11 h-11 shrink-0 inline-flex items-center justify-center bg-gradient-to-b from-[#1d63c4] via-[#104b98] to-[#0b3a75] hover:from-[#2270db] hover:to-[#092f61] text-white border border-[#0b3a75] shadow-[0_2px_0_rgba(11,58,117,0.7),0_4px_10px_rgba(16,75,152,0.28)] active:translate-y-[1px] rounded-[10px] transition-all cursor-pointer touch-manipulation"
-                            >
+                             size="lg" material="tinted" tint={0.5}>
                               <Download className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
-                            </button>
+                            </GlassButton>
                           </div>
                         )}
                       </div>
@@ -1997,15 +1998,15 @@ export default function ProductDetailsPage() {
                       {/* Compact Centered Download Button below image directly on page background (Unlocked user) */}
                       {canViewResellerData && (
                         <div className="w-full pt-2 flex justify-center">
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => handleDownloadSpecificImage(item.image_url, item.name)}
                             aria-label="ছবি ডাউনলোড করুন"
                             title="ছবি ডাউনলোড করুন"
                             className="w-11 h-11 shrink-0 inline-flex items-center justify-center bg-gradient-to-b from-[#1d63c4] via-[#104b98] to-[#0b3a75] hover:from-[#2270db] hover:to-[#092f61] text-white border border-[#0b3a75] shadow-[0_2px_0_rgba(11,58,117,0.7),0_4px_10px_rgba(16,75,152,0.28)] active:translate-y-[1px] rounded-[10px] transition-all cursor-pointer touch-manipulation"
-                          >
+                           size="lg" material="tinted" tint={0.5}>
                             <Download className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
-                          </button>
+                          </GlassButton>
                         </div>
                       )}
                     </div>
@@ -2040,16 +2041,16 @@ export default function ProductDetailsPage() {
                     <ShoppingCart className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>কার্ট তালিকা দেখুন</span>
                   </Link>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       setShowOrderToast(false);
                       setIsOrderModalOpen(true);
                     }}
                     className="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-200 rounded-[10px] text-xs font-semibold inline-flex items-center gap-1 transition-colors border border-zinc-200 dark:border-zinc-700"
-                  >
+                   material="tinted" tint={0.5}>
                     <span>সরাসরি পার্সেল বুক করুন</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             </div>

@@ -36,6 +36,7 @@ import {
   CourseSettings,
   PremiumVideoRequest
 } from '../../lib/videoPaymentService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface ApplicantProfileSnapshot {
   id: string;
@@ -420,18 +421,18 @@ export default function AdminCoursePage() {
           )}
 
           <div className="pt-1 flex justify-end">
-            <button
+            <GlassButton
               type="submit"
               disabled={isSavingSettings}
               className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
-            >
+             material="tinted" tint={0.5}>
               {isSavingSettings ? (
                 <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
               ) : (
                 <Save className="w-4 h-4" strokeWidth={1.5} />
               )}
               <span>সেটিংস সেভ করুন</span>
-            </button>
+            </GlassButton>
           </div>
         </form>
       </div>
@@ -472,15 +473,15 @@ export default function AdminCoursePage() {
               <option value="approved">অনুমোদিত</option>
               <option value="rejected">বাতিল</option>
             </select>
-            <button
+            <GlassButton
               type="button"
               onClick={() => loadAllData(false)}
               disabled={loadingRequests}
               className="h-9 px-3 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 rounded-[10px] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-            >
+             material="tinted" tint={0.5}>
               <RefreshCw className={`w-3.5 h-3.5 ${loadingRequests ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
               <span>রিফ্রেশ</span>
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -539,12 +540,12 @@ export default function AdminCoursePage() {
                         </div>
                         {item.whatsappNumber && (
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => handleCopy(`wa-${req.id}`, item.whatsappNumber)}
                               className="px-2 py-1 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 rounded-[8px] text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                               title="হোয়াটসঅ্যাপ নাম্বার কপি করুন"
-                            >
+                             material="tinted" tint={0.5}>
                               {copiedKey === `wa-${req.id}` ? (
                                 <>
                                   <Check className="w-3 h-3 text-emerald-600" strokeWidth={1.5} />
@@ -556,7 +557,7 @@ export default function AdminCoursePage() {
                                   <span>কপি</span>
                                 </>
                               )}
-                            </button>
+                            </GlassButton>
                             {waUrl && (
                               <a
                                 href={waUrl}
@@ -581,18 +582,18 @@ export default function AdminCoursePage() {
                           </span>
                         </div>
                         {item.email && (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => handleCopy(`email-${req.id}`, item.email)}
                             className="p-1 text-zinc-400 hover:text-[#104b98] dark:hover:text-blue-400 rounded-[6px] transition-colors cursor-pointer shrink-0"
                             title="ইমেইল কপি করুন"
-                          >
+                           tint={0.5}>
                             {copiedKey === `email-${req.id}` ? (
                               <Check className="w-3 h-3 text-emerald-600" strokeWidth={1.5} />
                             ) : (
                               <Copy className="w-3 h-3" strokeWidth={1.5} />
                             )}
-                          </button>
+                          </GlassButton>
                         )}
                       </div>
                     </div>
@@ -632,25 +633,25 @@ export default function AdminCoursePage() {
 
                     <div className="flex items-center justify-between text-[10px] text-zinc-500 dark:text-zinc-400 px-0.5 tabular-nums">
                       <span>আবেদন: {new Date(req.created_at).toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' })}</span>
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setDetailsTargetId(req.id)}
                         className="text-[#c2410c] dark:text-orange-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
-                      >
+                       tint={0.5}>
                         <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>বিস্তারিত দেখুন</span>
-                      </button>
+                      </GlassButton>
                     </div>
 
                     {/* Actions */}
                     {req.status === 'pending' ? (
                       <div className="grid grid-cols-2 gap-2 mt-auto pt-1">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleApprove(item)}
                           disabled={Boolean(approvingId)}
                           className="h-8 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white rounded-[8px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           {isApproving ? (
                             <>
                               <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
@@ -662,49 +663,49 @@ export default function AdminCoursePage() {
                               <span>অনুমোদন</span>
                             </>
                           )}
-                        </button>
-                        <button
+                        </GlassButton>
+                        <GlassButton
                           type="button"
                           onClick={() => openRejectModal(req)}
                           disabled={Boolean(approvingId)}
                           className="h-8 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 disabled:opacity-50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50 rounded-[8px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <XCircle className="w-3.5 h-3.5" strokeWidth={1.5} /> বাতিল
-                        </button>
+                        </GlassButton>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2 mt-auto pt-1">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setDetailsTargetId(req.id)}
                           className="flex-1 h-8 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <Eye className="w-3.5 h-3.5" strokeWidth={1.5} /> সম্পূর্ণ তথ্য
-                        </button>
+                        </GlassButton>
                         {req.status === 'approved' && item.email && (
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => handleResendApprovalEmail(item)}
                             disabled={sendingEmailId === req.id}
                             className="h-8 px-3 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-950/60 text-[#104b98] dark:text-blue-400 border border-blue-200 dark:border-blue-900/50 rounded-[8px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                             title="আবার কনফার্মেশন ইমেইল পাঠান"
-                          >
+                           size="sm" material="tinted" tint={0.5}>
                             {sendingEmailId === req.id ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} />
                             ) : (
                               <Send className="w-3.5 h-3.5" strokeWidth={1.5} />
                             )}
                             <span>ইমেইল</span>
-                          </button>
+                          </GlassButton>
                         )}
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setDeleteTargetId(req.id)}
                           className="h-8 w-8 flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-900/50 rounded-[8px] transition-colors cursor-pointer"
                           title="ডিলিট করুন"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       </div>
                     )}
                   </div>
@@ -744,13 +745,13 @@ export default function AdminCoursePage() {
                   }`}>
                     {req.status === 'pending' ? 'পেন্ডিং' : req.status === 'approved' ? 'অনুমোদিত' : 'বাতিল'}
                   </span>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setDetailsTargetId(null)}
                     className="p-1.5 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 rounded-[8px] cursor-pointer"
-                  >
+                   material="tinted" tint={0.5}>
                     <X className="w-4 h-4" strokeWidth={1.5} />
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -766,11 +767,11 @@ export default function AdminCoursePage() {
                     </div>
                     {detailsTarget.whatsappNumber && (
                       <div className="flex flex-wrap items-center gap-2">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => handleCopy(`modal-wa-${req.id}`, detailsTarget.whatsappNumber)}
                           className="h-8 px-3 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 border border-emerald-300 dark:border-emerald-800 text-zinc-800 dark:text-zinc-200 rounded-[8px] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           {copiedKey === `modal-wa-${req.id}` ? (
                             <>
                               <Check className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} />
@@ -782,7 +783,7 @@ export default function AdminCoursePage() {
                               <span>নাম্বার কপি করুন</span>
                             </>
                           )}
-                        </button>
+                        </GlassButton>
                         {waUrl && (
                           <a
                             href={waUrl}
@@ -825,11 +826,11 @@ export default function AdminCoursePage() {
                       </p>
                     </div>
                     {detailsTarget.email && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleCopy(`modal-email-${req.id}`, detailsTarget.email)}
                         className="h-7 px-2.5 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 rounded-[8px] text-[11px] font-semibold flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         {copiedKey === `modal-email-${req.id}` ? (
                           <>
                             <Check className="w-3 h-3 text-emerald-600" strokeWidth={1.5} />
@@ -841,7 +842,7 @@ export default function AdminCoursePage() {
                             <span>কপি</span>
                           </>
                         )}
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
 
@@ -890,14 +891,14 @@ export default function AdminCoursePage() {
                         <div className="flex items-center gap-1.5">
                           <span className="font-mono font-bold text-[#c2410c] dark:text-orange-400">{req.trx_id || '—'}</span>
                           {req.trx_id && (
-                            <button
+                            <GlassButton
                               type="button"
                               onClick={() => handleCopy(`modal-trx-${req.id}`, req.trx_id)}
                               className="p-1 text-zinc-400 hover:text-[#c2410c] cursor-pointer"
                               title="TrxID কপি করুন"
-                            >
+                             tint={0.5}>
                               {copiedKey === `modal-trx-${req.id}` ? <Check className="w-3 h-3 text-emerald-600" strokeWidth={1.5} /> : <Copy className="w-3 h-3" strokeWidth={1.5} />}
-                            </button>
+                            </GlassButton>
                           )}
                         </div>
                       </div>
@@ -935,7 +936,7 @@ export default function AdminCoursePage() {
               <div className="px-5 py-3.5 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 flex flex-wrap items-center justify-end gap-2">
                 {req.status === 'pending' ? (
                   <>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => {
                         setDetailsTargetId(null);
@@ -943,15 +944,15 @@ export default function AdminCoursePage() {
                       }}
                       disabled={Boolean(approvingId)}
                       className="h-9 px-4 bg-white dark:bg-zinc-950 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50 rounded-[10px] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                    >
+                     material="tinted" tint={0.5}>
                       <XCircle className="w-4 h-4" strokeWidth={1.5} /> বাতিল করুন
-                    </button>
-                    <button
+                    </GlassButton>
+                    <GlassButton
                       type="button"
                       onClick={() => handleApprove(detailsTarget)}
                       disabled={Boolean(approvingId)}
                       className="h-9 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white rounded-[10px] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                    >
+                     material="tinted" tint={0.5}>
                       {isApproving ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -963,32 +964,32 @@ export default function AdminCoursePage() {
                           <span>অনুমোদন ও অটো ইমেইল পাঠান</span>
                         </>
                       )}
-                    </button>
+                    </GlassButton>
                   </>
                 ) : (
                   <>
                     {req.status === 'approved' && detailsTarget.email && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleResendApprovalEmail(detailsTarget)}
                         disabled={sendingEmailId === req.id}
                         className="h-9 px-4 bg-[#104b98] hover:bg-blue-800 disabled:opacity-60 text-white rounded-[10px] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-                      >
+                       material="tinted" tint={0.5}>
                         {sendingEmailId === req.id ? (
                           <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
                         ) : (
                           <Send className="w-4 h-4" strokeWidth={1.5} />
                         )}
                         <span>কনফার্মেশন ইমেইল আবার পাঠান</span>
-                      </button>
+                      </GlassButton>
                     )}
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setDetailsTargetId(null)}
                       className="h-9 px-4 bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                    >
+                     material="tinted" tint={0.5}>
                       বন্ধ করুন
-                    </button>
+                    </GlassButton>
                   </>
                 )}
               </div>
@@ -1019,22 +1020,22 @@ export default function AdminCoursePage() {
                 />
               </div>
               <div className="flex gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setRejectTarget(null)}
                   disabled={modalProcessing}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   ফিরে যান
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={confirmReject}
                   disabled={modalProcessing}
                   className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {modalProcessing ? 'বাতিল হচ্ছে...' : 'বাতিল নিশ্চিত করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -1051,22 +1052,22 @@ export default function AdminCoursePage() {
             <div className="p-5 space-y-4">
               <p className="text-xs text-zinc-600 dark:text-zinc-300">আপনি কি সত্যিই এই কোর্স আবেদনটি ডাটাবেস থেকে মুছে ফেলতে চান?</p>
               <div className="flex gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setDeleteTargetId(null)}
                   disabled={modalProcessing}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   না, রাখুন
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={confirmDelete}
                   disabled={modalProcessing}
                   className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {modalProcessing ? 'মুছছে...' : 'হ্যাঁ, ডিলিট করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

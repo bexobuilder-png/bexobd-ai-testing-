@@ -13,6 +13,7 @@ import {
   type SiteSocialSettings,
 } from '../lib/siteSettingsService';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { GlassLayer } from '@/components/liquid-glass';
 
 export default function ServicesPage() {
   const meta = ROUTE_META_MAP['/services'];
@@ -73,7 +74,8 @@ export default function ServicesPage() {
                 <article
                   key={service.id}
                   className="bg-[#fafaf9] dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 space-y-2.5"
-                >
+                 data-glass-host="">
+                  <GlassLayer tint={0.5} swell={false} />
                   <h3 className="text-lg font-semibold text-zinc-900 dark:text-white flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-[#c2410c] dark:text-orange-400 shrink-0 stroke-[1.5]" />
                     <span>{service.modalTitle}</span>

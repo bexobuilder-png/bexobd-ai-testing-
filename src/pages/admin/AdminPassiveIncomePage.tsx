@@ -19,6 +19,7 @@ import {
   type AdminPassiveOverview
 } from '../../lib/passiveIncomeService';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminPassiveIncomePage() {
   const [settings, setSettings] = useState<PassiveIncomeSettings>(DEFAULT_PASSIVE_INCOME_SETTINGS);
@@ -102,14 +103,14 @@ export default function AdminPassiveIncomePage() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           onClick={loadAll}
           disabled={loading}
           className="h-9 flex items-center justify-center gap-2 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 rounded-[10px] text-xs font-semibold border border-zinc-200 dark:border-zinc-800 cursor-pointer shrink-0 disabled:opacity-50 transition-colors"
-        >
+         material="tinted" tint={0.5}>
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#c2410c] dark:text-orange-400' : ''}`} strokeWidth={1.5} />
           <span>রিফ্রেশ</span>
-        </button>
+        </GlassButton>
       </div>
 
       {toast && (
@@ -180,7 +181,7 @@ export default function AdminPassiveIncomePage() {
             <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-50">প্যাসিভ ইনকাম কনফিগারেশন</h2>
           </div>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => setSettings((s) => ({ ...s, enabled: !s.enabled }))}
             className={`h-9 px-3.5 rounded-[10px] text-xs font-semibold flex items-center gap-2 border cursor-pointer transition-colors ${
@@ -188,10 +189,10 @@ export default function AdminPassiveIncomePage() {
                 ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/50 text-emerald-700 dark:text-emerald-400'
                 : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/50 text-rose-700 dark:text-rose-400'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <Power className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>{settings.enabled ? 'সিস্টেম চালু আছে (Active)' : 'সিস্টেম বন্ধ আছে (Paused)'}</span>
-          </button>
+          </GlassButton>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -265,14 +266,14 @@ export default function AdminPassiveIncomePage() {
         </div>
 
         <div className="flex justify-end">
-          <button
+          <GlassButton
             type="submit"
             disabled={saving}
             className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
-          >
+           material="tinted" tint={0.5}>
             <Save className="w-4 h-4" strokeWidth={1.5} />
             <span>{saving ? 'সেভ হচ্ছে...' : 'সেটিংস সেভ করুন'}</span>
-          </button>
+          </GlassButton>
         </div>
       </form>
 
@@ -280,7 +281,7 @@ export default function AdminPassiveIncomePage() {
       <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-50 dark:bg-zinc-900">
           <div className="flex items-center gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={() => setActiveTab('referrers')}
               className={`h-9 px-3.5 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors border tabular-nums ${
@@ -288,10 +289,10 @@ export default function AdminPassiveIncomePage() {
                   ? 'bg-[#c2410c] text-white border-[#c2410c]'
                   : 'bg-white dark:bg-[#111113] border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
               }`}
-            >
+             material="tinted" tint={0.5}>
               সেলার কোড তালিকা ({overview?.referrers.length || 0})
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               onClick={() => setActiveTab('commissions')}
               className={`h-9 px-3.5 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors border tabular-nums ${
@@ -299,9 +300,9 @@ export default function AdminPassiveIncomePage() {
                   ? 'bg-[#c2410c] text-white border-[#c2410c]'
                   : 'bg-white dark:bg-[#111113] border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
               }`}
-            >
+             material="tinted" tint={0.5}>
               সাম্প্রতিক কমিশন লগ ({overview?.recentCommissions.length || 0})
-            </button>
+            </GlassButton>
           </div>
 
           <div className="relative w-full sm:w-64">

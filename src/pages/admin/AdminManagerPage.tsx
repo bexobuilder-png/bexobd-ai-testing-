@@ -8,6 +8,7 @@ import { supabase } from '../../lib/supabase';
 import { managerService, type ManagerOrderData, type ResellerProfitSummary } from '../../lib/managerService';
 import { toBengaliNumber } from '../../data/categoryCatalog';
 import OrderDetailsModal from '../../components/admin/orders/OrderDetailsModal';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminManagerPage() {
   const [loading, setLoading] = useState(true);
@@ -264,14 +265,14 @@ export default function AdminManagerPage() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           onClick={() => void loadData(1, false)}
           disabled={loading}
           className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50 whitespace-nowrap"
-        >
+         material="tinted" tint={0.5}>
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
           <span>রিফ্রেশ</span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* KPI CARDS (5 key metrics on manager overview) */}
@@ -305,36 +306,36 @@ export default function AdminManagerPage() {
       {/* TOOLBAR & TABS */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 p-3 rounded-xl">
         <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-[10px] border border-zinc-200 dark:border-zinc-800 overflow-x-auto w-full sm:w-auto">
-          <button
+          <GlassButton
             onClick={() => setActiveTab('orders')}
             className={`h-8 px-3 rounded-[8px] font-semibold text-xs whitespace-nowrap cursor-pointer transition-colors ${
               activeTab === 'orders'
                 ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
-          >
+           size="sm" material="tinted" tint={0.5}>
             ডেলিভার্ড অর্ডার ({toBengaliNumber(orders.length)})
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             onClick={() => setActiveTab('resellers')}
             className={`h-8 px-3 rounded-[8px] font-semibold text-xs whitespace-nowrap cursor-pointer transition-colors ${
               activeTab === 'resellers'
                 ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
-          >
+           size="sm" material="tinted" tint={0.5}>
             রিসেলার সামারি ({toBengaliNumber(resellers.length)})
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             onClick={() => setActiveTab('history')}
             className={`h-8 px-3 rounded-[8px] font-semibold text-xs whitespace-nowrap cursor-pointer transition-colors ${
               activeTab === 'history'
                 ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
-          >
+           size="sm" material="tinted" tint={0.5}>
             সেটেলমেন্ট হিস্ট্রি
-          </button>
+          </GlassButton>
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -413,27 +414,27 @@ export default function AdminManagerPage() {
                       </td>
                       <td className="py-3 px-4 text-right">
                         <div className="inline-flex items-center gap-2">
-                          <button
+                          <GlassButton
                             onClick={() => {
                               setSelectedOrder(ord);
                               setIsOrderModalOpen(true);
                             }}
                             className="h-7 px-2.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] font-semibold text-[11px] flex items-center gap-1 cursor-pointer whitespace-nowrap"
-                          >
+                           size="sm" material="tinted" tint={0.5}>
                             <Eye className="w-3 h-3 text-[#c2410c]" strokeWidth={1.5} />
                             <span>বিস্তারিত</span>
-                          </button>
+                          </GlassButton>
                           {!ord.is_profit_transferred ? (
-                            <button
+                            <GlassButton
                               onClick={() => {
                                 setTransferTargetOrder(ord);
                                 setTransferAmount(ord.reseller_profit);
                                 setTransferNote(`ম্যানেজার পয়েন্ট অর্ডার #${ord.order_number} প্রফিট`);
                               }}
                               className="h-7 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] font-semibold text-[11px] cursor-pointer whitespace-nowrap"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               ট্রান্সফার করুন
-                            </button>
+                            </GlassButton>
                           ) : (
                             <span className="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60 rounded-md text-[10px] font-semibold">
                               ট্রান্সফারকৃত
@@ -449,14 +450,14 @@ export default function AdminManagerPage() {
           </div>
           {hasMoreOrders && (
             <div className="p-3 border-t border-zinc-200 dark:border-zinc-800 flex justify-center bg-zinc-50 dark:bg-zinc-900">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => void loadData(managerPage + 1, true)}
                 disabled={loadingMore}
                 className="h-8 px-4 rounded-[10px] bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer disabled:opacity-50"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 {loadingMore ? 'লোড হচ্ছে...' : 'আরও ৫০টি অর্ডার লোড করুন'}
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>
@@ -518,7 +519,7 @@ export default function AdminManagerPage() {
                       </td>
                       <td className="py-3 px-4 text-right">
                         <div className="inline-flex items-center gap-1.5">
-                          <button
+                          <GlassButton
                             onClick={() => {
                               setAddMoneyTargetReseller(r);
                               setAddMoneyAmount(Math.max(0, r.pendingProfit));
@@ -526,11 +527,11 @@ export default function AdminManagerPage() {
                               setAddMoneyNote('');
                             }}
                             className="h-7 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] font-semibold text-[11px] flex items-center gap-1 cursor-pointer whitespace-nowrap"
-                          >
+                           size="sm" material="tinted" tint={0.5}>
                             <ArrowUpRight className="w-3 h-3" strokeWidth={1.5} />
                             <span>টাকা যোগ</span>
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             onClick={() => {
                               setPayoutTargetReseller(r);
                               setPayoutAmount(Math.max(0, r.currentBalance));
@@ -539,10 +540,10 @@ export default function AdminManagerPage() {
                               setPayoutNote('');
                             }}
                             className="h-7 px-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[8px] font-semibold text-[11px] flex items-center gap-1 cursor-pointer whitespace-nowrap"
-                          >
+                           size="sm" material="tinted" tint={0.5}>
                             <Send className="w-3 h-3" strokeWidth={1.5} />
                             <span>পে-আউট</span>
-                          </button>
+                          </GlassButton>
                         </div>
                       </td>
                     </tr>
@@ -657,19 +658,19 @@ export default function AdminManagerPage() {
                 </div>
               </div>
               <div className="flex gap-2.5 pt-1">
-                <button
+                <GlassButton
                   onClick={() => setTransferTargetOrder(null)}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   onClick={handleConfirmTransfer}
                   disabled={transferring}
                   className="flex-1 h-9 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[10px] text-xs font-semibold disabled:opacity-50 cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {transferring ? 'প্রসেস হচ্ছে...' : 'কনফার্ম করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -719,19 +720,19 @@ export default function AdminManagerPage() {
                 </div>
               </div>
               <div className="flex gap-2.5 pt-1">
-                <button
+                <GlassButton
                   onClick={() => setAddMoneyTargetReseller(null)}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   onClick={handleConfirmAddMoney}
                   disabled={addingMoney}
                   className="flex-1 h-9 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[10px] text-xs font-semibold disabled:opacity-50 cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {addingMoney ? 'প্রসেস হচ্ছে...' : 'ওয়ালেটে যোগ করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -795,19 +796,19 @@ export default function AdminManagerPage() {
                 </div>
               </div>
               <div className="flex gap-2.5 pt-1">
-                <button
+                <GlassButton
                   onClick={() => setPayoutTargetReseller(null)}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   onClick={handleConfirmPayout}
                   disabled={processingPayout}
                   className="flex-1 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold disabled:opacity-50 cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {processingPayout ? 'প্রসেস হচ্ছে...' : 'পেমেন্ট কনফার্ম করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

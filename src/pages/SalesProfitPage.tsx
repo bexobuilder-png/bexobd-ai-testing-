@@ -19,6 +19,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { toBengaliNumber } from '../data/categoryCatalog';
 import { computeOrderProfitMetrics, isSyntheticDemoOrder, normalizeOrderStatus } from '../lib/realtimeCache';
 import TypewriterLoader from '../components/ui/TypewriterLoader';
+import { GlassButton } from '@/components/liquid-glass';
 
 function parseLocalDateBound(dateStr: string, endOfDay = false): Date {
   const [y, m, d] = dateStr.split('-').map(Number);
@@ -270,49 +271,49 @@ export default function SalesProfitPage() {
         {/* 1. Unified 4-Tab Header matching Order List */}
         <div className="rounded-xl p-1.5 sm:p-2 bg-zinc-100/80 dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800">
           <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={() => navigate('/dashboard/orders?tab=list')}
               className="flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-3 rounded-[10px] transition-colors cursor-pointer bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800"
-            >
+             material="tinted" tint={0.5}>
               <ClipboardList className="w-5 h-5 shrink-0 text-[#104b98] dark:text-sky-400" strokeWidth={1.5} />
               <span className="text-[10px] min-[380px]:text-[11px] sm:text-xs md:text-[13px] font-bold leading-tight whitespace-nowrap truncate max-w-full">
                 অর্ডার লিস্ট
               </span>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => navigate('/dashboard/orders?tab=report')}
               className="flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-3 rounded-[10px] transition-colors cursor-pointer bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800"
-            >
+             material="tinted" tint={0.5}>
               <BarChart3 className="w-5 h-5 shrink-0 text-[#104b98] dark:text-sky-400" strokeWidth={1.5} />
               <span className="text-[10px] min-[380px]:text-[11px] sm:text-xs md:text-[13px] font-bold leading-tight whitespace-nowrap truncate max-w-full">
                 অর্ডার রিপোর্ট
               </span>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => navigate('/dashboard/orders?tab=sales')}
               className="flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-3 rounded-[10px] transition-colors cursor-pointer bg-[#c2410c] text-white border border-[#c2410c]"
-            >
+             material="tinted" tint={0.5}>
               <TrendingUp className="w-5 h-5 shrink-0 text-white" strokeWidth={1.5} />
               <span className="text-[10px] min-[380px]:text-[11px] sm:text-xs md:text-[13px] font-bold leading-tight whitespace-nowrap truncate max-w-full">
                 সেলস ড্যাশবোর্ড
               </span>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
               onClick={() => navigate('/dashboard/orders?tab=active&status=active')}
               className="flex flex-col items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-3 rounded-[10px] transition-colors cursor-pointer bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800"
-            >
+             material="tinted" tint={0.5}>
               <Zap className="w-5 h-5 shrink-0 text-[#104b98] dark:text-sky-400" strokeWidth={1.5} />
               <span className="text-[10px] min-[380px]:text-[11px] sm:text-xs md:text-[13px] font-bold leading-tight whitespace-nowrap truncate max-w-full">
                 অ্যাক্টিভ অর্ডারস
               </span>
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -328,16 +329,16 @@ export default function SalesProfitPage() {
               </h1>
             </div>
 
-            <button
+            <GlassButton
               type="button"
               onClick={fetchOrdersFromDatabase}
               disabled={loading}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold bg-zinc-50 dark:bg-zinc-900 text-[#104b98] dark:text-sky-400 border border-zinc-200 dark:border-zinc-800 hover:bg-[#104b98] hover:text-white transition-colors cursor-pointer"
               title="সর্বশেষ তথ্য রিফ্রেশ করুন"
-            >
+             material="tinted" tint={0.5}>
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} strokeWidth={1.5} />
               <span>রিফ্রেশ</span>
-            </button>
+            </GlassButton>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -348,7 +349,7 @@ export default function SalesProfitPage() {
               { key: '7days', label: 'গত ৭ দিন' },
               { key: 'month', label: 'এই মাস' },
             ] as const).map(item => (
-              <button
+              <GlassButton
                 key={item.key}
                 type="button"
                 onClick={() => handleQuickFilter(item.key)}
@@ -357,9 +358,9 @@ export default function SalesProfitPage() {
                     ? 'bg-[#c2410c] text-white border-[#c2410c]'
                     : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 {item.label}
-              </button>
+              </GlassButton>
             ))}
           </div>
 
@@ -383,23 +384,23 @@ export default function SalesProfitPage() {
               />
             </div>
 
-            <button
+            <GlassButton
               type="button"
               onClick={handleApplyFilter}
               className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-bold rounded-[10px] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <Search className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>ফিল্টার</span>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
               onClick={handleResetFilter}
               className="h-9 px-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-semibold rounded-[10px] inline-flex items-center gap-1 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>রিসেট</span>
-            </button>
+            </GlassButton>
           </div>
         </div>
 

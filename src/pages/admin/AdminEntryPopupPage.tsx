@@ -31,6 +31,7 @@ import { EntryPopupCard } from '../../components/AnnouncementPopup';
 import { compressImageToBlob } from '../../lib/imageOptimizer';
 import { uploadToSiteAssets } from '../../lib/storageService';
 import { sanitizeHref } from '../../lib/urlSafety';
+import { GlassButton } from '@/components/liquid-glass';
 
 const QUICK_LINKS = [
   { label: 'কোনো লিংক নেই', url: '' },
@@ -274,17 +275,17 @@ export default function AdminEntryPopupPage() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <button
+          <GlassButton
             type="button"
             onClick={loadConfig}
             disabled={loading}
             className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={handleQuickToggle}
             disabled={loading || togglingStatus}
@@ -293,14 +294,14 @@ export default function AdminEntryPopupPage() {
                 ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
                 : 'bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white border-zinc-900 dark:border-zinc-700'
             }`}
-          >
+           material="tinted" tint={0.5}>
             {togglingStatus ? (
               <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
             ) : (
               <Power className="w-4 h-4" strokeWidth={1.5} />
             )}
             <span>{config.is_active ? 'পপআপ চালু আছে (ON)' : 'পপআপ বন্ধ আছে (OFF)'}</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -332,7 +333,7 @@ export default function AdminEntryPopupPage() {
 
         <div className="inline-flex items-center gap-2.5 shrink-0 select-none">
           <span className="text-xs font-semibold">{config.is_active ? 'চালু (ON)' : 'বন্ধ (OFF)'}</span>
-          <button
+          <GlassButton
             type="button"
             role="switch"
             aria-checked={config.is_active}
@@ -342,13 +343,13 @@ export default function AdminEntryPopupPage() {
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer disabled:opacity-50 ${
               config.is_active ? 'bg-emerald-600' : 'bg-zinc-300 dark:bg-zinc-700'
             }`}
-          >
+           material="tinted" tint={0.5}>
             <span
               className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
                 config.is_active ? 'translate-x-6' : 'translate-x-1'
               }`}
             />
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -399,7 +400,7 @@ export default function AdminEntryPopupPage() {
                   const IconComp = mode.icon;
                   const active = config.display_mode === mode.id;
                   return (
-                    <button
+                    <GlassButton
                       key={mode.id}
                       type="button"
                       onClick={() => setConfig((prev) => ({ ...prev, display_mode: mode.id }))}
@@ -408,7 +409,7 @@ export default function AdminEntryPopupPage() {
                           ? 'bg-orange-50/70 dark:bg-orange-950/30 border-[#c2410c]'
                           : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       <div
                         className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 ${
                           active
@@ -422,7 +423,7 @@ export default function AdminEntryPopupPage() {
                         <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100">{mode.title}</p>
                         <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">{mode.desc}</p>
                       </div>
-                    </button>
+                    </GlassButton>
                   );
                 })}
               </div>
@@ -437,14 +438,14 @@ export default function AdminEntryPopupPage() {
                     <span>২. সাইনবোর্ড ইমেজ যোগ করুন</span>
                   </h2>
                   {config.image_url && (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setConfig((prev) => ({ ...prev, image_url: '' }))}
                       className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1 cursor-pointer"
-                    >
+                     tint={0.5}>
                       <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                       <span>ছবি সরান</span>
-                    </button>
+                    </GlassButton>
                   )}
                 </div>
 
@@ -507,7 +508,7 @@ export default function AdminEntryPopupPage() {
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {QUICK_LINKS.map((item) => (
-                      <button
+                      <GlassButton
                         key={item.label}
                         type="button"
                         onClick={() => setConfig((prev) => ({ ...prev, link_url: item.url }))}
@@ -516,9 +517,9 @@ export default function AdminEntryPopupPage() {
                             ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
                             : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         {item.label}
-                      </button>
+                      </GlassButton>
                     ))}
                   </div>
                   <input
@@ -696,7 +697,7 @@ export default function AdminEntryPopupPage() {
                       { id: 'every_visit', label: 'প্রতিবার রিলোডে' },
                     ] as Array<{ id: EntryPopupFrequency; label: string }>
                   ).map((freq) => (
-                    <button
+                    <GlassButton
                       key={freq.id}
                       type="button"
                       onClick={() => setConfig((prev) => ({ ...prev, frequency: freq.id }))}
@@ -705,29 +706,29 @@ export default function AdminEntryPopupPage() {
                           ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
                           : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                       }`}
-                    >
+                     material="tinted" tint={0.5}>
                       {freq.label}
-                    </button>
+                    </GlassButton>
                   ))}
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                <button
+                <GlassButton
                   type="button"
                   onClick={handleResetAndDisable}
                   disabled={saving}
                   className="h-9 px-4 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 rounded-[10px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>সব মুছে পপআপ বন্ধ করুন</span>
-                </button>
+                </GlassButton>
 
-                <button
+                <GlassButton
                   type="submit"
                   disabled={saving}
                   className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   {saving ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -739,7 +740,7 @@ export default function AdminEntryPopupPage() {
                       <span>সেটিংস সেভ ও প্রকাশ করুন</span>
                     </>
                   )}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </form>

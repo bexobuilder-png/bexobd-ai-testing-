@@ -28,6 +28,7 @@ import {
   deleteAdminSentNotificationBatch,
   formatRelativeTimeBn
 } from '../../lib/notificationsApi';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface UserProfileOption {
   id: string;
@@ -322,7 +323,7 @@ export default function AdminNotificationsSendPage() {
               প্রাপক নির্বাচন করুন
             </label>
             <div className="grid grid-cols-2 gap-2.5">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setTargetType('all')}
                 className={`p-3 rounded-[10px] border text-left transition-colors cursor-pointer flex items-center gap-2.5 ${
@@ -330,7 +331,7 @@ export default function AdminNotificationsSendPage() {
                     ? 'bg-blue-50/60 dark:bg-blue-950/30 border-[#104b98] dark:border-blue-500'
                     : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 <div
                   className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 ${
                     targetType === 'all'
@@ -348,9 +349,9 @@ export default function AdminNotificationsSendPage() {
                     সকল একাউন্টে একসাথে
                   </p>
                 </div>
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setTargetType('user')}
                 className={`p-3 rounded-[10px] border text-left transition-colors cursor-pointer flex items-center gap-2.5 ${
@@ -358,7 +359,7 @@ export default function AdminNotificationsSendPage() {
                     ? 'bg-orange-50/60 dark:bg-orange-950/30 border-[#c2410c]'
                     : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 <div
                   className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 ${
                     targetType === 'user'
@@ -376,7 +377,7 @@ export default function AdminNotificationsSendPage() {
                     যেকোনো একজনকে বাছুন
                   </p>
                 </div>
-              </button>
+              </GlassButton>
             </div>
           </div>
 
@@ -388,14 +389,14 @@ export default function AdminNotificationsSendPage() {
                   ইউজার খুঁজুন ও নির্বাচন করুন
                 </span>
                 {selectedUser && (
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setSelectedUser(null)}
                     className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer flex items-center gap-1"
-                  >
+                   tint={0.5}>
                     <X className="w-3 h-3" strokeWidth={1.5} />
                     পরিবর্তন করুন
-                  </button>
+                  </GlassButton>
                 )}
               </div>
 
@@ -439,13 +440,13 @@ export default function AdminNotificationsSendPage() {
                       className="w-full h-9 pl-9 pr-8 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#c2410c]"
                     />
                     {userSearch && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setUserSearch('')}
                         className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
-                      >
+                       tint={0.5}>
                         <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
 
@@ -461,12 +462,12 @@ export default function AdminNotificationsSendPage() {
                       </div>
                     ) : (
                       users.map((u) => (
-                        <button
+                        <GlassButton
                           key={u.id}
                           type="button"
                           onClick={() => setSelectedUser(u)}
                           className="w-full text-left p-2.5 rounded-[10px] bg-white dark:bg-[#111113] hover:bg-orange-50/50 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 hover:border-[#c2410c] transition-colors flex items-center gap-2.5 cursor-pointer"
-                        >
+                         material="tinted" tint={0.5}>
                           <div className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center overflow-hidden shrink-0">
                             {u.avatar_url ? (
                               <img
@@ -493,7 +494,7 @@ export default function AdminNotificationsSendPage() {
                               {u.mobile_number || 'মোবাইল নেই'} · {u.email || 'ইমেইল নেই'}
                             </p>
                           </div>
-                        </button>
+                        </GlassButton>
                       ))
                     )}
                   </div>
@@ -512,7 +513,7 @@ export default function AdminNotificationsSendPage() {
                 const IconComp = opt.icon;
                 const active = priority === opt.value;
                 return (
-                  <button
+                  <GlassButton
                     key={opt.value}
                     type="button"
                     onClick={() => setPriority(opt.value)}
@@ -521,7 +522,7 @@ export default function AdminNotificationsSendPage() {
                         ? 'border-[#104b98] dark:border-blue-500 bg-blue-50/50 dark:bg-blue-950/20'
                         : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     <span className={`p-1.5 rounded-[8px] border ${opt.badgeClass} shrink-0`}>
                       <IconComp className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </span>
@@ -531,7 +532,7 @@ export default function AdminNotificationsSendPage() {
                       </p>
                       <p className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">{opt.desc}</p>
                     </div>
-                  </button>
+                  </GlassButton>
                 );
               })}
             </div>
@@ -582,7 +583,7 @@ export default function AdminNotificationsSendPage() {
             </label>
             <div className="flex flex-wrap gap-1.5">
               {QUICK_ACTION_LINKS.map((preset) => (
-                <button
+                <GlassButton
                   key={preset.label}
                   type="button"
                   onClick={() => setActionUrl(preset.url)}
@@ -591,9 +592,9 @@ export default function AdminNotificationsSendPage() {
                       ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
                       : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                   }`}
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   {preset.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
             <input
@@ -607,11 +608,11 @@ export default function AdminNotificationsSendPage() {
           </div>
 
           {/* Submit */}
-          <button
+          <GlassButton
             type="submit"
             disabled={sending}
             className="w-full h-10 px-4 rounded-[10px] bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
-          >
+           material="tinted" tint={0.5}>
             {sending ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -627,7 +628,7 @@ export default function AdminNotificationsSendPage() {
                 </span>
               </>
             )}
-          </button>
+          </GlassButton>
         </form>
 
         {/* RIGHT: Sent History */}
@@ -641,15 +642,15 @@ export default function AdminNotificationsSendPage() {
                 সর্বশেষ পাঠানো ব্রডকাস্ট ও ব্যক্তিগত নোটিফিকেশনসমূহ
               </p>
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => loadHistory()}
               disabled={loadingHistory}
               className="w-8 h-8 rounded-[8px] bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center transition-colors cursor-pointer"
               title="তালিকা রিফ্রেশ করুন"
-            >
+             size="sm" material="tinted" tint={0.5}>
               <RefreshCw className={`w-4 h-4 ${loadingHistory ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
 
           {/* History Filter */}
@@ -659,7 +660,7 @@ export default function AdminNotificationsSendPage() {
               { id: 'broadcast' as const, label: `সব ইউজার (${toBengaliNumber(broadcastCount)})` },
               { id: 'direct' as const, label: `নির্দিষ্ট ইউজার (${toBengaliNumber(directCount)})` }
             ].map((tab) => (
-              <button
+              <GlassButton
                 key={tab.id}
                 type="button"
                 onClick={() => setHistoryFilter(tab.id)}
@@ -668,9 +669,9 @@ export default function AdminNotificationsSendPage() {
                     ? 'bg-white dark:bg-[#111113] text-[#104b98] dark:text-blue-400 border border-zinc-200 dark:border-zinc-700'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
-              >
+               size="sm" material="tinted" tint={0.5}>
                 {tab.label}
-              </button>
+              </GlassButton>
             ))}
           </div>
 
@@ -725,31 +726,31 @@ export default function AdminNotificationsSendPage() {
 
                       {confirmDeleteId === item.id ? (
                         <div className="flex items-center gap-1 shrink-0">
-                          <button
+                          <GlassButton
                             type="button"
                             disabled={deletingId === item.id}
                             onClick={() => handleDeleteRecord(item)}
                             className="px-2 h-6 rounded-[8px] bg-rose-600 text-white text-[10px] font-semibold cursor-pointer hover:bg-rose-700 transition-colors"
-                          >
+                           material="tinted" tint={0.5}>
                             {deletingId === item.id ? 'মুছছে...' : 'নিশ্চিত'}
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
                             className="px-2 h-6 rounded-[8px] bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-[10px] font-semibold cursor-pointer"
-                          >
+                           material="tinted" tint={0.5}>
                             বাতিল
-                          </button>
+                          </GlassButton>
                         </div>
                       ) : (
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setConfirmDeleteId(item.id)}
                           className="p-1.5 rounded-[8px] text-zinc-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer shrink-0"
                           title="মুছে ফেলুন"
-                        >
+                         tint={0.5}>
                           <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       )}
                     </div>
 

@@ -5,6 +5,7 @@ import { ArrowLeft, GraduationCap, CheckCircle2, ShieldCheck, AlertTriangle, Ale
 import DashboardLayout from '../components/dashboard/DashboardLayout';
 import { safeNavigateBack } from '../lib/navigationUtils';
 import { getCourseSettings, submitCourseRequest, CourseSettings, PaymentMethod, getPaymentMethods, PremiumVideoRequest, getCourseRequests, encodeCourseApplicantMeta } from '../lib/videoPaymentService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function SalesGuidelinePage() {
   const navigate = useNavigate();
@@ -169,13 +170,13 @@ export default function SalesGuidelinePage() {
     <div className="w-full max-w-5xl mx-auto py-6 sm:py-10 px-4 space-y-6">
       {/* Header & Back Button */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <button
+        <GlassButton
           onClick={() => safeNavigateBack(navigate, user ? '/dashboard' : '/')}
           className="inline-flex w-fit items-center gap-2 px-3.5 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[10px] transition-colors cursor-pointer"
-        >
+         material="tinted" tint={0.5}>
           <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
           <span>পেছনে যান</span>
-        </button>
+        </GlassButton>
         
         <div className="flex-1 flex flex-wrap items-center justify-end gap-3">
           {hasApplied && applicationStatus ? (
@@ -207,7 +208,7 @@ export default function SalesGuidelinePage() {
                       কারণ: {applicationStatus.admin_note}
                     </span>
                   )}
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       setError('');
@@ -216,15 +217,15 @@ export default function SalesGuidelinePage() {
                     }}
                     disabled={loading || !settings}
                     className="flex items-center gap-2 px-5 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white text-sm font-semibold rounded-[10px] transition-colors cursor-pointer disabled:opacity-50"
-                  >
+                   material="tinted" tint={0.5}>
                     <GraduationCap className="w-4 h-4" strokeWidth={1.5} />
                     <span>পুনরায় এপ্লাই করুন</span>
-                  </button>
+                  </GlassButton>
                 </>
               )}
             </div>
           ) : (
-            <button
+            <GlassButton
               type="button"
               onClick={() => {
                 setError('');
@@ -233,7 +234,7 @@ export default function SalesGuidelinePage() {
               }}
               disabled={loading || !settings}
               className="flex items-center gap-2 px-5 py-2.5 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold text-sm rounded-[10px] transition-colors cursor-pointer disabled:opacity-60"
-            >
+             material="tinted" tint={0.5}>
               <GraduationCap className="w-4 h-4" strokeWidth={1.5} />
               <span>ড্রপশিপিং বা রিসেলিং কোর্সের জন্য এপ্লাই করুন</span>
               {loading || !settings ? (
@@ -243,7 +244,7 @@ export default function SalesGuidelinePage() {
               ) : (
                 <span className="ml-1.5 px-2 py-0.5 bg-white/20 rounded-md text-[11px] tabular-nums">৳ {settings.course_price}</span>
               )}
-            </button>
+            </GlassButton>
           )}
         </div>
       </div>
@@ -372,15 +373,15 @@ export default function SalesGuidelinePage() {
       {showApplyModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl w-full max-w-lg p-6 sm:p-8 shadow-xl relative max-h-[90vh] overflow-y-auto">
-            <button 
+            <GlassButton 
               onClick={() => {
                 setShowApplyModal(false);
                 setShowSuccessMessage(false);
               }}
               className="absolute top-4 right-4 p-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 rounded-[8px] transition-colors cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <X className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
             
             {showSuccessMessage ? (
               <div className="text-center py-8">
@@ -389,15 +390,15 @@ export default function SalesGuidelinePage() {
                 </div>
                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-2">এপ্লাই সাকসেস!</h2>
                 <p className="text-zinc-500 dark:text-zinc-400 mb-8 font-medium">আমাদের টিম আপনার সাথে খুব শীঘ্রই যোগাযোগ করবে।</p>
-                <button
+                <GlassButton
                   onClick={() => {
                     setShowSuccessMessage(false);
                     setShowApplyModal(false);
                   }}
                   className="w-full py-3 bg-[#059669] hover:bg-[#047857] text-white font-semibold rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   ঠিক আছে
-                </button>
+                </GlassButton>
               </div>
             ) : (
               <>
@@ -479,7 +480,7 @@ export default function SalesGuidelinePage() {
                       ) : (
                         <div className="grid grid-cols-2 gap-3">
                           {paymentMethods.map(method => (
-                            <button
+                            <GlassButton
                               key={method.id}
                               type="button"
                               onClick={() => setSelectedMethod(method)}
@@ -488,10 +489,10 @@ export default function SalesGuidelinePage() {
                                   ? 'bg-orange-50 dark:bg-orange-950/40 border-[#c2410c] text-[#c2410c] dark:text-orange-400'
                                   : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300'
                               }`}
-                            >
+                             material="tinted" tint={0.5}>
                               <CreditCard className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                               {method.name}
-                            </button>
+                            </GlassButton>
                           ))}
                         </div>
                       )}
@@ -504,13 +505,13 @@ export default function SalesGuidelinePage() {
                             <p className="text-xs text-zinc-500 mb-1">{selectedMethod.name} ({selectedMethod.type})</p>
                             <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100 font-mono tabular-nums">{selectedMethod.number}</p>
                           </div>
-                          <button 
+                          <GlassButton 
                             type="button"
                             onClick={() => handleCopy(selectedMethod.number)}
                             className="p-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-[8px] text-zinc-500 hover:text-[#c2410c] transition-colors cursor-pointer"
-                          >
+                           material="tinted" tint={0.5}>
                             {copiedText === selectedMethod.number ? <CheckCircle className="w-4 h-4 text-[#059669]" strokeWidth={1.5} /> : <Copy className="w-4 h-4" strokeWidth={1.5} />}
-                          </button>
+                          </GlassButton>
                         </div>
                         {selectedMethod.instruction && (
                           <p className="text-[11px] p-2 bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 rounded-[8px]">
@@ -557,13 +558,13 @@ export default function SalesGuidelinePage() {
                 </div>
               )}
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={isSubmitting || !settings || (!settings.is_free && Number(settings.course_price) > 0 && !selectedMethod)}
                 className="w-full py-3 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-[10px] transition-colors cursor-pointer mt-4"
-              >
+               material="tinted" tint={0.5}>
                 {isSubmitting ? 'সাবমিট হচ্ছে...' : 'এপ্লাই করুন'}
-              </button>
+              </GlassButton>
             </form>
             </>
             )}

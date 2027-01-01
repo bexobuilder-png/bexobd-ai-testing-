@@ -16,6 +16,7 @@ import {
   RuleSection
 } from '../../lib/videoPaymentService';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 const METHOD_PRESETS: { name: string; type: 'Personal' | 'Merchant' | 'Agent' | 'Bank'; color: string; defaultImage: string }[] = [
   { name: 'bKash', type: 'Personal', color: 'bg-rose-50 text-rose-700 border-rose-200', defaultImage: '' },
@@ -232,23 +233,23 @@ export default function AdminPaymentMethodsPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <GlassButton
             onClick={loadData}
             disabled={loading}
             className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
 
           {activeTab === 'methods' && (
-            <button
+            <GlassButton
               onClick={handleOpenAdd}
               className="h-9 px-3.5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               <span>নতুন মেথড</span>
-            </button>
+            </GlassButton>
           )}
         </div>
       </div>
@@ -264,7 +265,7 @@ export default function AdminPaymentMethodsPage() {
           const TabIcon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
-            <button
+            <GlassButton
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as any)}
@@ -273,10 +274,10 @@ export default function AdminPaymentMethodsPage() {
                   ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-800'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 border border-transparent'
               }`}
-            >
+             size="sm" material="tinted" tint={0.5}>
               <TabIcon className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>{tab.label}</span>
-            </button>
+            </GlassButton>
           );
         })}
       </div>
@@ -293,7 +294,7 @@ export default function AdminPaymentMethodsPage() {
               { id: 'recharge', label: 'রিচার্জ' },
               { id: 'video', label: 'কোর্স/ভিডিও' }
             ].map(cat => (
-              <button
+              <GlassButton
                 key={cat.id}
                 type="button"
                 onClick={() => setCategoryFilter(cat.id)}
@@ -302,9 +303,9 @@ export default function AdminPaymentMethodsPage() {
                     ? 'bg-[#c2410c] text-white border-[#c2410c]'
                     : 'bg-white dark:bg-[#111113] text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900'
                 }`}
-              >
+               size="sm" material="tinted" tint={0.5}>
                 {cat.label}
-              </button>
+              </GlassButton>
             ))}
           </div>
 
@@ -335,16 +336,16 @@ export default function AdminPaymentMethodsPage() {
                           </span>
                         )}
                       </div>
-                      <button
+                      <GlassButton
                         onClick={() => handleToggleActive(m)}
                         className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border cursor-pointer shrink-0 ${
                           m.is_active
                             ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/50'
                             : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         {m.is_active ? 'Active' : 'Inactive'}
-                      </button>
+                      </GlassButton>
                     </div>
 
                     <div className="mt-2.5 bg-zinc-50 dark:bg-zinc-900 p-3 rounded-[10px] border border-zinc-200 dark:border-zinc-800 space-y-1">
@@ -365,28 +366,28 @@ export default function AdminPaymentMethodsPage() {
 
                   <div className="flex items-center justify-between gap-1.5 pt-2.5 border-t border-zinc-100 dark:border-zinc-800">
                     {m.qr_code_url ? (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setPreviewQr(m.qr_code_url!)}
                         className="h-7 px-2.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         <QrCode className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>QR</span>
-                      </button>
+                      </GlassButton>
                     ) : <span />}
                     <div className="flex items-center gap-1.5">
-                      <button
+                      <GlassButton
                         onClick={() => handleOpenEdit(m)}
                         className="h-7 px-3 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         এডিট
-                      </button>
-                      <button
+                      </GlassButton>
+                      <GlassButton
                         onClick={() => setDeleteTarget(m)}
                         className="h-7 px-3 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         ডিলিট
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
                 </div>
@@ -460,10 +461,10 @@ export default function AdminPaymentMethodsPage() {
             </div>
           </div>
           <div className="flex justify-end pt-2 border-t border-zinc-100 dark:border-zinc-800">
-            <button type="submit" disabled={savingSettings} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors">
+            <GlassButton type="submit" disabled={savingSettings} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors" material="tinted" tint={0.5}>
               <Save className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>{savingSettings ? 'সেভ হচ্ছে...' : 'উত্তোলন সেটিংস সেভ করুন'}</span>
-            </button>
+            </GlassButton>
           </div>
         </form>
       )}
@@ -502,10 +503,10 @@ export default function AdminPaymentMethodsPage() {
             </div>
           </div>
           <div className="flex justify-end pt-2 border-t border-zinc-100 dark:border-zinc-800">
-            <button type="submit" disabled={savingSettings} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors">
+            <GlassButton type="submit" disabled={savingSettings} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors" material="tinted" tint={0.5}>
               <Save className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>{savingSettings ? 'সেভ হচ্ছে...' : 'বিল সেটিংস সেভ করুন'}</span>
-            </button>
+            </GlassButton>
           </div>
         </form>
       )}
@@ -544,10 +545,10 @@ export default function AdminPaymentMethodsPage() {
             </div>
           </div>
           <div className="flex justify-end pt-2 border-t border-zinc-100 dark:border-zinc-800">
-            <button type="submit" disabled={savingSettings} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors">
+            <GlassButton type="submit" disabled={savingSettings} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors" material="tinted" tint={0.5}>
               <Save className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>{savingSettings ? 'সেভ হচ্ছে...' : 'ডিপোজিট সেটিংস সেভ করুন'}</span>
-            </button>
+            </GlassButton>
           </div>
         </form>
       )}
@@ -558,16 +559,16 @@ export default function AdminPaymentMethodsPage() {
           <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl max-w-lg w-full p-5 space-y-4 shadow-sm my-8">
             <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
               <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-50">{editingMethod ? 'এডিট পেমেন্ট মেথড' : 'নতুন পেমেন্ট মেথড'}</h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer">
+              <GlassButton onClick={() => setIsModalOpen(false)} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer" tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             {/* Quick Presets */}
             {!editingMethod && (
               <div className="flex flex-wrap gap-1.5">
                 {METHOD_PRESETS.map(p => (
-                  <button
+                  <GlassButton
                     key={p.name}
                     type="button"
                     onClick={() => {
@@ -575,9 +576,9 @@ export default function AdminPaymentMethodsPage() {
                       setType(p.type);
                     }}
                     className={`px-2 py-1 rounded-md border text-[10px] font-semibold cursor-pointer ${p.color}`}
-                  >
+                   tint={0.5}>
                     {p.name}
-                  </button>
+                  </GlassButton>
                 ))}
               </div>
             )}
@@ -649,12 +650,12 @@ export default function AdminPaymentMethodsPage() {
               </label>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="h-9 px-4 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] font-semibold cursor-pointer transition-colors">
+                <GlassButton type="button" onClick={() => setIsModalOpen(false)} className="h-9 px-4 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] font-semibold cursor-pointer transition-colors" material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button type="submit" disabled={isSaving} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold disabled:opacity-50 cursor-pointer transition-colors">
+                </GlassButton>
+                <GlassButton type="submit" disabled={isSaving} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold disabled:opacity-50 cursor-pointer transition-colors" material="tinted" tint={0.5}>
                   {isSaving ? 'সংরক্ষণ হচ্ছে...' : 'সেভ করুন'}
-                </button>
+                </GlassButton>
               </div>
             </form>
           </div>
@@ -667,9 +668,9 @@ export default function AdminPaymentMethodsPage() {
           <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 max-w-xs w-full space-y-3 shadow-sm" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-zinc-900 dark:text-zinc-50">QR কোড প্রিভিউ</h3>
-              <button onClick={() => setPreviewQr(null)} className="p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer">
+              <GlassButton onClick={() => setPreviewQr(null)} className="p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer" tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
             <img src={previewQr} alt="QR Code" className="w-full rounded-[10px] border border-zinc-200 dark:border-zinc-800 object-contain" />
           </div>
@@ -685,12 +686,12 @@ export default function AdminPaymentMethodsPage() {
               আপনি কি নিশ্চিত যে <strong className="text-zinc-900 dark:text-zinc-100">{deleteTarget.name}</strong> ({deleteTarget.number}) মুছে ফেলতে চান?
             </p>
             <div className="flex gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-              <button type="button" onClick={() => setDeleteTarget(null)} className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors">
+              <GlassButton type="button" onClick={() => setDeleteTarget(null)} className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors" material="tinted" tint={0.5}>
                 বাতিল
-              </button>
-              <button type="button" onClick={handleConfirmDelete} className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer transition-colors">
+              </GlassButton>
+              <GlassButton type="button" onClick={handleConfirmDelete} className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer transition-colors" material="tinted" tint={0.5}>
                 নিশ্চিত মুছুন
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>
