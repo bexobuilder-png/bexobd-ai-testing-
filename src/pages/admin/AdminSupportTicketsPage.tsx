@@ -38,6 +38,7 @@ import { toBengaliNumber } from '../../data/categoryCatalog';
 import SupportImageLightbox from '../../components/support/SupportImageLightbox';
 import { compressImageToBlob } from '../../lib/imageOptimizer';
 import { uploadToSiteAssets } from '../../lib/storageService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface AdminSupportTicket {
   id: string;
@@ -546,18 +547,18 @@ export default function AdminSupportTicketsPage() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => fetchTickets()}
           disabled={loading}
           className="bexo-admin-btn-primary h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] transition-colors cursor-pointer flex items-center gap-2 text-xs font-medium shrink-0 self-start md:self-auto"
-        >
+         material="tinted" tint={0.5}>
           <RefreshCw
             className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`}
             strokeWidth={1.5}
           />
           <span>রিফ্রেশ</span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* Fetch Error Banner (prevents silent zero counts on RLS/DB error) */}
@@ -567,13 +568,13 @@ export default function AdminSupportTicketsPage() {
             <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" strokeWidth={1.5} />
             <span className="break-words">{fetchError}</span>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => fetchTickets()}
             className="px-3 py-1.5 rounded-[8px] bg-white dark:bg-zinc-900 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-medium hover:bg-rose-100/60 dark:hover:bg-rose-900/40 shrink-0 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             পুনরায় চেষ্টা করুন
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -616,7 +617,7 @@ export default function AdminSupportTicketsPage() {
           const Icon = kpi.icon;
           const active = statusFilter === kpi.key;
           return (
-            <button
+            <GlassButton
               key={kpi.key}
               type="button"
               onClick={() => setStatusFilter(kpi.key)}
@@ -625,7 +626,7 @@ export default function AdminSupportTicketsPage() {
                   ? kpi.activeRing
                   : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
               }`}
-            >
+             material="tinted" tint={0.5}>
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{kpi.label}</span>
                 <span
@@ -637,7 +638,7 @@ export default function AdminSupportTicketsPage() {
               <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 tabular-nums">
                 {toBengaliNumber(kpi.count)}
               </p>
-            </button>
+            </GlassButton>
           );
         })}
       </div>
@@ -671,7 +672,7 @@ export default function AdminSupportTicketsPage() {
                 { key: 'resolved', label: 'সমাধান' },
                 { key: 'closed', label: 'বন্ধ' },
               ].map((tab) => (
-                <button
+                <GlassButton
                   key={tab.key}
                   type="button"
                   onClick={() => setStatusFilter(tab.key as any)}
@@ -680,9 +681,9 @@ export default function AdminSupportTicketsPage() {
                       ? 'bexo-admin-tab-active bg-[#104b98] text-white'
                       : 'bexo-admin-btn-secondary bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {tab.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
           </div>
@@ -791,14 +792,14 @@ export default function AdminSupportTicketsPage() {
               <div className="bexo-admin-elevated bexo-admin-border p-2.5 sm:p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 space-y-2 shrink-0 min-w-0">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2.5 min-w-0">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setMobileView('list')}
                       className="bexo-admin-btn-secondary lg:hidden p-2 rounded-[8px] bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0"
                       title="তালিকায় ফিরুন"
-                    >
+                     material="tinted" tint={0.5}>
                       <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="bexo-admin-text-accent font-mono font-semibold text-xs text-[#104b98] dark:text-blue-400 tabular-nums">
@@ -921,7 +922,7 @@ export default function AdminSupportTicketsPage() {
                             }`}
                           >
                             {String(m.attachment.type || '').toLowerCase().startsWith('image/') ? (
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={() =>
                                   setLightboxImage({
@@ -930,7 +931,7 @@ export default function AdminSupportTicketsPage() {
                                   })
                                 }
                                 className="group relative rounded-[8px] overflow-hidden border border-zinc-200 dark:border-zinc-700 block cursor-pointer"
-                              >
+                               tint={0.5}>
                                 <img
                                   src={m.attachment.url}
                                   alt={String(m.attachment.name || 'সংযুক্তি')}
@@ -939,7 +940,7 @@ export default function AdminSupportTicketsPage() {
                                 <span className="mt-1 block text-[11px] font-medium underline text-left">
                                   বড় করে দেখুন ({String(m.attachment.name || 'সংযুক্তি')})
                                 </span>
-                              </button>
+                              </GlassButton>
                             ) : (
                               <a
                                 href={m.attachment.url}
@@ -964,14 +965,14 @@ export default function AdminSupportTicketsPage() {
               <div className="bexo-admin-elevated bexo-admin-border px-2.5 sm:px-3 py-1.5 sm:py-2 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 flex items-center gap-1.5 overflow-x-auto max-w-full text-[11px] shrink-0">
                 <span className="text-zinc-500 dark:text-zinc-400 font-semibold shrink-0">দ্রুত উত্তর:</span>
                 {adminQuickReplies.map((qr, i) => (
-                  <button
+                  <GlassButton
                     key={i}
                     type="button"
                     onClick={() => setReplyText(qr)}
                     className="bexo-admin-surface px-2.5 py-1 bg-white dark:bg-[#111113] hover:bg-blue-50 dark:hover:bg-blue-950/40 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-zinc-700 dark:text-zinc-300 hover:text-[#104b98] dark:hover:text-blue-400 truncate max-w-[220px] shrink-0 cursor-pointer font-medium transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     {qr}
-                  </button>
+                  </GlassButton>
                 ))}
               </div>
 
@@ -982,16 +983,16 @@ export default function AdminSupportTicketsPage() {
                     <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" strokeWidth={1.5} />
                     <span className="truncate">{actionError || attachmentError}</span>
                   </div>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       setActionError(null);
                       setAttachmentError(null);
                     }}
                     className="p-1 text-rose-500 hover:text-rose-700 dark:hover:text-rose-300 cursor-pointer shrink-0"
-                  >
+                   tint={0.5}>
                     <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  </button>
+                  </GlassButton>
                 </div>
               )}
 
@@ -1012,13 +1013,13 @@ export default function AdminSupportTicketsPage() {
                       {pendingAttachment.name}
                     </span>
                   </div>
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={handleRemovePendingAttachment}
                     className="p-1 rounded-[8px] text-zinc-500 hover:text-rose-600 cursor-pointer"
-                  >
+                   tint={0.5}>
                     <X className="w-4 h-4" strokeWidth={1.5} />
-                  </button>
+                  </GlassButton>
                 </div>
               )}
 
@@ -1052,14 +1053,14 @@ export default function AdminSupportTicketsPage() {
                   className="bexo-admin-input flex-1 min-w-0 h-10 px-3 sm:px-3.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#104b98]"
                 />
 
-                <button
+                <GlassButton
                   type="submit"
                   disabled={isSending || (!replyText.trim() && !pendingAttachment)}
                   className="bexo-admin-btn-primary h-10 px-3 sm:px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs sm:text-sm font-medium rounded-[10px] cursor-pointer disabled:opacity-50 flex items-center gap-1.5 shrink-0 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   <Send className="w-4 h-4" strokeWidth={1.5} />
                   <span>{isSending ? 'পাঠাচ্ছে...' : 'পাঠান'}</span>
-                </button>
+                </GlassButton>
               </form>
             </>
           ) : (

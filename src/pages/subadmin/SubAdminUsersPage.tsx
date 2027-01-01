@@ -20,6 +20,7 @@ import {
 import { supabase } from '../../lib/supabase';
 import { toBengaliNumber } from '../../data/categoryCatalog';
 import { normalizeUserRole } from '../../lib/authUtils';
+import { GlassButton } from '@/components/liquid-glass';
 
 const USER_SELECT_COLUMNS =
   'id, email, personal_name, business_name, mobile_number, whatsapp_number, district, address, avatar_url, role, account_status, profile_completed, referral_code, referred_by_code, created_at';
@@ -213,15 +214,15 @@ export default function SubAdminUsersPage() {
             </p>
           </div>
         </div>
-        <button
+        <GlassButton
           type="button"
           onClick={() => void fetchUsers()}
           disabled={loading}
           className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-medium flex items-center gap-2 cursor-pointer shrink-0 disabled:opacity-50"
-        >
+         material="tinted" tint={0.5}>
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#104b98]' : ''}`} strokeWidth={1.5} />
           <span>রিফ্রেশ তালিকা</span>
-        </button>
+        </GlassButton>
       </div>
 
       {loadError && (
@@ -336,17 +337,17 @@ export default function SubAdminUsersPage() {
               </div>
 
               <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     setSelectedUser(u);
                     setActiveTab('profile');
                   }}
                   className="w-full h-8 px-3 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-950/60 text-[#104b98] dark:text-blue-400 border border-blue-200/80 dark:border-blue-900/60 text-xs font-medium rounded-[8px] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   <UserIcon className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>বিস্তারিত দেখুন</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           ))}
@@ -361,23 +362,23 @@ export default function SubAdminUsersPage() {
           </span>
           {totalPages > 1 && (
             <div className="flex items-center gap-1.5">
-              <button
+              <GlassButton
                 disabled={page === 1}
                 onClick={() => setPage((p) => p - 1)}
                 className="h-8 px-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[8px] disabled:opacity-50 cursor-pointer"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 আগে
-              </button>
+              </GlassButton>
               <span className="px-2 font-mono tabular-nums text-zinc-600 dark:text-zinc-300">
                 {page} / {totalPages}
               </span>
-              <button
+              <GlassButton
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
                 className="h-8 px-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[8px] disabled:opacity-50 cursor-pointer"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 পরে
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>
@@ -406,13 +407,13 @@ export default function SubAdminUsersPage() {
                   <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">{selectedUser.email}</p>
                 </div>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setSelectedUser(null)}
                 className="p-2 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="grid grid-cols-3 gap-3 p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 shrink-0 text-xs">
@@ -447,7 +448,7 @@ export default function SubAdminUsersPage() {
               ].map((tab) => {
                 const Icon = tab.icon;
                 return (
-                  <button
+                  <GlassButton
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id as any)}
@@ -456,10 +457,10 @@ export default function SubAdminUsersPage() {
                         ? 'border-[#104b98] text-[#104b98] dark:text-blue-400'
                         : 'border-transparent text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
-                  >
+                   tint={0.5}>
                     <Icon className="w-4 h-4" strokeWidth={1.5} />
                     <span>{tab.label}</span>
-                  </button>
+                  </GlassButton>
                 );
               })}
             </div>

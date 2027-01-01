@@ -20,6 +20,7 @@ import {
   type SubAdminPermissionKey,
   type SubAdminPermissions,
 } from '../../../shared/subAdminPermissions';
+import { GlassButton } from '@/components/liquid-glass';
 
 const ADMIN_USER_SELECT =
   'id, email, personal_name, business_name, mobile_number, whatsapp_number, district, address, avatar_url, role, account_status, profile_completed, referral_code, referred_by_code, created_at';
@@ -675,14 +676,14 @@ export default function AdminUserManagement() {
             <Clock className="w-3.5 h-3.5 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
             <span>অ্যাক্টিভিটি ও লগইন</span>
           </Link>
-          <button
+          <GlassButton
             onClick={fetchUsers}
             disabled={loading}
             className="h-9 px-3.5 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ তালিকা</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -702,9 +703,9 @@ export default function AdminUserManagement() {
             )}
             <span>{roleFeedback.text}</span>
           </div>
-          <button onClick={() => setRoleFeedback(null)} className="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg cursor-pointer">
+          <GlassButton onClick={() => setRoleFeedback(null)} className="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg cursor-pointer" tint={0.5}>
             <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -714,9 +715,9 @@ export default function AdminUserManagement() {
             <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             <span>{statusError}</span>
           </div>
-          <button onClick={() => setStatusError(null)} className="p-1 hover:bg-rose-100 dark:hover:bg-rose-900/40 rounded-lg cursor-pointer">
+          <GlassButton onClick={() => setStatusError(null)} className="p-1 hover:bg-rose-100 dark:hover:bg-rose-900/40 rounded-lg cursor-pointer" tint={0.5}>
             <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -864,16 +865,16 @@ export default function AdminUserManagement() {
 
               {/* Action Buttons */}
               <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
-                <button
+                <GlassButton
                   onClick={() => {
                     setSelectedUser(u);
                     setUserDetailsTab('profile');
                   }}
                   className="flex-1 h-8 px-2.5 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold rounded-[8px] transition-colors text-center cursor-pointer flex items-center justify-center gap-1.5"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   <UserIcon className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>প্রোফাইল (360°)</span>
-                </button>
+                </GlassButton>
 
                 <Link
                   to={`/admin/send-email?userId=${encodeURIComponent(u.id)}&email=${encodeURIComponent(u.email || '')}&name=${encodeURIComponent(u.personal_name || u.business_name || '')}`}
@@ -887,21 +888,21 @@ export default function AdminUserManagement() {
                 {u.email?.toLowerCase().trim() !== ADMIN_PRIMARY_EMAIL && (
                   <>
                     {(!u.account_status || u.account_status === 'active') && (
-                      <button
+                      <GlassButton
                         onClick={() => handleUpdateStatus(u, 'banned')}
                         className="h-8 px-2.5 bg-white dark:bg-[#111113] hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 text-xs font-semibold rounded-[8px] transition-colors cursor-pointer shrink-0"
                         title="ইউজারকে সাময়িক বা স্থায়ীভাবে ব্যান করুন"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         ব্যান
-                      </button>
+                      </GlassButton>
                     )}
                     {u.account_status === 'banned' && (
-                      <button
+                      <GlassButton
                         onClick={() => handleUpdateStatus(u, 'active')}
                         className="h-8 px-2.5 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-400 text-xs font-semibold rounded-[8px] transition-colors cursor-pointer shrink-0"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         আনবান
-                      </button>
+                      </GlassButton>
                     )}
                   </>
                 )}
@@ -919,20 +920,20 @@ export default function AdminUserManagement() {
           </span>
           {pageSize !== 'all' && totalPages > 1 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
+              <GlassButton
                 disabled={page === 1}
                 onClick={() => setPage(1)}
                 className="h-8 px-2.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] disabled:opacity-50 text-xs font-medium cursor-pointer transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 প্রথম
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 disabled={page === 1}
                 onClick={() => setPage(page - 1)}
                 className="h-8 px-3 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] disabled:opacity-50 text-xs font-medium cursor-pointer transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 আগে
-              </button>
+              </GlassButton>
               {Array.from({ length: totalPages }, (_, i) => i + 1)
                 .filter(p => p === 1 || p === totalPages || Math.abs(p - page) <= 1)
                 .reduce<(number | 'ellipsis')[]>((acc, p, idx, arr) => {
@@ -944,7 +945,7 @@ export default function AdminUserManagement() {
                   item === 'ellipsis' ? (
                     <span key={`el-${idx}`} className="px-1.5 text-zinc-400">...</span>
                   ) : (
-                    <button
+                    <GlassButton
                       key={item}
                       onClick={() => setPage(item)}
                       className={`h-8 min-w-[32px] px-2 rounded-[8px] text-xs font-mono font-semibold cursor-pointer transition-colors border ${
@@ -952,25 +953,25 @@ export default function AdminUserManagement() {
                           ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-white'
                           : 'bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
                       }`}
-                    >
+                     size="sm" material="tinted" tint={0.5}>
                       {item}
-                    </button>
+                    </GlassButton>
                   )
                 )}
-              <button
+              <GlassButton
                 disabled={page >= totalPages}
                 onClick={() => setPage(page + 1)}
                 className="h-8 px-3 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] disabled:opacity-50 text-xs font-medium cursor-pointer transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 পরে
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 disabled={page >= totalPages}
                 onClick={() => setPage(totalPages)}
                 className="h-8 px-2.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] disabled:opacity-50 text-xs font-medium cursor-pointer transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 শেষ
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>
@@ -1008,12 +1009,12 @@ export default function AdminUserManagement() {
                 </div>
               </div>
 
-              <button
+              <GlassButton
                 onClick={() => setSelectedUser(null)}
                 className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-[10px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             {/* Quick Wallet & Key Metrics Bar */}
@@ -1027,24 +1028,24 @@ export default function AdminUserManagement() {
                   ৳{toBengaliNumber(userLiveBalance)}
                 </div>
                 <div className="mt-2 flex gap-1.5">
-                  <button
+                  <GlassButton
                     onClick={() => {
                       setBalanceActionType('credit');
                       setIsBalanceModalOpen(true);
                     }}
                     className="flex-1 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[10px] font-medium text-center cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     + ব্যালেন্স যোগ
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     onClick={() => {
                       setBalanceActionType('debit');
                       setIsBalanceModalOpen(true);
                     }}
                     className="flex-1 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[10px] font-medium text-center cursor-pointer transition-colors"
-                  >
+                   material="tinted" tint={0.5}>
                     - কর্তন
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -1086,53 +1087,53 @@ export default function AdminUserManagement() {
 
             {/* Navigation Tabs */}
             <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 px-4 sm:px-6 bg-white dark:bg-[#111113] shrink-0 overflow-x-auto text-xs">
-              <button
+              <GlassButton
                 onClick={() => setUserDetailsTab('profile')}
                 className={`py-3 px-3 font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   userDetailsTab === 'profile'
                     ? 'border-[#c2410c] text-[#c2410c] dark:border-orange-400 dark:text-orange-400'
                     : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
-              >
+               tint={0.5}>
                 <UserIcon className="w-4 h-4" strokeWidth={1.5} />
                 <span>মৌলিক প্রোফাইল</span>
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 onClick={() => setUserDetailsTab('orders')}
                 className={`py-3 px-3 font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap tabular-nums ${
                   userDetailsTab === 'orders'
                     ? 'border-[#c2410c] text-[#c2410c] dark:border-orange-400 dark:text-orange-400'
                     : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
-              >
+               tint={0.5}>
                 <ListOrdered className="w-4 h-4" strokeWidth={1.5} />
                 <span>অর্ডার হিস্ট্রি ({userOrders.length})</span>
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 onClick={() => setUserDetailsTab('transactions')}
                 className={`py-3 px-3 font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap tabular-nums ${
                   userDetailsTab === 'transactions'
                     ? 'border-[#c2410c] text-[#c2410c] dark:border-orange-400 dark:text-orange-400'
                     : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
-              >
+               tint={0.5}>
                 <Wallet className="w-4 h-4" strokeWidth={1.5} />
                 <span>লেনদেন লেজার ({userTransactions.length})</span>
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 onClick={() => setUserDetailsTab('referrals')}
                 className={`py-3 px-3 font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap tabular-nums ${
                   userDetailsTab === 'referrals'
                     ? 'border-[#c2410c] text-[#c2410c] dark:border-orange-400 dark:text-orange-400'
                     : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
-              >
+               tint={0.5}>
                 <Users className="w-4 h-4" strokeWidth={1.5} />
                 <span>রেফারেল নেটওয়ার্ক ({userReferrals.length})</span>
-              </button>
+              </GlassButton>
             </div>
 
             {/* Tab Body Content */}
@@ -1171,7 +1172,7 @@ export default function AdminUserManagement() {
                             </p>
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <button
+                            <GlassButton
                               type="button"
                               disabled={roleActionLoading || normalizeUserRole(selectedUser.role) === 'reseller'}
                               onClick={() => requestRoleChange(selectedUser, 'reseller')}
@@ -1180,10 +1181,10 @@ export default function AdminUserManagement() {
                                   ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-white'
                                   : 'bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                               }`}
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               Reseller
-                            </button>
-                            <button
+                            </GlassButton>
+                            <GlassButton
                               type="button"
                               disabled={roleActionLoading || normalizeUserRole(selectedUser.role) === 'sub_admin'}
                               onClick={() => requestRoleChange(selectedUser, 'sub_admin')}
@@ -1192,9 +1193,9 @@ export default function AdminUserManagement() {
                                   ? 'bg-violet-600 text-white border-violet-600'
                                   : 'bg-white dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-violet-50 dark:hover:bg-violet-950/30'
                               }`}
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               Sub Admin
-                            </button>
+                            </GlassButton>
                           </div>
                         </div>
                       )}
@@ -1211,14 +1212,14 @@ export default function AdminUserManagement() {
                                 প্রতিটি অনুমতি সার্ভারে যাচাই করা হয়। বাল্ক ইমপোর্ট ও ডিলিট ডিফল্টভাবে বন্ধ থাকে।
                               </p>
                             </div>
-                            <button
+                            <GlassButton
                               type="button"
                               disabled={subAdminPermsSaving || subAdminPermsLoading}
                               onClick={() => void handleSaveSubAdminPerms()}
                               className="h-8 px-3.5 rounded-[8px] bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
-                            >
+                             size="sm" material="tinted" tint={0.5}>
                               {subAdminPermsSaving ? 'সংরক্ষণ হচ্ছে...' : 'অনুমতি সেভ করুন'}
-                            </button>
+                            </GlassButton>
                           </div>
 
                           {subAdminPermsFeedback && (
@@ -1397,12 +1398,12 @@ export default function AdminUserManagement() {
                           <span className="text-zinc-600 dark:text-zinc-400 text-xs">ইউজারের নিজস্ব রেফারেল কোড:</span>
                           <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 text-sm ml-2">{selectedUser.referral_code || 'N/A'}</span>
                         </div>
-                        <button
+                        <GlassButton
                           onClick={() => handleCopy(selectedUser.referral_code || '', 'ref-code')}
                           className="h-7 px-2.5 bg-white dark:bg-[#111113] border border-emerald-200 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-400 rounded-lg text-xs font-medium cursor-pointer"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           {copiedId === 'ref-code' ? 'কপি হয়েছে' : 'কপি করুন'}
-                        </button>
+                        </GlassButton>
                       </div>
 
                       {userReferrals.length === 0 ? (
@@ -1452,12 +1453,12 @@ export default function AdminUserManagement() {
                   {balanceActionType === 'credit' ? 'ব্যালেন্স যোগ করুন (Credit)' : 'ব্যালেন্স কর্তন করুন (Debit)'}
                 </span>
               </h3>
-              <button
+              <GlassButton
                 onClick={() => setIsBalanceModalOpen(false)}
                 className="p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <form onSubmit={handleExecuteBalanceAdjustment} className="space-y-4">
@@ -1506,14 +1507,14 @@ export default function AdminUserManagement() {
               )}
 
               <div className="pt-2 flex gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setIsBalanceModalOpen(false)}
                   className="flex-1 h-9 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-medium rounded-[10px] transition-colors cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={adjustingBalance}
                   className={`flex-1 h-9 text-white text-xs font-medium rounded-[10px] transition-colors cursor-pointer disabled:opacity-50 ${
@@ -1521,9 +1522,9 @@ export default function AdminUserManagement() {
                       ? 'bg-emerald-600 hover:bg-emerald-700'
                       : 'bg-rose-600 hover:bg-rose-700'
                   }`}
-                >
+                 material="tinted" tint={0.5}>
                   {adjustingBalance ? 'আপডেট হচ্ছে...' : balanceActionType === 'credit' ? 'টাকা যোগ করুন' : 'টাকা কর্তন করুন'}
-                </button>
+                </GlassButton>
               </div>
             </form>
           </div>
@@ -1548,22 +1549,22 @@ export default function AdminUserManagement() {
               <p className="text-zinc-500 dark:text-zinc-400 mt-0.5">{banConfirmUser.email || banConfirmUser.mobile_number}</p>
             </div>
             <div className="flex gap-2 pt-1">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setBanConfirmUser(null)}
                 disabled={actionLoading}
                 className="flex-1 h-9 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-medium rounded-[10px] cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 বাতিল
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={() => executeStatusUpdate(banConfirmUser.id, 'banned')}
                 disabled={actionLoading}
                 className="flex-1 h-9 bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium rounded-[10px] cursor-pointer disabled:opacity-50"
-              >
+               material="tinted" tint={0.5}>
                 {actionLoading ? 'প্রসেস হচ্ছে...' : 'হ্যাঁ, ব্যান করুন'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>
@@ -1602,15 +1603,15 @@ export default function AdminUserManagement() {
               </p>
             </div>
             <div className="flex gap-2 pt-1">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setRoleConfirmState(null)}
                 disabled={roleActionLoading}
                 className="flex-1 h-9 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-medium rounded-[10px] cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 বাতিল
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={executeRoleChange}
                 disabled={roleActionLoading}
@@ -1619,9 +1620,9 @@ export default function AdminUserManagement() {
                     ? 'bg-violet-600 hover:bg-violet-700'
                     : 'bg-emerald-600 hover:bg-emerald-700'
                 }`}
-              >
+               material="tinted" tint={0.5}>
                 {roleActionLoading ? 'আপডেট হচ্ছে...' : 'হ্যাঁ, পরিবর্তন করুন'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

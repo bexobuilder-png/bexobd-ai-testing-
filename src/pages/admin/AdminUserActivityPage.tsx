@@ -22,6 +22,7 @@ import {
   formatRelativeDhakaTime,
   type ActivityEventType,
 } from '../../lib/activityLogService';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface UserActivityRow {
   id: string;
@@ -267,15 +268,15 @@ export default function AdminUserActivityPage() {
             <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>ইউজার ৩৬০°</span>
           </Link>
-          <button
+          <GlassButton
             type="button"
             onClick={() => void fetchActivityList()}
             disabled={loading}
             className="h-9 px-3.5 bg-orange-50 dark:bg-orange-950/40 hover:bg-orange-100/80 dark:hover:bg-orange-950/60 text-[#c2410c] dark:text-orange-400 border border-orange-200/80 dark:border-orange-900/60 rounded-[10px] text-xs font-medium transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -299,13 +300,13 @@ export default function AdminUserActivityPage() {
             <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             <span>{errorMsg}</span>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => void fetchActivityList()}
             className="px-2.5 py-1 rounded-[8px] bg-white dark:bg-zinc-900 border border-rose-200 dark:border-rose-800 text-xs font-semibold cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             আবার চেষ্টা করুন
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -484,12 +485,12 @@ export default function AdminUserActivityPage() {
           {/* Mobile Cards */}
           <div className="grid grid-cols-1 gap-3 md:hidden">
             {rows.map((row) => (
-              <button
+              <GlassButton
                 key={row.id}
                 type="button"
                 onClick={() => handleOpenTimeline(row)}
                 className="w-full text-left p-4 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl space-y-3 cursor-pointer hover:border-[#c2410c]/50 transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h4 className="font-semibold text-sm text-zinc-900 dark:text-zinc-100 truncate">
@@ -514,7 +515,7 @@ export default function AdminUserActivityPage() {
                     <RelativeTimeBadge iso={row.last_active_at} />
                   </div>
                 </div>
-              </button>
+              </GlassButton>
             ))}
           </div>
         </>
@@ -527,24 +528,24 @@ export default function AdminUserActivityPage() {
             মোট {toBengaliNumber(totalCount)} জন ইউজারের মধ্যে {toBengaliNumber((page - 1) * PAGE_SIZE + 1)}–{toBengaliNumber(Math.min(page * PAGE_SIZE, totalCount))} দেখাচ্ছে (পৃষ্ঠা {toBengaliNumber(page)} / {toBengaliNumber(totalPages)})
           </span>
           <div className="flex items-center gap-2">
-            <button
+            <GlassButton
               type="button"
               disabled={page <= 1 || loading}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               className="h-8 px-3 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] disabled:opacity-50 text-xs font-medium cursor-pointer transition-colors flex items-center gap-1"
-            >
+             size="sm" material="tinted" tint={0.5}>
               <ChevronLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
               আগে
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               disabled={page >= totalPages || loading}
               onClick={() => setPage((p) => p + 1)}
               className="h-8 px-3 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[8px] disabled:opacity-50 text-xs font-medium cursor-pointer transition-colors flex items-center gap-1"
-            >
+             size="sm" material="tinted" tint={0.5}>
               পরে
               <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -568,14 +569,14 @@ export default function AdminUserActivityPage() {
                 </p>
               </div>
 
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setActiveUser(null)}
                 className="p-2 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 cursor-pointer"
                 aria-label="বন্ধ করুন"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-2.5 text-xs">
@@ -633,7 +634,7 @@ export default function AdminUserActivityPage() {
                   পৃষ্ঠা {toBengaliNumber(timelinePage)} / {toBengaliNumber(timelineTotalPages)}
                 </span>
                 <div className="flex items-center gap-2">
-                  <button
+                  <GlassButton
                     type="button"
                     disabled={timelinePage <= 1 || timelineLoading}
                     onClick={() => {
@@ -642,10 +643,10 @@ export default function AdminUserActivityPage() {
                       void fetchUserTimeline(activeUser, next);
                     }}
                     className="h-8 px-3 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[8px] disabled:opacity-50 cursor-pointer"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     আগে
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     disabled={timelinePage >= timelineTotalPages || timelineLoading}
                     onClick={() => {
@@ -654,9 +655,9 @@ export default function AdminUserActivityPage() {
                       void fetchUserTimeline(activeUser, next);
                     }}
                     className="h-8 px-3 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[8px] disabled:opacity-50 cursor-pointer"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     পরে
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             )}

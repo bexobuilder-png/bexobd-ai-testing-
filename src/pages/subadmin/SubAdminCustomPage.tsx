@@ -1,6 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { Wrench, Plus, Trash2, CheckCircle2, Circle, StickyNote } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface CustomNote {
   id: string;
@@ -84,13 +85,13 @@ export default function SubAdminCustomPage() {
           placeholder="নতুন কাজের নোট বা চেকলিস্ট আইটেম লিখুন..."
           className="flex-1 h-10 px-3.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#104b98]"
         />
-        <button
+        <GlassButton
           type="submit"
           className="h-10 px-4 bg-[#104b98] hover:bg-[#0d3d7d] text-white rounded-[10px] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
-        >
+         material="tinted" tint={0.5}>
           <Plus className="w-4 h-4" strokeWidth={1.5} />
           <span>যোগ করুন</span>
-        </button>
+        </GlassButton>
       </form>
 
       <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl divide-y divide-zinc-100 dark:divide-zinc-800">
@@ -102,11 +103,11 @@ export default function SubAdminCustomPage() {
         ) : (
           notes.map((note) => (
             <div key={note.id} className="p-4 flex items-start justify-between gap-3">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => toggleNote(note.id)}
                 className="flex items-start gap-2.5 text-left flex-1 min-w-0 cursor-pointer"
-              >
+               tint={0.5}>
                 {note.done ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" strokeWidth={1.5} />
                 ) : (
@@ -124,15 +125,15 @@ export default function SubAdminCustomPage() {
                     {new Date(note.createdAt).toLocaleString('bn-BD')}
                   </span>
                 </div>
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={() => deleteNote(note.id)}
                 className="p-1.5 text-zinc-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-[8px] cursor-pointer shrink-0"
                 aria-label="Delete note"
-              >
+               tint={0.5}>
                 <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
           ))
         )}

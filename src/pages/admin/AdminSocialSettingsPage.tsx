@@ -35,6 +35,7 @@ import {
   DEFAULT_REGISTRATION_SUPPORT_MESSAGE,
   buildRegistrationWhatsappSupportUrl
 } from '../../lib/siteSettingsService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminSocialSettingsPage() {
   const [settings, setSettings] = useState<SiteSocialSettings>(DEFAULT_SITE_SETTINGS);
@@ -140,15 +141,15 @@ export default function AdminSocialSettingsPage() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           type="button"
           onClick={handleSubmit}
           disabled={saving}
           className="h-9 flex items-center gap-2 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs transition-colors cursor-pointer disabled:opacity-50 self-start sm:self-auto whitespace-nowrap shrink-0"
-        >
+         material="tinted" tint={0.5}>
           <Save className="w-4 h-4" strokeWidth={1.5} />
           <span>{saving ? 'সংরক্ষণ হচ্ছে...' : 'সেভ করুন'}</span>
-        </button>
+        </GlassButton>
       </div>
 
       {loading ? (
@@ -650,7 +651,7 @@ export default function AdminSocialSettingsPage() {
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 tabular-nums">ভেরিফাইড রিসেলার রিভিউ ({(settings.verified_reviews || []).length})</span>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() =>
                     setSettings({
@@ -662,10 +663,10 @@ export default function AdminSocialSettingsPage() {
                     })
                   }
                   className="inline-flex items-center gap-1 px-3 h-8 rounded-[8px] bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900/60 text-[#c2410c] dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-950/50 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>রিভিউ যোগ করুন</span>
-                </button>
+                </GlassButton>
               </div>
 
               {(settings.verified_reviews || []).map((rev, idx) => (
@@ -704,7 +705,7 @@ export default function AdminSocialSettingsPage() {
                       placeholder="তারিখ (যেমন: ১৫ নভেম্বর ২০২৬)"
                       className="flex-1 h-9 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[8px] px-3 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#c2410c]"
                     />
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => {
                         const next = (settings.verified_reviews || []).filter((_, i) => i !== idx);
@@ -712,9 +713,9 @@ export default function AdminSocialSettingsPage() {
                       }}
                       className="w-9 h-9 flex items-center justify-center text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-[8px] cursor-pointer transition-colors shrink-0"
                       aria-label="রিভিউ মুছুন"
-                    >
+                     tint={0.5}>
                       <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                   <textarea
                     rows={2}
@@ -738,7 +739,7 @@ export default function AdminSocialSettingsPage() {
                   <ReceiptText className="w-4 h-4 text-[#104b98] dark:text-blue-400" strokeWidth={1.5} />
                   <span>পেআউট প্রুফ স্ক্রিনশট ({(settings.payout_proofs || []).length})</span>
                 </span>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() =>
                     setSettings({
@@ -750,10 +751,10 @@ export default function AdminSocialSettingsPage() {
                     })
                   }
                   className="inline-flex items-center gap-1 px-3 h-8 rounded-[8px] bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 text-[#104b98] dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-950/50 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>পেআউট প্রুফ যোগ করুন</span>
-                </button>
+                </GlassButton>
               </div>
 
               {(settings.payout_proofs || []).map((proof, idx) => (
@@ -781,7 +782,7 @@ export default function AdminSocialSettingsPage() {
                       placeholder="তারিখ ও মাধ্যম (ঐচ্ছিক)"
                       className="flex-1 h-9 bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-[8px] px-3 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#c2410c]"
                     />
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => {
                         const next = (settings.payout_proofs || []).filter((_, i) => i !== idx);
@@ -789,9 +790,9 @@ export default function AdminSocialSettingsPage() {
                       }}
                       className="w-9 h-9 flex items-center justify-center text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-[8px] cursor-pointer transition-colors shrink-0"
                       aria-label="প্রুফ মুছুন"
-                    >
+                     tint={0.5}>
                       <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   </div>
                   <input
                     type="url"
@@ -883,25 +884,25 @@ export default function AdminSocialSettingsPage() {
                 শুধুমাত্র অবাস্তব টেস্ট অর্ডার ও টেস্ট টিকেট মুছে ফেলবে — কোনো প্রকৃত কাস্টমার অর্ডার বা হিসাব মুছে যাবে না।
               </p>
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={() => setShowDemoCleanupConfirm(true)}
               className="px-4 h-9 rounded-[10px] bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 text-xs font-semibold cursor-pointer shrink-0 self-start sm:self-auto whitespace-nowrap transition-colors"
-            >
+             material="tinted" tint={0.5}>
               ডেমো ডেটা পরিষ্কার করুন
-            </button>
+            </GlassButton>
           </div>
 
           {/* Submit Button */}
           <div className="flex justify-end gap-3 pt-2">
-            <button
+            <GlassButton
               type="submit"
               disabled={saving}
               className="flex items-center gap-2 px-7 h-10 bg-[#c2410c] hover:bg-[#9a3412] text-white font-semibold rounded-[10px] text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
-            >
+             material="tinted" tint={0.5}>
               <Save className="w-4 h-4" strokeWidth={1.5} />
               <span>{saving ? 'সংরক্ষণ হচ্ছে...' : 'সেটিংস সেভ করুন'}</span>
-            </button>
+            </GlassButton>
           </div>
 
         </form>
@@ -919,22 +920,22 @@ export default function AdminSocialSettingsPage() {
                 এটি টেস্ট নম্বর বা টেস্ট চিহ্নযুক্ত ডেমো অর্ডার ও গারবেজ টেস্ট সাপোর্ট টিকেট ডাটাবেজ থেকে অপসারণ করবে। প্রকৃত সব অর্ডার সম্পূর্ণ নিরাপদ থাকবে।
               </p>
               <div className="flex items-center justify-end gap-2.5 pt-1">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowDemoCleanupConfirm(false)}
                   disabled={cleaningDemo}
                   className="px-4 h-9 rounded-[10px] bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold cursor-pointer transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
                   onClick={handleCleanupDemoData}
                   disabled={cleaningDemo}
                   className="px-4 h-9 rounded-[10px] bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-                >
+                 material="tinted" tint={0.5}>
                   {cleaningDemo ? 'পরিষ্কার হচ্ছে...' : 'নিশ্চিত করুন ও পরিষ্কার করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

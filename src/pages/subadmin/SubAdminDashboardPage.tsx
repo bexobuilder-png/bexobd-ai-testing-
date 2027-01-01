@@ -28,6 +28,7 @@ import {
   CorbelMiniBars,
   CorbelMiniRing,
 } from '../../components/ui/corbel-primitives';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface OverviewStats {
   totalProducts: number | null;
@@ -216,15 +217,15 @@ export default function SubAdminDashboardPage() {
               </p>
             </div>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => void fetchOverview()}
             disabled={loading}
             className="cb-btn cb-btn-ink shrink-0"
-          >
+           tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} strokeWidth={1.8} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
         </motion.div>
 
         {notice && (

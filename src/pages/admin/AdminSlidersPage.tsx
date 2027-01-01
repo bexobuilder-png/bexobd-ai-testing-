@@ -13,6 +13,7 @@ import {
   saveSiteAnnouncement, 
   DEFAULT_ANNOUNCEMENT_CONFIG
 } from '../../lib/siteAnnouncementService';
+import { GlassButton } from '@/components/liquid-glass';
 
 export default function AdminSlidersPage() {
   const [sliders, setSliders] = useState<SliderItem[]>([]);
@@ -308,22 +309,22 @@ export default function AdminSlidersPage() {
             <PanelTop className="w-3.5 h-3.5 text-orange-400" strokeWidth={1.5} />
             <span>এন্ট্রি পপআপ কন্ট্রোল</span>
           </Link>
-          <button
+          <GlassButton
             type="button"
             onClick={() => void loadData(true)}
             disabled={loading}
             className="h-9 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             onClick={openAddModal}
             className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
-          >
+           material="tinted" tint={0.5}>
             <Plus className="w-4 h-4" strokeWidth={1.5} />
             <span>নতুন স্লাইডার</span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -341,7 +342,7 @@ export default function AdminSlidersPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <GlassButton
               type="button"
               onClick={() => setAnnouncementIsActive(!announcementIsActive)}
               className={`h-8 px-3 rounded-[8px] text-xs font-semibold border flex items-center gap-1.5 cursor-pointer transition-colors ${
@@ -349,7 +350,7 @@ export default function AdminSlidersPage() {
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/50'
                   : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
               }`}
-            >
+             size="sm" material="tinted" tint={0.5}>
               {announcementIsActive ? (
                 <>
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
@@ -361,7 +362,7 @@ export default function AdminSlidersPage() {
                   <span>বন্ধ (Inactive)</span>
                 </>
               )}
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -371,13 +372,13 @@ export default function AdminSlidersPage() {
               <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                 নোটিশ মেসেজ টেক্সট (SMS / Announcement Text) *
               </label>
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleSetDefaultMessage}
                 className="text-[11px] font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer"
-              >
+               tint={0.5}>
                 ডিফল্ট এসএমএস সেট করুন
-              </button>
+              </GlassButton>
             </div>
             <textarea
               required
@@ -414,7 +415,7 @@ export default function AdminSlidersPage() {
                   { label: 'সাধারণ (38s)', val: 38 },
                   { label: 'দ্রুত (25s)', val: 25 }
                 ].map((preset) => (
-                  <button
+                  <GlassButton
                     key={preset.val}
                     type="button"
                     onClick={() => setAnnouncementSpeed(String(preset.val))}
@@ -423,9 +424,9 @@ export default function AdminSlidersPage() {
                         ? 'bg-[#c2410c] text-white border-[#c2410c]'
                         : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     {preset.label}
-                  </button>
+                  </GlassButton>
                 ))}
               </div>
             </div>
@@ -447,14 +448,14 @@ export default function AdminSlidersPage() {
 
             {/* Submit Action */}
             <div className="flex items-end justify-end">
-              <button
+              <GlassButton
                 type="submit"
                 disabled={savingAnnouncement}
                 className="w-full sm:w-auto h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
-              >
+               material="tinted" tint={0.5}>
                 <Save className="w-4 h-4" strokeWidth={1.5} />
                 <span>{savingAnnouncement ? 'সেভ হচ্ছে...' : 'সেভ ও আপডেট করুন'}</span>
-              </button>
+              </GlassButton>
             </div>
           </div>
 
@@ -502,13 +503,13 @@ export default function AdminSlidersPage() {
               <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm">কোনো স্লাইডার ব্যানার নেই</h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">হোমপেজে প্রদর্শনের জন্য নতুন স্লাইডার ব্যানার যুক্ত করুন</p>
             </div>
-            <button
+            <GlassButton
               onClick={openAddModal}
               className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors"
-            >
+             material="tinted" tint={0.5}>
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               <span>নতুন স্লাইডার যুক্ত করুন</span>
-            </button>
+            </GlassButton>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -534,16 +535,16 @@ export default function AdminSlidersPage() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2 right-2">
-                      <button
+                      <GlassButton
                         onClick={() => handleToggleActive(item.id, item.is_active)}
                         className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border cursor-pointer ${
                           item.is_active
                             ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60'
                             : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
                         }`}
-                      >
+                       material="tinted" tint={0.5}>
                         {item.is_active ? 'Active' : 'Inactive'}
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
 
@@ -554,18 +555,18 @@ export default function AdminSlidersPage() {
                 </div>
 
                 <div className="flex items-center justify-end gap-1.5 pt-2.5 border-t border-zinc-100 dark:border-zinc-800">
-                  <button
+                  <GlassButton
                     onClick={() => openEditModal(item)}
                     className="h-8 px-3 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     এডিট
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     onClick={() => handleDeleteSlider(item.id)}
                     className="h-8 px-3 bg-white dark:bg-zinc-950 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     ডিলিট
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             ))}
@@ -586,9 +587,9 @@ export default function AdminSlidersPage() {
           <div className="bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 rounded-xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-sm">
             <div className="px-5 py-4 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0">
               <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100">{editingId ? 'স্লাইডার এডিট' : 'নতুন স্লাইডার'}</h3>
-              <button type="button" onClick={() => setIsModalOpen(false)} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer">
+              <GlassButton type="button" onClick={() => setIsModalOpen(false)} className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 cursor-pointer" tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <form onSubmit={handleSaveSlider} className="p-5 space-y-3.5 text-xs overflow-y-auto">
@@ -610,15 +611,15 @@ export default function AdminSlidersPage() {
                     onChange={handleFileUpload}
                     className="hidden"
                   />
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={uploadingImage}
                     className="h-9 px-3 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] font-semibold flex items-center gap-1.5 shrink-0 disabled:opacity-50 cursor-pointer whitespace-nowrap"
-                  >
+                   material="tinted" tint={0.5}>
                     <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>{uploadingImage ? 'আপলোড হচ্ছে...' : 'আপলোড'}</span>
-                  </button>
+                  </GlassButton>
                 </div>
                 {formImageUrl && (
                   <div className="mt-2 rounded-[10px] overflow-hidden border border-zinc-200 dark:border-zinc-800 h-24 bg-zinc-50 dark:bg-zinc-900">
@@ -686,12 +687,12 @@ export default function AdminSlidersPage() {
               </label>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="h-9 px-4 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] font-semibold cursor-pointer">
+                <GlassButton type="button" onClick={() => setIsModalOpen(false)} className="h-9 px-4 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] font-semibold cursor-pointer" material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button type="submit" disabled={saving || uploadingImage} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold disabled:opacity-50 cursor-pointer transition-colors">
+                </GlassButton>
+                <GlassButton type="submit" disabled={saving || uploadingImage} className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] font-semibold disabled:opacity-50 cursor-pointer transition-colors" material="tinted" tint={0.5}>
                   {saving ? 'সংরক্ষণ হচ্ছে...' : 'সেভ করুন'}
-                </button>
+                </GlassButton>
               </div>
             </form>
           </div>
@@ -719,22 +720,22 @@ export default function AdminSlidersPage() {
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">আপনি কি নিশ্চিত যে এই স্লাইডার ব্যানারটি মুছে ফেলতে চান?</p>
             </div>
             <div className="px-5 py-3 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 flex justify-end gap-2">
-              <button
+              <GlassButton
                 type="button"
                 disabled={deletingSlider}
                 onClick={() => setDeleteSliderId(null)}
                 className="h-9 px-4 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50"
-              >
+               material="tinted" tint={0.5}>
                 বাতিল
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 disabled={deletingSlider}
                 onClick={confirmDeleteSlider}
                 className="h-9 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50"
-              >
+               material="tinted" tint={0.5}>
                 {deletingSlider ? 'মুছে ফেলা হচ্ছে...' : 'মুছে ফেলুন'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

@@ -13,6 +13,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import { GlassButton } from '@/components/liquid-glass';
 
 interface SubAdminOrderRow {
   id: string;
@@ -153,12 +154,12 @@ export default function SubAdminOrdersPage() {
             </option>
           ))}
         </select>
-        <button
+        <GlassButton
           type="submit"
           className="h-10 px-4 bg-[#104b98] hover:bg-[#0d3d7d] text-white rounded-[10px] text-xs font-semibold cursor-pointer shrink-0"
-        >
+         material="tinted" tint={0.5}>
           খুঁজুন
-        </button>
+        </GlassButton>
       </form>
 
       {errorMsg && (
@@ -227,14 +228,14 @@ export default function SubAdminOrdersPage() {
                         : '-'}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setSelectedOrder(order)}
                         className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[8px] border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-[11px] font-semibold cursor-pointer"
-                      >
+                       tint={0.5}>
                         <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />
                         <span>দেখুন</span>
-                      </button>
+                      </GlassButton>
                     </td>
                   </tr>
                 ))}
@@ -249,24 +250,24 @@ export default function SubAdminOrdersPage() {
             মোট {totalCount.toLocaleString('bn-BD')} টি অর্ডার · পৃষ্ঠা {page}/{totalPages}
           </span>
           <div className="flex items-center gap-1.5">
-            <button
+            <GlassButton
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               className="p-1.5 rounded-[8px] border border-zinc-200 dark:border-zinc-700 disabled:opacity-40 cursor-pointer"
               aria-label="Previous page"
-            >
+             tint={0.5}>
               <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               className="p-1.5 rounded-[8px] border border-zinc-200 dark:border-zinc-700 disabled:opacity-40 cursor-pointer"
               aria-label="Next page"
-            >
+             tint={0.5}>
               <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>
@@ -284,14 +285,14 @@ export default function SubAdminOrdersPage() {
                   {selectedOrder.order_number || selectedOrder.id}
                 </p>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setSelectedOrder(null)}
                 className="p-1.5 rounded-[8px] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 cursor-pointer"
                 aria-label="Close"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="space-y-2.5 text-xs">

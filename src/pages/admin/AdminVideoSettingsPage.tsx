@@ -32,6 +32,7 @@ import {
 } from '../../lib/learningVideoService';
 import { supabase } from '../../lib/supabase';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 // Helper to extract embed url from standard youtube url
 const getEmbedUrl = (url: string) => {
@@ -299,7 +300,7 @@ export default function AdminVideoSettingsPage() {
 
       {/* Modern Tab Bar */}
       <div className="flex flex-wrap gap-1.5 p-1.5 bg-zinc-100 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-semibold">
-        <button
+        <GlassButton
           type="button"
           onClick={() => setActiveTab('homepage')}
           className={`h-8 px-3.5 rounded-[8px] transition-colors cursor-pointer flex items-center gap-2 ${
@@ -307,12 +308,12 @@ export default function AdminVideoSettingsPage() {
               ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-800'
               : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
           }`}
-        >
+         size="sm" material="tinted" tint={0.5}>
           <Youtube className="w-3.5 h-3.5 text-[#c2410c]" strokeWidth={1.5} />
           <span>১. হোম পেজ ভিডিও (আমাদের সম্পর্কে)</span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => setActiveTab('learning')}
           className={`h-8 px-3.5 rounded-[8px] transition-colors cursor-pointer flex items-center gap-2 ${
@@ -320,12 +321,12 @@ export default function AdminVideoSettingsPage() {
               ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-800'
               : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
           }`}
-        >
+         size="sm" material="tinted" tint={0.5}>
           <PlayCircle className="w-3.5 h-3.5 text-[#104b98] dark:text-blue-400" strokeWidth={1.5} />
           <span className="tabular-nums">২. লার্নিং ভিডিও সমূহ ({toBengaliNumber(learningVideos.length)})</span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => setActiveTab('courses')}
           className={`h-8 px-3.5 rounded-[8px] transition-colors cursor-pointer flex items-center gap-2 ${
@@ -333,12 +334,12 @@ export default function AdminVideoSettingsPage() {
               ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-800'
               : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
           }`}
-        >
+         size="sm" material="tinted" tint={0.5}>
           <GraduationCap className="w-3.5 h-3.5 text-[#c2410c]" strokeWidth={1.5} />
           <span>৩. কোর্স সেটিংস ও রিকোয়েস্ট</span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => setActiveTab('social')}
           className={`h-8 px-3.5 rounded-[8px] transition-colors cursor-pointer flex items-center gap-2 ${
@@ -346,10 +347,10 @@ export default function AdminVideoSettingsPage() {
               ? 'bg-white dark:bg-[#111113] text-[#c2410c] dark:text-orange-400 border border-zinc-200 dark:border-zinc-800'
               : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
           }`}
-        >
+         size="sm" material="tinted" tint={0.5}>
           <Share2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={1.5} />
           <span>৪. সোশ্যাল ও সাপোর্ট হেল্পলাইন</span>
-        </button>
+        </GlassButton>
       </div>
 
       {loading ? (
@@ -425,14 +426,14 @@ export default function AdminVideoSettingsPage() {
                 )}
 
                 <div className="pt-1">
-                  <button
+                  <GlassButton
                     type="submit"
                     disabled={savingHomepageVideo}
                     className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
+                   material="tinted" tint={0.5}>
                     {savingHomepageVideo ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} /> : <Save className="w-4 h-4" strokeWidth={1.5} />}
                     <span>{savingHomepageVideo ? 'সংরক্ষণ হচ্ছে...' : 'হোম পেজ ভিডিও সেভ করুন'}</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </form>
             </div>
@@ -483,14 +484,14 @@ export default function AdminVideoSettingsPage() {
                   </div>
 
                   <div className="md:col-span-2 flex items-end">
-                    <button
+                    <GlassButton
                       type="submit"
                       disabled={addingLearningVideo}
                       className="w-full h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
-                    >
+                     material="tinted" tint={0.5}>
                       {addingLearningVideo ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} /> : <Plus className="w-4 h-4" strokeWidth={1.5} />}
                       <span>যোগ করুন</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </form>
               </div>
@@ -524,14 +525,14 @@ export default function AdminVideoSettingsPage() {
                               {new Date(vid.created_at).toLocaleDateString('bn-BD')}
                             </span>
                           </div>
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => setDeleteVideoTarget(vid)}
                             className="h-7 w-7 flex items-center justify-center text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-[8px] transition-colors cursor-pointer shrink-0"
                             title="মুছে ফেলুন"
-                          >
+                           size="sm" tint={0.5}>
                             <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         </div>
                       </div>
                     ))}
@@ -591,14 +592,14 @@ export default function AdminVideoSettingsPage() {
                   </div>
 
                   <div className="sm:col-span-2 pt-1">
-                    <button
+                    <GlassButton
                       type="submit"
                       disabled={savingCourseSettings}
                       className="h-9 px-5 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
-                    >
+                     material="tinted" tint={0.5}>
                       {savingCourseSettings ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} /> : <Save className="w-4 h-4" strokeWidth={1.5} />}
                       <span>কোর্স সেটিংস সেভ করুন</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </form>
               </div>
@@ -661,18 +662,18 @@ export default function AdminVideoSettingsPage() {
                             <td className="py-3 px-4 text-right">
                               {req.status === 'pending' && (
                                 <div className="inline-flex gap-1.5">
-                                  <button
+                                  <GlassButton
                                     onClick={() => handleUpdateCourseRequest(req.id, 'approved')}
                                     className="h-7 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
-                                  >
+                                   size="sm" material="tinted" tint={0.5}>
                                     অনুমোদন
-                                  </button>
-                                  <button
+                                  </GlassButton>
+                                  <GlassButton
                                     onClick={() => handleUpdateCourseRequest(req.id, 'rejected')}
                                     className="h-7 px-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-[8px] text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
-                                  >
+                                   size="sm" material="tinted" tint={0.5}>
                                     বাতিল
-                                  </button>
+                                  </GlassButton>
                                 </div>
                               )}
                             </td>
@@ -731,21 +732,21 @@ export default function AdminVideoSettingsPage() {
               </p>
             </div>
             <div className="px-5 py-3 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 flex gap-2 justify-end">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setDeleteVideoTarget(null)}
                 className="h-9 px-4 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 বাতিল
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={handleConfirmDeleteLearningVideo}
                 disabled={deletingVideo}
                 className="h-9 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50"
-              >
+               material="tinted" tint={0.5}>
                 {deletingVideo ? 'মুছে ফেলা হচ্ছে...' : 'নিশ্চিত মুছুন'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

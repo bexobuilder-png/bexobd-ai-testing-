@@ -22,6 +22,7 @@ import {
   type CacheVersionRow,
   type ManualCatalogSyncStatus,
 } from '../../lib/syncLogService';
+import { GlassButton } from '@/components/liquid-glass';
 
 function formatSyncTimestamp(iso?: string): string {
   if (!iso) return '—';
@@ -234,23 +235,23 @@ export default function SubAdminSyncPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
+          <GlassButton
             type="button"
             onClick={() => void loadSyncData()}
             disabled={loading}
             className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-[10px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold cursor-pointer disabled:opacity-60 transition-colors whitespace-nowrap"
-          >
+           material="tinted" tint={0.5}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} strokeWidth={1.5} />
             <span>রিফ্রেশ</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
             type="button"
             onClick={() => void handleManualIncrementalSync()}
             disabled={isSyncButtonDisabled}
             title={syncButtonDisabledReason || 'শুধু পরিবর্তিত ও ডিলিট হওয়া রো সিঙ্ক করুন'}
             className="h-9 inline-flex items-center gap-1.5 px-4 rounded-[10px] bg-[#104b98] hover:bg-[#0d3d7d] text-white text-xs font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
-          >
+           material="tinted" tint={0.5}>
             <Database className={`w-3.5 h-3.5 ${manualSyncing ? 'animate-pulse' : ''}`} strokeWidth={1.5} />
             <span>
               {manualSyncing
@@ -259,7 +260,7 @@ export default function SubAdminSyncPage() {
                   ? 'Resume Incremental Sync'
                   : 'Manual Incremental Sync'}
             </span>
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -406,7 +407,7 @@ export default function SubAdminSyncPage() {
             { id: 'categories', label: 'ক্যাটাগরি' },
             { id: 'subcategories', label: 'সাব-ক্যাটাগরি' },
           ].map((opt) => (
-            <button
+            <GlassButton
               key={opt.id}
               type="button"
               onClick={() => setEntityFilter(opt.id)}
@@ -415,9 +416,9 @@ export default function SubAdminSyncPage() {
                   ? 'bg-[#104b98] text-white border-[#104b98]'
                   : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
               }`}
-            >
+             size="sm" material="tinted" tint={0.5}>
               {opt.label}
-            </button>
+            </GlassButton>
           ))}
         </div>
 

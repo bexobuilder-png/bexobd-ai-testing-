@@ -30,6 +30,7 @@ import {
   updateAgentAiSessionStatus,
 } from '../../lib/aiSupportService';
 import { toBengaliNumber } from '../../data/categoryCatalog';
+import { GlassButton } from '@/components/liquid-glass';
 
 const QUICK_REPLIES = [
   {
@@ -408,18 +409,18 @@ export default function SubAdminAiSupportPage() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => void loadSessions()}
           disabled={loadingList}
           className="h-9 px-3 bg-[#f4f4f5] dark:bg-[#232325] hover:bg-zinc-200/80 dark:hover:bg-[#2c2c2f] text-[#171717] dark:text-[#ededed] border border-black/[0.08] dark:border-white/[0.08] rounded-lg text-xs font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-50 transition-colors duration-150"
-        >
+         material="tinted" tint={0.5}>
           <RotateCw
             className={`w-4 h-4 text-[#737373] dark:text-[#85858b] ${loadingList ? 'animate-spin' : ''}`}
             strokeWidth={1.5}
           />
           <span>রিফ্রেশ</span>
-        </button>
+        </GlassButton>
       </div>
 
       {errorMsg && (
@@ -431,7 +432,7 @@ export default function SubAdminAiSupportPage() {
 
       {/* Two Main Audience Sections / Tabs */}
       <div className="grid grid-cols-2 gap-3">
-        <button
+        <GlassButton
           type="button"
           onClick={() => {
             setAudienceTab('registered');
@@ -443,7 +444,7 @@ export default function SubAdminAiSupportPage() {
               ? 'bg-white dark:bg-[#19191b] border-[#c2410c] dark:border-[#fb923c] shadow-sm'
               : 'bg-[#fafafa] dark:bg-[#141415] border-black/[0.08] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <div className="flex items-center gap-3 min-w-0">
             <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${audienceTab === 'registered' ? 'bg-[#c2410c]/10 text-[#c2410c] dark:text-[#fb923c]' : 'bg-black/[0.05] dark:bg-white/[0.05] text-[#737373] dark:text-[#85858b]'}`}>
               <UserCheck className="w-4 h-4" strokeWidth={1.5} />
@@ -460,9 +461,9 @@ export default function SubAdminAiSupportPage() {
           <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.05] text-[#171717] dark:text-[#ededed] shrink-0 tabular-nums">
             {toBengaliNumber(registeredCounts)}
           </span>
-        </button>
+        </GlassButton>
 
-        <button
+        <GlassButton
           type="button"
           onClick={() => {
             setAudienceTab('guest');
@@ -474,7 +475,7 @@ export default function SubAdminAiSupportPage() {
               ? 'bg-white dark:bg-[#19191b] border-[#c2410c] dark:border-[#fb923c] shadow-sm'
               : 'bg-[#fafafa] dark:bg-[#141415] border-black/[0.08] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20'
           }`}
-        >
+         material="tinted" tint={0.5}>
           <div className="flex items-center gap-3 min-w-0">
             <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${audienceTab === 'guest' ? 'bg-[#c2410c]/10 text-[#c2410c] dark:text-[#fb923c]' : 'bg-black/[0.05] dark:bg-white/[0.05] text-[#737373] dark:text-[#85858b]'}`}>
               <UserX className="w-4 h-4" strokeWidth={1.5} />
@@ -491,7 +492,7 @@ export default function SubAdminAiSupportPage() {
           <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.05] text-[#171717] dark:text-[#ededed] shrink-0 tabular-nums">
             {toBengaliNumber(guestCounts)}
           </span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* Split-Pane Queue + Conversation Desk */}
@@ -521,7 +522,7 @@ export default function SubAdminAiSupportPage() {
               {FILTER_TABS.map((tab) => {
                 const isActive = filterTab === tab.id;
                 return (
-                  <button
+                  <GlassButton
                     key={tab.id}
                     type="button"
                     onClick={() => setFilterTab(tab.id)}
@@ -530,9 +531,9 @@ export default function SubAdminAiSupportPage() {
                         ? 'bg-white dark:bg-[#232325] text-[#171717] dark:text-[#ededed] shadow-[0_1px_2px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
                         : 'text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed]'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     {tab.label}
-                  </button>
+                  </GlassButton>
                 );
               })}
             </div>
@@ -565,7 +566,7 @@ export default function SubAdminAiSupportPage() {
                 const displayTitle = item.audience === 'guest' ? `Guest · #${item.serialNumber}` : (item.visitorName || item.userEmail || `#${item.serialNumber}`);
 
                 return (
-                  <button
+                  <GlassButton
                     key={item.id}
                     type="button"
                     onClick={() => void handleSelectSession(item.id)}
@@ -574,7 +575,7 @@ export default function SubAdminAiSupportPage() {
                         ? 'bg-[#f4f4f5] dark:bg-[#232325] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
                         : 'hover:bg-[#fafafa] dark:hover:bg-[#1f1f22]'
                     }`}
-                  >
+                   material="tinted" tint={0.5}>
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="font-mono tabular-nums font-medium text-[#171717] dark:text-[#ededed] shrink-0">
@@ -622,7 +623,7 @@ export default function SubAdminAiSupportPage() {
                         <span className="text-[#737373] dark:text-[#85858b]">ড্রাফট</span>
                       )}
                     </div>
-                  </button>
+                  </GlassButton>
                 );
               })
             )}
@@ -656,14 +657,14 @@ export default function SubAdminAiSupportPage() {
               {/* Active Header */}
               <div className="shrink-0 bg-white dark:bg-[#19191b] border-b border-black/[0.08] dark:border-white/[0.08] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setSelectedId(null)}
                     className="lg:hidden w-8 h-8 rounded-lg border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center text-[#525252] dark:text-[#a1a1a6] cursor-pointer shrink-0"
                     aria-label="তালিকায় ফিরে যান"
-                  >
+                   size="sm" tint={0.5}>
                     <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
-                  </button>
+                  </GlassButton>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-sm font-medium text-[#171717] dark:text-[#ededed]">
                       <span className="font-mono tabular-nums text-[#c2410c] dark:text-[#fb923c]">
@@ -698,11 +699,11 @@ export default function SubAdminAiSupportPage() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => void handleToggleStatus(activeDetail)}
                     className="h-8 px-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#232325] hover:bg-zinc-200/80 dark:hover:bg-[#2c2c2f] text-xs font-medium text-[#171717] dark:text-[#ededed] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap transition-colors duration-150"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     {activeDetail.status === 'closed' ? (
                       <>
                         <RotateCcw className="w-4 h-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
@@ -714,34 +715,34 @@ export default function SubAdminAiSupportPage() {
                         <span>বন্ধ করুন</span>
                       </>
                     )}
-                  </button>
+                  </GlassButton>
 
                   {confirmDeleteId === activeDetail.id ? (
                     <div className="flex items-center gap-2">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => void handleDeleteSession(activeDetail.id)}
                         className="h-8 px-3 rounded-lg bg-[#dc2626] hover:bg-red-700 text-white text-xs font-medium cursor-pointer whitespace-nowrap transition-colors duration-150"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         নিশ্চিত মুছুন
-                      </button>
-                      <button
+                      </GlassButton>
+                      <GlassButton
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
                         className="h-8 px-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-xs text-[#525252] dark:text-[#a1a1a6] cursor-pointer"
-                      >
+                       size="sm" tint={0.5}>
                         বাতিল
-                      </button>
+                      </GlassButton>
                     </div>
                   ) : (
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => setConfirmDeleteId(activeDetail.id)}
                       className="h-8 w-8 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-[#737373] dark:text-[#85858b] hover:text-[#dc2626] dark:hover:text-[#e5484d] flex items-center justify-center cursor-pointer shrink-0 transition-colors duration-150"
                       aria-label="সেশন মুছুন"
-                    >
+                     size="sm" tint={0.5}>
                       <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </GlassButton>
                   )}
                 </div>
               </div>
@@ -803,14 +804,14 @@ export default function SubAdminAiSupportPage() {
               <div className="shrink-0 bg-white dark:bg-[#19191b] border-t border-black/[0.08] dark:border-white/[0.08] p-4 space-y-3">
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
                   {QUICK_REPLIES.map((tpl) => (
-                    <button
+                    <GlassButton
                       key={tpl.label}
                       type="button"
                       onClick={() => handleDraftChange(activeDetail.id, tpl.text)}
                       className="px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#fafafa] dark:bg-[#232325] hover:border-[#c2410c] dark:hover:border-[#fb923c] text-xs font-medium text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed] whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150"
-                    >
+                     material="tinted" tint={0.5}>
                       {tpl.label}
-                    </button>
+                    </GlassButton>
                   ))}
                 </div>
 
@@ -823,18 +824,18 @@ export default function SubAdminAiSupportPage() {
                     placeholder={`#${activeDetail.serialNumber} এর উত্তর লিখুন`}
                     className="flex-1 bg-[#fafafa] dark:bg-[#141415] border border-black/[0.1] dark:border-white/[0.1] focus:border-[#c2410c] dark:focus:border-[#fb923c] rounded-lg px-3 py-2 text-sm text-[#171717] dark:text-[#ededed] placeholder:text-[#737373] dark:placeholder:text-[#85858b] focus:outline-none resize-none leading-5 transition-colors duration-150"
                   />
-                  <button
+                  <GlassButton
                     type="submit"
                     disabled={!activeDraft.trim() || isSendingActive}
                     className="h-10 px-4 rounded-lg bg-[#171717] dark:bg-[#ededed] hover:bg-black dark:hover:bg-white text-white dark:text-[#141415] text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer disabled:opacity-40 shrink-0 active:scale-[0.98]"
-                  >
+                   material="tinted" tint={0.5}>
                     {isSendingActive ? (
                       <RotateCw className="w-4 h-4 animate-spin" strokeWidth={1.5} />
                     ) : (
                       <ArrowUp className="w-4 h-4" strokeWidth={1.5} />
                     )}
                     <span>পাঠান</span>
-                  </button>
+                  </GlassButton>
                 </form>
               </div>
             </>

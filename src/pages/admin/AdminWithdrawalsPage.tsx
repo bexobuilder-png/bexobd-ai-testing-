@@ -26,6 +26,7 @@ import {
   FileText,
   X
 } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass';
 
 export interface WithdrawalRecord {
   id: string;
@@ -462,17 +463,17 @@ export default function AdminWithdrawalsPage() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           onClick={() => {
             void fetchWithdrawals(page);
             void fetchKpiSummary();
           }}
           disabled={loading}
           className="h-9 inline-flex items-center gap-2 px-3.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-50"
-        >
+         material="tinted" tint={0.5}>
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
           <span>রিফ্রেশ</span>
-        </button>
+        </GlassButton>
       </div>
 
       {/* Analytics Metric Cards */}
@@ -520,7 +521,7 @@ export default function AdminWithdrawalsPage() {
           ] as const).map(tab => {
             const isActive = statusFilter === tab.id;
             return (
-              <button
+              <GlassButton
                 key={tab.id}
                 onClick={() => {
                   setPage(1);
@@ -540,9 +541,9 @@ export default function AdminWithdrawalsPage() {
                     ? 'bg-[#c2410c] text-white border-[#c2410c]'
                     : 'bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 }`}
-              >
+               size="sm" material="tinted" tint={0.5}>
                 {tab.label}
-              </button>
+              </GlassButton>
             );
           })}
         </div>
@@ -638,25 +639,25 @@ export default function AdminWithdrawalsPage() {
                   {(isPending || item.status === 'Processing') && (
                     <div className="flex flex-wrap gap-2">
                       {isPending && (
-                        <button
+                        <GlassButton
                           onClick={() => handleOpenAction(item, 'processing')}
                           className="h-8 px-3 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 border border-amber-200 dark:border-amber-900/50 text-amber-800 dark:text-amber-300 rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           প্রসেসিং
-                        </button>
+                        </GlassButton>
                       )}
-                      <button
+                      <GlassButton
                         onClick={() => handleOpenAction(item, 'complete')}
                         className="h-8 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         অনুমোদন
-                      </button>
-                      <button
+                      </GlassButton>
+                      <GlassButton
                         onClick={() => handleOpenAction(item, 'reject')}
                         className="h-8 px-3.5 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         বাতিল
-                      </button>
+                      </GlassButton>
                     </div>
                   )}
                 </div>
@@ -674,23 +675,23 @@ export default function AdminWithdrawalsPage() {
             <span className="font-semibold text-zinc-900 dark:text-zinc-100">{(page - 1) * 20 + 1} - {Math.min(page * 20, totalRecords)}</span>
           </p>
           <div className="flex items-center gap-2">
-            <button
+            <GlassButton
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page <= 1}
               className="h-8 px-3 text-xs font-semibold rounded-[8px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-            >
+             size="sm" material="tinted" tint={0.5}>
               পূর্ববর্তী
-            </button>
+            </GlassButton>
             <span className="text-xs font-semibold px-2 text-zinc-600 dark:text-zinc-300 tabular-nums">
               পৃষ্ঠা {page} / {Math.ceil(totalRecords / 20)}
             </span>
-            <button
+            <GlassButton
               onClick={() => setPage(p => p + 1)}
               disabled={page * 20 >= totalRecords}
               className="h-8 px-3 text-xs font-semibold rounded-[8px] border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-            >
+             size="sm" material="tinted" tint={0.5}>
               পরবর্তী
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -703,14 +704,14 @@ export default function AdminWithdrawalsPage() {
               <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-50">
                 {actionType === 'complete' ? 'পেমেন্ট অনুমোদন' : actionType === 'processing' ? 'প্রসেসিং হিসেবে চিহ্নিত করুন' : 'উত্তোলন বাতিল'}
               </h3>
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleCloseModal}
                 aria-label="বন্ধ করুন"
                 className="p-1.5 rounded-[8px] text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             {actionMessage && (
@@ -754,19 +755,19 @@ export default function AdminWithdrawalsPage() {
             )}
 
             <div className="flex gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-              <button
+              <GlassButton
                 onClick={handleCloseModal}
                 className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 বাতিল
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 onClick={handleSubmitAction}
                 disabled={isSubmittingAction}
                 className="flex-1 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 {isSubmittingAction ? 'প্রসেস হচ্ছে...' : 'কনফার্ম করুন'}
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

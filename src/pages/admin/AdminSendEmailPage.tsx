@@ -51,6 +51,7 @@ import {
   type EmailTemplate,
   type SentEmailRecord,
 } from '../../lib/adminEmailService';
+import { GlassButton } from '@/components/liquid-glass';
 
 type ActiveViewTab = 'compose' | 'history' | 'templates' | 'senders';
 
@@ -1601,13 +1602,13 @@ export default function AdminSendEmailPage() {
           <div className="flex-1 space-y-2">
             <p className="leading-snug">{feedback.text}</p>
           </div>
-          <button
+          <GlassButton
             type="button"
             onClick={() => setFeedback(null)}
             className="p-0.5 opacity-80 hover:opacity-100 cursor-pointer"
-          >
+           tint={0.5}>
             <X className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -1673,7 +1674,7 @@ export default function AdminSendEmailPage() {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
             return (
-              <button
+              <GlassButton
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
@@ -1682,10 +1683,10 @@ export default function AdminSendEmailPage() {
                     ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
-              >
+               size="sm" material="tinted" tint={0.5}>
                 <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#c2410c] dark:text-orange-400' : 'text-zinc-400 dark:text-zinc-500'}`} strokeWidth={1.5} />
                 <span>{tab.label}</span>
-              </button>
+              </GlassButton>
             );
           })}
         </div>
@@ -1708,14 +1709,14 @@ export default function AdminSendEmailPage() {
                   <AtSign className="w-3.5 h-3.5 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
                   <span>প্রেরক ইমেইল (Sender / From)</span>
                 </label>
-                <button
+                <GlassButton
                   type="button"
                   onClick={openAddSenderModal}
                   className="px-2.5 h-7 bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-950/50 text-[#c2410c] dark:text-orange-400 border border-orange-200 dark:border-orange-900/60 rounded-[8px] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
-                >
+                 size="sm" material="tinted" tint={0.5}>
                   <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>নতুন প্রেরক ইমেইল যোগ করুন</span>
-                </button>
+                </GlassButton>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1774,7 +1775,7 @@ export default function AdminSendEmailPage() {
                   )}
                 </span>
                 <div className="flex items-center gap-1 p-0.5 bg-zinc-100 dark:bg-zinc-900 rounded-[8px] border border-zinc-200 dark:border-zinc-800">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => setRecipientMode('customer')}
                     className={`px-2.5 h-7 rounded-[6px] text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap ${
@@ -1782,10 +1783,10 @@ export default function AdminSendEmailPage() {
                         ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700'
                         : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                     }`}
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     কাস্টমার তালিকা
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => setRecipientMode('manual')}
                     className={`px-2.5 h-7 rounded-[6px] text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap ${
@@ -1793,9 +1794,9 @@ export default function AdminSendEmailPage() {
                         ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700'
                         : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                     }`}
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     ম্যানুয়াল ইমেইল
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
@@ -1823,7 +1824,7 @@ export default function AdminSendEmailPage() {
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => {
                             setRecipientMode('customer');
@@ -1836,16 +1837,16 @@ export default function AdminSendEmailPage() {
                               ? 'bg-[#c2410c] border-[#c2410c] text-white'
                               : 'bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-950/50 border-orange-200 dark:border-orange-900/60 text-[#c2410c] dark:text-orange-400'
                           }`}
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <Plus className="w-4 h-4" strokeWidth={2} />
-                        </button>
-                        <button
+                        </GlassButton>
+                        <GlassButton
                           type="button"
                           onClick={handleClearAllRecipients}
                           className="px-2.5 h-8 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-[8px] text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer transition-colors"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           পরিবর্তন
-                        </button>
+                        </GlassButton>
                       </div>
                     </div>
                   ) : (
@@ -1856,7 +1857,7 @@ export default function AdminSendEmailPage() {
                           <span>নির্বাচিত প্রাপক ({toBengaliNumber(recipients.length)} জন)</span>
                         </span>
                         <div className="flex items-center gap-1.5">
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => {
                               setRecipientMode('customer');
@@ -1868,17 +1869,17 @@ export default function AdminSendEmailPage() {
                                 ? 'bg-[#c2410c] border-[#c2410c] text-white'
                                 : 'bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 dark:hover:bg-orange-950/50 border-orange-200 dark:border-orange-900/60 text-[#c2410c] dark:text-orange-400'
                             }`}
-                          >
+                           size="sm" material="tinted" tint={0.5}>
                             <Plus className="w-3.5 h-3.5" strokeWidth={2} />
                             <span>আরও যোগ</span>
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             onClick={handleClearAllRecipients}
                             className="px-2 h-7 bg-white dark:bg-[#111113] hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-zinc-200 dark:border-zinc-700 rounded-[7px] text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer transition-colors whitespace-nowrap"
-                          >
+                           size="sm" material="tinted" tint={0.5}>
                             সব মুছুন
-                          </button>
+                          </GlassButton>
                         </div>
                       </div>
                       <div className="max-h-48 overflow-y-auto space-y-1.5 pr-0.5">
@@ -1914,15 +1915,15 @@ export default function AdminSendEmailPage() {
                                   {r.mobile_number ? ` · ${r.mobile_number}` : ''}
                                 </p>
                               </div>
-                              <button
+                              <GlassButton
                                 type="button"
                                 onClick={() => handleRemoveRecipient(r.key)}
                                 aria-label={`${r.email} বাদ দিন`}
                                 title="তালিকা থেকে বাদ দিন"
                                 className="w-7 h-7 rounded-[7px] text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center justify-center cursor-pointer shrink-0 transition-colors"
-                              >
+                               size="sm" tint={0.5}>
                                 <X className="w-3.5 h-3.5" strokeWidth={1.75} />
-                              </button>
+                              </GlassButton>
                             </div>
                           );
                         })}
@@ -1946,24 +1947,24 @@ export default function AdminSendEmailPage() {
                         className="w-full h-9 pl-9 pr-8 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#c2410c]"
                       />
                       {customerSearch && (
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setCustomerSearch('')}
                           className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 cursor-pointer"
-                        >
+                         tint={0.5}>
                           <X className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </button>
+                        </GlassButton>
                       )}
                     </div>
                     {isAddingMoreRecipients && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => setIsAddingMoreRecipients(false)}
                         className="px-3 h-9 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 rounded-[10px] text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                      >
+                       material="tinted" tint={0.5}>
                         <Check className="w-3.5 h-3.5" strokeWidth={2} />
                         <span>সম্পন্ন</span>
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
 
@@ -1973,21 +1974,21 @@ export default function AdminSendEmailPage() {
                         একাধিক কাস্টমার নির্বাচন করতে নামের ওপর ট্যাপ করুন
                       </span>
                       <div className="flex items-center gap-2">
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={handleAddAllVisibleCustomers}
                           className="font-semibold text-[#c2410c] dark:text-orange-400 hover:underline cursor-pointer"
-                        >
+                         tint={0.5}>
                           সবাইকে যোগ করুন ({toBengaliNumber(customers.filter((c) => EMAIL_VALID_REGEX.test(String(c.email || '').trim())).length)})
-                        </button>
+                        </GlassButton>
                         <span className="text-zinc-300 dark:text-zinc-700">|</span>
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={() => setRecipientMode('manual')}
                           className="font-semibold text-[#104b98] dark:text-blue-400 hover:underline cursor-pointer"
-                        >
+                         tint={0.5}>
                           + ম্যানুয়াল ইমেইল
-                        </button>
+                        </GlassButton>
                       </div>
                     </div>
                   )}
@@ -2008,7 +2009,7 @@ export default function AdminSendEmailPage() {
                         const hasValidEmail = EMAIL_VALID_REGEX.test(email);
                         const isSelected = hasValidEmail && selectedEmailSet.has(email.toLowerCase());
                         return (
-                          <button
+                          <GlassButton
                             key={c.id}
                             type="button"
                             disabled={!hasValidEmail}
@@ -2020,7 +2021,7 @@ export default function AdminSendEmailPage() {
                                 ? 'bg-emerald-50/70 dark:bg-emerald-950/20 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 cursor-pointer'
                                 : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/60 cursor-pointer'
                             }`}
-                          >
+                           material="tinted" tint={0.5}>
                             <div className="min-w-0">
                               <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
                                 {c.personal_name || c.business_name || 'নাম নেই'}
@@ -2045,7 +2046,7 @@ export default function AdminSendEmailPage() {
                                 <span>যোগ</span>
                               </span>
                             )}
-                          </button>
+                          </GlassButton>
                         );
                       })
                     )}
@@ -2103,15 +2104,15 @@ export default function AdminSendEmailPage() {
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleAddManualRecipients()}
                         disabled={!manualEmail.trim()}
                         className="w-full h-9 px-3 bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-[10px] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
-                      >
+                       material="tinted" tint={0.5}>
                         <Plus className="w-4 h-4" strokeWidth={2} />
                         <span>যোগ</span>
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
                 </div>
@@ -2190,14 +2191,14 @@ export default function AdminSendEmailPage() {
                   <FileText className="w-3.5 h-3.5 text-[#c2410c] dark:text-orange-400" strokeWidth={1.5} />
                   <span>টেমপ্লেট নির্বাচন করুন (Dynamic Template)</span>
                 </label>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setShowPlaceholderEditor((v) => !v)}
                   className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 flex items-center gap-1 cursor-pointer"
-                >
+                 tint={0.5}>
                   <Sliders className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>{showPlaceholderEditor ? 'প্লেসহোল্ডার লুকান' : 'প্লেসহোল্ডার এডিট করুন'}</span>
-                </button>
+                </GlassButton>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2">
@@ -2215,16 +2216,16 @@ export default function AdminSendEmailPage() {
                     </option>
                   ))}
                 </select>
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => {
                     if (activeTemplate) applyTemplateToEditor(activeTemplate);
                   }}
                   className="px-3 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
-                >
+                 material="tinted" tint={0.5}>
                   <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>টেমপ্লেট রিলোড</span>
-                </button>
+                </GlassButton>
               </div>
 
               {activeTemplate?.description && (
@@ -2238,13 +2239,13 @@ export default function AdminSendEmailPage() {
                     <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
                       প্লেসহোল্ডার মান (অটো-ফিল্ড ও এডিটেবল)
                     </span>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={handleReapplyPlaceholders}
                       className="px-2.5 h-7 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 rounded-[8px] text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
-                    >
+                     size="sm" material="tinted" tint={0.5}>
                       টেমপ্লেটে অ্যাপ্লাই করুন
-                    </button>
+                    </GlassButton>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     {EMAIL_PLACEHOLDERS.map((ph) => (
@@ -2306,14 +2307,14 @@ export default function AdminSendEmailPage() {
                 <div className="flex flex-wrap items-center gap-1.5 mt-2">
                   <span className="text-[11px] text-zinc-500 dark:text-zinc-400 mr-1">প্লেসহোল্ডার যোগ করুন:</span>
                   {EMAIL_PLACEHOLDERS.map((ph) => (
-                    <button
+                    <GlassButton
                       key={ph.key}
                       type="button"
                       onClick={() => handleInsertPlaceholderToken(ph.token)}
                       className="px-2 h-6 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-md text-[11px] font-mono cursor-pointer transition-colors"
-                    >
+                     material="tinted" tint={0.5}>
                       {ph.token}
-                    </button>
+                    </GlassButton>
                   ))}
                 </div>
               </div>
@@ -2360,17 +2361,17 @@ export default function AdminSendEmailPage() {
                         </span>
                       </div>
                       {!sending && batchResults.some((r) => r.status === 'failed') && (
-                        <button
+                        <GlassButton
                           type="button"
                           onClick={handleRetryFailedRecipients}
                           className="px-2.5 h-7 bg-rose-600 hover:bg-rose-700 text-white rounded-[7px] text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
-                        >
+                         size="sm" material="tinted" tint={0.5}>
                           <RotateCcw className="w-3 h-3" strokeWidth={2} />
                           <span>
                             ব্যর্থগুলোতে আবার পাঠান (
                             {toBengaliNumber(batchResults.filter((r) => r.status === 'failed').length)})
                           </span>
-                        </button>
+                        </GlassButton>
                       )}
                     </div>
                     <div className="max-h-32 overflow-y-auto space-y-1 pr-0.5">
@@ -2410,20 +2411,20 @@ export default function AdminSendEmailPage() {
 
             {/* Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleOpenPreviewModal}
                 className="px-4 h-9 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 rounded-[10px] text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-              >
+               material="tinted" tint={0.5}>
                 <Eye className="w-4 h-4" strokeWidth={1.5} />
                 <span>লাইভ প্রিভিউ দেখুন (Preview)</span>
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
                 type="submit"
                 disabled={!canSend}
                 className="px-6 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
-              >
+               material="tinted" tint={0.5}>
                 {sending ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} />
@@ -2443,7 +2444,7 @@ export default function AdminSendEmailPage() {
                     </span>
                   </>
                 )}
-              </button>
+              </GlassButton>
             </div>
           </form>
 
@@ -2458,14 +2459,14 @@ export default function AdminSendEmailPage() {
                   কাস্টমার যেভাবে ইমেইলটি ইনবক্সে দেখবেন
                 </p>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleOpenPreviewModal}
                 className="px-2.5 h-7 bg-white dark:bg-[#111113] hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-[8px] text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 <Eye className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>বড় করে দেখুন</span>
-              </button>
+              </GlassButton>
             </div>
 
             <div className="px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] text-[11px] space-y-1">
@@ -2486,7 +2487,7 @@ export default function AdminSendEmailPage() {
                 </div>
                 {isMultiRecipient && (
                   <div className="flex items-center gap-1 shrink-0">
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() =>
                         setPreviewRecipientIdx((i) =>
@@ -2495,13 +2496,13 @@ export default function AdminSendEmailPage() {
                       }
                       aria-label="আগের প্রাপক প্রিভিউ"
                       className="w-5 h-5 rounded border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                    >
+                     tint={0.5}>
                       <ChevronLeft className="w-3 h-3" strokeWidth={2} />
-                    </button>
+                    </GlassButton>
                     <span className="text-[10px] font-mono tabular-nums text-zinc-500">
                       {toBengaliNumber(safePreviewIdx + 1)}/{toBengaliNumber(activeRecipients.length)}
                     </span>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() =>
                         setPreviewRecipientIdx((i) =>
@@ -2510,9 +2511,9 @@ export default function AdminSendEmailPage() {
                       }
                       aria-label="পরের প্রাপক প্রিভিউ"
                       className="w-5 h-5 rounded border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                    >
+                     tint={0.5}>
                       <ChevronRight className="w-3 h-3" strokeWidth={2} />
-                    </button>
+                    </GlassButton>
                   </div>
                 )}
               </div>
@@ -2575,7 +2576,7 @@ export default function AdminSendEmailPage() {
                   { id: 'sent' as const, label: 'Sent' },
                   { id: 'failed' as const, label: 'Failed' },
                 ].map((f) => (
-                  <button
+                  <GlassButton
                     key={f.id}
                     type="button"
                     onClick={() => setHistoryStatusFilter(f.id)}
@@ -2584,20 +2585,20 @@ export default function AdminSendEmailPage() {
                         ? 'bg-white dark:bg-[#111113] text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700'
                         : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                     }`}
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     {f.label}
-                  </button>
+                  </GlassButton>
                 ))}
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleRefreshHistory}
                 disabled={loadingHistory}
                 className="w-8 h-8 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-zinc-600 dark:text-zinc-400 flex items-center justify-center cursor-pointer transition-colors"
                 title="রিফ্রেশ"
-              >
+               size="sm" material="tinted" tint={0.5}>
                 <RefreshCw className={`w-4 h-4 ${loadingHistory ? 'animate-spin text-[#c2410c]' : ''}`} strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
           </div>
 
@@ -2615,13 +2616,13 @@ export default function AdminSendEmailPage() {
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 "ইমেইল লিখুন" ট্যাব থেকে কাস্টমারদের কাছে প্রথম ইমেইল পাঠালে এখানে তা সংরক্ষিত হবে।
               </p>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setActiveTab('compose')}
                 className="px-4 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-semibold cursor-pointer transition-colors"
-              >
+               material="tinted" tint={0.5}>
                 নতুন ইমেইল লিখুন
-              </button>
+              </GlassButton>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -2686,22 +2687,22 @@ export default function AdminSendEmailPage() {
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="inline-flex items-center gap-1">
-                          <button
+                          <GlassButton
                             type="button"
                             onClick={() => setInspectingRecord(item)}
                             className="p-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-[8px] cursor-pointer transition-colors"
                             title="বিস্তারিত দেখুন"
-                          >
+                           tint={0.5}>
                             <Eye className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
-                          <button
+                          </GlassButton>
+                          <GlassButton
                             type="button"
                             onClick={() => handleDeleteHistoryItem(item.id)}
                             className="p-1.5 text-zinc-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-[8px] cursor-pointer transition-colors"
                             title="মুছে ফেলুন"
-                          >
+                           tint={0.5}>
                             <Trash2 className="w-4 h-4" strokeWidth={1.5} />
-                          </button>
+                          </GlassButton>
                         </div>
                       </td>
                     </tr>
@@ -2726,22 +2727,22 @@ export default function AdminSendEmailPage() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <button
+              <GlassButton
                 type="button"
                 onClick={handleRestoreBuiltInTemplates}
                 className="h-9 px-3 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>বিল্ট-ইন রিস্টোর</span>
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={openCreateTemplateModal}
                 className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 <Plus className="w-4 h-4" strokeWidth={1.5} />
                 <span>নতুন টেমপ্লেট</span>
-              </button>
+              </GlassButton>
             </div>
           </div>
 
@@ -2759,16 +2760,16 @@ export default function AdminSendEmailPage() {
                         {tpl.category} · {tpl.isBuiltIn ? 'বিল্ট-ইন' : 'কাস্টম'}
                       </p>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => {
                         applyTemplateToEditor(tpl);
                         setActiveTab('compose');
                       }}
                       className="h-8 px-3 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded-[8px] text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
-                    >
+                     size="sm" material="tinted" tint={0.5}>
                       ব্যবহার করুন
-                    </button>
+                    </GlassButton>
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-2">{tpl.description}</p>
                   {tpl.subject && (
@@ -2779,30 +2780,30 @@ export default function AdminSendEmailPage() {
                 </div>
 
                 <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-end gap-2">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => openEditTemplateModal(tpl)}
                     className="h-8 px-2.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     <Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>এডিট</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => handleDuplicateTemplate(tpl)}
                     className="h-8 px-2.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>ডুপ্লিকেট</span>
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
                     onClick={() => handleDeleteTemplate(tpl)}
                     className="h-8 px-2.5 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-[8px] text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>মুছুন</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             ))}
@@ -2824,14 +2825,14 @@ export default function AdminSendEmailPage() {
                 support@bexobd.online ছাড়াও info@bexobd.online বা আপনার নিজস্ব অন্য ইমেইল যোগ করুন
               </p>
             </div>
-            <button
+            <GlassButton
               type="button"
               onClick={openAddSenderModal}
               className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-            >
+             material="tinted" tint={0.5}>
               <Plus className="w-4 h-4" strokeWidth={1.5} />
               <span>নতুন প্রেরক ইমেইল যোগ করুন</span>
-            </button>
+            </GlassButton>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2869,7 +2870,7 @@ export default function AdminSendEmailPage() {
                 </div>
 
                 <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
-                  <button
+                  <GlassButton
                     type="button"
                     onClick={() => {
                       setSelectedSenderId(sp.id);
@@ -2877,34 +2878,34 @@ export default function AdminSendEmailPage() {
                       setActiveTab('compose');
                     }}
                     className="h-8 px-3 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white rounded-[8px] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-                  >
+                   size="sm" material="tinted" tint={0.5}>
                     এই ইমেইল দিয়ে পাঠান
-                  </button>
+                  </GlassButton>
                   <div className="flex items-center gap-1.5">
                     {!sp.isDefault && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleSetDefaultSender(sp.id)}
                         className="h-8 px-2.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-xs font-semibold text-zinc-700 dark:text-zinc-300 whitespace-nowrap shrink-0 cursor-pointer"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         ডিফল্ট করুন
-                      </button>
+                      </GlassButton>
                     )}
-                    <button
+                    <GlassButton
                       type="button"
                       onClick={() => openEditSenderModal(sp)}
                       className="h-8 px-2.5 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-[8px] text-xs font-semibold text-zinc-700 dark:text-zinc-300 whitespace-nowrap shrink-0 cursor-pointer"
-                    >
+                     size="sm" material="tinted" tint={0.5}>
                       এডিট
-                    </button>
+                    </GlassButton>
                     {senderProfiles.length > 1 && (
-                      <button
+                      <GlassButton
                         type="button"
                         onClick={() => handleDeleteSender(sp)}
                         className="h-8 px-2.5 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-[8px] text-xs font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap shrink-0 cursor-pointer"
-                      >
+                       size="sm" material="tinted" tint={0.5}>
                         মুছুন
-                      </button>
+                      </GlassButton>
                     )}
                   </div>
                 </div>
@@ -2930,13 +2931,13 @@ export default function AdminSendEmailPage() {
                     : '(নির্বাচিত নয়)'}
                 </p>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setIsPreviewModalOpen(false)}
                 className="p-1.5 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
             <div className="flex-1 bg-zinc-100 dark:bg-zinc-950 p-3 overflow-hidden">
               {previewLoading ? (
@@ -2974,13 +2975,13 @@ export default function AdminSendEmailPage() {
                   {inspectingRecord.templateName}
                 </p>
               </div>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setInspectingRecord(null)}
                 className="p-1.5 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 cursor-pointer shrink-0"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="px-5 py-3 bg-zinc-50 dark:bg-zinc-900/50 border-b border-zinc-200 dark:border-zinc-800 text-xs space-y-1">
@@ -3023,20 +3024,20 @@ export default function AdminSendEmailPage() {
             </div>
 
             <div className="px-5 py-3.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 bg-zinc-50 dark:bg-zinc-900">
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => handleDeleteHistoryItem(inspectingRecord.id)}
                 className="h-9 px-3 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 rounded-[10px] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 রেকর্ড মুছুন
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
                 onClick={() => handleReuseSentEmail(inspectingRecord)}
                 className="h-9 px-4 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
-              >
+               material="tinted" tint={0.5}>
                 খসড়া হিসেবে আবার ব্যবহার করুন
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>
@@ -3055,13 +3056,13 @@ export default function AdminSendEmailPage() {
               <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
                 {editingSender ? 'প্রেরক ইমেইল এডিট করুন' : 'নতুন প্রেরক ইমেইল যোগ করুন'}
               </h3>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setIsSenderModalOpen(false)}
                 className="p-1.5 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="p-5 space-y-3">
@@ -3149,20 +3150,20 @@ export default function AdminSendEmailPage() {
               </label>
 
               <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setIsSenderModalOpen(false)}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-bold cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={savingSender}
                   className="flex-1 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-bold cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   {savingSender ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </form>
@@ -3182,13 +3183,13 @@ export default function AdminSendEmailPage() {
               <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
                 {editingTemplate ? 'টেমপ্লেট এডিট করুন' : 'নতুন ইমেইল টেমপ্লেট তৈরি করুন'}
               </h3>
-              <button
+              <GlassButton
                 type="button"
                 onClick={() => setIsTemplateModalOpen(false)}
                 className="p-1.5 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 rounded-[8px] text-zinc-500 dark:text-zinc-400 cursor-pointer"
-              >
+               tint={0.5}>
                 <X className="w-4 h-4" strokeWidth={1.5} />
-              </button>
+              </GlassButton>
             </div>
 
             <div className="p-5 space-y-4 overflow-y-auto">
@@ -3264,20 +3265,20 @@ export default function AdminSendEmailPage() {
               </div>
 
               <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex gap-2">
-                <button
+                <GlassButton
                   type="button"
                   onClick={() => setIsTemplateModalOpen(false)}
                   className="flex-1 h-9 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-[10px] text-xs font-bold cursor-pointer"
-                >
+                 material="tinted" tint={0.5}>
                   বাতিল
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="submit"
                   disabled={savingTemplate}
                   className="flex-1 h-9 bg-[#c2410c] hover:bg-[#9a3412] text-white rounded-[10px] text-xs font-bold cursor-pointer disabled:opacity-50"
-                >
+                 material="tinted" tint={0.5}>
                   {savingTemplate ? 'সেভ হচ্ছে...' : 'টেমপ্লেট সংরক্ষণ করুন'}
-                </button>
+                </GlassButton>
               </div>
             </div>
           </form>
